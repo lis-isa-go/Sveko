@@ -205,7 +205,7 @@ function selectLevel(l){
 function levelChooser(){
  function card(l,name){
   const ready=levelReady(l),selected=activeLevel===l,arr=l==='A1'?WORDS_A1:WORDS_A2;
-  const count=Object.keys(db.records).filter(k=>l==='A2'?k.startsWith('a2:'):/^\\d+$/.test(k)).length;
+  const count=Object.keys(db.records).filter(k=>l==='A2'?k.startsWith('a2:'):/^[0-9]+$/.test(k)).length;
   const pct=arr.length?Math.min(100,Math.round(count/arr.length*100)):0;
   return '<button class="level-card '+(selected?'selected':'')+'" type="button" data-level="'+l+'" aria-pressed="'+selected+'" '+(ready?'':'disabled')+'><span class="level-head"><span class="level-chip">'+l+'</span><span class="level-check">'+(selected?'✓ Seleccionado':ready?'↗ Elegir':'En preparación')+'</span></span><strong>'+name+'</strong><span class="level-meta">'+(ready?arr.length.toLocaleString('es-ES')+' palabras · '+pct+'% explorado':'Cargando vocabulario…')+'</span></button>';
  }
