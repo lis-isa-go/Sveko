@@ -236,14 +236,42 @@ function levelChooser(){
  return '<div class="level-chooser" role="group" aria-label="Elegir nivel de sueco">'+card('A1','Desde cero')+card('A2','Siguiente nivel')+'</div>';
 }
 
-const DEFAULT={version:1,records:{},activity:{},settings:{newPerDay:15,dailyGoal:20,reminderTime:'20:00',remindInApp:true,rewardSec:30},theme:'light'};
+const DEFAULT={version:1,records:{},activity:{},studySessions:{},settings:{newPerDay:15,dailyGoal:20,reminderTime:'20:00',remindInApp:true,rewardSec:30},theme:'light'};
 const NOW=()=>Date.now();
 function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[x]))}
 function clamp(n,lo,hi){n=Number(n);return Number.isFinite(n)?Math.max(lo,Math.min(hi,Math.floor(n))):lo}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d || typeof d!=='object')return structuredClone(DEFAULT);return {version:1,records:d.records&&typeof d.records==='object'?d.records:{},activity:d.activity&&typeof d.activity==='object'?d.activity:{},settings:{...DEFAULT.settings,...d.settings},theme:d.theme||'light'}}catch(e){return structuredClone(DEFAULT)}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d || typeof d!=='object')return structuredClone(DEFAULT);return {version:1,records:d.records&&typeof d.records==='object'?d.records:{},activity:d.activity&&typeof d.activity==='object'?d.activity:{},studySessions:d.studySessions&&typeof d.studySessions==='object'&&!Array.isArray(d.studySessions)?d.studySessions:{},settings:{...DEFAULT.settings,...d.settings},theme:d.theme||'light'}}catch(e){return structuredClone(DEFAULT)}}
 let db=load(),page='home',mode='cards',direction='sv-es',session=null,dictFilter='all',dictQuery='',wordLimit=65,reminderHandle=null;
-function save(){if(!activeProfile)return;try{localStorage.setItem(KEY,JSON.stringify(db));queueCloudSave()}catch(e){toast('No se pudo guardar. Exporta una copia de tu progreso.')}}
+// La sesión de cada modalidad y nivel se guarda junto al progreso (también en Supabase).
+// Las fichas ya valoradas no se reinician al cerrar o cambiar de dispositivo.
+function studySessionKey(m=mode,l=activeLevel){return l+':'+m}
+function savedStudySession(m=mode){
+ const snap=db.studySessions?.[studySessionKey(m)];
+ if(!snap||snap.mode!==m||snap.level!==activeLevel||!snap.session?.active||snap.session.done)return null;
+ const st=snap.session,id=Number(st.id);
+ if(!Number.isInteger(id)||id<1||id>WORDS.length||!Array.isArray(st.options))return null;
+ if(m==='mix'&&(!st.mix||!Array.isArray(st.mix.queue)||!Array.isArray(st.mix.wordIds)||!st.mix.states))return null;
+ return snap;
+}
+function resumeStudySession(m){
+ const snap=savedStudySession(m);
+ if(!snap)return false;
+ mode=m;
+ // Un Set no es serializable en JSON: se recupera expresamente.
+ session={...structuredClone(snap.session),shown:new Set(snap.session.shown||[])};
+ navigate('study');
+ return true;
+}
+function checkpointStudySession(){
+ if(!activeProfile||!session?.active)return;
+ if(!db.studySessions||typeof db.studySessions!=='object')db.studySessions={};
+ const key=studySessionKey();
+ if(session.done||!session.id){delete db.studySessions[key];return;}
+ db.studySessions[key]={mode,level:activeLevel,savedAt:NOW(),
+  session:{...session,shown:[...(session.shown||[])]}};
+}
+function save(){if(!activeProfile)return;checkpointStudySession();try{localStorage.setItem(KEY,JSON.stringify(db));queueCloudSave()}catch(e){toast('No se pudo guardar. Exporta una copia de tu progreso.')}}
 const byId=id=>WORDS[id-1];const record=id=>db.records[recordKey(id)];
 function todayActivity(){const key=activityKey();if(!db.activity[key])db.activity[key]={reviews:0,new:0,correct:0};return db.activity[key]}
 function todayStats(){return db.activity[activityKey()]||{reviews:0,new:0,correct:0}}
@@ -469,11 +497,11 @@ function selectProfile(profile){
 function topbar(){return `<header class="topbar"><div class="mobile-brand"><span class="mobile-logo">✳</span><strong>sveko<span>.</span></strong></div><div class="top-left"><span class="top-small">${activeLevel} · ${studyVocabCount().toLocaleString('es-ES')} palabras</span></div><div class="top-right">${profileButtons()}<span class="top-date">${escapeHTML(dateLabel())}</span><span class="mini-pill top-streak">🔥 ${streak()} días</span></div></header>`}
 
 function progress(n,d){return `<div class="progress-track"><div class="progress-fill" style="width:${d?Math.min(100,100*n/d):0}%"></div></div>`}
-function navigate(to){page=to;if(to==='words'){dictQuery='';dictFilter='all';wordLimit=65}window.scrollTo({top:0,behavior:'instant'});render()}
+function navigate(to){if(page==='study'&&to!=='study'&&session?.active)save();page=to;if(to==='words'){dictQuery='';dictFilter='all';wordLimit=65}window.scrollTo({top:0,behavior:'instant'});render()}
 function navUpdate(){const label=document.querySelector('.side-accent');if(label)label.textContent='🇸🇪 '+activeLevel+' • '+studyVocabCount().toLocaleString('es-ES')+' palabras';document.querySelectorAll('[data-nav]').forEach(x=>{x.classList.toggle('active',x.dataset.nav===page);if(x.dataset.nav===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
 function dashboard(){const s=stats(),t=todayStats(),goal=clamp(db.settings.dailyGoal,1,100),left=Math.max(0,goal-t.reviews),pct=Math.min(100,Math.round(100*s.studied/studyVocabCount()));
 const modes=[['cards','🃏','Tarjetas','Recuerda y descubre','mode-purple'],['reverse','🔄','Inversas','Español → sueco','mode-green'],['quiz','🎯','Opción múltiple','Elige la traducción','mode-peach'],['write','✍️','Escribir','Activa tu memoria','mode-blue'],['listen','🎧','Escuchar','Entrena el oído','mode-green'],['gap','📝','Completa la frase','Palabras en contexto','mode-yellow'],['tiles','🧱','Ordena lo que oyes','Construye la frase','mode-purple'],['article','🧩','En o ett','Practica artículos','mode-peach'],['speak','🎙️','Pronunciación','Escucha y repite','mode-blue']];
-return `${topbar()}${levelChooser()}<section class="hero"><div class="hero-content"><h1>Varje ord<br><em>räknas.</em></h1><div class="hero-actions"><button class="btn btn-primary hero-btn" data-action="start-mixed">Empezar repaso mixto <span>↗</span></button></div></div><div class="hero-art" aria-hidden="true"><div class="art-halo"></div><div class="art-card art-card-back"><div class="art-emoji">📖</div><small>ett ord</small></div><div class="art-card art-card-front"><div class="art-sun">✳</div><span class="art-lang">SVENSKA</span><strong>hej!</strong><span class="art-sub">¡hola!</span><div class="art-stroke">〰〰〰</div></div><span class="art-spark">✦</span></div></section>
+return `${topbar()}${levelChooser()}<section class="hero"><div class="hero-content"><h1>Varje ord<br><em>räknas.</em></h1><div class="hero-actions"><button class="btn btn-primary hero-btn" data-action="start-mixed">${savedStudySession('mix')?'Continuar mi repaso':'Empezar repaso mixto'} <span>↗</span></button></div></div><div class="hero-art" aria-hidden="true"><div class="art-halo"></div><div class="art-card art-card-back"><div class="art-emoji">📖</div><small>ett ord</small></div><div class="art-card art-card-front"><div class="art-sun">✳</div><span class="art-lang">SVENSKA</span><strong>hej!</strong><span class="art-sub">¡hola!</span><div class="art-stroke">〰〰〰</div></div><span class="art-spark">✦</span></div></section>
 <div class="welcome-line"><h2>Tu camino al sueco <span>✦</span></h2></div>
 <div class="grid stat-grid"><div class="card stat-card"><span class="stat-icon stat-amber">☀</span><div class="stat-num">${t.reviews}<span class="stat-den">/${goal}</span></div><div class="stat-label">Repasos de hoy</div></div><div class="card stat-card"><span class="stat-icon stat-lilac">↻</span><div class="stat-num">${s.due}</div><div class="stat-label">Para repasar</div></div><div class="card stat-card"><span class="stat-icon stat-mint">✓</span><div class="stat-num">${s.archived}</div><div class="stat-label">Ya me las sé</div></div><div class="card stat-card"><span class="stat-icon stat-coral">♨</span><div class="stat-num">${streak()}</div><div class="stat-label">Días de racha</div></div></div>
 <div class="grid two-grid highlight-grid"><div class="card goal-card"><div class="goal-head"><span class="eyebrow">TU CONSTANCIA</span><span class="mini-pill">${t.reviews>=goal?'✓ ¡Conseguido!':`Quedan ${left}`}</span></div><h2>Tu meta de hoy</h2><p class="muted small">${t.reviews} de ${goal} repasos · Vamos palabra por palabra</p><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,t.reviews/goal*100)}%"></div></div><div class="goal-footer"><span>🌱 ${s.studied} palabras exploradas</span><button class="small-link" data-nav="stats">Ver progreso →</button></div></div>
@@ -482,7 +510,7 @@ return `${topbar()}${levelChooser()}<section class="hero"><div class="hero-conte
 ${mixedIntro()}<div class="grid mode-grid">${modes.map(([m,ic,n,d,c])=>`<button class="mode-tile ${c}" data-mode="${m}" ${activeLevel==='A2'&&['gap','tiles'].includes(m)?'disabled title="Las frases del A2 están pendientes de preparar"':''}><span class="mode-icon" aria-hidden="true">${ic}</span><strong>${n}</strong><span class="mode-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
 <div class="home-bottom"><span>💡</span><p><strong>Consejo del día:</strong> si una palabra ya te la sabes perfectamente, pulsa <strong>«Me la sé»</strong>. Desaparecerá del repaso, pero podrás recuperarla.</p></div>`}
 
-function startSession(m=mode){if(m==='mix')return startMixed();mode=m;session={max:10,active:true,shown:new Set(),id:null,answered:false,selected:-1,isCorrect:null,options:[],completed:0};nextQuestion();navigate('study')}
+function startSession(m=mode){if(m==='mix')return startMixed();if(resumeStudySession(m))return;mode=m;session={max:10,active:true,shown:new Set(),id:null,answered:false,selected:-1,isCorrect:null,options:[],completed:0};nextQuestion();save();navigate('study')}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function questionDir(){const m=exerciseMode();return m==='reverse'?'es-sv':['listen','article','gap','tiles','speak'].includes(m)?'sv-es':direction==='mixed'?(Math.random()<.5?'sv-es':'es-sv'):direction}
 function nextQuestion(){if(!session)return;if(mode==='mix')return nextMixed();if(session.completed >= (session.max||10)){session.id=null;session.done=true;return;}const candidates=getCandidates(session.shown);if(!candidates.length){session.id=null;session.done=true;return}const id=candidates[0];session.id=id;session.done=false;session.shown.add(id);session.answered=false;session.listenSpellingVisible=false;session.selected=-1;session.isCorrect=null;session.input='';session.dir=questionDir();session.options=[];session.tileChoice=[];session.input='';session.hintCount=0;const w=byId(id);if(!record(id)){db.records[recordKey(id)]={reps:0,ease:2.5,interval:0,due:0,archived:false,firstSeen:localDate(),last:0,lapses:0,views:0};todayActivity().new++;save()}
@@ -493,7 +521,7 @@ function scheduleRating(id,rating){if(mode==='mix')return mixedRating(id,rating)
 r.ease=Number(r.ease)||2.5;r.reps=Number(r.reps)||0;r.interval=Number(r.interval)||0;
 if(rating==='master'){r.archived=true;r.due=null;r.last=now;r.views=(r.views||0)+1}
 else{r.archived=false;if(rating==='again'){r.ease=Math.max(1.3,r.ease-.2);r.reps=0;r.interval=0;r.lapses=(r.lapses||0)+1;r.due=now+5*60000}else if(rating==='hard'){r.ease=Math.max(1.3,r.ease-.15);r.interval=r.reps===0?0:Math.max(1,Math.round(r.interval*1.2));r.due=now+(r.reps===0?15*60000:r.interval*day)}else if(rating==='good'){r.interval=r.reps===0?1:r.reps===1?3:Math.max(2,Math.round(r.interval*r.ease));r.reps++;r.due=now+r.interval*day}else if(rating==='easy'){r.ease=Math.min(3.1,r.ease+.15);r.interval=r.reps===0?4:Math.max(5,Math.round(r.interval*r.ease*1.3));r.reps++;r.due=now+r.interval*day}r.last=now;r.views=(r.views||0)+1}
-const a=todayActivity();a.reviews++;if((['cards','reverse','listen','speak'].includes(exerciseMode()))?(rating==='good'||rating==='easy'||rating==='master'):session.isCorrect===true)a.correct++;session.completed++;save();nextQuestion();render()}
+const a=todayActivity();a.reviews++;if((['cards','reverse','listen','speak'].includes(exerciseMode()))?(rating==='good'||rating==='easy'||rating==='master'):session.isCorrect===true)a.correct++;session.completed++;nextQuestion();save();render()}
 function exerciseMode(){return mode==='mix'?session?.exerciseMode||'cards':mode}
 
 function mixPossible(w){const m=['cards','reverse','quiz','write','listen','speak'];if(articleFor(w))m.push('article');if(activeLevel==='A1'&&EXAMPLES[w.sv]){m.push('tiles');if(hasGap(w))m.push('gap')}return m}
@@ -513,7 +541,7 @@ function mixMode(w,state,mix,index=0){
 }
 
 function mixedIntro(){
- return `<div class="mixed-intro"><div class="mixed-spark">✦</div><div class="mixed-intro-copy"><span class="eyebrow">TU SESIÓN RECOMENDADA</span><h3>Repaso mixto inteligente ✨</h3><p>Practica una misma palabra de distintas maneras. Si te cuesta escribirla, escucharla o traducirla, ese ejercicio volverá a aparecer.</p><span class="mixed-tags">10 palabras · Al menos 2 maneras por palabra · Se adapta a ti</span></div><button class="btn mixed-btn" data-mode="mix">Empezar repaso mixto ↗</button></div>`
+ return `<div class="mixed-intro"><div class="mixed-spark">✦</div><div class="mixed-intro-copy"><span class="eyebrow">TU SESIÓN RECOMENDADA</span><h3>Repaso mixto inteligente ✨</h3><p>Practica una misma palabra de distintas maneras. Si te cuesta escribirla, escucharla o traducirla, ese ejercicio volverá a aparecer.</p><span class="mixed-tags">10 palabras · Al menos 2 maneras por palabra · Se adapta a ti</span></div><button class="btn mixed-btn" data-mode="mix">${savedStudySession('mix')?'Continuar repaso ↗':'Empezar repaso mixto ↗'}</button></div>`
 }
 
 function mixedHeader(st,w,m){
@@ -533,10 +561,11 @@ function mixedFinish(st){
 }
 
 function startMixed(){
+ if(resumeStudySession('mix'))return;
  mode='mix';const ids=getCandidates().slice(0,10),d={queue:[],wordIds:ids,states:{},modeCounts:{},cleared:0,errors:0,questions:0,cap:60,currentRetry:false};
  session={max:10,active:true,shown:new Set(),id:null,answered:false,selected:-1,isCorrect:null,options:[],completed:0,mix:d};
  ids.forEach((id,i)=>{const st={passed:[],attempted:[],wrong:{},errors:0},m=mixMode(byId(id),st,d,i);d.states[id]=st;d.queue.push({id,mode:m,retry:false});d.modeCounts[m]=(d.modeCounts[m]||0)+1});
- nextMixed();navigate('study');
+ nextMixed();save();navigate('study');
 }
 
 function nextMixed(){
@@ -570,7 +599,7 @@ function mixedRating(id,rating){
  else if(!good){r.archived=false;r.ease=Math.max(1.3,(Number(r.ease)||2.5)-.16);r.reps=0;r.interval=0;r.lapses=(r.lapses||0)+1;r.due=now+5*60000;d.queue.push({id,mode:m,retry:true})}
  else if(st.passed.length>=2){r.archived=false;r.ease=Number(r.ease)||2.5;r.interval=r.reps===0?1:r.reps===1?3:Math.max(2,Math.round((r.interval||1)*r.ease));if(st.errors)r.interval=Math.min(r.interval,1);r.reps=(r.reps||0)+1;r.due=now+r.interval*86400000;d.cleared++;d.queue=d.queue.filter(t=>t.id!==id)}
  else{r.archived=false;r.due=0;const next=mixMode(byId(id),st,d,d.questions);d.queue.push({id,mode:next,retry:false});d.modeCounts[next]=(d.modeCounts[next]||0)+1}
- session.completed++;save();nextMixed();render();
+ session.completed++;nextMixed();save();render();
 }
 
 function ratingButtons(){return `<div class="rate-grid" aria-label="Califica cuánto te acuerdas"><button class="rate again" data-rate="again">↻ Otra vez<em>5 minutos</em></button><button class="rate" data-rate="hard">◔ Difícil<em>Pronto</em></button><button class="rate" data-rate="good">✓ Bien<em>Más tarde</em></button><button class="rate" data-rate="easy">✦ Fácil<em>Aún más tarde</em></button><button class="rate master" data-rate="master">★ Me la sé<em>No mostrar más</em></button></div>`}
