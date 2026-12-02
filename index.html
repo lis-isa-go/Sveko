@@ -154,6 +154,17 @@ body{background:var(--bg);font-family:ui-rounded,system-ui,-apple-system,"Segoe 
   overflow-wrap:anywhere;
   text-wrap:balance;
 }
+
+/* Frase real del día: pequeña, legible y con fuente rastreable. */
+.daily-quote{display:flex;align-items:flex-start;gap:15px;margin-top:17px;padding:22px 24px;border:1px solid #e4e9de;border-radius:20px;background:linear-gradient(112deg,#f3f8f2,#fbf8ed);color:var(--text);box-shadow:0 6px 22px #143f2710;}
+.daily-quote-symbol{flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:#ffe9ac;color:#8d6a2a;display:grid;place-items:center;font-size:19px;}
+.daily-quote-body{min-width:0;flex:1}
+.daily-quote-caption{font-size:10px;font-weight:800;letter-spacing:1.35px;color:#427b68}
+.daily-quote-swedish{margin:8px 0 5px;font-weight:800;font-size:clamp(18px,2.1vw,25px);letter-spacing:-.03em;line-height:1.3;text-wrap:pretty}
+.daily-quote-spanish{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.45}
+.daily-quote-source{color:#386c62;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9bbcac;font-size:11px}
+.daily-quote-source:hover{color:#124438}
+@media(max-width:600px){.daily-quote{padding:16px;gap:11px;border-radius:16px}.daily-quote-symbol{width:29px;height:29px;flex-basis:29px}.daily-quote-swedish{font-size:19px}.daily-quote-caption{font-size:9px;letter-spacing:.8px}}
 </style>
 </head>
 <body>
@@ -499,11 +510,31 @@ function topbar(){return `<header class="topbar"><div class="mobile-brand"><span
 function progress(n,d){return `<div class="progress-track"><div class="progress-fill" style="width:${d?Math.min(100,100*n/d):0}%"></div></div>`}
 function navigate(to){if(page==='study'&&to!=='study'&&session?.active)save();page=to;if(to==='words'){dictQuery='';dictFilter='all';wordLimit=65}window.scrollTo({top:0,behavior:'instant'});render()}
 function navUpdate(){const label=document.querySelector('.side-accent');if(label)label.textContent='🇸🇪 '+activeLevel+' • '+studyVocabCount().toLocaleString('es-ES')+' palabras';document.querySelectorAll('[data-nav]').forEach(x=>{x.classList.toggle('active',x.dataset.nav===page);if(x.dataset.nav===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
+
+const DAILY_REAL_QUOTES=[{"sv":"Övning ger färdighet.","es":"La práctica lleva a la destreza.","source":"Refrán sueco · Wiktionary","url":"https://sv.wiktionary.org/wiki/%C3%B6vning"},{"sv":"Testa nya saker utan rädsla för att göra fel.","es":"Prueba cosas nuevas sin miedo a equivocarte.","source":"Lätt svenska med Oskar · episodio 422","url":"https://podcasts.apple.com/es/podcast/422-testa-nya-saker-utan-r%C3%A4dsla-f%C3%B6r-att-g%C3%B6ra-fel/id1579313463?i=1000781323732"},{"sv":"Trägen vinner.","es":"La perseverancia da frutos.","source":"Refrán sueco · Ordspråksboken","url":"https://runeberg.org/dsordspr/0095.html"},{"sv":"Många bäckar små gör en stor å.","es":"Muchos arroyos pequeños forman un gran río.","source":"Refrán sueco · Wiktionary","url":"https://sv.wiktionary.org/wiki/M%C3%A5nga_b%C3%A4ckar_sm%C3%A5_g%C3%B6r_en_stor_%C3%A5."},{"sv":"Man lär så länge man lever.","es":"Mientras se vive, se sigue aprendiendo.","source":"Refrán sueco · Wikiquote","url":"https://sv.wikiquote.org/wiki/Svenska_ordspr%C3%A5k"},{"sv":"Ansträng dig.","es":"Esfuérzate.","source":"Online Språkcafé · guía para participantes","url":"https://www.onlinesprakcafe.com/sv/post/v%C3%A4lkommen-till-online-spr%C3%A5kcaf%C3%A9"},{"sv":"Ju mer man tränar desto mer tur har man.","es":"Cuanto más entrenas, más suerte tienes.","source":"Ingemar Stenmark · atribuido en SVT","url":"https://www.svt.se/nyheter/lokalt/vasterbotten/stenis-ord-galler-hos-skelleftea"},{"sv":"Bättre sent än aldrig.","es":"Mejor tarde que nunca.","source":"Refrán sueco · Wiktionary","url":"https://sv.wiktionary.org/wiki/b%C3%A4ttre_sent_%C3%A4n_aldrig"},{"sv":"Lyssna och titta varje dag och lär dig svenska tillsammans med mig!","es":"Escucha y mira cada día; aprende sueco conmigo.","source":"Lätt svenska med Oskar · presentación oficial","url":"https://www.youtube.com/@LattSvenskaMedOskar"},{"sv":"Prata så mycket svenska du kan och så gott du kan.","es":"Habla todo el sueco que puedas y lo mejor que puedas.","source":"Online Språkcafé · guía para participantes","url":"https://www.onlinesprakcafe.com/sv/post/v%C3%A4lkommen-till-online-spr%C3%A5kcaf%C3%A9"}];
+function dailyRealQuote(){
+ // Se usa la fecha local. Es la misma frase durante todo el día para Lis y Carla.
+ const day=localDate();
+ const index=Math.floor(Date.parse(day+'T00:00:00Z')/86400000)%DAILY_REAL_QUOTES.length;
+ return DAILY_REAL_QUOTES[(index+DAILY_REAL_QUOTES.length)%DAILY_REAL_QUOTES.length];
+}
+function dailyRealQuoteCard(){
+ const q=dailyRealQuote();
+ return `<section class="daily-quote" aria-label="Frase motivadora del día">
+ <div class="daily-quote-symbol" aria-hidden="true">✦</div>
+ <div class="daily-quote-body"><span class="daily-quote-caption">EN LITEN DOS MOTIVATION · FRASE DEL DÍA</span>
+ <p class="daily-quote-swedish" lang="sv">“${escapeHTML(q.sv)}”</p>
+ <p class="daily-quote-spanish" lang="es">${escapeHTML(q.es)}</p>
+ <a class="daily-quote-source" href="${escapeHTML(q.url)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHTML(q.source)}</a></div>
+ </section>`;
+}
+
 function dashboard(){const s=stats(),t=todayStats(),goal=clamp(db.settings.dailyGoal,1,100),left=Math.max(0,goal-t.reviews),pct=Math.min(100,Math.round(100*s.studied/studyVocabCount()));
 const modes=[['cards','🃏','Tarjetas','Recuerda y descubre','mode-purple'],['reverse','🔄','Inversas','Español → sueco','mode-green'],['quiz','🎯','Opción múltiple','Elige la traducción','mode-peach'],['write','✍️','Escribir','Activa tu memoria','mode-blue'],['listen','🎧','Escuchar','Entrena el oído','mode-green'],['gap','📝','Completa la frase','Palabras en contexto','mode-yellow'],['tiles','🧱','Ordena lo que oyes','Construye la frase','mode-purple'],['article','🧩','En o ett','Practica artículos','mode-peach'],['speak','🎙️','Pronunciación','Escucha y repite','mode-blue']];
 return `${topbar()}${levelChooser()}<section class="hero"><div class="hero-content"><h1>Varje ord<br><em>räknas.</em></h1><div class="hero-actions"><button class="btn btn-primary hero-btn" data-action="start-mixed">${savedStudySession('mix')?'Continuar mi repaso':'Empezar repaso mixto'} <span>↗</span></button></div></div><div class="hero-art" aria-hidden="true"><div class="art-halo"></div><div class="art-card art-card-back"><div class="art-emoji">📖</div><small>ett ord</small></div><div class="art-card art-card-front"><div class="art-sun">✳</div><span class="art-lang">SVENSKA</span><strong>hej!</strong><span class="art-sub">¡hola!</span><div class="art-stroke">〰〰〰</div></div><span class="art-spark">✦</span></div></section>
 <div class="welcome-line"><h2>Tu camino al sueco <span>✦</span></h2></div>
 <div class="grid stat-grid"><div class="card stat-card"><span class="stat-icon stat-amber">☀</span><div class="stat-num">${t.reviews}<span class="stat-den">/${goal}</span></div><div class="stat-label">Repasos de hoy</div></div><div class="card stat-card"><span class="stat-icon stat-lilac">↻</span><div class="stat-num">${s.due}</div><div class="stat-label">Para repasar</div></div><div class="card stat-card"><span class="stat-icon stat-mint">✓</span><div class="stat-num">${s.archived}</div><div class="stat-label">Ya me las sé</div></div><div class="card stat-card"><span class="stat-icon stat-coral">♨</span><div class="stat-num">${streak()}</div><div class="stat-label">Días de racha</div></div></div>
+${dailyRealQuoteCard()}
 <div class="grid two-grid highlight-grid"><div class="card goal-card"><div class="goal-head"><span class="eyebrow">TU CONSTANCIA</span><span class="mini-pill">${t.reviews>=goal?'✓ ¡Conseguido!':`Quedan ${left}`}</span></div><h2>Tu meta de hoy</h2><p class="muted small">${t.reviews} de ${goal} repasos · Vamos palabra por palabra</p><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,t.reviews/goal*100)}%"></div></div><div class="goal-footer"><span>🌱 ${s.studied} palabras exploradas</span><button class="small-link" data-nav="stats">Ver progreso →</button></div></div>
 <div class="card reward-card"><div class="reward-top"><span class="reward-coin">✦</span><span class="reward-tag">APRENDER TIENE RECOMPENSA</span></div><h2>Tu energía de estudio</h2><div class="reward-number">${pointsEarned()} <small>XP</small></div><p>Ganas 10 puntos por cada respuesta correcta. Tu aprendizaje es la recompensa, sin bloquear otras aplicaciones.</p><button class="small-link" data-nav="stats">Ver mi progreso ↗</button></div></div>
 <div class="section-title section-modes"><h2>¿Cómo quieres aprender hoy?</h2><span class="mini-pill">${activeLevel==='A2'?'7 disponibles':'9 modos'}</span></div>
