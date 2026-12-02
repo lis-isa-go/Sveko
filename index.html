@@ -239,6 +239,20 @@ function setProfileFromAccount(user){
  }
  return true;
 }
+// Supabase guarda los documentos JSONB con otro orden de claves.
+ // Comparamos el contenido, no el orden de las propiedades, para evitar falsos conflictos.
+function cloudSignature(value){
+ const canonical=v=>{
+  if(Array.isArray(v))return v.map(canonical);
+  if(v&&typeof v==='object'){
+   const sorted={};
+   for(const k of Object.keys(v).sort())if(v[k]!==undefined)sorted[k]=canonical(v[k]);
+   return sorted;
+  }
+  return v;
+ };
+ return JSON.stringify(canonical(value));
+}
 async function cloudLoad(user){
  if(!user||!activeProfile||!cloud)return;
  const generation=++authGeneration,account=user.id,profile=activeProfile;
@@ -251,7 +265,7 @@ async function cloudLoad(user){
   if(data&&data.progress&&typeof data.progress==='object'){
     const remote=data.progress;
     // Si hay progreso local, ofrecer elegirlo cuando difiere de lo guardado en la nube.
-    const different=localRecords>0&&JSON.stringify(db)!==JSON.stringify(remote);
+    const different=localRecords>0&&cloudSignature(db)!==cloudSignature(remote);
     const preferLocal=different&&window.confirm('Hay avances de '+PROFILES[profile]+' guardados en este navegador y otros en la nube. ¿Quieres subir los de ESTE navegador y reemplazar los de la nube?\n\nAceptar: subir los locales. Cancelar: recuperar los de la nube.');
     cloudVersion=data.updated_at;
     if(preferLocal){syncReady=true;queueCloudSave()}
