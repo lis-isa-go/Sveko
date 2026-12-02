@@ -50,13 +50,13 @@ body{background:var(--bg);font-family:ui-rounded,system-ui,-apple-system,"Segoe 
 .profile-tabs button:not(.active):hover{background:#d7e7dd;color:#174e43}
 .choose-profile{margin:clamp(26px,8vh,92px) auto 0;max-width:740px;text-align:center;padding:35px 28px 30px;background:linear-gradient(150deg,#fffdfa,#f1f8f2);border:1px solid #dae9dd;border-radius:30px;box-shadow:0 16px 46px #143b3314}
 .choose-symbol{display:grid;place-items:center;margin:0 auto 15px;width:62px;height:62px;border-radius:19px;background:#fbe2a7;font-size:30px}
-.choose-profile h1{font-size:clamp(28px,4vw,39px);margin:10px 0 12px}.choose-profile>p{max-width:520px;margin:0 auto 25px;color:#72887c;font-size:14px;line-height:1.55}
+.choose-profile h1{font-size:clamp(28px,4vw,39px);margin:10px 0 25px}.choose-profile>p{max-width:520px;margin:0 auto 25px;color:#72887c;font-size:14px;line-height:1.55}
 .choose-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.choose-profile-card{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:235px;padding:23px;border:1px solid #dfebe2;background:white;border-radius:22px;box-shadow:0 5px 25px #0f44310a;transition:transform .15s,border-color .15s}
+.choose-profile-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:170px;padding:20px;border:1px solid #dfebe2;background:white;border-radius:22px;box-shadow:0 5px 25px #0f44310a;transition:transform .15s,border-color .15s}
 .choose-profile-card:hover{transform:translateY(-3px);border-color:#72af8f}.choose-avatar{display:grid;place-items:center;font-size:32px;width:66px;height:66px;border-radius:21px}.lis-avatar{background:#dff0dc}.carla-avatar{background:#fce5ea}
 .choose-profile-card strong{font-size:23px;color:#173c31}.choose-profile-card small{font-size:12px;color:#718679}.choose-arrow{margin-top:auto;color:#176b57;font-size:13px;font-weight:800}
 .choose-note{margin-top:22px;font-size:12px;color:#6e8679;line-height:1.5}
-@media(max-width:720px){.topbar .top-right{margin-left:auto;gap:5px}.profile-tabs{padding:3px}.profile-tabs button{font-size:11px;padding:6px 9px;min-height:30px}.top-streak{display:none}.choose-profile{margin-top:25px;padding:28px 16px;border-radius:22px}.choose-profile-grid{gap:9px}.choose-profile-card{min-height:200px;padding:20px 10px}.choose-avatar{width:53px;height:53px;font-size:27px}}
+@media(max-width:720px){.topbar .top-right{margin-left:auto;gap:5px}.profile-tabs{padding:3px}.profile-tabs button{font-size:11px;padding:6px 9px;min-height:30px}.top-streak{display:none}.choose-profile{margin-top:25px;padding:28px 16px;border-radius:22px}.choose-profile-grid{gap:9px}.choose-profile-card{min-height:155px;padding:17px 10px}.choose-avatar{width:53px;height:53px;font-size:27px}}
 @media(max-width:360px){.profile-tabs button{padding:6px 7px}.choose-profile-card strong{font-size:20px}}
 
 </style>
@@ -151,7 +151,7 @@ function profileButtons(){
  return '<div class="profile-tabs" role="group" aria-label="Perfil de aprendizaje">'+Object.entries(PROFILES).map(([id,name])=>'<button type="button" data-profile="'+id+'" class="'+(activeProfile===id?'active':'')+'" aria-pressed="'+(activeProfile===id)+'">'+(id==='lis'?'🌿 ':'🌷 ')+name+'</button>').join('')+'</div>';
 }
 function chooseProfileView(){
- return '<section class="choose-profile"><div class="choose-symbol">🇸🇪</div><span class="eyebrow">VÄLKOMMEN TILL SVEKO</span><h1>¿Quién va a estudiar hoy?</h1><p>Dos caminos para aprender sueco. Cada una tiene sus propios repasos, palabras dominadas, estadísticas y objetivos.</p><div class="choose-profile-grid"><button class="choose-profile-card" type="button" data-profile="lis"><span class="choose-avatar lis-avatar">🌿</span><strong>Lis</strong><small>Entrar en mi espacio de estudio</small><span class="choose-arrow">Entrar →</span></button><button class="choose-profile-card" type="button" data-profile="carla"><span class="choose-avatar carla-avatar">🌷</span><strong>Carla</strong><small>Entrar en mi espacio de estudio</small><span class="choose-arrow">Entrar →</span></button></div><div class="choose-note">🔒 Los progresos se guardan por separado en este navegador. No son cuentas con contraseña ni se sincronizan entre dispositivos.</div></section>';
+ return '<section class="choose-profile"><span class="eyebrow">VÄLKOMMEN TILL SVEKO</span><h1>¿Quién va a estudiar hoy?</h1><div class="choose-profile-grid"><button class="choose-profile-card" type="button" data-profile="lis" aria-label="Entrar al perfil de Lis"><span class="choose-avatar lis-avatar">🌿</span><strong>Lis</strong></button><button class="choose-profile-card" type="button" data-profile="carla" aria-label="Entrar al perfil de Carla"><span class="choose-avatar carla-avatar">🌷</span><strong>Carla</strong></button></div><div class="choose-note">🔒 Los progresos se guardan por separado en este navegador. No son cuentas con contraseña ni se sincronizan entre dispositivos.</div></section>';
 }
 function selectProfile(profile){
  if(!Object.prototype.hasOwnProperty.call(PROFILES,profile))return;
