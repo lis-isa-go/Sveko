@@ -549,7 +549,7 @@ function updateSidebarQuote(){
  const day=localDate();
  if(box.dataset.quoteDate===day)return;
  box.innerHTML=`<details class="side-quote-details">
- <summary class="side-quote-trigger" aria-label="Frase del día. Pulsa para ver su fuente">
+ <summary class="side-quote-trigger" title="Pulsa para ver la fuente">
  <span class="side-quote-heading">✦ FRASE DEL DÍA <span class="side-quote-info" aria-hidden="true">ⓘ</span></span>
  <strong class="side-quote-swedish" lang="sv">“${escapeHTML(q.sv)}”</strong>
  </summary>
