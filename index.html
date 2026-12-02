@@ -115,6 +115,10 @@ body{background:var(--bg);font-family:ui-rounded,system-ui,-apple-system,"Segoe 
   .question-card-compact{min-height:247px;padding:25px 20px}
 }
 
+
+/* Botones de avance sin bloques de comentarios repetitivos */
+.mixed-next{margin:12px 0 0}
+.mixed-next .answer-actions{margin-top:0}
 </style>
 </head>
 <body>
@@ -435,7 +439,7 @@ function mixedHeader(st,w,m){
 function mixedButtons(st,m){
  const auto=['quiz','write','gap','tiles','article'].includes(m)||(m==='speak'&&!!st.input);
  if(mode!=='mix'||!auto)return ratingButtons();
- return `<div class="mixed-next"><div class="mixed-feedback-note">${st.isCorrect?'✨ ¡Bien! La palabra puede volver en otro formato.':'↻ Este formato volverá a aparecer para reforzarlo.'}</div><div class="answer-actions"><button class="btn btn-dark" data-action="mixed-next">Continuar al siguiente reto →</button>${st.isCorrect?'<button class="btn btn-soft" data-rate="master">★ Me la sé</button>':''}</div></div>`;
+ return `<div class="mixed-next"><div class="answer-actions"><button class="btn btn-dark" data-action="mixed-next">Continuar al siguiente reto →</button>${st.isCorrect?'<button class="btn btn-soft" data-rate="master">★ Me la sé</button>':''}</div></div>`;
 }
 
 function mixedFinish(st){
@@ -493,7 +497,7 @@ let q=m==='listen'?`<div class="question audio-question">🎧</div><p class="mut
 let result=shown?`<div class="answer"><div class="answer-label">TRADUCCIÓN · ${escapeHTML(w.sv)}</div>${escapeHTML(m==='article'?ARTICLE[w.sv]+' '+w.sv+' — '+w.es:(m==='gap'||m==='tiles'||m==='speak')?w.sv+' — '+w.es:solution)}</div>${EXAMPLES[w.sv]?`<div class="example"><span>💬 EN CONTEXTO</span><strong>${escapeHTML(EXAMPLES[w.sv][0])}</strong><small>${escapeHTML(EXAMPLES[w.sv][1])}</small></div>`:''}`:'';
 let content=`<div class="question-card ${mode==='mix'?'question-card-compact':''}"><div class="q-decor" aria-hidden="true">✳</div>${q}${result}</div>`;
 if(['cards','reverse','listen'].includes(m))content+=!shown?`<div class="answer-actions"><button class="btn btn-dark btn-reveal" data-action="reveal">Ver respuesta ↗</button></div>`:mixedButtons(s,m);
-if(m==='quiz'||m==='article'){content+=`<div class="quiz-options ${m==='article'?'article-options':''}">${s.options.map((o,i)=>`<button class="choice ${shown?(o.correct?'good':(s.selected===i?'bad':'')):''}" data-answer="${i}" ${shown?'disabled':''}>${escapeHTML(o.txt)}</button>`).join('')}</div>`;if(shown){content+=`<div class="feedback ${s.isCorrect?'':'bad'}">${s.isCorrect?'✓ ¡Correcto!':'Sigue practicando. La correcta está marcada en verde.'}</div>${mixedButtons(s,m)}`}}
+if(m==='quiz'||m==='article'){content+=`<div class="quiz-options ${m==='article'?'article-options':''}">${s.options.map((o,i)=>`<button class="choice ${shown?(o.correct?'good':(s.selected===i?'bad':'')):''}" data-answer="${i}" ${shown?'disabled':''}>${escapeHTML(o.txt)}</button>`).join('')}</div>`;if(shown){content+=mixedButtons(s,m)}}
 if(m==='write'||m==='gap'){if(!shown)content+=`<form id="writingForm" class="write-panel"><input id="writeAnswer" class="field" autocomplete="off" autocapitalize="none" placeholder="${m==='gap'?'Palabra que falta…':'Escribe tu traducción…'}" aria-label="Tu respuesta" required><button class="btn btn-dark" type="submit">Comprobar</button></form><div class="study-bottom">En el modo completar, escribe la palabra exacta en sueco. En traducciones, se aceptan equivalencias.</div>`;else content+=`<div class="feedback ${s.isCorrect?'':'bad'}">${s.isCorrect?'✓ ¡Muy bien!':'◔ Sigue practicando'} · Tu respuesta: <strong>${escapeHTML(s.input)}</strong></div>${mixedButtons(s,m)}`}
 if(m==='tiles'){
 const chosen=(s.tileChoice||[]).map(i=>s.options[i].txt);
