@@ -159,7 +159,14 @@ body{background:var(--bg);font-family:ui-rounded,system-ui,-apple-system,"Segoe 
 .side-bottom{background:#315c4d;padding:18px 17px;border-radius:20px;overflow-wrap:anywhere}
 .side-quote-heading{display:block;color:#ffdf9a;font-size:10px;font-weight:850;letter-spacing:1.05px;line-height:1.45;margin-bottom:12px}
 .side-bottom .side-quote-swedish{display:block;color:#fff4d8;font-size:15px;line-height:1.35;letter-spacing:-.25px;font-weight:800}
-.side-bottom .side-quote-spanish{color:#d7eae0;font-size:11.5px;line-height:1.45;margin:9px 0 11px}
+.side-quote-trigger{display:block;cursor:pointer;list-style:none;border-radius:8px;outline-offset:6px}
+.side-quote-trigger::-webkit-details-marker{display:none}
+.side-quote-trigger::marker{content:""}
+.side-quote-trigger:focus-visible{outline:2px solid #ffdf9a}
+.side-quote-info{float:right;opacity:.65;font-size:12px;line-height:1}
+.side-quote-details[open] .side-quote-info{opacity:1}
+.side-quote-extra{border-top:1px solid rgba(255,255,255,.18);padding-top:11px;margin-top:12px}
+.side-quote-source-label{display:block;color:#d7eae0;font-size:10px;margin-bottom:5px}
 .side-quote-source{color:#f7db9e;display:inline-block;font-size:10px;line-height:1.4;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8fae99}
 .side-quote-source:hover{color:#fff3ce}
 </style>
@@ -541,10 +548,14 @@ function updateSidebarQuote(){
  const q=dailyRealQuote();
  const day=localDate();
  if(box.dataset.quoteDate===day)return;
- box.innerHTML=`<span class="side-quote-heading">✦ FRASE DEL DÍA</span>
+ box.innerHTML=`<details class="side-quote-details">
+ <summary class="side-quote-trigger" aria-label="Frase del día. Pulsa para ver su fuente">
+ <span class="side-quote-heading">✦ FRASE DEL DÍA <span class="side-quote-info" aria-hidden="true">ⓘ</span></span>
  <strong class="side-quote-swedish" lang="sv">“${escapeHTML(q.sv)}”</strong>
- <p class="side-quote-spanish" lang="es">${escapeHTML(q.es)}</p>
- <a class="side-quote-source" href="${escapeHTML(q.url)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHTML(q.source)}</a>`;
+ </summary>
+ <div class="side-quote-extra"><span class="side-quote-source-label">Fuente original</span>
+ <a class="side-quote-source" href="${escapeHTML(q.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(q.source)} ↗</a></div>
+ </details>`;
  box.dataset.quoteDate=day;
 }
 
