@@ -228,8 +228,9 @@ function hasGap(w){if(!EXAMPLES[w.sv])return false;const sample=EXAMPLES[w.sv][0
 function getCandidates(exclude=new Set()){
   const now=NOW(),pending=[];
   const eligible=w=>{
+    if(w.reviewPending)return false;
     if(mode==='article'&&!articleFor(w))return false;
-    if(['gap','tiles'].includes(mode)&&!EXAMPLES[w.sv])return false;
+    if(['gap','tiles'].includes(mode)&&(activeLevel==='A2'||!EXAMPLES[w.sv]))return false;
     if(mode==='gap'&&!hasGap(w))return false;
     return true;
   };
@@ -471,7 +472,7 @@ else{r.archived=false;if(rating==='again'){r.ease=Math.max(1.3,r.ease-.2);r.reps
 const a=todayActivity();a.reviews++;if((['cards','reverse','listen','speak'].includes(exerciseMode()))?(rating==='good'||rating==='easy'||rating==='master'):session.isCorrect===true)a.correct++;session.completed++;save();nextQuestion();render()}
 function exerciseMode(){return mode==='mix'?session?.exerciseMode||'cards':mode}
 
-function mixPossible(w){const m=['cards','reverse','quiz','write','listen','speak'];if(articleFor(w))m.push('article');if(EXAMPLES[w.sv]){m.push('tiles');if(hasGap(w))m.push('gap')}return m}
+function mixPossible(w){const m=['cards','reverse','quiz','write','listen','speak'];if(articleFor(w))m.push('article');if(activeLevel==='A1'&&EXAMPLES[w.sv]){m.push('tiles');if(hasGap(w))m.push('gap')}return m}
 
 function mixMode(w,state,mix,index=0){
  const skills=record(w.id)?.skills||{},pool=mixPossible(w).filter(m=>!state.passed.includes(m));
