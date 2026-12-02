@@ -1,0 +1,38 @@
+name: Generar vocabulario A2 (Kelly)
+on:
+  push:
+    paths:
+      - "scripts/build_a2.py"
+      - ".github/workflows/build_a2.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-a2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar modelo de traducción libre
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "transformers==4.44.2" "sentencepiece==0.2.0" "sacremoses==0.1.1"
+      - name: Generar traducciones A2
+        env:
+          TOKENIZERS_PARALLELISM: "false"
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: python scripts/build_a2.py
+      - name: Comprobar y publicar datos A2
+        run: |
+          test -s a2.js
+          git add a2.js
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Generar 1404 entradas A2 traducidas desde Kelly"
+            git push
+          fi
