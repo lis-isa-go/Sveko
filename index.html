@@ -237,9 +237,12 @@ function levelChooser(){
  function card(l,name){
   const ready=levelReady(l),selected=activeLevel===l,arr=l==='A1'?WORDS_A1:WORDS_A2;
   const count=Object.keys(db.records).filter(k=>l==='A2'?k.startsWith('a2:'):/^[0-9]+$/.test(k)).length;
-  const unique=arr.filter(w=>!w.duplicateOf).length;
+  const validWords=arr.filter(w=>!w.duplicateOf);
+  const unique=validWords.length;
+  const archived=validWords.filter(w=>db.records[(l==='A2'?'a2:':'')+w.id]?.archived===true).length;
+  const remaining=Math.max(0,unique-archived);
   const pct=unique?Math.min(100,Math.round(count/unique*100)):0;
-  return '<button class="level-card '+(selected?'selected':'')+'" type="button" data-level="'+l+'" aria-pressed="'+selected+'" '+(ready?'':'disabled')+'><span class="level-head"><span class="level-chip">'+l+'</span><span class="level-check">'+(selected?'✓ Seleccionado':ready?'↗ Elegir':'En preparación')+'</span></span><strong>'+name+'</strong><span class="level-meta">'+(ready?unique.toLocaleString('es-ES')+' palabras · '+pct+'% explorado':'Cargando vocabulario…')+'</span></button>';
+  return '<button class="level-card '+(selected?'selected':'')+'" type="button" data-level="'+l+'" aria-pressed="'+selected+'" '+(ready?'':'disabled')+'><span class="level-head"><span class="level-chip">'+l+'</span><span class="level-check">'+(selected?'✓ Seleccionado':ready?'↗ Elegir':'En preparación')+'</span></span><strong>'+name+'</strong><span class="level-meta">'+(ready?remaining.toLocaleString('es-ES')+' palabras por aprender · '+pct+'% explorado':'Cargando vocabulario…')+'</span></button>';
  }
  return '<div class="level-chooser" role="group" aria-label="Elegir nivel de sueco">'+card('A1','Desde cero')+card('A2','Siguiente nivel')+'</div>';
 }
