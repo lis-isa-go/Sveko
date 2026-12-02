@@ -631,10 +631,27 @@ function meaningKey(text,spanish=false){
  const value=norm(text);
  return spanish?value.replace(/^de (atras|adelante|delante|arriba|abajo|dentro|fuera)$/,'$1'):value;
 }
+// En español, las glosas de vocabulario pueden abreviar el género:
+// «ministro/a del Interior» se acepta como «ministro del Interior» o «ministra del Interior».
+// Los sentidos unidos por coma, punto y coma o barra siguen siendo alternativas.
+function spanishGlossVariants(part){
+ const phrase=String(part).trim();
+ const shortGender=/\b([a-záéíóúüñ]+)\/(a|o|as|os)\b/i;
+ const hit=phrase.match(shortGender);
+ if(!hit)return phrase.split(/\s*\/\s*/).map(s=>s.trim()).filter(Boolean);
+ const stem=hit[1],suffix=hit[2].toLowerCase();
+ let alternative;
+ if(suffix==='a')alternative=stem.endsWith('o')||stem.endsWith('e')?stem.slice(0,-1)+'a':stem+'a';
+ else if(suffix==='o')alternative=stem.endsWith('a')?stem.slice(0,-1)+'o':stem+'o';
+ else if(suffix==='as')alternative=stem.endsWith('os')?stem.slice(0,-2)+'as':stem+'as';
+ else alternative=stem.endsWith('as')?stem.slice(0,-2)+'os':stem+'os';
+ const matched=hit[0];
+ return [phrase.replace(matched,stem),phrase.replace(matched,alternative)];
+}
 function checkWriting(typed,correct,spanish=false){
  if(!norm(typed)||!norm(correct))return false;
  if(norm(typed)===norm(correct))return true;
- const split=v=>String(v).split(/[;,/]/).map(part=>meaningKey(part,spanish)).filter(Boolean);
+ const split=v=>String(v).split(/[;,]/).flatMap(part=>spanish?spanishGlossVariants(part):part.split(/\s*\/\s*/)).map(part=>meaningKey(part,spanish)).filter(Boolean);
  const accepted=split(correct),given=split(typed);
  return given.length>0&&given.every(part=>accepted.includes(part));
 }
