@@ -56,15 +56,17 @@ def main():
         "boll":"pelota","grunda":"fundar; basar","förbi":"más allá de; por delante de",
         "luft":"aire","industri":"industria","tåg":"tren","skada":"dañar; lesionar",
         "nordisk":"nórdico/a","uppfylla":"cumplir; satisfacer","akta":"tener cuidado; respetar",
-        "förhandling":"negociación",
+        "förhandling":"negociación","torde":"probablemente; parece que (verbo modal)",
     }
     output=[]
     for i,(r,guess) in enumerate(zip(rows,results),1):
         sv=r["Lemma"].strip()
         es=reviewed.get(sv) or guess
-        if not es or len(es)>110 or re.search(r"[^\\x00-\\xff]",es) and not re.search(r"[a-záéíóúñüA-Z]",es):
-            raise ValueError(f"Traducción inválida: {sv!r}→{es!r}")
-        output.append({"id":i,"kellyId":int(r["ID"]),"sv":sv,"es":es,"pos":r["POS"],"marker":r["Marker"]})
+        pending = not es or len(es)>110 or not re.search(r"[a-záéíóúñüA-Z]",es)
+        if pending:
+            print("REVISIÓN PENDIENTE:",repr(sv),repr(es),flush=True)
+            es="Traducción pendiente de revisión"
+        output.append({"id":i,"kellyId":int(r["ID"]),"sv":sv,"es":es,"pos":r["POS"],"marker":r["Marker"],"reviewPending":pending})
     data=json.dumps(output,ensure_ascii=False,separators=(",",":"))
     TARGET.write_text("// A2 de Swedish Kelly-list CC BY 4.0. Español: traducción automática con revisión parcial.\nwindow.SVEKO_A2_WORDS="+data+";\n",encoding="utf-8")
     print("Archivo generado:",TARGET,len(output),"entradas",TARGET.stat().st_size,"bytes",flush=True)
