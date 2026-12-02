@@ -1,16 +1,38 @@
-// Sveko Studio: red preferente y copia para uso sin conexión.
-const CACHE = 'sveko-studio-a1-v2-2026-12-02';
-const STATIC = ['./','./index.html','./manifest.webmanifest','./icon.svg'];
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(STATIC)).then(() => self.skipWaiting()));
+// Sveko Studio · Navegaciones con actualización preferente y soporte offline.
+const CACHE='sveko-studio-a1-v3-2026-12-02';
+const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+self.addEventListener('install', event=>{
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  await Promise.all(STATIC.map(async path=>{
+   const request=new Request(path,{cache:'reload'});
+   try{const response=await fetch(request);if(response.ok)await cache.put(request,response.clone())}catch(e){}
+  }));
+  await self.skipWaiting();
+ })());
 });
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k=>k.startsWith('sveko-studio-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+self.addEventListener('activate',event=>{
+ event.waitUntil((async()=>{
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(k=>k.startsWith('sveko-studio-')&&k!==CACHE).map(k=>caches.delete(k)));
+  await self.clients.claim();
+ })());
 });
-self.addEventListener('fetch', event => {
-  if(event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith(fetch(event.request).then(resp => {
-    if(resp.ok && resp.type === 'basic') { const copy=resp.clone(); caches.open(CACHE).then(cache=>cache.put(event.request,copy)).catch(()=>{}); }
-    return resp;
-  }).catch(()=>caches.match(event.request).then(r=>r || (event.request.mode==='navigate'?caches.match('./index.html'):Response.error()))));
+self.addEventListener('fetch',event=>{
+ if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
+ event.respondWith((async()=>{
+  try{
+   // Evita reutilizar HTML antiguo del navegador cuando GitHub publica una versión nueva.
+   const request=event.request.mode==='navigate'?new Request(event.request,{cache:'no-store'}):event.request;
+   const response=await fetch(request);
+   if(response.ok&&response.type==='basic'){
+    const copy=response.clone();
+    caches.open(CACHE).then(c=>c.put(event.request,copy)).catch(()=>{});
+   }
+   return response;
+  }catch(e){
+   return await caches.match(event.request) ||
+    (event.request.mode==='navigate'?await caches.match('./index.html'):Response.error());
+  }
+ })());
 });
