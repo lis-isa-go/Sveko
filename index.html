@@ -189,7 +189,7 @@ const levelReady=l=>l==='A1'||WORDS_A2.length===1404;
 const studyVocabCount=()=>WORDS.filter(w=>!w.duplicateOf).length;
 const recordKey=id=>activeLevel==='A2'?'a2:'+id:String(id);
 const activityKey=(date=localDate())=>activeLevel==='A2'?'a2:'+date:date;
-function levelRecords(){return Object.entries(db.records).filter(([k])=>activeLevel==='A2'?k.startsWith('a2:'):/^\d+$/.test(k)&&k!=='1010').map(([k,v])=>v)}
+function levelRecords(){return Object.entries(db.records).filter(([k])=>activeLevel==='A2'?k.startsWith('a2:'):/^\d+$/.test(k)).map(([k,v])=>v)}
 function levelActivities(){return Object.entries(db.activity).filter(([k])=>activeLevel==='A2'?k.startsWith('a2:'):/^\d{4}-\d{2}-\d{2}$/.test(k)).map(([k,v])=>v)}
 function articleFor(w){return activeLevel==='A2'?(['en','ett'].includes(w?.marker)?w.marker:null):ARTICLE[w?.sv]}
 function selectLevel(l){
@@ -206,7 +206,7 @@ function selectLevel(l){
 function levelChooser(){
  function card(l,name){
   const ready=levelReady(l),selected=activeLevel===l,arr=l==='A1'?WORDS_A1:WORDS_A2;
-  const count=Object.keys(db.records).filter(k=>l==='A2'?k.startsWith('a2:'):/^[0-9]+$/.test(k)&&k!=='1010').length;
+  const count=Object.keys(db.records).filter(k=>l==='A2'?k.startsWith('a2:'):/^[0-9]+$/.test(k)).length;
   const unique=arr.filter(w=>!w.duplicateOf).length;
   const pct=unique?Math.min(100,Math.round(count/unique*100)):0;
   return '<button class="level-card '+(selected?'selected':'')+'" type="button" data-level="'+l+'" aria-pressed="'+selected+'" '+(ready?'':'disabled')+'><span class="level-head"><span class="level-chip">'+l+'</span><span class="level-check">'+(selected?'✓ Seleccionado':ready?'↗ Elegir':'En preparación')+'</span></span><strong>'+name+'</strong><span class="level-meta">'+(ready?unique.toLocaleString('es-ES')+' palabras · '+pct+'% explorado':'Cargando vocabulario…')+'</span></button>';
