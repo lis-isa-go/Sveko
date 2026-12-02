@@ -70,6 +70,40 @@ body{background:var(--bg);font-family:ui-rounded,system-ui,-apple-system,"Segoe 
 .cloud-login-desc{color:#71877c;font-size:13px;margin:18px 0 22px}.cloud-login-form{display:grid;gap:14px}.cloud-login-form label{display:grid;gap:7px;font-size:12px;font-weight:800;color:#38645a}.cloud-login-form input{width:100%;border:1px solid #d8e6db;border-radius:12px;padding:13px 15px;background:white;font-size:15px;min-height:45px}.cloud-login-form .btn{width:100%;margin-top:5px}
 .cloud-login-link{border:0;background:transparent;color:#24725b;font-size:13px;font-weight:800;padding:11px 6px;display:block;margin:7px auto 0}.cloud-login-note{border-top:1px solid #e6ede7;margin-top:18px;padding-top:15px;font-size:11px;color:#799184;line-height:1.55}.cloud-alert{padding:12px;background:#fff1df;border-radius:12px;margin:15px 0;font-size:13px;color:#624a20}.cloud-footer-logout{background:transparent;border:0;text-decoration:underline;font-size:inherit;color:inherit}
 @media(max-width:720px){.cloud-login{margin:28px auto;padding:24px 18px}.cloud-login-top h1{font-size:26px}}
+
+/* Modos de aprendizaje · títulos más expresivos, composición minimalista */
+.mode-grid .mode-tile{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:15px;
+  min-height:137px;
+  padding:22px 22px;
+}
+.mode-grid .mode-tile .mode-icon{
+  display:block;
+  font-size:30px;
+  line-height:1;
+  margin:0;
+}
+.mode-grid .mode-tile strong{
+  display:block;
+  color:#214439;
+  font-family:ui-rounded, "Avenir Next", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size:clamp(18px,1.65vw,21px);
+  font-weight:800;
+  letter-spacing:-.035em;
+  line-height:1.19;
+  margin:0;
+  text-wrap:balance;
+}
+@media(max-width:720px){
+  .mode-grid .mode-tile{min-height:123px;gap:13px;padding:17px 16px}
+  .mode-grid .mode-tile .mode-icon{font-size:27px}
+  .mode-grid .mode-tile strong{font-size:17px;line-height:1.2}
+}
+
 </style>
 </head>
 <body>
@@ -345,7 +379,7 @@ return `${topbar()}<section class="hero"><div class="hero-content"><h1>Varje ord
 <div class="grid two-grid highlight-grid"><div class="card goal-card"><div class="goal-head"><span class="eyebrow">TU CONSTANCIA</span><span class="mini-pill">${t.reviews>=goal?'✓ ¡Conseguido!':`Quedan ${left}`}</span></div><h2>Tu meta de hoy</h2><p class="muted small">${t.reviews} de ${goal} repasos · Vamos palabra por palabra</p><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,t.reviews/goal*100)}%"></div></div><div class="goal-footer"><span>🌱 ${s.studied} palabras exploradas</span><button class="small-link" data-nav="stats">Ver progreso →</button></div></div>
 <div class="card reward-card"><div class="reward-top"><span class="reward-coin">✦</span><span class="reward-tag">APRENDER TIENE RECOMPENSA</span></div><h2>Tu energía de estudio</h2><div class="reward-number">${pointsEarned()} <small>XP</small></div><p>Ganas 10 puntos por cada respuesta correcta. Tu aprendizaje es la recompensa, sin bloquear otras aplicaciones.</p><button class="small-link" data-nav="stats">Ver mi progreso ↗</button></div></div>
 <div class="section-title section-modes"><h2>¿Cómo quieres aprender hoy?</h2><span class="mini-pill">9 modos</span></div>
-${mixedIntro()}<div class="grid mode-grid">${modes.map(([m,ic,n,d,c])=>`<button class="mode-tile ${c}" data-mode="${m}"><span class="mode-icon">${ic}</span><strong>${n}</strong><small>${d}</small><span class="mode-arrow">↗</span></button>`).join('')}</div>
+${mixedIntro()}<div class="grid mode-grid">${modes.map(([m,ic,n,d,c])=>`<button class="mode-tile ${c}" data-mode="${m}"><span class="mode-icon" aria-hidden="true">${ic}</span><strong>${n}</strong><span class="mode-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
 <div class="home-bottom"><span>💡</span><p><strong>Consejo del día:</strong> si una palabra ya te la sabes perfectamente, pulsa <strong>«Me la sé»</strong>. Desaparecerá del repaso, pero podrás recuperarla.</p></div>`}
 
 function startSession(m=mode){if(m==='mix')return startMixed();mode=m;session={max:10,active:true,shown:new Set(),id:null,answered:false,selected:-1,isCorrect:null,options:[],completed:0};nextQuestion();navigate('study')}
