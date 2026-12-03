@@ -14,7 +14,7 @@ function clozePage(){
   '<div class="grid cloze-choice-grid">'+
   '<button class="cloze-choice" data-action="cloze-vocab"><span class="cloze-choice-icon">📝</span><strong>Vocabulario</strong><span>Frases con palabras suecas</span><small>'+vocabCount+' ejemplos · '+(vocabSaved?'Continuar':'Practicar')+' ↗</small></button>'+
   '<button class="cloze-choice" data-action="cloze-grammar"><span class="cloze-choice-icon">🧠</span><strong>Gramática</strong><span>Reglas, plurales y bisatser</span><small>'+grammarCount+' ejercicios · '+(grammarSaved?'Continuar':'Elegir tema')+' ↗</small></button>'+
-  '<button class="cloze-choice" data-action="cloze-verbs"><span class="cloze-choice-icon">🔤</span><strong>Verbos</strong><span>Completa conjugaciones y tiempos verbales</span><small>'+verbCount+' verbos de tu lista · Practicar ↗</small></button>'+
+  '<button class="cloze-choice" data-action="cloze-verbs"><span class="cloze-choice-icon">🔤</span><strong>Verbos</strong><span>Completa conjugaciones y tiempos verbales</span><small>'+verbCount+' verbos · Repaso mixto ↗</small></button>'+
   '<button class="cloze-choice" data-action="cloze-combined"><span class="cloze-choice-icon">✨</span><strong>Combinado</strong><span>Alterna vocabulario y gramática</span><small>'+ (mixedSaved?'Continuar sesión':'10 preguntas variadas')+' ↗</small></button>'+
   '</div><div class="cloze-return"><button class="btn btn-plain btn-sm" data-nav="home">← Volver al inicio</button></div></section>';
 }
