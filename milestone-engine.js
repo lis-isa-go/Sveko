@@ -12,7 +12,7 @@ const MILESTONE_MESSAGES=[
  'No se trata solo del idioma. Se trata de todo lo que queremos vivir.',
  'Vårt nästa kapitel väntar. Nuestro próximo capítulo nos espera.'
 ];
-let milestoneQueue=[],milestoneShowing=false,milestoneModalUrl=null;
+let milestoneQueue=[],milestoneShowing=false,milestoneModalUrl=null,milestoneShowToken=0;
 const milestoneAlbumCache=new Map();
 let milestoneDbPromise=null,milestonePhotoUrls=[];
 function milestoneCount(level=activeLevel){
@@ -160,6 +160,7 @@ async function milestoneHydrateGallery(){
  }
 }
 function milestoneDismiss(){
+ milestoneShowToken++;
  const modal=document.getElementById('svekoMilestoneOverlay');
  if(modal)modal.remove();
  if(milestoneModalUrl){URL.revokeObjectURL(milestoneModalUrl);milestoneModalUrl=null}
@@ -169,6 +170,7 @@ function milestoneDismiss(){
 async function milestoneShow(level,threshold,profile=activeProfile){
  if(!activeProfile||profile!==activeProfile)return;
  milestoneShowing=true;
+ const token=++milestoneShowToken;
  const modal=document.createElement('div');modal.id='svekoMilestoneOverlay';
  modal.className='milestone-modal-backdrop';modal.setAttribute('role','presentation');
  const phrase=MILESTONE_MESSAGES[((threshold/MILESTONE_STEP)-1)%MILESTONE_MESSAGES.length];
@@ -183,7 +185,7 @@ async function milestoneShow(level,threshold,profile=activeProfile){
  document.body.appendChild(modal);
  try{
   const album=await milestoneReadAlbum(profile);
-  if(!document.getElementById('svekoMilestoneOverlay')||profile!==activeProfile)return;
+  if(token!==milestoneShowToken||modal!==document.getElementById('svekoMilestoneOverlay')||profile!==activeProfile)return;
   const frame=document.getElementById('milestonePhotoFrame');
   if(album.length){
    const photo=album[((threshold/100)-1)%album.length];
@@ -194,7 +196,7 @@ async function milestoneShow(level,threshold,profile=activeProfile){
   }
  }catch(e){
   const frame=document.getElementById('milestonePhotoFrame');
-  if(frame)frame.innerHTML='<div class="milestone-no-photo">💚</div>';
+  if(frame&&token===milestoneShowToken)frame.innerHTML='<div class="milestone-no-photo">💚</div>';
  }
 }
 function milestoneShowNext(){
