@@ -169,6 +169,36 @@ body{background:var(--bg);font-family:ui-rounded,system-ui,-apple-system,"Segoe 
 .side-quote-source-label{display:block;color:#d7eae0;font-size:10px;margin-bottom:5px}
 .side-quote-source{color:#f7db9e;display:inline-block;font-size:10px;line-height:1.4;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8fae99}
 .side-quote-source:hover{color:#fff3ce}
+
+/* Tarjetas robustas: las glosas largas no deben chocar con el borde ni tapar respuestas. */
+.question-card{min-width:0;max-width:100%;isolation:isolate}
+.question-card > .question,.question-card > .answer,.question-card > .listen-spelling{
+  min-width:0;width:100%;max-width:100%;white-space:normal;
+  overflow-wrap:anywhere;word-break:normal;hyphens:auto;
+}
+.question-card > .question{
+  font-size:clamp(29px,4.2vw,51px);
+  line-height:1.2;letter-spacing:-.04em;
+  margin:12px 0 17px;
+}
+.question-card > .question.question--long{
+  font-size:clamp(23px,3vw,34px);line-height:1.28;letter-spacing:-.025em;
+}
+.question-card > .question.question--very-long{
+  font-size:clamp(19px,2.4vw,27px);line-height:1.38;letter-spacing:-.01em;
+}
+.question-card > .answer{
+  font-size:clamp(18px,2.5vw,25px);line-height:1.38;
+  margin-top:26px;padding:24px 8px 0;
+}
+.question-card > .listen-spelling{line-height:1.3}
+@media(max-width:600px){
+  .question-card > .question{font-size:clamp(27px,8vw,40px)}
+  .question-card > .question.question--long{font-size:clamp(21px,6.1vw,30px)}
+  .question-card > .question.question--very-long{font-size:clamp(18px,5.1vw,25px)}
+  .question-card > .answer{font-size:clamp(18px,5.3vw,23px)}
+}
+
 </style>
 </head>
 <body>
@@ -749,13 +779,15 @@ function showWritingHint(){
  }
 }
 
+// Adapta la letra de las tarjetas al largo de la expresión sin recortarla.
+function questionLengthClass(value){const length=[...String(value||'')].length;return length>44?' question--very-long':length>22?' question--long':''}
 function studyPage(){if(!session?.active)return `${topbar()}<div class="page-head"><div><div class="eyebrow">TU ESPACIO DE ESTUDIO</div><h1>¿Cómo repasamos hoy?</h1><p class="muted">Elige el modo que te apetezca. Puedes alternarlos cuando quieras.</p></div></div><div class="card study-panel start-studies">${mixedIntro()}<div class="grid mode-grid">${[['cards','🃏','Tarjetas','Recordar'],['reverse','🔄','Inversas','Español → sueco'],['quiz','🎯','Test','Reconocer'],['write','✍️','Escribir','Practicar'],['listen','🎧','Escuchar','Oído'],['gap','📝','Huecos','Contexto'],['tiles','🧱','Palabras','Escuchar y ordenar'],['article','🧩','En / ett','Artículos'],['speak','🎙️','Pronunciar','Repetir']].map(([m,ic,n,d])=>`<button class="mode-tile mode-${m}" data-mode="${m}"><div class="mode-icon">${ic}</div><strong>${n}</strong><small>${d}</small><span class="mode-arrow">↗</span></button>`).join('')}</div></div>`;
 const s=session,t=todayStats();if(s.done&&mode==='mix')return mixedFinish(s);if(s.done)return `${topbar()}<div class="study-panel"><div class="finish"><div class="finish-emoji">🌟</div><h1>Bra jobbat!</h1><p>¡Buen trabajo! Cada repaso te acerca un poquito más a dominar el sueco.</p><div class="finished-stat"><strong>${s.completed}</strong><span>palabras repasadas</span></div><div class="answer-actions"><button class="btn btn-dark" data-nav="home">Volver al inicio</button><button class="btn btn-plain" data-action="start">Otra sesión ↗</button></div></div></div>`;
 const m=exerciseMode();const w=byId(s.id),toSv=s.dir==='es-sv',prompt=toSv?w.es:w.sv,solution=toSv?w.sv:w.es,shown=!!s.answered;const curNum=s.completed+1;
 let top=mode==='mix'?mixedHeader(s,w,m):`${topbar()}<div class="study-panel"><div class="page-head study-heading"><div><span class="eyebrow">MODO ${modeName(mode).toUpperCase()}</span><h1>Una palabra a la vez.</h1></div><button class="btn btn-sm btn-plain" data-nav="home">✕ Salir</button></div><div class="study-progress-line"><span>${curNum} de ${s.max||10} palabras</span><strong>${Math.round(s.completed/(s.max||10)*100)}%</strong></div><div class="progress-track study-track"><div class="progress-fill" style="width:${s.completed/(s.max||10)*100}%"></div></div><div class="study-top"><div class="seg" aria-label="Modo de repaso">${[['cards','Tarjetas'],['reverse','Inversas'],['quiz','Test'],['write','Escribir'],['listen','Audio'],['gap','Huecos'],['tiles','Ordenar'],['article','En/ett'],['speak','Hablar']].map(([m,n])=>`<button class="${m===exerciseMode()?'selected':''}" data-mode="${m}">${n}</button>`).join('')}</div><span class="mini-pill"># ${w.id}</span></div>`;
-let q=m==='listen'?`<div class="question audio-question">🎧</div><p class="muted small">Pulsa y escucha el sueco</p><button class="btn btn-dark" data-action="audio">▶ Escuchar en sueco</button>${s.listenSpellingVisible&&!shown?`<div class="listen-spelling" lang="sv">${escapeHTML(w.sv.replace(/\s*\([^)]*\)/g,''))}</div>`:''}`:m==='article'?`<div class="question">${escapeHTML(w.sv)}</div><span class="article-hint">Selecciona <strong>en</strong> o <strong>ett</strong></span>`:m==='gap'?`<div class="gap-sentence">${escapeHTML(EXAMPLES[w.sv][0].split(/(\b)/).map((t)=>t.toLowerCase()===w.sv.toLowerCase()?'_____':t).join(''))}</div><div class="gap-translation">${escapeHTML(EXAMPLES[w.sv][1])}</div><p class="muted small">Escribe la palabra sueca que falta.</p>`:m==='tiles'?`<div class="question audio-question">🎧</div><p class="muted small">Escucha la frase y pulsa las palabras en el orden correcto</p><button class="btn btn-dark" data-action="audio-sentence">▶ Escuchar frase</button>`:m==='speak'?`<div class="question">${escapeHTML(w.sv.replace(/\s*\([^)]*\)/g,''))}</div><button class="btn btn-sm btn-soft" data-action="audio">♫ Escuchar</button><p class="muted small">Escucha y repite en voz alta. El micrófono depende de tu navegador.</p>`:`<div class="question">${escapeHTML(prompt)}</div>${!toSv?`<button class="btn btn-sm btn-soft" data-action="audio">♫ Pronunciación</button>`:''}`;
+let q=m==='listen'?`<div class="question audio-question">🎧</div><p class="muted small">Pulsa y escucha el sueco</p><button class="btn btn-dark" data-action="audio">▶ Escuchar en sueco</button>${s.listenSpellingVisible&&!shown?`<div class="listen-spelling" lang="sv">${escapeHTML(w.sv.replace(/\s*\([^)]*\)/g,''))}</div>`:''}`:m==='article'?`<div class="question${questionLengthClass(w.sv)}" lang="sv">${escapeHTML(w.sv)}</div><span class="article-hint">Selecciona <strong>en</strong> o <strong>ett</strong></span>`:m==='gap'?`<div class="gap-sentence">${escapeHTML(EXAMPLES[w.sv][0].split(/(\b)/).map((t)=>t.toLowerCase()===w.sv.toLowerCase()?'_____':t).join(''))}</div><div class="gap-translation">${escapeHTML(EXAMPLES[w.sv][1])}</div><p class="muted small">Escribe la palabra sueca que falta.</p>`:m==='tiles'?`<div class="question audio-question">🎧</div><p class="muted small">Escucha la frase y pulsa las palabras en el orden correcto</p><button class="btn btn-dark" data-action="audio-sentence">▶ Escuchar frase</button>`:m==='speak'?`<div class="question${questionLengthClass(w.sv)}" lang="sv">${escapeHTML(w.sv.replace(/\s*\([^)]*\)/g,''))}</div><button class="btn btn-sm btn-soft" data-action="audio">♫ Escuchar</button><p class="muted small">Escucha y repite en voz alta. El micrófono depende de tu navegador.</p>`:`<div class="question${questionLengthClass(prompt)}" lang="${toSv?'es':'sv'}">${escapeHTML(prompt)}</div>${!toSv?`<button class="btn btn-sm btn-soft" data-action="audio">♫ Pronunciación</button>`:''}`;
 let result=shown?`${m==='listen'?`<div class="listen-spelling" lang="sv">${escapeHTML(w.sv.replace(/\s*\([^)]*\)/g,''))}</div>`:''}<div class="answer">${escapeHTML(m==='article'?articleFor(w)+' '+w.sv:m==='gap'?w.sv:(m==='tiles'||m==='speak')?w.es:solution)}</div>${EXAMPLES[w.sv]?`<div class="example"><span>💬 EN CONTEXTO</span><strong>${escapeHTML(EXAMPLES[w.sv][0])}</strong><small>${escapeHTML(EXAMPLES[w.sv][1])}</small></div>`:''}`:'';
-let content=`<div class="question-card ${mode==='mix'?'question-card-compact':''}"><div class="q-decor" aria-hidden="true">✳</div>${q}${result}</div>`;
+let content=`<div class="question-card ${mode==='mix'?'question-card-compact':''}">${q}${result}</div>`;
 if(['cards','reverse','listen'].includes(m))content+=!shown?`<div class="answer-actions"><button class="btn btn-dark btn-reveal" data-action="reveal">Ver respuesta ↗</button></div>`:mixedButtons(s,m);
 if(m==='quiz'||m==='article'){content+=`<div class="quiz-options ${m==='article'?'article-options':''}">${s.options.map((o,i)=>`<button class="choice ${shown?(o.correct?'good':(s.selected===i?'bad':'')):''}" data-answer="${i}" ${shown?'disabled':''}>${escapeHTML(o.txt)}</button>`).join('')}</div>`;if(shown){content+=mixedButtons(s,m)}}
 if(m==='write'||m==='gap'){if(!shown)content+=`<form id="writingForm" class="write-panel"><input id="writeAnswer" class="field" autocomplete="off" autocapitalize="none" placeholder="${m==='gap'?'Palabra que falta…':'Escribe tu traducción…'}" aria-label="Tu respuesta" required><button class="btn btn-dark" type="submit">Comprobar</button></form><div class="writing-hints"><button type="button" class="writing-hint-button" data-action="writing-hint" aria-controls="writingHint" aria-expanded="${(s.hintCount||0)>0?'true':'false'}" ${(s.hintCount||0)>=3?'disabled':''}>${(s.hintCount||0)>=3?'Pistas agotadas':s.hintCount?'💡 Otra pista':'💡 Pista'}</button><span id="writingHint" class="writing-hint-text" aria-live="polite">${escapeHTML(writingHintText(s,m))}</span></div>`;else content+=`<div class="feedback ${s.isCorrect?'':'bad'}">${s.isCorrect?'✓ ¡Muy bien!':'◔ Sigue practicando'} · Tu respuesta: <strong>${escapeHTML(s.input)}</strong></div>${mixedButtons(s,m)}`}
