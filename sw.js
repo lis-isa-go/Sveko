@@ -1,5 +1,5 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-a1-v3-2026-12-02';
+const CACHE='sveko-studio-a1-v4-2026-12-03-card-layout';
 const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
