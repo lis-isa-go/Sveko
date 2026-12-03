@@ -89,7 +89,7 @@ function grammarPage(){
   '<section class="study-panel grammar-panel"><div class="page-head"><div class="eyebrow">GRAMÁTICA · '+escapeHTML(level)+'</div><h1>Huecos de gramática</h1></div>'+
   '<div class="grammar-topic-row"><label class="muted" for="grammarTopic">¿Qué quieres practicar?</label><select class="field" id="grammarTopic" aria-label="Tema de gramática"><option value="all"'+(grammarFocus()==='all'?' selected':'')+'>Todos los temas · '+escapeHTML(level)+'</option>'+[...new Set(grammarRows().map(x=>x.group))].map(group=>'<option value="'+escapeHTML(group)+'"'+(grammarFocus()===group?' selected':'')+'>'+escapeHTML(group.charAt(0)+group.slice(1).toLowerCase())+'</option>').join('')+'</select></div>'+
   '<div class="card grammar-finish"><div class="finish-emoji">🌿</div><h2>'+(learned?'Bra jobbat!':'Aprende la gramática practicando')+'</h2>'+
-  '<p class="muted">'+(learned?'Puedes volver cuando toque repasar o practicar libremente.':'10 frases por sesión, con corrección y una explicación breve.')+'</p>'+
+  '<p class="muted">'+(learned?'Puedes volver cuando toque repasar o practicar libremente.':'Hasta 10 frases por sesión, con corrección y una explicación breve.')+'</p>'+
   '<p class="muted">'+rows.length+' ejercicios disponibles · '+grammarDueCount()+' pendientes</p>'+
   '<div class="answer-actions"><button class="btn btn-dark" data-action="grammar-start">Empezar repaso ↗</button>'+
   '<button class="btn btn-plain" data-action="grammar-free">Práctica libre</button>'+
@@ -98,9 +98,11 @@ function grammarPage(){
  const total=st.ids.length,index=st.index,pct=Math.round(index/total*100),answered=st.answered;
  const segments=ex.sentence.split('_____');
  const sentence=escapeHTML(segments[0])+'<span class="grammar-blank">'+(answered?escapeHTML(ex.answer):'_____')+'</span>'+escapeHTML(segments[1]);
+ const answerChars=[...ex.answer],answerSize=answerChars.length;
  const hintText=!answered&&st.hints?
-   'Empieza por «'+escapeHTML([...ex.answer][0])+'» · '+[...ex.answer].length+' letras'+
-   (st.hints>1?' · '+escapeHTML([...ex.answer].slice(0,Math.min(3,ex.answer.length)).join(''))+'…':''):'';
+  (answerSize===1?'Tiene 1 letra':
+  'Empieza por «'+escapeHTML(answerChars[0])+'» · '+answerSize+' letras'+
+  (st.hints>1&&answerSize>2?' · '+escapeHTML(answerChars.slice(0,Math.min(3,answerSize-1)).join(''))+'…':'')) : '';
  const result=answered?'<div class="grammar-revealed"><span class="'+(st.isCorrect?'grammar-good':'grammar-bad')+'">'+
   (st.isCorrect?'✓ Correcto':'↻ Sigue practicando')+(st.corrected?' · Corregido manualmente':'')+'</span>'+
   '<p class="grammar-why">'+escapeHTML(ex.why)+'</p></div>':'';
