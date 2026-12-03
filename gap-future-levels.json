@@ -1,0 +1,338 @@
+{
+  "project": "Sveko",
+  "status": "RESERVADO — NO PUBLICAR NI AÑADIR A REPASOS",
+  "created": "2026-12-03",
+  "method": "Frases originales orientativas, inspiradas en los temas de los manuales aportados; pendientes de revisión cuando se creen los niveles B1/B2/C1",
+  "sourceMaterials": [
+    "Rivstart Textbok A1/A2",
+    "Rivstart Övningsbok A1/A2",
+    "På svenska! 1 Lärobok/Studiebok/Övningsbok",
+    "Svenska för sjukvårdspersonal",
+    "Yrkessvenska i vård och omsorg",
+    "Medicinsk svenska (especialmente B2–C1)"
+  ],
+  "note": "Esta colección es un archivo del proyecto, NO una garantía de memoria permanente del asistente. Antes de activar un futuro nivel hay que validar cada lema contra su vocabulario y revisar contenidos y traducciones.",
+  "levels": {
+    "B1": [
+      {
+        "sentence": "När jag flyttade till Sverige behövde jag vänja mig vid nya rutiner.",
+        "es": "Cuando me mudé a Suecia tuve que acostumbrarme a nuevas rutinas.",
+        "topic": "vida cotidiana",
+        "focus": "vänja",
+        "enabled": false
+      },
+      {
+        "sentence": "Om tåget blir försenat skickar jag ett meddelande.",
+        "es": "Si el tren se retrasa, envío un mensaje.",
+        "topic": "viajes",
+        "focus": "försenat",
+        "enabled": false
+      },
+      {
+        "sentence": "Jag har försökt förbättra mitt uttal genom att lyssna på poddar.",
+        "es": "He intentado mejorar mi pronunciación escuchando pódcast.",
+        "topic": "aprendizaje",
+        "focus": "förbättra",
+        "enabled": false
+      },
+      {
+        "sentence": "Trots att det regnar vill vi gå ut en stund.",
+        "es": "Aunque llueve queremos salir un rato.",
+        "topic": "conectores",
+        "focus": "Trots att",
+        "enabled": false
+      },
+      {
+        "sentence": "Hon berättade att hon hade sökt ett nytt jobb.",
+        "es": "Contó que había solicitado otro trabajo.",
+        "topic": "trabajo",
+        "focus": "berättade",
+        "enabled": false
+      },
+      {
+        "sentence": "Det är viktigt att kunna förklara sina åsikter.",
+        "es": "Es importante saber explicar las propias opiniones.",
+        "topic": "opiniones",
+        "focus": "åsikter",
+        "enabled": false
+      },
+      {
+        "sentence": "Jag skulle gärna arbeta på en mindre vårdcentral.",
+        "es": "Me gustaría trabajar en un centro de salud más pequeño.",
+        "topic": "trabajo",
+        "focus": "skulle",
+        "enabled": false
+      },
+      {
+        "sentence": "Om jag hade mer tid skulle jag läsa varje dag.",
+        "es": "Si tuviera más tiempo leería todos los días.",
+        "topic": "condicional",
+        "focus": "skulle",
+        "enabled": false
+      },
+      {
+        "sentence": "Vi har bestämt oss för att fortsätta kursen.",
+        "es": "Hemos decidido continuar el curso.",
+        "topic": "planes",
+        "focus": "bestämt",
+        "enabled": false
+      },
+      {
+        "sentence": "Hon tycker att det är lättare att prata än att skriva.",
+        "es": "Ella piensa que hablar es más fácil que escribir.",
+        "topic": "comparaciones",
+        "focus": "lättare",
+        "enabled": false
+      },
+      {
+        "sentence": "Jag undrar om det finns lediga tider nästa vecka.",
+        "es": "Me pregunto si hay horas disponibles la semana que viene.",
+        "topic": "preguntas indirectas",
+        "focus": "undrar",
+        "enabled": false
+      },
+      {
+        "sentence": "Innan jag åker hem vill jag träffa mina kollegor.",
+        "es": "Antes de irme a casa quiero ver a mis compañeros.",
+        "topic": "tiempo",
+        "focus": "Innan",
+        "enabled": false
+      },
+      {
+        "sentence": "Patienten berättar att hon har sovit dåligt.",
+        "es": "La paciente cuenta que ha dormido mal.",
+        "topic": "salud",
+        "focus": "sovit",
+        "enabled": false
+      },
+      {
+        "sentence": "Läkaren frågade när besvären började.",
+        "es": "El médico preguntó cuándo empezaron las molestias.",
+        "topic": "salud",
+        "focus": "besvären",
+        "enabled": false
+      },
+      {
+        "sentence": "Jag försöker undvika att komma för sent.",
+        "es": "Intento evitar llegar tarde.",
+        "topic": "rutina",
+        "focus": "undvika",
+        "enabled": false
+      },
+      {
+        "sentence": "Boken handlar om hur människor lär sig språk.",
+        "es": "El libro trata sobre cómo aprenden idiomas las personas.",
+        "topic": "estudios",
+        "focus": "handlar",
+        "enabled": false
+      }
+    ],
+    "B2": [
+      {
+        "sentence": "Patienten uppger att smärtan har förvärrats under natten.",
+        "es": "El paciente refiere que el dolor ha empeorado durante la noche.",
+        "topic": "anamnesis",
+        "focus": "förvärrats",
+        "enabled": false
+      },
+      {
+        "sentence": "Vi behöver utesluta en infektion innan behandlingen påbörjas.",
+        "es": "Debemos descartar una infección antes de iniciar el tratamiento.",
+        "topic": "medicina",
+        "focus": "utesluta",
+        "enabled": false
+      },
+      {
+        "sentence": "Symtomen har gradvis tilltagit under de senaste veckorna.",
+        "es": "Los síntomas han aumentado gradualmente en las últimas semanas.",
+        "topic": "anamnesis",
+        "focus": "tilltagit",
+        "enabled": false
+      },
+      {
+        "sentence": "Det är viktigt att informera patienten om möjliga biverkningar.",
+        "es": "Es importante informar al paciente sobre los posibles efectos adversos.",
+        "topic": "medicamentos",
+        "focus": "biverkningar",
+        "enabled": false
+      },
+      {
+        "sentence": "Hon blev remitterad till en specialist för vidare utredning.",
+        "es": "Fue derivada a un especialista para un estudio adicional.",
+        "topic": "sanidad",
+        "focus": "remitterad",
+        "enabled": false
+      },
+      {
+        "sentence": "Besvären uppstår framför allt vid fysisk ansträngning.",
+        "es": "Las molestias aparecen principalmente durante el esfuerzo físico.",
+        "topic": "anamnesis",
+        "focus": "ansträngning",
+        "enabled": false
+      },
+      {
+        "sentence": "Vi kom överens om att följa upp behandlingen nästa månad.",
+        "es": "Acordamos revisar el tratamiento el próximo mes.",
+        "topic": "seguimiento",
+        "focus": "följa upp",
+        "enabled": false
+      },
+      {
+        "sentence": "Läkaren rekommenderade att patienten skulle minska dosen.",
+        "es": "El médico recomendó que el paciente redujera la dosis.",
+        "topic": "medicamentos",
+        "focus": "rekommenderade",
+        "enabled": false
+      },
+      {
+        "sentence": "Hon har svårt att beskriva exakt var smärtan sitter.",
+        "es": "Le cuesta describir exactamente dónde le duele.",
+        "topic": "comunicación clínica",
+        "focus": "beskriva",
+        "enabled": false
+      },
+      {
+        "sentence": "Undersökningen visade inga tecken på akut sjukdom.",
+        "es": "La exploración no mostró signos de enfermedad aguda.",
+        "topic": "medicina",
+        "focus": "tecken",
+        "enabled": false
+      },
+      {
+        "sentence": "Det behövs ytterligare prover för att bekräfta diagnosen.",
+        "es": "Hacen falta pruebas adicionales para confirmar el diagnóstico.",
+        "topic": "medicina",
+        "focus": "bekräfta",
+        "enabled": false
+      },
+      {
+        "sentence": "De diskuterade vilka alternativ som var mest lämpliga.",
+        "es": "Debatieron qué opciones eran las más adecuadas.",
+        "topic": "debate",
+        "focus": "lämpliga",
+        "enabled": false
+      },
+      {
+        "sentence": "Hon betonar vikten av tydlig kommunikation inom teamet.",
+        "es": "Ella subraya la importancia de una comunicación clara en el equipo.",
+        "topic": "trabajo",
+        "focus": "betonar",
+        "enabled": false
+      },
+      {
+        "sentence": "Om tillståndet försämras bör du kontakta sjukvården omedelbart.",
+        "es": "Si el estado empeora, debes contactar con los servicios sanitarios de inmediato.",
+        "topic": "seguridad clínica",
+        "focus": "försämras",
+        "enabled": false
+      },
+      {
+        "sentence": "Patienten har inte upplevt några liknande besvär tidigare.",
+        "es": "El paciente no ha experimentado molestias similares anteriormente.",
+        "topic": "anamnesis",
+        "focus": "tidigare",
+        "enabled": false
+      }
+    ],
+    "C1": [
+      {
+        "sentence": "Den samlade kliniska bilden talar snarare för inflammation än för infektion.",
+        "es": "El conjunto de hallazgos clínicos apunta más a inflamación que a infección.",
+        "topic": "razonamiento clínico",
+        "focus": "snarare",
+        "enabled": false
+      },
+      {
+        "sentence": "Beslutet måste grundas på en avvägning mellan nytta och risk.",
+        "es": "La decisión debe basarse en un equilibrio entre beneficio y riesgo.",
+        "topic": "decisiones clínicas",
+        "focus": "avvägning",
+        "enabled": false
+      },
+      {
+        "sentence": "Trots adekvat behandling kvarstår patientens symtom.",
+        "es": "Pese al tratamiento adecuado, los síntomas del paciente persisten.",
+        "topic": "seguimiento",
+        "focus": "kvarstår",
+        "enabled": false
+      },
+      {
+        "sentence": "Differentialdiagnostiskt bör även mindre vanliga tillstånd övervägas.",
+        "es": "En el diagnóstico diferencial deben considerarse también enfermedades menos frecuentes.",
+        "topic": "diagnóstico",
+        "focus": "övervägas",
+        "enabled": false
+      },
+      {
+        "sentence": "Det kan inte uteslutas att flera samverkande faktorer bidrar till besvären.",
+        "es": "No puede descartarse que varios factores concurrentes contribuyan a las molestias.",
+        "topic": "razonamiento",
+        "focus": "samverkande",
+        "enabled": false
+      },
+      {
+        "sentence": "Anamnesen behöver kompletteras med uppgifter om tidigare läkemedelsbehandling.",
+        "es": "La anamnesis debe completarse con datos sobre tratamientos farmacológicos previos.",
+        "topic": "anamnesis",
+        "focus": "kompletteras",
+        "enabled": false
+      },
+      {
+        "sentence": "Fynden är förenliga med en kronisk snarare än en akut process.",
+        "es": "Los hallazgos son compatibles con un proceso crónico más que agudo.",
+        "topic": "medicina",
+        "focus": "förenliga",
+        "enabled": false
+      },
+      {
+        "sentence": "Bedömningen bör omprövas om nya symtom tillkommer.",
+        "es": "La valoración debe reconsiderarse si aparecen nuevos síntomas.",
+        "topic": "seguimiento",
+        "focus": "omprövas",
+        "enabled": false
+      },
+      {
+        "sentence": "Det saknas i nuläget tillräckligt underlag för en definitiv slutsats.",
+        "es": "Por ahora no hay fundamento suficiente para una conclusión definitiva.",
+        "topic": "investigación",
+        "focus": "underlag",
+        "enabled": false
+      },
+      {
+        "sentence": "Det är angeläget att säkerställa kontinuiteten i patientens vård.",
+        "es": "Es fundamental garantizar la continuidad asistencial del paciente.",
+        "topic": "gestión sanitaria",
+        "focus": "säkerställa",
+        "enabled": false
+      },
+      {
+        "sentence": "Åtgärderna bör anpassas efter den enskilda patientens förutsättningar.",
+        "es": "Las medidas deben adaptarse a las circunstancias de cada paciente.",
+        "topic": "gestión clínica",
+        "focus": "förutsättningar",
+        "enabled": false
+      },
+      {
+        "sentence": "Den föreslagna behandlingen förutsätter noggrann uppföljning.",
+        "es": "El tratamiento propuesto requiere un seguimiento minucioso.",
+        "topic": "medicina",
+        "focus": "förutsätter",
+        "enabled": false
+      },
+      {
+        "sentence": "Underlaget ger inte stöd för att dra några långtgående slutsatser.",
+        "es": "Los datos no respaldan conclusiones de gran alcance.",
+        "topic": "investigación",
+        "focus": "långtgående",
+        "enabled": false
+      },
+      {
+        "sentence": "Sammantaget bedöms nyttan överväga de förväntade riskerna.",
+        "es": "En conjunto, se considera que el beneficio supera los riesgos previstos.",
+        "topic": "razonamiento clínico",
+        "focus": "Sammantaget",
+        "enabled": false
+      }
+    ]
+  }
+}
