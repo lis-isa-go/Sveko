@@ -95,6 +95,7 @@ async function milestoneReadAlbum(profile=activeProfile,{refresh=false,level=mil
 }
 function milestoneAlbumClear(level){if(level)milestoneAlbumCache.delete(milestoneFolder(level));else milestoneAlbumCache.clear()}
 async function milestoneUploadBlob(blob,level=milestoneAlbumLevel){
+ if(activeProfile!=='lis')throw Error('Solo Lis puede administrar el álbum de recuerdos.');
  const storage=milestoneRequireCloud();
  const uuid=window.crypto?.randomUUID?.()||('m'+Date.now().toString(36)+Math.random().toString(36).slice(2));
  const id=milestoneFolder(level)+'/'+Date.now().toString(36)+'-'+uuid+'.jpg';
@@ -104,6 +105,7 @@ async function milestoneUploadBlob(blob,level=milestoneAlbumLevel){
 }
 
 function milestonePhotoHtml(){
+ if(activeProfile!=='lis')return '';
  const selected=milestoneAlbumLevel;
  const count=Math.floor(milestoneCount(selected)/100)*100;
  return '<div class="card milestone-settings-card"><h2>📷 Nuestros recuerdos compartidos</h2>'+
@@ -139,6 +141,7 @@ async function milestoneCompress(file){
 }
 
 async function milestoneAddPhotos(blobs){
+ if(activeProfile!=='lis')return;
  if(milestoneUploadBusy){toast('Ya se está subiendo un grupo de fotografías.');return}
  milestoneUploadBusy=true;
  const level=milestoneAlbumLevel;
@@ -159,6 +162,7 @@ async function milestoneAddPhotos(blobs){
  finally{milestoneUploadBusy=false}
 }
 async function milestoneUpload(input){
+ if(activeProfile!=='lis')return;
  const files=[...(input.files||[])];input.value='';
  if(!files.length)return;
  const blobs=[];
@@ -169,6 +173,7 @@ async function milestoneUpload(input){
  if(blobs.length)await milestoneAddPhotos(blobs);
 }
 async function milestoneImportLegacy(){
+ if(activeProfile!=='lis')return;
  try{
   const pictures=await milestoneLegacyAlbum(activeProfile);
   if(!pictures.length){toast('No hay fotos antiguas guardadas en este navegador.');return}
@@ -176,6 +181,7 @@ async function milestoneImportLegacy(){
  }catch(e){toast('No se pudieron leer las fotos antiguas: '+(e.message||'error'))}
 }
 async function milestoneRemovePhoto(id){
+ if(activeProfile!=='lis')return;
  if(!/^(shared|a2)\/[a-zA-Z0-9_-]+\.jpg$/.test(id))return;
  if(!window.confirm('¿Eliminar esta foto del álbum de Lis y Carla? Desaparecerá para las dos.'))return;
  try{
@@ -187,6 +193,7 @@ async function milestoneRemovePhoto(id){
 }
 function milestoneCleanupGallery(){for(const url of milestonePhotoUrls)URL.revokeObjectURL(url);milestonePhotoUrls=[]}
 async function milestoneHydrateGallery(){
+ if(activeProfile!=='lis')return;
  const profile=activeProfile,level=milestoneAlbumLevel,request=++milestoneGalleryRequest,element=document.getElementById('milestonePhotoGallery');
  if(!element)return;
  try{
@@ -259,6 +266,7 @@ function milestonePreview(){
 }
 function milestoneHandleClick(btn){
  const action=btn.dataset.milestone;
+ if(action!=='close'&&activeProfile!=='lis')return;
  if(action==='level'){const level=btn.dataset.milestoneLevel;if(level==='A1'||level==='A2'){milestoneAlbumLevel=level;if(page==='settings')render()}return}
  if(action==='close'){milestoneDismiss();return}
  if(action==='remove'){milestoneRemovePhoto(btn.dataset.photoId);return}
