@@ -53,6 +53,7 @@ function grammarAnswer(value){
  st.isCorrect=normSwedish(typed)===normSwedish(exercise.answer);
  st.corrected=false;save();render();
 }
+// Las ayudas y etiquetas nunca deben revelar la respuesta antes del intento.
 function grammarCorrection(){
  const st=grammarSession();
  if(!st||!grammarCurrent()||!st.answered||st.isCorrect!==false)return;
@@ -115,6 +116,6 @@ function grammarPage(){
  return topbar()+'<section class="study-panel grammar-panel"><div class="study-exit-row"><button class="btn btn-sm btn-plain" data-nav="home">✕ Salir</button></div>'+
   '<div class="study-progress-line"><span>'+(index+1)+' de '+total+' · Gramática '+escapeHTML(level)+'</span><strong>'+pct+'%</strong></div>'+
   '<div class="progress-track study-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
-  '<div class="question-card grammar-card"><div class="q-decor" aria-hidden="true">✳</div><div class="q-kicker">'+escapeHTML(ex.topic)+'</div>'+
+  '<div class="question-card grammar-card"><div class="q-decor" aria-hidden="true">✳</div><div class="q-kicker">'+escapeHTML(answered?ex.topic:('Gramática · '+level))+'</div>'+
   '<div class="grammar-question">'+sentence+'</div><p class="grammar-translation">'+escapeHTML(ex.translation)+'</p>'+result+'</div>'+footer+'</section>';
 }
