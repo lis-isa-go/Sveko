@@ -1,5 +1,5 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-a1-v9-2026-12-03-grammar-huecos';
+const CACHE='sveko-studio-a1-v10-2026-12-03-grammar-verified';
 const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js','./grammar-bank.js','./grammar-engine.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
