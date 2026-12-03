@@ -115,7 +115,7 @@ function orderPage(){
  const result=answered?'<div class="order-explanation"><div class="feedback '+(st.isCorrect?'':'bad')+'">'+
   (st.isCorrect?'✓ ¡Bien ordenado!':'↻ Otro orden sería mejor')+(st.corrected?' · Corregido manualmente':'')+'</div>'+
   '<p><strong>Frase correcta:</strong> '+escapeHTML(ex.sentence)+'</p>'+
-  '<p><strong>'+escapeHTML(ex.topic)+':</strong> '+escapeHTML(ex.why)+'</p></div>':'';
+  '<p><strong>'+escapeHTML(ex.topic)+':</strong> '+escapeHTML(ex.why)+'</p><button class="btn btn-sm btn-soft" type="button" data-action="audio-order">♫ Escuchar frase</button></div>':'';
  return topbar()+'<section class="study-panel grammar-panel order-panel">'+
   '<div class="study-exit-row"><button class="btn btn-sm btn-plain" data-nav="home">✕ Salir</button></div>'+
   '<div class="study-progress-line"><span>'+(index+1)+' de '+total+' · Ordenar '+escapeHTML(level)+'</span><strong>'+pct+'%</strong></div>'+
