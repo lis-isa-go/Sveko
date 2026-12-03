@@ -1,5 +1,5 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-a1-v25-2026-12-03-shared-private-album';
+const CACHE='sveko-studio-a1-v26-2026-12-03-separate-a1-a2-photo-albums';
 const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js','./grammar-bank.js','./grammar-engine.js','./order-bank.js','./order-engine.js','./cloze-engine.js','./audio-engine.js','./verb-bank.js','./verb-engine.js','./milestone-engine.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
