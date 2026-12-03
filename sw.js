@@ -1,5 +1,5 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-a1-v7-2026-12-03-full-noun-genders';
+const CACHE='sveko-studio-a1-v8-2026-12-03-google-calendar';
 const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
