@@ -237,6 +237,52 @@ body{background:var(--bg);font-family:ui-rounded,system-ui,-apple-system,"Segoe 
   .question-card > .question,.question-card > .answer{max-width:100%;min-width:0}
 }
 
+
+/* Refuerzo visual de en/ett. Solo tras responder, nunca antes.
+   «en» mantiene los colores originales; «ett» activa el naranja pastel. */
+body.article-ett-revealed{
+ --bg:#fff2e4;--ink:#543628;--muted:#956f57;--dark:#905b3d;
+ --accent:#c47849;--line:#efcfaf;--card:#fff8ee;
+ background:#fff2e4;
+}
+.article-ett-revealed .main{background:linear-gradient(180deg,#fff1de,#fff8f0)}
+.article-ett-revealed .sidebar{background:#a46b4b}
+.article-ett-revealed .sidebar .nav-btn{color:#fff3e5}
+.article-ett-revealed .sidebar .nav-btn.active,
+.article-ett-revealed .sidebar .nav-btn:hover{background:#875237;color:#fff}
+.article-ett-revealed .side-bottom{background:#b97e5b}
+.article-ett-revealed .brand-icon{background:#ffdeaa;color:#774329}
+.article-ett-revealed .study-panel{color:#56372a}
+.article-ett-revealed .study-progress-line{color:#80573f}
+.article-ett-revealed .study-panel .progress-track{background:#f5dbc5}
+.article-ett-revealed .study-panel .progress-fill{background:linear-gradient(90deg,#d99055,#edbd80)}
+.article-ett-revealed .question-card{
+ background:linear-gradient(150deg,#ffdfbe,#ffedd7 68%,#fff3e2);
+ border-color:#efb987;box-shadow:0 12px 30px rgba(145,88,49,.09);
+}
+.article-ett-revealed .question-card .question{color:#603c2b}
+.article-ett-revealed .question-card .answer{color:#a75c2f;border-top-color:#e6b98f}
+.article-ett-revealed .article-hint{color:#875f48}
+.article-ett-revealed .article-options .choice{
+ background:#fff6e9;border-color:#eac8a9;color:#75472d;
+}
+.article-ett-revealed .article-options .choice.good{
+ background:#f6cb9d;border-color:#cd8d58;color:#69381c;
+}
+.article-ett-revealed .article-options .choice.bad{
+ background:#fff0ee;border-color:#e4a6a2;color:#a83c46;
+}
+.article-ett-revealed .study-panel .btn-dark{background:#a46540;color:#fff}
+.article-ett-revealed .study-panel .btn-soft{background:#fff0de;color:#884d31}
+.article-ett-revealed .study-panel .mini-pill{background:#fff4e8;color:#8b5a3c;border-color:#ebc7a2}
+.article-ett-revealed .profile-tabs{background:#f7dec5;border-color:#e5b991}
+.article-ett-revealed .profile-tabs button.active{background:#a66b48;color:#fff}
+.article-ett-revealed .mobile-nav{background:#fff0dd;border-top-color:#e9c5a5}
+.article-ett-revealed .mobile-nav button.active{color:#96552f}
+@media (prefers-reduced-motion:no-preference){
+ .question-card,.study-panel,.sidebar,.main,.mobile-nav{transition:background-color .2s ease,border-color .2s ease}
+}
+
 </style>
 </head>
 <body>
@@ -878,7 +924,15 @@ if(!filtered.length)html+=`<div class="empty">Ninguna palabra coincide con el fi
 function streak(){let count=0;let d=new Date();if(!(db.activity[activityKey(localDate(d))]?.reviews>0))d.setDate(d.getDate()-1);while(db.activity[activityKey(localDate(d))]?.reviews>0){count++;d.setDate(d.getDate()-1)}return count}
 function statsPage(){const s=stats(),a=todayStats(),days=[];let total=0;for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const n=db.activity[activityKey(localDate(d))]?.reviews||0;days.push([d,n]);total+=n}const max=Math.max(1,...days.map(x=>x[1]));return `${topbar()}<div class="page-head"><div><h1>Tu progreso</h1><p class="muted">Los pequeños avances cuentan. Aquí los ves todos.</p></div></div><div class="grid stat-grid"><div class="card"><div class="stat-num">${s.studied}</div><div class="stat-label">Palabras descubiertas</div></div><div class="card"><div class="stat-num">${s.archived}</div><div class="stat-label">Archivadas: «Me la sé»</div></div><div class="card"><div class="stat-num">${streak()} 🔥</div><div class="stat-label">Días seguidos con repaso</div></div><div class="card"><div class="stat-num">${a.reviews}</div><div class="stat-label">Repasos de hoy</div></div></div><div class="grid two-grid" style="margin-top:17px"><div class="card"><h2>El nivel ${activeLevel}, poco a poco</h2><p class="small muted">${Math.round(100*s.studied/studyVocabCount())}% del vocabulario ya descubierto</p>${progress(s.studied,studyVocabCount())}<div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:20px;gap:7px"><div><strong>${s.unseen}</strong><div class="tiny muted">Nuevas</div></div><div><strong>${s.learning+s.review}</strong><div class="tiny muted">Estudiando</div></div><div><strong>${s.archived}</strong><div class="tiny muted">Archivadas</div></div></div></div><div class="card"><h2>Últimos 14 días</h2><div style="height:120px;display:flex;gap:5px;align-items:end;border-bottom:1px solid var(--line)">${days.map(([date,n])=>`<div title="${escapeHTML(localDate(date))}: ${n} repasos" style="flex:1;min-width:5px;height:${n?Math.max(5,Math.round(n/max*100)):3}%;background:${n?'#4c9f8c':'#dceae2'};border-radius:4px 4px 0 0"></div>`).join('')}</div><p class="muted small" style="margin-top:11px">${total} repasos en los últimos 14 días</p></div></div><div class="tip" style="margin-top:18px"><strong>¿Qué significa archivar?</strong> Tú decides cuándo ya dominas una palabra. Al pulsar «★ Me la sé» deja de aparecer en cualquier ejercicio, pero siempre puedes recuperarla desde «Palabras».</div>`}
 function settingsPage(){const se=db.settings;return `${topbar()}<div class="page-head"><div><h1>Aprende a tu manera.</h1><p class="muted">La app se adapta al tiempo que tienes cada día.</p></div></div><div class="settings-grid"><div class="card"><h2>🌿 Tu ritmo de estudio</h2><div class="setting-row"><div><strong>Nuevas palabras al día</strong><p>Referencia diaria de palabras nuevas. Si decides continuar, podrás estudiar más sin perder tus avances.</p></div><input class="field" type="number" id="newPerDay" min="0" max="100" value="${clamp(se.newPerDay,0,100)}"></div><div class="setting-row"><div><strong>Objetivo diario</strong><p>Número de respuestas y valoraciones que quieres realizar.</p></div><input class="field" type="number" id="dailyGoal" min="1" max="100" value="${clamp(se.dailyGoal,1,100)}"></div><div class="setting-row"><div><strong>Dirección de traducción</strong><p>La modalidad «Escucha» siempre va del sueco al español.</p></div><select class="field" id="direction" style="width:180px"><option value="sv-es" ${direction==='sv-es'?'selected':''}>Sueco → Español</option><option value="es-sv" ${direction==='es-sv'?'selected':''}>Español → Sueco</option><option value="mixed" ${direction==='mixed'?'selected':''}>Mixto</option></select></div></div><div class="card"><h2>🔔 Recordatorio diario</h2><p class="muted small">Elige una hora. En la app Android se configura una notificación; en el navegador se descarga un evento para tu calendario.</p><div class="setting-row"><div><strong>Hora del recordatorio</strong><p>Se usa la hora local del dispositivo.</p></div><input class="field" type="time" id="reminderTime" value="${escapeHTML(se.reminderTime)}"></div><div class="setting-row"><div><strong>Aviso al abrir la app</strong><p>Te recuerda el objetivo pendiente mientras estudias.</p></div><input type="checkbox" id="remindInApp" ${se.remindInApp?'checked':''} style="width:21px;height:21px;accent-color:#23776d"></div><button class="btn btn-dark btn-block" style="margin-top:19px" data-action="calendar">🔔 Activar recordatorio diario</button><p class="muted tiny" style="margin:10px 0 0">En la versión web, importa el archivo .ics en tu calendario. En Android se solicita permiso de notificaciones. El aviso puede retrasarse ligeramente.</p></div></div><div class="card" style="margin-top:16px"><h2>Mis datos, bajo mi control</h2><p class="muted small">Los avances de ${PROFILES[activeProfile]} se guardan en este navegador y se sincronizan con su cuenta de Supabase cuando hay conexión. Puedes entrar con esa misma cuenta desde otro dispositivo para recuperar el progreso. También puedes exportar una copia de seguridad.</p><div class="answer-actions" style="justify-content:start"><button class="btn btn-soft" data-action="export">↓ Guardar copia</button><button class="btn btn-plain" data-action="import">↑ Restaurar copia</button><button class="btn btn-danger" data-action="reset">Borrar progreso</button></div></div><div class="intro-note">Fuente de las entradas A1 y A2: Swedish Kelly-list (Språkbanken, Universidad de Gotemburgo). Las traducciones A1 son adaptaciones y las de A2 son borradores automáticos pendientes de revisión. Los niveles Kelly son orientativos por frecuencia y no un currículo oficial. Sveko es un proyecto independiente inspirado en técnicas de estudio, no afiliado a Swescroll ni a Anki. Los ejercicios con frases y de en/ett utilizan una selección revisada de palabras; los demás ejercicios usan el vocabulario del nivel elegido. El audio depende de las voces disponibles y el micrófono, de los permisos y del navegador.</div>`}
-function render(){updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}navUpdate();c.innerHTML={home:dashboard,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage}[page]()+`<footer class="footer">Sveko Studio · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button></footer>`;if(page==='words')renderWordRows()}
+// El artículo correcto no colorea ni revela la tarjeta hasta que haya respuesta.
+// El estado se recalcula al renderizar para que no se filtre al siguiente reto.
+function ettAnswerRevealed(){
+ if(page!=='study'||!session?.active||session.done||!session.id||!session.answered)return false;
+ return exerciseMode()==='article'&&articleFor(byId(session.id))==='ett';
+}
+function render(){
+ document.body.classList.toggle('article-ett-revealed',ettAnswerRevealed());
+ updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}navUpdate();c.innerHTML={home:dashboard,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage}[page]()+`<footer class="footer">Sveko Studio · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button></footer>`;if(page==='words')renderWordRows()}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style='position:fixed;z-index:70;bottom:88px;left:50%;transform:translateX(-50%);background:#174d46;color:white;padding:13px 19px;border-radius:14px;box-shadow:0 8px 24px #0024;max-width:90vw;text-align:center;font-size:13px';document.body.appendChild(el)}el.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.remove()},3500)}
 function speak(id){const w=byId(id);if(!w)return;if(!('speechSynthesis' in window)){toast('Este navegador no admite voz. Prueba en Chrome.');return}const utter=new SpeechSynthesisUtterance(w.sv.replace(/\s*\([^)]*\)/g,''));utter.lang='sv-SE';utter.rate=.82;try{speechSynthesis.cancel();speechSynthesis.speak(utter)}catch(e){toast('No se ha podido reproducir el audio.')}}
 function speakSentence(id){const w=byId(id),ex=w&&EXAMPLES[w.sv];if(!ex)return;if(!('speechSynthesis' in window)){toast('Este navegador no admite audio.');return}const utter=new SpeechSynthesisUtterance(ex[0]);utter.lang='sv-SE';utter.rate=.76;speechSynthesis.cancel();speechSynthesis.speak(utter)}
