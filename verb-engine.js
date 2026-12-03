@@ -120,6 +120,11 @@ function verbAnswer(values){
  st.isCorrect=Object.values(graded).every(Boolean);
  st.corrected=false;save();render();
 }
+function verbReveal(){
+ const st=verbSession();if(!st||!verbCurrent()||st.answered)return;
+ st.answered=true;st.isCorrect=false;st.corrected=false;st.inputs={};st.graded={};
+ save();render();
+}
 function verbCorrection(){
  const st=verbSession();if(!st||!verbCurrent()||!st.answered||st.isCorrect!==false)return;
  st.isCorrect=true;st.corrected=true;save();render();
@@ -178,7 +183,7 @@ function verbStudyPage(){
  const footer=answered?'<div class="answer-actions"><button type="button" class="btn btn-dark" data-action="verb-next">Siguiente verbo →</button>'+
   (!st.isCorrect?'<button type="button" class="btn btn-soft" data-action="verb-correct">✓ Estoy en lo correcto</button>':'')+
   '<button type="button" class="btn btn-plain" data-action="verb-audio">♫ Escuchar</button></div>':
-  '<div class="answer-actions"><button type="submit" form="verbForm" class="btn btn-dark">Comprobar</button></div>';
+  '<div class="answer-actions"><button type="submit" form="verbForm" class="btn btn-dark">Comprobar</button><button type="button" class="btn btn-plain" data-action="verb-reveal">No me acuerdo · ver solución</button></div>';
  return topbar()+'<section class="study-panel grammar-panel verb-panel">'+
   '<div class="study-exit-row"><button type="button" class="btn btn-sm btn-plain" data-nav="verbs">✕ Salir</button></div>'+
   '<div class="study-progress-line"><span>'+(st.index+1)+' de '+st.questions.length+' · '+escapeHTML(level)+'</span><strong>'+pct+'%</strong></div>'+
