@@ -1,5 +1,5 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-a1-v16-2026-12-03-verb-drills';
+const CACHE='sveko-studio-a1-v17-2026-12-03-verb-reveal';
 const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js','./grammar-bank.js','./grammar-engine.js','./order-bank.js','./order-engine.js','./cloze-engine.js','./audio-engine.js','./verb-bank.js','./verb-engine.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
