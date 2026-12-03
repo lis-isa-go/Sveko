@@ -84,7 +84,7 @@ function grammarNext(){
 }
 function grammarPage(){
  const level=activeLevel,rows=grammarFiltered(),st=grammarSession(),ex=grammarCurrent();
- const learned=Object.keys(grammarRecords()).length;
+ const learned=grammarRows().filter(x=>grammarRecords()[x.id]).length;
  if(!st||!ex){
   return topbar()+
   '<section class="study-panel grammar-panel"><div class="page-head"><div class="eyebrow">GRAMÁTICA · '+escapeHTML(level)+'</div><h1>Huecos de gramática</h1></div>'+
