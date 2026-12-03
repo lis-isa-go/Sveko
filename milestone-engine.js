@@ -87,7 +87,7 @@ function milestonePhotoHtml(){
  return '<div class="card milestone-settings-card"><h2>📷 Nuestros recuerdos</h2>'+
   '<p class="muted small">Cada 100 palabras marcadas como «Me la sé» aparecerá una foto vuestra y un mensaje especial. '+(reached?'Ya has alcanzado '+reached+' palabras dominadas en '+escapeHTML(activeLevel)+'. ':'')+'Puedes añadir hasta 14 fotos: se irán alternando en cada hito.</p>'+
   '<label class="btn btn-soft milestone-upload-label">📷 Añadir fotos <input type="file" id="milestonePhotoFile" accept="image/*" multiple hidden></label>'+
-  '<p class="muted tiny">Las fotos se guardan de forma privada solo en este navegador. No se suben a GitHub ni se sincronizan con otros dispositivos. Si Carla usa su iPad, puede añadir las mismas allí. Los hitos sí se guardan con su cuenta.</p>'+
+  '<p class="muted tiny">Las fotos se guardan solo en este navegador. No se suben a GitHub ni se sincronizan con otros dispositivos; si cambiáis de móvil o borráis los datos del navegador, tendréis que volver a añadirlas. Carla puede subir las mismas en su iPad. Los hitos sí se guardan con su cuenta.</p>'+
   '<div id="milestonePhotoGallery" class="milestone-photo-gallery" aria-live="polite"><span class="muted small">Cargando tus fotos…</span></div>'+
   (reached>=100?'<button type="button" class="btn btn-plain btn-sm" data-milestone="preview">Ver último recuerdo ✨</button>':'')+
   '</div>';
@@ -183,6 +183,7 @@ async function milestoneShow(level,threshold,profile=activeProfile){
  '<p class="milestone-count">'+remaining.toLocaleString('es-ES')+' palabras por aprender</p>'+
  '<button type="button" class="btn btn-dark" data-milestone="close">Seguir aprendiendo 💚</button></div>';
  document.body.appendChild(modal);
+ modal.querySelector('[data-milestone="close"]')?.focus();
  try{
   const album=await milestoneReadAlbum(profile);
   if(token!==milestoneShowToken||modal!==document.getElementById('svekoMilestoneOverlay')||profile!==activeProfile)return;
@@ -219,3 +220,5 @@ function milestoneHandleClick(btn){
  if(action==='remove'){milestoneRemovePhoto(btn.dataset.photoId);return}
  if(action==='preview'){milestonePreview()}
 }
+
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.getElementById('svekoMilestoneOverlay')){event.preventDefault();milestoneDismiss()}});
