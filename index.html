@@ -199,6 +199,44 @@ body{background:var(--bg);font-family:ui-rounded,system-ui,-apple-system,"Segoe 
   .question-card > .answer{font-size:clamp(18px,5.3vw,23px)}
 }
 
+
+/* Diseño adaptable coherente entre ordenadores, iPad y móviles.
+   En las tabletas en vertical hay menos anchura útil por la barra lateral:
+   dos columnas evitan tarjetas comprimidas o texto superpuesto. */
+@media(min-width:721px) and (max-width:1024px){
+  .main{min-width:0;padding:24px clamp(17px,2.4vw,26px) 55px}
+  .topbar{min-width:0;gap:8px;flex-wrap:wrap}
+  .top-left,.top-right{min-width:0}
+  .top-right{gap:9px}
+  .mode-grid,.start-studies .mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .mode-grid .mode-tile{min-width:0;padding:18px;min-height:130px}
+  .mode-grid .mode-tile strong{overflow-wrap:anywhere}
+  .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);padding:clamp(23px,3vw,32px);gap:8px}
+  .hero-content,.hero-art,.goal-card,.level-card{min-width:0}
+  .hero h1{font-size:clamp(34px,4.2vw,45px);letter-spacing:-.04em}
+  .level-card .level-meta{overflow-wrap:anywhere}
+  .study-panel,.question-card{min-width:0;max-width:100%}
+}
+@media(min-width:721px) and (max-width:850px){
+  .sidebar{width:174px;padding:22px 10px 18px}
+  .brand{gap:8px;padding:4px 7px 24px;font-size:23px}
+  .brand-icon{flex:0 0 34px;width:34px;height:34px;font-size:20px}
+  .brand small{font-size:9px;letter-spacing:1.15px}
+  .nav-btn{padding:12px 10px;gap:9px}
+  .top-date{display:none}
+  .hero-art{min-height:205px}
+  .art-card-front{width:130px;height:169px}
+  .art-card-back{width:127px;height:151px}
+  .goal-head{flex-wrap:wrap;gap:8px}
+}
+@media(max-width:720px){
+  .main,.topbar,.profile-tabs,.level-chooser,.mode-grid{min-width:0}
+  .top-right{min-width:0}
+  .mobile-nav button{flex:1 1 0;min-width:0}
+  .question-card{max-width:100%;min-width:0}
+  .question-card > .question,.question-card > .answer{max-width:100%;min-width:0}
+}
+
 </style>
 </head>
 <body>
