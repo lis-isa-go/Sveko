@@ -160,7 +160,7 @@ function verbTableCard(q,answered,st){
   (hidden&&answered?'<span class="verb-result '+(correct?'right':'wrong')+'">'+(correct?'✓':'↻ '+escapeHTML(st.inputs?.[field]||''))+'</span>':'')+
   '</div>'
  }).join('');
- return '<div class="verb-headline"><div class="q-kicker">TABLA DE CONJUGACIÓN</div><h2>'+escapeHTML(q.hidden.includes('infinitive')?'Completa el verbo':q.row.infinitive==='—'?'ska / skall':q.row.infinitive)+'</h2><p class="muted">'+escapeHTML(known)+'</p></div>'
+ return '<div class="verb-headline"><div class="q-kicker">TABLA DE CONJUGACIÓN</div><h2>'+escapeHTML(q.hidden.includes('infinitive')?'Completa el verbo':q.row.infinitive==='—'?'ska / skall':q.row.infinitive)+'</h2><p class="muted">'+escapeHTML(known)+'</p></div>'+ 
   '<div class="verb-table-grid">'+cols+'</div>'+helper+
   (answered?'<p class="muted small verb-note">El perfecto se forma con <strong>har + supino</strong> (por ejemplo, <em>har skrivit</em>). También se acepta escribir solo el supino.</p>':'');
 }
