@@ -602,7 +602,7 @@ async function cloudLoad(user){
   const {data,error}=await cloud.from('sveko_progress').select('progress,updated_at').eq('user_id',account).maybeSingle();
   if(error)throw error;
   if(generation!==authGeneration||activeProfile!==profile||authUser?.id!==account)return;
-  const localRecords=Object.keys(db.records||{}).length;
+  const localRecords=Object.keys(db.records||{}).length+Object.keys(db.grammarProgress?.A1||{}).length+Object.keys(db.grammarProgress?.A2||{}).length+Object.values(db.grammarSessions||{}).filter(x=>x&&Array.isArray(x.ids)&&x.ids.length).length;
   if(data&&data.progress&&typeof data.progress==='object'){
     const remote=data.progress;
     // Si hay progreso local, ofrecer elegirlo cuando difiere de lo guardado en la nube.
