@@ -2,6 +2,16 @@
    Comparte datos con la cuenta actual pero no modifica el SRS de vocabulario. */
 const GRAMMAR_LEVELS=window.SVEKO_GRAMMAR_BANK?.levels||{A1:[],A2:[]};
 function grammarRows(level=activeLevel){return GRAMMAR_LEVELS[level]||[]}
+function grammarFocus(level=activeLevel){return db.settings?.['grammarFocus'+level]||'all'}
+function grammarFiltered(level=activeLevel){
+ const topic=grammarFocus(level);
+ return grammarRows(level).filter(x=>topic==='all'||x.group===topic);
+}
+function grammarChooseTopic(topic){
+ const options=new Set(grammarRows().map(x=>x.group));
+ db.settings['grammarFocus'+activeLevel]=options.has(topic)?topic:'all';
+ save();render();
+}
 function grammarRecords(level=activeLevel){
  db.grammarProgress ||= {A1:{},A2:{}};
  db.grammarProgress[level] ||= {};
@@ -15,12 +25,12 @@ function grammarCurrent(){
 }
 function grammarDueCount(level=activeLevel){
  const records=grammarRecords(level),now=NOW();
- return grammarRows(level).filter(x=>!records[x.id]||!records[x.id].due||records[x.id].due<=now).length;
+ return grammarFiltered(level).filter(x=>!records[x.id]||!records[x.id].due||records[x.id].due<=now).length;
 }
 function startGrammar(force=false){
  const current=grammarSession();
  if(!force&&current&&Array.isArray(current.ids)&&current.index<current.ids.length){navigate('grammar');return}
- const records=grammarRecords(),now=NOW(),pool=grammarRows();
+ const records=grammarRecords(),now=NOW(),pool=grammarFiltered();
  const due=pool.filter(x=>records[x.id]&&records[x.id].due<=now).sort((a,b)=>(records[a.id].due||0)-(records[b.id].due||0));
  const fresh=shuffle(pool.filter(x=>!records[x.id]));
  let chosen=[...due.slice(0,5),...fresh.slice(0,10)];
@@ -72,11 +82,12 @@ function grammarNext(){
  save();render();
 }
 function grammarPage(){
- const level=activeLevel,rows=grammarRows(),st=grammarSession(),ex=grammarCurrent();
+ const level=activeLevel,rows=grammarFiltered(),st=grammarSession(),ex=grammarCurrent();
  const learned=Object.keys(grammarRecords()).length;
  if(!st||!ex){
   return topbar()+
   '<section class="study-panel grammar-panel"><div class="page-head"><div class="eyebrow">GRAMÁTICA · '+escapeHTML(level)+'</div><h1>Huecos de gramática</h1></div>'+
+  '<div class="grammar-topic-row"><label class="muted" for="grammarTopic">¿Qué quieres practicar?</label><select class="field" id="grammarTopic" aria-label="Tema de gramática"><option value="all"'+(grammarFocus()==='all'?' selected':'')+'>Todos los temas · '+escapeHTML(level)+'</option>'+[...new Set(grammarRows().map(x=>x.group))].map(group=>'<option value="'+escapeHTML(group)+'"'+(grammarFocus()===group?' selected':'')+'>'+escapeHTML(group.charAt(0)+group.slice(1).toLowerCase())+'</option>').join('')+'</select></div>'+
   '<div class="card grammar-finish"><div class="finish-emoji">🌿</div><h2>'+(learned?'Bra jobbat!':'Aprende la gramática practicando')+'</h2>'+
   '<p class="muted">'+(learned?'Puedes volver cuando toque repasar o practicar libremente.':'10 frases por sesión, con corrección y una explicación breve.')+'</p>'+
   '<p class="muted">'+rows.length+' ejercicios disponibles · '+grammarDueCount()+' pendientes</p>'+
