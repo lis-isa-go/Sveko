@@ -1,6 +1,6 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-a1-v6-2026-12-03-manual-correct-answer';
-const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./gap-bank.js'];
+const CACHE='sveko-studio-a1-v7-2026-12-03-full-noun-genders';
+const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
