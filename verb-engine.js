@@ -175,7 +175,7 @@ function verbContextCard(q,answered,st){
 }
 function verbStudyPage(){
  const level=activeLevel,st=verbSession(),q=verbCurrent();
- if(!st||!q)return topbar()+'<section class="study-panel grammar-panel verb-panel"><div class="card grammar-finish"><div class="finish-emoji">🌟</div><h1>Bra jobbat!</h1><p>Has terminado esta sesión de verbos. Podrás volver a practicar las formas más difíciles más adelante.</p><div class="answer-actions"><button class="btn btn-dark" data-nav="verbs">Volver a Verbos</button><button class="btn btn-plain" data-nav="cloze">Completa la frase</button></div></div></section>';
+ if(!st||!q)return topbar()+'<section class="study-panel grammar-panel verb-panel"><div class="card grammar-finish"><div class="finish-emoji">🌟</div><h1>Bra jobbat!</h1><p>Has terminado esta sesión de verbos. Podrás volver a practicar las formas más difíciles más adelante.</p><div class="answer-actions"><button class="btn btn-dark" data-action="verb-again">Otro repaso mixto ↗</button><button class="btn btn-plain" data-nav="cloze">Completa la frase</button></div></div></section>';
  const pct=Math.floor((st.index/st.questions.length)*100),answered=st.answered;
  const card=q.kind==='table'?verbTableCard(q,answered,st):verbContextCard(q,answered,st);
  const result=answered?'<div class="verb-study-feedback '+(st.isCorrect?'good':'not-yet')+'"><strong>'+ (st.isCorrect?'✓ ¡Bien!':'↻ Vamos a reforzarlo') +'</strong>'+
@@ -185,25 +185,12 @@ function verbStudyPage(){
   '<button type="button" class="btn btn-plain" data-action="verb-audio">♫ Escuchar</button></div>':
   '<div class="answer-actions"><button type="submit" form="verbForm" class="btn btn-dark">Comprobar</button><button type="button" class="btn btn-plain" data-action="verb-reveal">No me acuerdo · ver solución</button></div>';
  return topbar()+'<section class="study-panel grammar-panel verb-panel">'+
-  '<div class="study-exit-row"><button type="button" class="btn btn-sm btn-plain" data-nav="verbs">✕ Salir</button></div>'+
+  '<div class="study-exit-row"><button type="button" class="btn btn-sm btn-plain" data-nav="cloze">✕ Salir</button></div>'+
   '<div class="study-progress-line"><span>'+(st.index+1)+' de '+st.questions.length+' · '+escapeHTML(level)+'</span><strong>'+pct+'%</strong></div>'+
   '<div class="progress-track study-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
   '<form id="verbForm"><div class="question-card verb-card">'+card+
   (q.kind==='context'&&!answered?'<input class="field verb-context-input" name="answer" aria-label="Forma verbal que falta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la forma que falta…" required>':'')+
   '</div></form>'+result+footer+'</section>';
-}
-function verbLandingPage(){
- const level=activeLevel,st=verbSession(),learned=verbRows().filter(x=>verbRecord(x)).length;
- const count=verbRows().length,ctx=verbContexts().length;
- return topbar()+'<section class="study-panel grammar-panel verb-panel"><div class="page-head"><div class="eyebrow">'+escapeHTML(level)+' · TU ESPACIO DE ESTUDIO</div><h1>Repasar verbos</h1><p class="muted">Practica los verbos de tus tablas, con explicaciones breves y sin repetir la misma palabra hasta acertarla.</p></div>'+
-  '<div class="verb-overview"><span>'+count+' verbos de tu lista</span><span>'+ctx+' frases originales</span><span>'+learned+' practicados</span></div>'+
-  (st?.questions?.length?'<div class="verb-resume card"><strong>Tu sesión está guardada</strong><span>Vas por la pregunta '+(st.index+1)+' de '+st.questions.length+'.</span><button class="btn btn-dark" data-action="verb-resume">Continuar sesión →</button></div>':'')+
-  '<div class="grid verb-mode-grid">'+
-  '<button class="cloze-choice" data-verb-mode="table"><span class="cloze-choice-icon">📋</span><strong>Completar la tabla</strong><span>Infinitivo, imperativo, presente, pretérito y perfecto.</span><small>10 verbos · practicar ↗</small></button>'+
-  '<button class="cloze-choice" data-verb-mode="context"><span class="cloze-choice-icon">✍️</span><strong>Huecos en frases</strong><span>Escoge la forma correcta según el tiempo y contexto.</span><small>10 oraciones · practicar ↗</small></button>'+
-  '<button class="cloze-choice" data-verb-mode="mixed"><span class="cloze-choice-icon">✨</span><strong>Repaso mixto</strong><span>Alterna tablas y frases, sin repetir un verbo dentro de la sesión.</span><small>10 retos · practicar ↗</small></button>'+
-  '</div><div class="verb-source-note"><strong>Sobre los verbos especiales:</strong> la lista incluye algunos auxiliares o expresiones defectivas (bör, måste, ska) que no se conjugan como un verbo normal. Se enseñan con notas, sin preguntarte formas que no se usan habitualmente.</div>'+
-  '<div class="cloze-return"><button class="btn btn-plain btn-sm" data-nav="cloze">← Completa la frase</button></div></section>';
 }
 function verbAudio(){
  const q=verbCurrent();if(!q||!verbSession()?.answered)return;
