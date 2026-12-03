@@ -272,12 +272,45 @@ function savedStudySession(m=mode){
  if(m==='mix'&&(!st.mix||!Array.isArray(st.mix.queue)||!Array.isArray(st.mix.wordIds)||!st.mix.states))return null;
  return snap;
 }
+// Adaptación sin borrar valoraciones antiguas: quita de la cola las repeticiones
+// obligatorias guardadas por el sistema mixto anterior.
+function migrateOldMixedSession(){
+ if(!session?.mix||session.mix.strategy==='spaced-v2')return;
+ const d=session.mix,now=NOW();
+ const rated=new Set(d.wordIds.filter(id=>(d.states?.[id]?.attempted||[]).length>0));
+ for(const id of rated){
+  const r=record(id),state=d.states[id];
+  if(!r||r.archived||r.due>now)continue;
+  if(state.passed?.length){
+   r.reps=(r.reps||0)+1;r.interval=Math.max(1,r.interval||0);
+   r.due=now+r.interval*86400000;
+  }else{
+   r.due=now+5*60000;
+  }
+ }
+ const active=session.id,keepActive=!!active&&!rated.has(active);
+ const rest=d.wordIds.filter(id=>!rated.has(id)&&(!keepActive||id!==active));
+ d.queue=[];d.modeCounts={};
+ for(const [i,id] of rest.entries()){
+  const st=d.states[id]||{passed:[],attempted:[],wrong:{},errors:0};
+  d.states[id]=st;
+  const m=mixMode(byId(id),st,d,i);
+  d.queue.push({id,mode:m,retry:false});
+  d.modeCounts[m]=(d.modeCounts[m]||0)+1;
+ }
+ d.strategy='spaced-v2';d.cap=d.wordIds.length;d.cleared=rated.size;
+ session.completed=rated.size;
+ if(!keepActive){session.id=null;nextMixed();}
+ d.questions=session.completed+(session.id?1:0);
+ save();
+}
 function resumeStudySession(m){
  const snap=savedStudySession(m);
  if(!snap)return false;
  mode=m;
  // Un Set no es serializable en JSON: se recupera expresamente.
  session={...structuredClone(snap.session),shown:new Set(snap.session.shown||[])};
+ if(m==='mix')migrateOldMixedSession();
  navigate('study');
  return true;
 }
@@ -587,27 +620,33 @@ function exerciseMode(){return mode==='mix'?session?.exerciseMode||'cards':mode}
 
 function mixPossible(w){const m=['cards','reverse','quiz','write','listen','speak'];if(articleFor(w))m.push('article');if(activeLevel==='A1'&&EXAMPLES[w.sv]){m.push('tiles');if(hasGap(w))m.push('gap')}return m}
 
+// Cada sesión mixta presenta una sola modalidad por palabra. La siguiente
+// visita alterna los ejercicios, dando más peso a los menos dominados.
 function mixMode(w,state,mix,index=0){
- const skills=record(w.id)?.skills||{},pool=mixPossible(w).filter(m=>!state.passed.includes(m));
- if(!state.attempted.length){
-  const weak=pool.filter(m=>(skills[m]?.wrong||0)>0).sort((a,b)=>(skills[b].wrong/(1+(skills[b].right||0)))-(skills[a].wrong/(1+(skills[a].right||0))));
-  if(weak.length)return weak[0];
-  const order=['cards','quiz','listen','reverse','write','speak','article','gap','tiles'];
-  for(let n=0;n<order.length;n++){const m=order[(index+n)%order.length];if(pool.includes(m))return m}
+ const r=record(w.id)||{},skills=r.skills||{},pool=mixPossible(w);
+ const history=Object.entries(skills).sort((a,b)=>(b[1].last||0)-(a[1].last||0));
+ const last=r.lastExercise||history[0]?.[0]||null;
+ const alternatives=pool.filter(m=>m!==last),options=alternatives.length?alternatives:pool;
+ const order=['cards','quiz','listen','reverse','write','speak','article','gap','tiles'];
+ const pivot=(index+w.id%3)%order.length;
+ function weight(m){
+  const k=skills[m]||{},right=Number(k.right)||0,wrong=Number(k.wrong)||0,attempts=right+wrong;
+  const unexplored=attempts===0?2.5:0;
+  const difficulty=wrong?Math.min(3,wrong/(attempts||1)*3):0;
+  const balance=(mix.modeCounts?.[m]||0)*0.65;
+  const variety=1-((order.indexOf(m)-pivot+order.length)%order.length)/order.length;
+  return unexplored+difficulty+variety-balance;
  }
- return pool.sort((a,b)=>{
- const score=m=>{const k=skills[m]||{};return (state.wrong[m]||0)*6+(k.wrong||0)*2/(1+(k.right||0))-(mix.modeCounts[m]||0)*.8+(state.attempted.includes(m)?-.8:1)+(m==='write'?1:0)+(m==='gap'||m==='tiles'||m==='article'?.7:0)};
- return score(b)-score(a);
- })[0]||'cards';
+ return options.sort((a,b)=>weight(b)-weight(a))[0]||'cards';
 }
 
 function mixedIntro(){
- return `<div class="mixed-intro"><div class="mixed-spark">✦</div><div class="mixed-intro-copy"><span class="eyebrow">TU SESIÓN RECOMENDADA</span><h3>Repaso mixto inteligente ✨</h3><p>Practica una misma palabra de distintas maneras. Si te cuesta escribirla, escucharla o traducirla, ese ejercicio volverá a aparecer.</p><span class="mixed-tags">10 palabras · Al menos 2 maneras por palabra · Se adapta a ti</span></div><button class="btn mixed-btn" data-mode="mix">${savedStudySession('mix')?'Continuar repaso ↗':'Empezar repaso mixto ↗'}</button></div>`
+ return `<div class="mixed-intro"><div class="mixed-spark">✦</div><div class="mixed-intro-copy"><span class="eyebrow">TU SESIÓN RECOMENDADA</span><h3>Repaso mixto inteligente ✨</h3><p>Una palabra por reto. Las que te cuesten volverán más adelante, mezcladas con otras y en diferentes modalidades.</p><span class="mixed-tags">10 palabras distintas · Sin repeticiones obligatorias · A tu ritmo</span></div><button class="btn mixed-btn" data-mode="mix">${savedStudySession('mix')?'Continuar repaso ↗':'Empezar repaso mixto ↗'}</button></div>`
 }
 
 function mixedHeader(st,w,m){
- const d=st.mix,tot=d.wordIds.length,pct=tot?Math.round(d.cleared/tot*100):100;
- return `${topbar()}<div class="study-panel"><div class="study-exit-row"><button class="btn btn-sm btn-plain" data-nav="home">✕ Salir</button></div><div class="study-progress-line"><span>${d.cleared} de ${tot} palabras consolidadas · ${st.completed} retos</span><strong>${pct}%</strong></div><div class="progress-track study-track"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+ const d=st.mix,tot=d.wordIds.length,done=d.cleared,pct=tot?Math.round(done/tot*100):100;
+ return `${topbar()}<div class="study-panel"><div class="study-exit-row"><button class="btn btn-sm btn-plain" data-nav="home">✕ Salir</button></div><div class="study-progress-line"><span>${done} de ${tot} palabras repasadas</span><strong>${pct}%</strong></div><div class="progress-track study-track"><div class="progress-fill" style="width:${pct}%"></div></div>`;
 }
 
 function mixedButtons(st,m){
@@ -617,21 +656,21 @@ function mixedButtons(st,m){
 }
 
 function mixedFinish(st){
- const d=st.mix,left=d.wordIds.length-d.cleared;
+ const d=st.mix;
  if(!d.wordIds.length)return `${topbar()}<div class="study-panel"><div class="finish"><div class="finish-emoji">🌱</div><h1>No hay palabras disponibles ahora</h1><p>Las palabras restantes están archivadas. Puedes recuperarlas desde «Palabras» para volver a practicarlas.</p><div class="answer-actions"><button class="btn btn-dark" data-nav="words">Ver mis palabras ↗</button><button class="btn btn-plain" data-nav="home">Volver al inicio</button></div></div></div>`;
- return `${topbar()}<div class="study-panel"><div class="finish"><div class="finish-emoji">🌟</div><span class="eyebrow">REPASO MIXTO TERMINADO</span><h1>Bra jobbat!</h1><p>${left?'¡Buen avance! Las palabras pendientes seguirán en tus repasos.':'¡Excelente! Has reforzado cada palabra de varias maneras.'}</p><div class="mixed-finish-stats"><div><strong>${d.cleared}</strong><span>palabras consolidadas</span></div><div><strong>${st.completed}</strong><span>retos practicados</span></div><div><strong>${d.errors}</strong><span>errores reforzados</span></div></div><div class="answer-actions"><button class="btn btn-dark" data-nav="home">Volver al inicio</button><button class="btn btn-plain" data-action="start-mixed">Otro repaso mixto ↗</button></div></div></div>`;
+ return `${topbar()}<div class="study-panel"><div class="finish"><div class="finish-emoji">🌟</div><span class="eyebrow">REPASO MIXTO TERMINADO</span><h1>Bra jobbat!</h1><p>Has terminado tu sesión. Las palabras que cuestan más volverán en futuros repasos, sin repetirlas obligatoriamente ahora.</p><div class="mixed-finish-stats"><div><strong>${d.cleared}</strong><span>palabras repasadas</span></div><div><strong>${d.errors}</strong><span>respuestas por reforzar</span></div></div><div class="answer-actions"><button class="btn btn-dark" data-nav="home">Volver al inicio</button><button class="btn btn-plain" data-action="start-mixed">Otro repaso mixto ↗</button></div></div></div>`;
 }
 
 function startMixed(){
  if(resumeStudySession('mix'))return;
- mode='mix';const ids=getCandidates().slice(0,10),d={queue:[],wordIds:ids,states:{},modeCounts:{},cleared:0,errors:0,questions:0,cap:60,currentRetry:false};
+ mode='mix';const ids=getCandidates().slice(0,10),d={strategy:'spaced-v2',queue:[],wordIds:ids,states:{},modeCounts:{},cleared:0,errors:0,questions:0,cap:10,currentRetry:false};
  session={max:10,active:true,shown:new Set(),id:null,answered:false,selected:-1,isCorrect:null,options:[],completed:0,mix:d};
  ids.forEach((id,i)=>{const st={passed:[],attempted:[],wrong:{},errors:0},m=mixMode(byId(id),st,d,i);d.states[id]=st;d.queue.push({id,mode:m,retry:false});d.modeCounts[m]=(d.modeCounts[m]||0)+1});
  nextMixed();save();navigate('study');
 }
 
 function nextMixed(){
- const d=session.mix;if(!d.queue.length||d.questions>=d.cap){session.id=null;session.done=true;return}
+ const d=session.mix;if(!d.queue.length){session.id=null;session.done=true;return}
  const task=d.queue.shift(),id=task.id,w=byId(id),m=task.mode;
  session.id=id;session.exerciseMode=m;session.done=false;d.currentRetry=!!task.retry;d.questions++;
  session.answered=false;session.listenSpellingVisible=false;session.selected=-1;session.isCorrect=null;session.input='';session.dir=questionDir();session.options=[];session.tileChoice=[];session.hintCount=0;
@@ -648,20 +687,36 @@ function nextMixed(){
 
 function mixedRating(id,rating){
  if(!session?.mix||session.id!==id||!session.answered)return;
- const d=session.mix,m=session.exerciseMode,st=d.states[id],r=record(id),now=NOW();
+ const d=session.mix,m=session.exerciseMode,st=d.states[id],r=record(id),now=NOW(),day=86400000;
  const auto=['quiz','write','gap','tiles','article'].includes(m)||(m==='speak'&&!!session.input);
  if(auto&&session.isCorrect!==true&&rating==='master')return;
  const good=rating==='master'||(!['again','hard'].includes(rating)&&(!auto||session.isCorrect===true));
  const skill=(r.skills||(r.skills={}))[m]||{right:0,wrong:0,streak:0};
  if(good){skill.right++;skill.streak++;if(!st.passed.includes(m))st.passed.push(m)}
  else{skill.wrong++;skill.streak=0;st.wrong[m]=(st.wrong[m]||0)+1;st.errors++;d.errors++}
- skill.last=now;r.skills[m]=skill;st.attempted.push(m);r.last=now;r.views=(r.views||0)+1;
+ skill.last=now;r.skills[m]=skill;st.attempted.push(m);
+ r.lastExercise=m;r.last=now;r.views=(r.views||0)+1;
  const a=todayActivity();a.reviews++;if(good)a.correct++;
- if(rating==='master'){r.archived=true;r.due=null;d.cleared++;d.queue=d.queue.filter(t=>t.id!==id)}
- else if(!good){r.archived=false;r.ease=Math.max(1.3,(Number(r.ease)||2.5)-.16);r.reps=0;r.interval=0;r.lapses=(r.lapses||0)+1;r.due=now+5*60000;d.queue.push({id,mode:m,retry:true})}
- else if(st.passed.length>=2){r.archived=false;r.ease=Number(r.ease)||2.5;r.interval=r.reps===0?1:r.reps===1?3:Math.max(2,Math.round((r.interval||1)*r.ease));if(st.errors)r.interval=Math.min(r.interval,1);r.reps=(r.reps||0)+1;r.due=now+r.interval*86400000;d.cleared++;d.queue=d.queue.filter(t=>t.id!==id)}
- else{r.archived=false;r.due=0;const next=mixMode(byId(id),st,d,d.questions);d.queue.push({id,mode:next,retry:false});d.modeCounts[next]=(d.modeCounts[next]||0)+1}
- session.completed++;nextMixed();save();render();
+ r.ease=Number(r.ease)||2.5;r.reps=Number(r.reps)||0;r.interval=Number(r.interval)||0;
+ if(rating==='master'){
+  r.archived=true;r.due=null;
+ }else if(!good){
+  r.archived=false;r.ease=Math.max(1.3,r.ease-(rating==='hard'?.12:.2));
+  if(rating==='hard'&&(!auto||session.isCorrect===true)){
+   r.due=now+(r.reps>0?Math.max(30*60000,Math.round(r.interval*.2*day)):30*60000);
+  }else{
+   r.reps=0;r.interval=0;r.lapses=(r.lapses||0)+1;r.due=now+5*60000;
+  }
+ }else{
+  r.archived=false;
+  if(rating==='easy'){r.ease=Math.min(3.1,r.ease+.15);r.interval=r.reps===0?4:Math.max(5,Math.round(r.interval*r.ease*1.3));}
+  else r.interval=r.reps===0?1:r.reps===1?3:Math.max(2,Math.round(r.interval*r.ease));
+  r.reps++;r.due=now+r.interval*day;
+ }
+ // El reto se completa con una única valoración, incluso si ha sido difícil.
+ // Nunca se inserta la misma palabra otra vez en esta sesión.
+ d.cleared++;session.completed++;
+ nextMixed();save();render();
 }
 
 function ratingButtons(){return `<div class="rate-grid" aria-label="Califica cuánto te acuerdas"><button class="rate again" data-rate="again">↻ Otra vez<em>5 minutos</em></button><button class="rate" data-rate="hard">◔ Difícil<em>Pronto</em></button><button class="rate" data-rate="good">✓ Bien<em>Más tarde</em></button><button class="rate" data-rate="easy">✦ Fácil<em>Aún más tarde</em></button><button class="rate master" data-rate="master">★ Me la sé<em>No mostrar más</em></button></div>`}
