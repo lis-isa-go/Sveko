@@ -94,7 +94,7 @@ function grammarPage(){
   '<p class="muted">'+rows.length+' ejercicios disponibles · '+grammarDueCount()+' pendientes</p>'+
   '<div class="answer-actions"><button class="btn btn-dark" data-action="grammar-start">Empezar repaso ↗</button>'+
   '<button class="btn btn-plain" data-action="grammar-free">Práctica libre</button>'+
-  '<button class="btn btn-plain" data-nav="home">Volver</button></div></div></section>';
+  '<button class="btn btn-plain" data-nav="cloze">Volver</button></div></div></section>';
  }
  const total=st.ids.length,index=st.index,pct=Math.round(index/total*100),answered=st.answered;
  const segments=ex.sentence.split('_____');
@@ -113,7 +113,7 @@ function grammarPage(){
   '<form id="grammarAnswerForm" class="grammar-form"><input class="field" id="grammarAnswer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Completa el hueco…" aria-label="Escribe la palabra que falta" required>'+
   '<button class="btn btn-dark" type="submit">Comprobar</button></form><div class="grammar-hints"><button class="btn btn-sm btn-plain" data-action="grammar-hint">'+(st.hints?'Otra pista':'💡 Pista')+'</button>'+
   '<span class="muted">'+hintText+'</span></div>';
- return topbar()+'<section class="study-panel grammar-panel"><div class="study-exit-row"><button class="btn btn-sm btn-plain" data-nav="home">✕ Salir</button></div>'+
+ return topbar()+'<section class="study-panel grammar-panel"><div class="study-exit-row"><button class="btn btn-sm btn-plain" data-nav="cloze">✕ Salir</button></div>'+
   '<div class="study-progress-line"><span>'+(index+1)+' de '+total+' · Gramática '+escapeHTML(level)+'</span><strong>'+pct+'%</strong></div>'+
   '<div class="progress-track study-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
   '<div class="question-card grammar-card"><div class="q-decor" aria-hidden="true">✳</div><div class="q-kicker">'+escapeHTML(answered?ex.topic:('Gramática · '+level))+'</div>'+
