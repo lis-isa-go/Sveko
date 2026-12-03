@@ -5,6 +5,7 @@ function clozePage(){
  const level=activeLevel;
  const vocabCount=WORDS.filter(w=>!w.reviewPending&&!w.duplicateOf&&hasGap(w)).length;
  const grammarCount=grammarRows().length;
+ const verbCount=verbRows().length;
  const vocabSaved=!!savedStudySession('gap');
  const grammarSaved=!!grammarCurrent();
  const mixedSaved=!!clozeMixedCurrent();
@@ -12,7 +13,8 @@ function clozePage(){
   '<section class="study-panel cloze-panel"><div class="page-head cloze-header"><div class="eyebrow">'+escapeHTML(level)+' · TU ESPACIO DE ESTUDIO</div><h1>Completa la frase</h1><p class="muted">Elige cómo quieres practicar hoy.</p></div>'+
   '<div class="grid cloze-choice-grid">'+
   '<button class="cloze-choice" data-action="cloze-vocab"><span class="cloze-choice-icon">📝</span><strong>Vocabulario</strong><span>Frases con palabras suecas</span><small>'+vocabCount+' ejemplos · '+(vocabSaved?'Continuar':'Practicar')+' ↗</small></button>'+
-  '<button class="cloze-choice" data-action="cloze-grammar"><span class="cloze-choice-icon">🧠</span><strong>Gramática</strong><span>Verbos, artículos, plural y bisatser</span><small>'+grammarCount+' ejercicios · '+(grammarSaved?'Continuar':'Elegir tema')+' ↗</small></button>'+
+  '<button class="cloze-choice" data-action="cloze-grammar"><span class="cloze-choice-icon">🧠</span><strong>Gramática</strong><span>Reglas, plurales y bisatser</span><small>'+grammarCount+' ejercicios · '+(grammarSaved?'Continuar':'Elegir tema')+' ↗</small></button>'+
+  '<button class="cloze-choice" data-action="cloze-verbs"><span class="cloze-choice-icon">🔤</span><strong>Verbos</strong><span>Completa conjugaciones y tiempos verbales</span><small>'+verbCount+' verbos de tu lista · Practicar ↗</small></button>'+
   '<button class="cloze-choice" data-action="cloze-combined"><span class="cloze-choice-icon">✨</span><strong>Combinado</strong><span>Alterna vocabulario y gramática</span><small>'+ (mixedSaved?'Continuar sesión':'10 preguntas variadas')+' ↗</small></button>'+
   '</div><div class="cloze-return"><button class="btn btn-plain btn-sm" data-nav="home">← Volver al inicio</button></div></section>';
 }
