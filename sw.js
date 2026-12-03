@@ -1,6 +1,6 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-a1-v4-2026-12-03-card-layout';
-const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='sveko-studio-a1-v5-2026-12-03-gap-bank';
+const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./gap-bank.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
