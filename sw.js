@@ -1,6 +1,6 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-a1-v8-2026-12-03-google-calendar';
-const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js'];
+const CACHE='sveko-studio-a1-v9-2026-12-03-grammar-huecos';
+const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js','./grammar-bank.js','./grammar-engine.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
