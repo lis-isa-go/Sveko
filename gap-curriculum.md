@@ -18,7 +18,7 @@ Practicar vocabulario y estructuras **útiles y naturales** en sueco mediante or
 
 ## Colecciones
 
-- `gap-bank.js`: **155 frases originales A1** y **119 originales A2**. La aplicación conserva los **26 ejemplos básicos A1 anteriores** (en total 300 propuestas, contando los existentes).
+- `gap-bank.js`: **155 frases originales A1** y **123 originales A2**. La aplicación conserva los **26 ejemplos básicos A1 anteriores** (en total 304 propuestas, contando los existentes).
 - `gap-future-levels.json`: **16 propuestas B1**, **15 B2** y **14 C1**, todas con `enabled: false`, para revisión al crear los niveles.
 - Solo se incluye una ficha cuando la palabra objetivo existe exactamente en el vocabulario de ese nivel y aparece una sola vez en la frase sueca.
 - Las frases varían entre revisitas si hay más de una por palabra. El contenido en B1/B2/C1 **no se importa a la web**.
@@ -43,3 +43,9 @@ No cambia el modelo de base de datos, ni los registros de Lis o Carla. Los ejemp
 Revisar el corpus en uso y ampliar prioritariamente nuevas variantes para los lemas que más se repasen, sin sustituir o borrar entradas léxicas A1/A2. Validar todas las futuras frases B1/B2/C1 contra el vocabulario definitivo antes de habilitarlas.
 
 > Este archivo es el **registro persistente del proyecto** para continuar en futuros chats. No equivale por sí mismo a una memoria permanente garantizada de ChatGPT.
+
+## Auditoría de funcionamiento 2026-12-03
+- El comprobador de escritura sueca distingue ahora **a, å y ä**, así como **o y ö**. La tolerancia a tildes españolas se mantiene en traducciones al español.
+- Banco de Huecos asociado al **ID exacto** y no solo al texto sueco. Distingue homógrafos de A2 como `hälsa` (sustantivo/ verbo), `kort` (sustantivo/adverbio), `anställd` (sustantivo/adjetivo) y `annorlunda` (adjetivo/adverbio).
+- Se preservan los datos locales de Lis y Carla y se excluyen ejemplos antiguos de A1 en las respuestas A2.
+- Test automatizado de generación: **22.992 vistas de tarjetas sin errores**. Además, 5.616 comprobaciones con su palabra correcta y 1.132 verificaciones de Huecos; estas no equivalen a pruebas manuales en navegador, iPad o a verificar el servidor real de sincronización.
