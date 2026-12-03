@@ -63,7 +63,8 @@ function milestoneOpenDb(){
 /* Fotos compartidas: una biblioteca privada común a las dos cuentas autorizadas.
    Se descargan con el JWT de la sesión, respetando las políticas RLS de Supabase. */
 const MILESTONE_BUCKET='sveko-recuerdos-privados';
-let milestoneUploadBusy=false;
+let milestoneUploadBusy=false,milestoneAlbumLevel='A1',milestoneGalleryRequest=0;
+const milestoneFolder=level=>level==='A2'?'a2':'shared';
 function milestoneRequireCloud(){
  if(!cloud||!authUser||!syncReady)throw Error('Inicia sesión y comprueba la conexión para ver el álbum compartido.');
  return cloud.storage.from(MILESTONE_BUCKET);
@@ -76,40 +77,45 @@ async function milestoneLegacyAlbum(profile=activeProfile){
   req.onerror=()=>reject(req.error);
  });
 }
-async function milestoneReadAlbum(profile=activeProfile,{refresh=false}={}){
- if(!refresh&&milestoneAlbumCache.has('shared'))return milestoneAlbumCache.get('shared');
+async function milestoneReadAlbum(profile=activeProfile,{refresh=false,level=milestoneAlbumLevel}={}){
+ const folder=milestoneFolder(level);
+ if(!refresh&&milestoneAlbumCache.has(folder))return milestoneAlbumCache.get(folder);
  const storage=milestoneRequireCloud();
- const {data,error}=await storage.list('shared',{limit:100,sortBy:{column:'name',order:'asc'}});
+ const {data,error}=await storage.list(folder,{limit:100,sortBy:{column:'name',order:'asc'}});
  if(error)throw error;
- const names=(data||[]).filter(f=>f.name&&f.name.endsWith('.jpg')).map(f=>'shared/'+f.name);
+ const names=(data||[]).filter(f=>f.name&&f.name.endsWith('.jpg')).map(f=>folder+'/'+f.name);
  const photos=[];
  for(const id of names){
   const download=await storage.download(id);
   if(download.error)throw download.error;
   photos.push({id,blob:download.data});
  }
- milestoneAlbumCache.set('shared',photos);
+ milestoneAlbumCache.set(folder,photos);
  return photos;
 }
-function milestoneAlbumClear(){milestoneAlbumCache.delete('shared')}
-async function milestoneUploadBlob(blob){
+function milestoneAlbumClear(level){if(level)milestoneAlbumCache.delete(milestoneFolder(level));else milestoneAlbumCache.clear()}
+async function milestoneUploadBlob(blob,level=milestoneAlbumLevel){
  const storage=milestoneRequireCloud();
  const uuid=window.crypto?.randomUUID?.()||('m'+Date.now().toString(36)+Math.random().toString(36).slice(2));
- const id='shared/'+Date.now().toString(36)+'-'+uuid+'.jpg';
+ const id=milestoneFolder(level)+'/'+Date.now().toString(36)+'-'+uuid+'.jpg';
  const {error}=await storage.upload(id,blob,{contentType:'image/jpeg',cacheControl:'3600',upsert:false});
  if(error)throw error;
  return id;
 }
 
 function milestonePhotoHtml(){
- const reached=Math.floor(milestoneCount()/100)*100;
+ const selected=milestoneAlbumLevel;
+ const count=Math.floor(milestoneCount(selected)/100)*100;
  return '<div class="card milestone-settings-card"><h2>📷 Nuestros recuerdos compartidos</h2>'+
-  '<p class="muted small">Sube hasta 14 fotos para las celebraciones de Lis y Carla. Ambas veréis las mismas imágenes, pero cada una desbloqueará sus recuerdos a su ritmo. '+(reached?'En '+escapeHTML(activeLevel)+' ya has dominado '+reached+' palabras.':'')+'</p>'+
-  '<label class="btn btn-soft milestone-upload-label">📷 Añadir fotos al álbum compartido <input type="file" id="milestonePhotoFile" accept="image/*" multiple hidden></label>'+
-  '<button type="button" class="btn btn-plain btn-sm" data-milestone="import-legacy">Importar mis fotos antiguas de este navegador</button>'+
-  '<p class="muted tiny">Álbum privado en Supabase: accesible únicamente para las dos cuentas de Sveko autorizadas. Las fotos NO son públicas ni se guardan en GitHub. Tanto Lis como Carla pueden ver, subir y eliminar fotos; si queréis preparar una sorpresa, evitad abrir el álbum de Ajustes.</p>'+
-  '<div id="milestonePhotoGallery" class="milestone-photo-gallery" aria-live="polite"><span class="muted small">Sincronizando fotos compartidas…</span></div>'+
-  (reached>=100?'<button type="button" class="btn btn-plain btn-sm" data-milestone="preview">Ver último recuerdo ✨</button>':'')+
+  '<p class="muted small">Lis y Carla compartís las fotos de cada nivel, pero desbloqueáis los recuerdos por separado. Hasta 14 fotos en A1 y otras 14 en A2.</p>'+
+  '<div class="milestone-level-switch" role="group" aria-label="Elegir álbum de recuerdos">'+
+  ['A1','A2'].map(level=>'<button type="button" class="btn '+(level===selected?'btn-dark':'btn-plain')+'" data-milestone="level" data-milestone-level="'+level+'" aria-pressed="'+(level===selected)+'">📸 Álbum '+level+'</button>').join('')+'</div>'+
+  '<p class="muted small">Estás editando el álbum <strong>'+selected+'</strong>. '+(count?'En '+selected+' ya has dominado '+count+' palabras.':'')+' Las fotos de A1 se conservan; A2 tiene su propia galería.</p>'+
+  '<label class="btn btn-soft milestone-upload-label">📷 Añadir fotos a '+selected+' <input type="file" id="milestonePhotoFile" accept="image/*" multiple hidden></label>'+
+  '<button type="button" class="btn btn-plain btn-sm" data-milestone="import-legacy">Importar fotos antiguas a '+selected+'</button>'+
+  '<p class="muted tiny">Las fotos se guardan en un álbum privado de Supabase solo para las dos cuentas autorizadas. No están publicadas en GitHub. Evitad mirar la galería si queréis mantener una sorpresa.</p>'+
+  '<div id="milestonePhotoGallery" class="milestone-photo-gallery" aria-live="polite"><span class="muted small">Cargando fotos de '+selected+'…</span></div>'+
+  (Math.floor(milestoneCount(activeLevel)/100)>=1?'<button type="button" class="btn btn-plain btn-sm" data-milestone="preview">Ver último recuerdo de '+escapeHTML(activeLevel)+' ✨</button>':'')+
   '</div>';
 }
 async function milestoneCompress(file){
@@ -135,18 +141,19 @@ async function milestoneCompress(file){
 async function milestoneAddPhotos(blobs){
  if(milestoneUploadBusy){toast('Ya se está subiendo un grupo de fotografías.');return}
  milestoneUploadBusy=true;
+ const level=milestoneAlbumLevel;
  try{
-  let album=await milestoneReadAlbum(activeProfile,{refresh:true});
-  if(album.length>=MILESTONE_MAX_PHOTOS){toast('El álbum compartido ya tiene 14 fotos.');return}
+  let album=await milestoneReadAlbum(activeProfile,{refresh:true,level});
+  if(album.length>=MILESTONE_MAX_PHOTOS){toast('El álbum '+level+' ya tiene 14 fotos.');return}
   let added=0;
   for(const blob of blobs.slice(0,Math.max(0,MILESTONE_MAX_PHOTOS-album.length))){
-   try{await milestoneUploadBlob(blob);added++}
+   try{await milestoneUploadBlob(blob,level);added++}
    catch(e){toast('No se pudo subir una foto: '+(e.message||'error de almacenamiento'))}
   }
   if(added){
-   milestoneAlbumClear();
-   if(page==='settings')await milestoneHydrateGallery();
-   toast(added===1?'Foto compartida con ambos perfiles.':added+' fotos compartidas con ambos perfiles.');
+   milestoneAlbumClear(level);
+   if(page==='settings'&&milestoneAlbumLevel===level)await milestoneHydrateGallery();
+   toast(added===1?'Foto añadida a '+level+' para Lis y Carla.':added+' fotos añadidas a '+level+' para Lis y Carla.');
   }
  }catch(e){toast('No se pudo abrir el álbum privado: '+(e.message||'error'))}
  finally{milestoneUploadBusy=false}
@@ -169,24 +176,24 @@ async function milestoneImportLegacy(){
  }catch(e){toast('No se pudieron leer las fotos antiguas: '+(e.message||'error'))}
 }
 async function milestoneRemovePhoto(id){
- if(!/^shared\/[a-zA-Z0-9_-]+\.jpg$/.test(id))return;
+ if(!/^(shared|a2)\/[a-zA-Z0-9_-]+\.jpg$/.test(id))return;
  if(!window.confirm('¿Eliminar esta foto del álbum de Lis y Carla? Desaparecerá para las dos.'))return;
  try{
   const {error}=await milestoneRequireCloud().remove([id]);
   if(error)throw error;
-  milestoneAlbumClear();
+  milestoneAlbumClear(id.startsWith('a2/')?'A2':'A1');
   if(page==='settings')await milestoneHydrateGallery();
  }catch(e){toast('No se pudo eliminar la foto: '+(e.message||'error'))}
 }
 function milestoneCleanupGallery(){for(const url of milestonePhotoUrls)URL.revokeObjectURL(url);milestonePhotoUrls=[]}
 async function milestoneHydrateGallery(){
- const profile=activeProfile,element=document.getElementById('milestonePhotoGallery');
+ const profile=activeProfile,level=milestoneAlbumLevel,request=++milestoneGalleryRequest,element=document.getElementById('milestonePhotoGallery');
  if(!element)return;
  try{
-  const album=await milestoneReadAlbum(profile,{refresh:true});
-  if(profile!==activeProfile||element!==document.getElementById('milestonePhotoGallery'))return;
+  const album=await milestoneReadAlbum(profile,{refresh:true,level});
+  if(profile!==activeProfile||level!==milestoneAlbumLevel||request!==milestoneGalleryRequest||element!==document.getElementById('milestonePhotoGallery'))return;
   milestoneCleanupGallery();
-  if(!album.length){element.innerHTML='<p class="muted small">El álbum compartido está vacío. Añade fotos y aparecerán en las celebraciones de las dos. 💚💜</p>';return}
+  if(!album.length){element.innerHTML='<p class="muted small">Este álbum está vacío. Añade fotos y aparecerán en las celebraciones de las dos. 💚💜</p>';return}
   element.innerHTML=album.map((photo,i)=>{
    const url=URL.createObjectURL(photo.blob);milestonePhotoUrls.push(url);
    return '<div class="milestone-thumb"><img alt="Recuerdo '+(i+1)+'" src="'+url+'"><button class="milestone-delete" data-milestone="remove" data-photo-id="'+escapeHTML(photo.id)+'" aria-label="Eliminar foto '+(i+1)+' para ambas" title="Eliminar para las dos">×</button></div>';
@@ -221,7 +228,7 @@ async function milestoneShow(level,threshold,profile=activeProfile){
  document.body.appendChild(modal);
  modal.querySelector('[data-milestone="close"]')?.focus();
  try{
-  const album=await milestoneReadAlbum(profile,{refresh:true});
+  const album=await milestoneReadAlbum(profile,{refresh:true,level});
   if(token!==milestoneShowToken||modal!==document.getElementById('svekoMilestoneOverlay')||profile!==activeProfile)return;
   const frame=document.getElementById('milestonePhotoFrame');
   if(album.length){
@@ -252,6 +259,7 @@ function milestonePreview(){
 }
 function milestoneHandleClick(btn){
  const action=btn.dataset.milestone;
+ if(action==='level'){const level=btn.dataset.milestoneLevel;if(level==='A1'||level==='A2'){milestoneAlbumLevel=level;if(page==='settings')render()}return}
  if(action==='close'){milestoneDismiss();return}
  if(action==='remove'){milestoneRemovePhoto(btn.dataset.photoId);return}
  if(action==='preview'){milestonePreview();return}
