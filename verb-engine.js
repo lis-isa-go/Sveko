@@ -13,6 +13,16 @@ function verbCurrent(){
  const st=verbSession();if(!st||!Array.isArray(st.questions)||st.index>=st.questions.length)return null;
  const q=st.questions[st.index];if(!q)return null;
  const row=verbFind(q.verbId);if(!row)return null;
+ // Las sesiones iniciadas antes del cambio pueden contener «infinitive» como hueco.
+ // Lo hacemos visible sin borrar la sesión ni ningún avance.
+ if(q.kind==='table'&&!st.answered&&Array.isArray(q.hidden)&&q.hidden.includes('infinitive')){
+  q.hidden=q.hidden.filter(f=>f!=='infinitive');
+  if(!q.hidden.length){
+   const available=verbDrillFields(row).filter(f=>f!=='infinitive');
+   if(available.length)q.hidden=[available[0]];
+  }
+  save();
+ }
  const context=q.kind==='context'?verbContexts().find(c=>c.id===q.id):null;
  if(q.kind==='context'&&!context)return null;
  return {...q,row,context};
@@ -38,11 +48,10 @@ function verbDisplay(row,field){
 }
 function verbDrillFields(row){return VERB_FIELDS.filter(f=>verbForms(row,f).length&&!(row.special&&f==='infinitive'&&row.infinitive==='vara tvungen'))}
 function verbMakeTable(row){
- const fields=verbDrillFields(row);
- // Al menos una forma siempre visible; los defectivos solo ocultan una.
- const count=Math.max(1,Math.min(3,fields.length-1));
- let hidden=shuffle([...fields]).slice(0,count);
- if(fields.length>2 && hidden.length===fields.length)hidden=hidden.slice(0,-1);
+ // El infinitivo aparece grande en la cabecera; nunca lo pedimos otra vez como hueco.
+ const fields=verbDrillFields(row).filter(f=>f!=='infinitive');
+ const count=Math.max(1,Math.min(3,fields.length>1?fields.length-1:fields.length));
+ const hidden=shuffle([...fields]).slice(0,count);
  return {kind:'table',id:row.id,verbId:row.id,hidden};
 }
 function verbRecords(){return grammarRecords()}
@@ -160,7 +169,7 @@ function verbTableCard(q,answered,st){
   (hidden&&answered?'<span class="verb-result '+(correct?'right':'wrong')+'">'+(correct?'✓':'↻ '+escapeHTML(st.inputs?.[field]||''))+'</span>':'')+
   '</div>'
  }).join('');
- return '<div class="verb-headline"><div class="q-kicker">TABLA DE CONJUGACIÓN</div><h2>'+escapeHTML(q.hidden.includes('infinitive')?'Completa el verbo':q.row.infinitive==='—'?'ska / skall':q.row.infinitive)+'</h2><p class="muted">'+escapeHTML(known)+'</p></div>'+ 
+ return '<div class="verb-headline"><div class="q-kicker">TABLA DE CONJUGACIÓN</div><h2 lang="sv">'+escapeHTML(q.row.infinitive==='—'?'ska / skall':q.row.infinitive)+'</h2><p class="muted">'+escapeHTML(known)+'</p></div>'+ 
   '<div class="verb-table-grid">'+cols+'</div>'+helper+
   (answered?'<p class="muted small verb-note">El perfecto se forma con <strong>har + supino</strong> (por ejemplo, <em>har skrivit</em>). También se acepta escribir solo el supino.</p>':'');
 }
