@@ -121,7 +121,7 @@ function clozeMixedPage(){
  const detail=answered?
   '<div class="grammar-revealed"><span class="'+(st.isCorrect?'grammar-good':'grammar-bad')+'">'+
   (st.isCorrect?'✓ Correcto':'↻ Sigue practicando')+(st.corrected?' · Corregido manualmente':'')+'</span>'+
-  (ex.why?'<p class="grammar-why">'+escapeHTML(ex.why)+'</p>':'')+'</div>':'';
+  (ex.why?'<p class="grammar-why">'+escapeHTML(ex.why)+'</p>':'')+'<button class="btn btn-sm btn-soft" type="button" data-action="audio-cloze">♫ Escuchar frase</button></div>':'';
  const footer=answered?'<div class="answer-actions"><button class="btn btn-dark" data-action="cloze-mixed-next">Siguiente frase →</button>'+
   (!st.isCorrect?'<button class="btn btn-soft" data-action="cloze-mixed-correct">✓ Estoy en lo correcto</button>':'')+'</div>':
   '<form id="clozeMixedAnswerForm" class="grammar-form"><input class="field" id="clozeMixedAnswer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Completa el hueco…" aria-label="Escribe la palabra que falta" required><button class="btn btn-dark" type="submit">Comprobar</button></form>';
