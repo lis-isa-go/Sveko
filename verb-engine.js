@@ -161,7 +161,8 @@ function verbTableCard(q,answered,st){
 }
 function verbContextCard(q,answered,st){
  const x=q.context,fragments=x.sentence.split('_____');
- const sentence=escapeHTML(fragments[0])+'<span class="grammar-blank">'+(answered?escapeHTML(verbDisplay(q.row,x.form)):'_____')+'</span>'+escapeHTML(fragments[1]||'');
+ const answerText=x.form==='supine'?q.row.supine.join(' / '):verbDisplay(q.row,x.form);
+ const sentence=escapeHTML(fragments[0])+'<span class="grammar-blank">'+(answered?escapeHTML(answerText):'_____')+'</span>'+escapeHTML(fragments[1]||'');
  return '<div class="q-kicker">VERBOS EN CONTEXTO</div><h2 class="verb-sentence" lang="sv">'+sentence+'</h2>'+
  '<p class="muted">'+escapeHTML(x.translation)+'</p>'+
  '<div class="verb-context-helper">Verbo: <strong lang="sv">'+escapeHTML(q.row.infinitive)+'</strong> · '+escapeHTML(VERB_LABELS[x.form])+'</div>'+
@@ -201,7 +202,8 @@ function verbLandingPage(){
 }
 function verbAudio(){
  const q=verbCurrent();if(!q||!verbSession()?.answered)return;
- const text=q.kind==='context'?q.context.sentence.replace('_____',verbForms(q.row,q.context.form)[0]||''):
+ const fill=q.kind==='context'?(q.context.form==='supine'?q.row.supine[0]:verbForms(q.row,q.context.form)[0]):'';
+ const text=q.kind==='context'?q.context.sentence.replace('_____',fill||''):
   q.row.infinitive==='—'?'Jag ska lära mig svenska.':q.row.infinitive;
  audioListenSentence(text);
 }
