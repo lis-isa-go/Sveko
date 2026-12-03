@@ -449,15 +449,15 @@ const GAP_SOURCES={A1:new Map(),A2:new Map()};
 for(const level of ['A1','A2']){
  const rows=window.SVEKO_GAP_BANK?.[level]||[];
  for(const item of rows){
-  if(!GAP_SOURCES[level].has(item.sv))GAP_SOURCES[level].set(item.sv,[]);
-  GAP_SOURCES[level].get(item.sv).push({sentence:item.sentence,translation:item.es,topic:item.topic});
+  if(!GAP_SOURCES[level].has(item.id))GAP_SOURCES[level].set(item.id,[]);
+  GAP_SOURCES[level].get(item.id).push({sentence:item.sentence,translation:item.es,topic:item.topic});
  }
 }
 function gapExample(w){
  if(!w)return null;
  const matches=[];
  if(activeLevel==='A1'&&EXAMPLES[w.sv])matches.push({sentence:EXAMPLES[w.sv][0],translation:EXAMPLES[w.sv][1],topic:'fundamentos'});
- matches.push(...(GAP_SOURCES[activeLevel].get(w.sv)||[]));
+ matches.push(...(GAP_SOURCES[activeLevel].get(w.id)||[]));
  const target=w.sv.toLocaleLowerCase('sv-SE');
  const valid=[];
  for(const example of matches){
@@ -903,7 +903,7 @@ const s=session,t=todayStats();if(s.done&&mode==='mix')return mixedFinish(s);if(
 const m=exerciseMode();const w=byId(s.id),toSv=s.dir==='es-sv',prompt=toSv?w.es:w.sv,solution=toSv?w.sv:w.es,shown=!!s.answered;const curNum=s.completed+1;
 let top=mode==='mix'?mixedHeader(s,w,m):`${topbar()}<div class="study-panel"><div class="page-head study-heading"><div><span class="eyebrow">MODO ${modeName(mode).toUpperCase()}</span><h1>Una palabra a la vez.</h1></div><button class="btn btn-sm btn-plain" data-nav="home">✕ Salir</button></div><div class="study-progress-line"><span>${curNum} de ${s.max||10} palabras</span><strong>${Math.round(s.completed/(s.max||10)*100)}%</strong></div><div class="progress-track study-track"><div class="progress-fill" style="width:${s.completed/(s.max||10)*100}%"></div></div><div class="study-top"><div class="seg" aria-label="Modo de repaso">${[['cards','Tarjetas'],['reverse','Inversas'],['quiz','Test'],['write','Escribir'],['listen','Audio'],['gap','Huecos'],['tiles','Ordenar'],['article','En/ett'],['speak','Hablar']].map(([m,n])=>`<button class="${m===exerciseMode()?'selected':''}" data-mode="${m}">${n}</button>`).join('')}</div><span class="mini-pill"># ${w.id}</span></div>`;
 let q=m==='listen'?`<div class="question audio-question">🎧</div><p class="muted small">Pulsa y escucha el sueco</p><button class="btn btn-dark" data-action="audio">▶ Escuchar en sueco</button>${s.listenSpellingVisible&&!shown?`<div class="listen-spelling" lang="sv">${escapeHTML(w.sv.replace(/\s*\([^)]*\)/g,''))}</div>`:''}`:m==='article'?`<div class="question${questionLengthClass(w.sv)}" lang="sv">${escapeHTML(w.sv)}</div><span class="article-hint">Selecciona <strong>en</strong> o <strong>ett</strong></span>`:m==='gap'?`<div class="gap-sentence" lang="sv">${escapeHTML(shown?gapExample(w).sentence:gapExample(w).masked)}</div><div class="gap-translation" lang="es">${escapeHTML(gapExample(w).translation)}</div><p class="muted small">Escribe la palabra sueca que falta.</p>`:m==='tiles'?`<div class="question audio-question">🎧</div><p class="muted small">Escucha la frase y pulsa las palabras en el orden correcto</p><button class="btn btn-dark" data-action="audio-sentence">▶ Escuchar frase</button>`:m==='speak'?`<div class="question${questionLengthClass(w.sv)}" lang="sv">${escapeHTML(w.sv.replace(/\s*\([^)]*\)/g,''))}</div><button class="btn btn-sm btn-soft" data-action="audio">♫ Escuchar</button><p class="muted small">Escucha y repite en voz alta. El micrófono depende de tu navegador.</p>`:`<div class="question${questionLengthClass(prompt)}" lang="${toSv?'es':'sv'}">${escapeHTML(prompt)}</div>${!toSv?`<button class="btn btn-sm btn-soft" data-action="audio">♫ Pronunciación</button>`:''}`;
-let result=shown?`${m==='listen'?`<div class="listen-spelling" lang="sv">${escapeHTML(w.sv.replace(/\s*\([^)]*\)/g,''))}</div>`:''}<div class="answer">${escapeHTML(m==='article'?articleFor(w)+' '+w.sv:m==='gap'?w.sv:(m==='tiles'||m==='speak')?w.es:solution)}</div>${EXAMPLES[w.sv]?`<div class="example"><span>💬 EN CONTEXTO</span><strong>${escapeHTML(EXAMPLES[w.sv][0])}</strong><small>${escapeHTML(EXAMPLES[w.sv][1])}</small></div>`:''}`:'';
+let result=shown?`${m==='listen'?`<div class="listen-spelling" lang="sv">${escapeHTML(w.sv.replace(/\s*\([^)]*\)/g,''))}</div>`:''}<div class="answer">${escapeHTML(m==='article'?articleFor(w)+' '+w.sv:m==='gap'?w.sv:(m==='tiles'||m==='speak')?w.es:solution)}</div>${activeLevel==='A1'&&m!=='gap'&&EXAMPLES[w.sv]?`<div class="example"><span>💬 EN CONTEXTO</span><strong>${escapeHTML(EXAMPLES[w.sv][0])}</strong><small>${escapeHTML(EXAMPLES[w.sv][1])}</small></div>`:''}`:'';
 let content=`<div class="question-card ${mode==='mix'?'question-card-compact':''}">${q}${result}</div>`;
 if(['cards','reverse','listen'].includes(m))content+=!shown?`<div class="answer-actions"><button class="btn btn-dark btn-reveal" data-action="reveal">Ver respuesta ↗</button></div>`:mixedButtons(s,m);
 if(m==='quiz'||m==='article'){content+=`<div class="quiz-options ${m==='article'?'article-options':''}">${s.options.map((o,i)=>`<button class="choice ${shown?(o.correct?'good':(s.selected===i?'bad':'')):''}" data-answer="${i}" ${shown?'disabled':''}>${escapeHTML(o.txt)}</button>`).join('')}</div>`;if(shown){content+=mixedButtons(s,m)}}
@@ -943,10 +943,13 @@ function spanishGlossVariants(part){
  const matched=hit[0];
  return [phrase.replace(matched,stem),phrase.replace(matched,alternative)];
 }
+// La ortografía sueca distingue a, å, ä y o, ö. No se eliminan sus diacríticos.
+function normSwedish(t){return String(t).toLocaleLowerCase('sv-SE').normalize('NFC').replace(/\([^)]*\)/g,' ').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
 function checkWriting(typed,correct,spanish=false){
- if(!norm(typed)||!norm(correct))return false;
- if(norm(typed)===norm(correct))return true;
- const split=v=>String(v).split(/[;,]/).flatMap(part=>spanish?spanishGlossVariants(part):part.split(/\s*\/\s*/)).map(part=>meaningKey(part,spanish)).filter(Boolean);
+ const key=spanish?norm:normSwedish;
+ if(!key(typed)||!key(correct))return false;
+ if(key(typed)===key(correct))return true;
+ const split=v=>String(v).split(/[;,]/).flatMap(part=>spanish?spanishGlossVariants(part):part.split(/\s*\/\s*/)).map(part=>spanish?meaningKey(part,true):key(part)).filter(Boolean);
  const accepted=split(correct),given=split(typed);
  return given.length>0&&given.every(part=>accepted.includes(part));
 }
