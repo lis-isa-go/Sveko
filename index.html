@@ -1010,8 +1010,8 @@ function googleCalendarReminderUrl(period,now=new Date()){
  const fmt=d=>String(d.getFullYear())+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';
  const title=morning?'God morgon! ☀️ Hora de repasar un poquito, jijiji 🇸🇪':'God kväll! 🌙 Hora de repasar otro poquito, jijiji 🇸🇪';
  const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Madrid';
- const params=new URLSearchParams({action:'TEMPLATE',text:title,dates:fmt(start)+'/'+fmt(end),details:'¡Un ratito de sueco con Sveko! 💚\nAbre tu repaso: https://lis-isa-go.github.io/Sveko/',recur:'RRULE:FREQ=DAILY',ctz:timezone,trp:'false'});
- return 'https://calendar.google.com/calendar/render?'+params.toString();
+ const params={action:'TEMPLATE',text:title,dates:fmt(start)+'/'+fmt(end),details:'¡Un ratito de sueco con Sveko! 💚\nAbre tu repaso: https://lis-isa-go.github.io/Sveko/',recur:'RRULE:FREQ=DAILY',ctz:timezone,trp:'false'};
+ return 'https://calendar.google.com/calendar/render?'+Object.entries(params).map(([key,value])=>encodeURIComponent(key)+'='+encodeURIComponent(value)).join('&');
 }
 function calendarSetupHtml(){
  if(!calendarSetupVisible)return '';
