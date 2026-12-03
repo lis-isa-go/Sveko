@@ -578,6 +578,9 @@ function setProfileFromAccount(user){
 // Supabase guarda los documentos JSONB con otro orden de claves.
  // Comparamos el contenido, no el orden de las propiedades, para evitar falsos conflictos.
 function cloudSignature(value){
+ // Los campos de gramática son nuevos. La ausencia de ambos en copias
+ // antiguas no constituye un conflicto ni debe sugerir sobrescribir la nube.
+ const upgraded={...value,grammarProgress:{A1:value?.grammarProgress?.A1||{},A2:value?.grammarProgress?.A2||{}},grammarSessions:value?.grammarSessions||{}};
  const canonical=v=>{
   if(Array.isArray(v))return v.map(canonical);
   if(v&&typeof v==='object'){
@@ -587,7 +590,7 @@ function cloudSignature(value){
   }
   return v;
  };
- return JSON.stringify(canonical(value));
+ return JSON.stringify(canonical(upgraded));
 }
 async function cloudLoad(user){
  if(!user||!activeProfile||!cloud)return;
