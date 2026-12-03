@@ -95,7 +95,7 @@ function milestoneAlbumClear(){milestoneAlbumCache.delete('shared')}
 async function milestoneUploadBlob(blob){
  const storage=milestoneRequireCloud();
  const uuid=window.crypto?.randomUUID?.()||('m'+Date.now().toString(36)+Math.random().toString(36).slice(2));
- const id='shared/'+uuid+'.jpg';
+ const id='shared/'+Date.now().toString(36)+'-'+uuid+'.jpg';
  const {error}=await storage.upload(id,blob,{contentType:'image/jpeg',cacheControl:'3600',upsert:false});
  if(error)throw error;
  return id;
