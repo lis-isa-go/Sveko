@@ -52,5 +52,16 @@ Estos textos sirven como **orientación de temario** y de tipo de actividad. Las
 - **C1:** tema/rema, variación sintáctica, estilo indirecto elaborado y gramática avanzada de Form i fokus C.
 - Antes de activar cualquier nuevo nivel, validar las frases y contenidos contra su temario definitivo. No mezclar automáticamente ejercicios B o C en A1/A2.
 
+## Ordenar palabras · A1/A2 (añadido el 3 de diciembre de 2026)
+- Mismo botón de **Ordenar** para ambos niveles, con una pantalla de elección temática.
+- **A1: 27 frases originales** de V2 en afirmativas, preguntas sí/no y con interrogativos, negación y adverbios, auxiliares seguidos de infinitivo.
+- **A2: 51 frases originales** de BIFF (`inte`/otros satsadverbial antes del verbo de la bisats), bisatser iniciales seguidas de inversión V2 en la huvudsats, conjunciones (`att/eftersom/om/när/innan/medan`), preguntas indirectas, relativos con `som` y orden de la oración principal.
+- Cada frase está completamente desordenada y se reconstruye pulsando las palabras. Las palabras repetidas se identifican por posición, no por valor, para evitar bugs.
+- Solo al terminar aparece la frase correcta y una explicación breve. Se conserva **«Estoy en lo correcto»** para variantes gramaticalmente aceptables que la autocorrección no reconozca.
+- Guarda el avance tras cada toque, y cada ejercicio terminado se programa para repetición futura; no exige acertar reiteradamente para terminar el bloque.
+- Usa `grammarProgress` y `grammarSessions['order-A1'/'order-A2']` por perfil. Los IDs `a1-o...`/`a2-o...` son distintos de los de Gramática · Huecos.
+- Se mantiene en A1 el modo clásico de ordenar vocabulario, accesible desde la pantalla Ordenar; en A2 se usan las nuevas oraciones gramaticales. Las sesiones antiguas de vocabulario se mantienen.
+- Las oraciones son originales, inspiradas en las estructuras de los materiales del curso, **no son transcripciones de los ejercicios de las editoriales**.
+
 ## Calidad y mantenimiento
 Cada tarjeta tiene `id` estable, `group`, `topic`, `sentence` con **un** hueco, `answer`, `translation`, `why` y `full`. Los identificadores existentes se preservan para no perder avances. Para nuevas versiones, comprobar lenguaje natural, única respuesta razonable o pistas que desambigüen, ausencia de pistas reveladoras antes de contestar y pruebas en ambos perfiles.
