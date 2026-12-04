@@ -353,7 +353,7 @@ body.article-ett-revealed{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <script src="./a2.js"></script>
 <script src="./a1-articles.js"></script>
-<script src="./gap-bank.js"></script>
+<script src="./gap-bank.js?v=41"></script>
 <script src="./grammar-bank.js"></script>
 <script src="./grammar-engine.js"></script>
 <script src="./order-bank.js"></script>
@@ -549,11 +549,11 @@ for(const level of ['A1','A2']){
 const universalGapCache={};
 function universalGapIndex(level=activeLevel){
  if(universalGapCache[level])return universalGapCache[level];
- const words=level==='A1'?WORDS_A1:WORDS_A2,lookup=new Map(),index=new Map(),seen=new Set();
+ const words=level==='A1'?WORDS_A1:WORDS_A2,lookup=new Map(),index=new Map(),seen=new Set();const phrases=new Map();
  const clean=s=>String(s||'').replace(/\s*\([^)]*\)/g,'').trim().toLocaleLowerCase('sv-SE');
  const token=/[\p{L}\p{M}]+(?:[-’'][\p{L}\p{M}]+)*/gu;
  function register(form,w){form=clean(form);if(!form||!/^(\p{L}[\p{L}\p{M}’'-]*)$/u.test(form))return;if(!lookup.has(form))lookup.set(form,new Set());lookup.get(form).add(w.id)}
- for(const w of words){if(w.duplicateOf)continue;register(w.sv,w);const inf=SVEKO_INFLECTIONS[level]?.[w.id];
+ for(const w of words){if(w.duplicateOf)continue;register(w.sv,w);const phrase=clean(w.sv);if(/^\p{L}+(?: \p{L}+)+$/u.test(phrase)){if(!phrases.has(phrase))phrases.set(phrase,new Set());phrases.get(phrase).add(w.id)}const inf=SVEKO_INFLECTIONS[level]?.[w.id];
   if(inf)for(const f of inf.forms)for(const variant of f.split(' / '))register(variant.replace(/^(en|ett) /,''),w);
   const pos=level==='A1'?A1_KELLY_POS[w.id]:w.pos;
   if(['verb','aux verb'].includes(pos)){const v=verbRows().find(v=>v.infinitive===clean(w.sv));if(v)for(const f of VERB_FIELDS)for(const value of verbForms(v,f))register(value,w)}
@@ -571,7 +571,9 @@ function universalGapIndex(level=activeLevel){
    if(ids.size!==1){if(originalId&&ids.has(originalId))add(originalId,sentence,translation,hit);continue}
    add([...ids][0],sentence,translation,hit)
   }
-  // The original vocabulary example may be a multiword expression.
+  // Reuse complete, unambiguous multiword Kelly expressions across every sentence.
+ for(const [target,ids] of phrases){const low=sentence.toLocaleLowerCase('sv-SE'),i=low.indexOf(target);if(i<0||low.lastIndexOf(target)!==i||/\p{L}/u.test(low[i-1]||'')||/\p{L}/u.test(low[i+target.length]||''))continue;const id=ids.size===1?[...ids][0]:ids.has(originalId)?originalId:null;if(id){const h=[sentence.slice(i,i+target.length)];h.index=i;add(id,sentence,translation,h)}}
+ // The original vocabulary example may be a multiword expression.
   if(originalId){const w=words[originalId-1],target=clean(w?.sv);if(target.includes(' ')){const low=sentence.toLocaleLowerCase('sv-SE'),i=low.indexOf(target);if(i>=0&&low.lastIndexOf(target)===i&&!/\p{L}/u.test(low[i-1]||'')&&!/\p{L}/u.test(low[i+target.length]||'')){const h=[sentence.slice(i,i+target.length)];h.index=i;add(originalId,sentence,translation,h)}}}
  }
  for(const l of ['A1','A2'])for(const g of window.SVEKO_GAP_BANK?.[l]||[])scan(g.sentence,g.es,l===level?g.id:null);
