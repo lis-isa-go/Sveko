@@ -360,8 +360,8 @@ body.article-ett-revealed{
 <script src="./order-engine.js"></script>
 <script src="./cloze-engine.js"></script>
 <script src="./audio-engine.js"></script>
-<script src="./verb-bank.js?v=38"></script>
-<script src="./verb-engine.js?v=38"></script>
+<script src="./verb-bank.js?v=39"></script>
+<script src="./verb-engine.js?v=39"></script>
 <script src="./milestone-engine.js"></script>
 <script>
 'use strict';
@@ -510,7 +510,7 @@ const customCategories={all:'Todas las categorías',verb:'Verbos',irregular:'Ver
 const customOrders={kelly:'Orden original de Kelly',sv:'Alfabético sueco A–Ö',es:'Alfabético español A–Z',least:'Menos dominadas primero',most:'Más dominadas primero',errors:'Más errores primero',recent:'Últimas estudiadas',added:'Fecha de incorporación a la web'};
 function customEnsureScope(){const s=activeProfile+'|'+activeLevel;if(customScope!==s){customScope=s;customSelection.clear();customCategory='all';customOrder='kelly';customMenu=false}}
 function customPos(w){return w.bookVerb?'verb':activeLevel==='A1'?A1_KELLY_POS[w.id]:w.pos}
-function customBookWords(){return verbRows().map((v,i)=>{const sv=v.infinitive==='—'?'ska':v.infinitive;const match=WORDS.find(w=>w.sv.replace(/\s*\([^)]*\)/g,'')===sv&&['verb','aux verb'].includes(customPos(w)));return match?{...match,bookVerb:v.id}:{id:10001+i,sv,es:v.spanish,bookVerb:v.id}})}
+function customBookWords(){return verbRows().filter(v=>/^v\d+$/.test(v.id)).map((v,i)=>{const sv=v.infinitive==='—'?'ska':v.infinitive;const match=WORDS.find(w=>w.sv.replace(/\s*\([^)]*\)/g,'')===sv&&['verb','aux verb'].includes(customPos(w)));return match?{...match,bookVerb:v.id}:{id:10001+i,sv,es:v.spanish,bookVerb:v.id}})}
 function customWord(id){return WORDS[id-1]||customBookWords().find(w=>w.id===id)}
 function customCategoryMatch(w){const p=customPos(w);if(customCategory==='all'||customCategory==='irregular')return true;if(customCategory==='verb')return p==='verb'||p==='aux verb';if(customCategory==='noun')return p?.startsWith('noun');if(customCategory==='conj')return p==='conj'||p==='subj';if(customCategory==='other')return !p||!Object.keys(customCategories).includes(p)&&!['aux verb','subj'].includes(p);return p===customCategory}
 function customFiltered(){customEnsureScope();const query=norm(dictQuery);const list=customCategory==='irregular'?customBookWords():WORDS;const result=list.filter(w=>{if(w.duplicateOf)return false;const r=w.id>10000?null:record(w.id);const status=!r?'new':r.archived?'archived':r.reps>0?'review':'learning';return (!query||norm(w.sv).includes(query)||norm(w.es).includes(query))&&(dictFilter==='all'||dictFilter===status)&&customCategoryMatch(w)});
@@ -520,7 +520,7 @@ function customFiltered(){customEnsureScope();const query=norm(dictQuery);const 
 function customOptions(obj,value){return Object.entries(obj).map(([k,v])=>'<option value="'+escapeHTML(k)+'" '+(k===value?'selected':'')+'>'+escapeHTML(v)+'</option>').join('')}
 function customVerbId(w){if(!w)return null;if(w.bookVerb)return w.bookVerb;const p=customPos(w);if(!['verb','aux verb'].includes(p))return null;const sv=w.sv.replace(/\s*\([^)]*\)/g,'');return verbRows().find(v=>(v.infinitive==='—'?'ska':v.infinitive)===sv)?.id||null}
 function customSelectedVerbIds(){const ws=[...customSelection].map(customWord).filter(Boolean);const ids=ws.map(customVerbId);return ids.length&&ids.every(Boolean)?ids:null}
-function customEligible(w,m){if(!w||w.duplicateOf)return false;if(m==='article')return !!articleFor(w);if(m==='gap')return hasGap(w)||!!(customSelectedVerbIds()&&verbContexts().some(x=>x.verbId===customVerbId(w)));if(m==='tiles')return activeLevel==='A1'&&!!EXAMPLES[w.sv];return true}
+function customEligible(w,m){if(!w||w.duplicateOf)return false;if(m==='article')return !!articleFor(w);if(m==='gap'){const ids=customSelectedVerbIds();return ids?verbContexts().some(x=>x.verbId===customVerbId(w)):hasGap(w)}if(m==='tiles')return activeLevel==='A1'&&!!EXAMPLES[w.sv];return true}
 const customModes=[['cards','🃏','Tarjetas','mode-purple'],['reverse','🔄','Inversas','mode-green'],['quiz','🎯','Opción múltiple','mode-peach'],['write','✍️','Escribir','mode-blue'],['listen','🎧','Escuchar','mode-green'],['gap','📝','Completa la frase','mode-yellow'],['tiles','🧱','Ordenar palabras','mode-purple'],['article','🧩','En / ett','mode-peach'],['speak','🎙️','Pronunciación','mode-blue']];
 function customToolbar(filtered){const ids=filtered.map(w=>w.id),n=customSelection.size;let html='<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 12px"><label style="display:flex;align-items:center;gap:7px;font-size:13px"><input type="checkbox" id="customSelectAll" '+(ids.length&&ids.every(id=>customSelection.has(id))?'checked':'')+' '+(!ids.length?'disabled':'')+'> Seleccionar todas las filtradas</label>';
  if(n)html+='<span class="muted small" style="margin-left:auto">'+n+' seleccionadas</span><button class="btn btn-sm btn-plain" data-custom="clear">Limpiar</button><button class="btn btn-sm btn-dark" data-custom="menu">Repasar →</button>';html+='</div>';
