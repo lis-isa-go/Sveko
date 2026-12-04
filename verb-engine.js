@@ -183,26 +183,27 @@ function verbContextCard(q,answered,st){
 function verbConfusionNotice(q,st){
  if(!st.answered||st.isCorrect!==false)return '';
  const errors=q.kind==='context'?[['answer',q.context.form]]:q.hidden.map(f=>[f,f]);
- const messages=[];
+ const groups=new Map();
  for(const [key,field] of errors){
   const typed=String(st.inputs?.[key]||'').trim();
   if(!typed||st.graded?.[key]!==false)continue;
-  const matches=[];
-  for(const other of verbRows()){
-   if(other.id===q.row.id)continue;
-   const forms=VERB_FIELDS.filter(f=>verbEqual(typed,verbForms(other,f)));
-   if(forms.length)matches.push({other,forms});
+  const matches=verbRows().filter(v=>v.id!==q.row.id&&VERB_FIELDS.some(f=>verbEqual(typed,verbForms(v,f))));
+  matches.sort((a,b)=>Number(verbEqual(typed,verbForms(b,field)))-Number(verbEqual(typed,verbForms(a,field))));
+  for(const other of matches.slice(0,3)){
+   if(!groups.has(other.id))groups.set(other.id,{other,errors:[]});
+   groups.get(other.id).errors.push({typed,field});
   }
-  if(!matches.length)continue;
-  matches.sort((a,b)=>Number(b.forms.includes(field))-Number(a.forms.includes(field)));
-  const label=v=>v.infinitive==='—'?'ska / skall':v.infinitive;
-  const describe=v=>escapeHTML(label(v))+' ('+escapeHTML(v.spanish||'')+')';
-  const recap=v=>VERB_FIELDS.map(f=>escapeHTML(verbDisplay(v,f))).filter(f=>f!=='—').join(' · ');
-  const alternatives=matches.slice(0,3).map(({other,forms})=>'<div style="margin:5px 0"><strong>'+describe(other)+'</strong> — '+escapeHTML(forms.map(f=>VERB_LABELS[f]).join(' / '))+'<br><span lang="sv">'+recap(other)+'</span></div>').join('');
-  messages.push('<div style="margin:6px 0"><strong>¡Cuidado!</strong> Has escrito <strong lang="sv">'+escapeHTML(typed)+'</strong>. Esa forma coincide con:'+alternatives+'<div style="margin-top:7px">Aquí necesitabas el '+escapeHTML(VERB_LABELS[field].toLowerCase())+' de <strong>'+describe(q.row)+'</strong>: <strong lang="sv">'+escapeHTML(verbDisplay(q.row,field))+'</strong>.<br><span lang="sv">'+recap(q.row)+'</span></div></div>');
  }
- if(!messages.length)return '';
- return '<details style="position:relative;margin-left:auto;max-width:100%"><summary aria-label="Ver aviso de confusión entre verbos" title="Ver posible confusión entre verbos" style="cursor:pointer;list-style:none;text-align:right;font-size:16px;line-height:24px;padding:0 5px">⚠️</summary><div style="position:absolute;right:0;top:30px;z-index:5;width:min(340px,75vw);padding:13px;border:1px solid #e6d9cd;border-radius:12px;background:#fffaf5;color:#795845;box-shadow:0 6px 18px #0001;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere;max-height:45vh;overflow:auto">'+messages.join('<hr style="border:0;border-top:1px solid #e6d9cd;margin:10px 0">')+'</div></details>';
+ if(!groups.size)return '';
+ const describe=v=>escapeHTML(v.infinitive==='—'?'ska / skall':v.infinitive)+' ('+escapeHTML(v.spanish||'')+')';
+ const messages=[...groups.values()].map(({other,errors})=>{
+  const cells=(v,target)=>VERB_FIELDS.map(f=>{
+   const marked=target?errors.some(e=>e.field===f):errors.some(e=>verbEqual(e.typed,verbForms(v,f)));
+   return '<td style="padding:6px 4px;text-align:center;border-radius:5px;'+(marked?(target?'background:#e5f1e8;color:#276348;font-weight:700':'background:#f5e4d9;color:#945b43;font-weight:700'):'')+'">'+escapeHTML(verbDisplay(v,f))+'</td>';
+  }).join('');
+  return '<div><strong>¡Cuidado!</strong> Tus respuestas coinciden con formas de <strong>'+describe(other)+'</strong>, pero aquí necesitabas <strong>'+describe(q.row)+'</strong>.<div style="margin:8px 0;overflow-x:auto"><table style="width:100%;min-width:430px;border-spacing:3px;font-size:11px;line-height:1.4"><thead><tr><th></th>'+VERB_FIELDS.map(f=>'<th style="font-size:10px;font-weight:600;padding:3px">'+escapeHTML(VERB_LABELS[f])+'</th>').join('')+'</tr></thead><tbody><tr><th style="text-align:left;color:#945b43">Confusión</th>'+cells(other,false)+'</tr><tr><th style="text-align:left;color:#276348">Correcto</th>'+cells(q.row,true)+'</tr></tbody></table></div><div style="font-size:11px">'+errors.map(e=>escapeHTML(VERB_LABELS[e.field])+': <span style="color:#945b43">'+escapeHTML(e.typed)+'</span> → <strong style="color:#276348">'+escapeHTML(verbDisplay(q.row,e.field))+'</strong>').join(' · ')+'</div></div>';
+ });
+ return '<details style="position:relative;margin-left:auto;max-width:100%"><summary aria-label="Ver aviso de confusión entre verbos" title="Ver posible confusión entre verbos" style="cursor:pointer;list-style:none;text-align:right;font-size:16px;line-height:24px;padding:0 5px">⚠️</summary><div style="position:absolute;right:0;top:30px;z-index:5;width:min(560px,82vw);box-sizing:border-box;padding:13px;border:1px solid #e6d9cd;border-radius:12px;background:#fffaf5;color:#795845;box-shadow:0 6px 18px #0001;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere;max-height:45vh;overflow:auto">'+messages.join('<hr style="border:0;border-top:1px solid #e6d9cd;margin:10px 0">')+'</div></details>';
 }
 function verbStudyPage(){
  const level=activeLevel,st=verbSession(),q=verbCurrent();
