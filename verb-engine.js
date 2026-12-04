@@ -180,13 +180,37 @@ function verbContextCard(q,answered,st){
  '<p class="muted">'+escapeHTML(x.translation)+'</p>'+
  (answered?'<div role="group" aria-label="Formas del verbo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px;max-width:620px;margin:22px auto 0;color:#747b78;text-align:center">'+VERB_FIELDS.map(field=>'<div style="min-width:0;padding:8px 5px;border:1px solid #e4e6e3;border-radius:10px;background:#f5f6f4;overflow-wrap:anywhere"><div style="font-size:10px;font-weight:600;margin-bottom:5px">'+escapeHTML(VERB_LABELS[field])+'</div><strong lang="sv" style="font-size:12px;font-weight:650;line-height:1.4">'+escapeHTML(field==='infinitive'&&q.row.infinitive==='—'?'—':verbDisplay(q.row,field))+'</strong></div>').join('')+'</div>':'<div class="verb-context-helper">Verbo: <strong lang="sv">'+escapeHTML(q.row.infinitive)+'</strong> · '+escapeHTML(VERB_LABELS[x.form])+'</div>');
 }
+function verbConfusionNotice(q,st){
+ if(!st.answered||st.isCorrect!==false)return '';
+ const errors=q.kind==='context'?[['answer',q.context.form]]:q.hidden.map(f=>[f,f]);
+ const messages=[];
+ for(const [key,field] of errors){
+  const typed=String(st.inputs?.[key]||'').trim();
+  if(!typed||st.graded?.[key]!==false)continue;
+  const matches=[];
+  for(const other of verbRows()){
+   if(other.id===q.row.id)continue;
+   const forms=VERB_FIELDS.filter(f=>verbEqual(typed,verbForms(other,f)));
+   if(forms.length)matches.push({other,forms});
+  }
+  if(!matches.length)continue;
+  matches.sort((a,b)=>Number(b.forms.includes(field))-Number(a.forms.includes(field)));
+  const label=v=>v.infinitive==='—'?'ska / skall':v.infinitive;
+  const describe=v=>escapeHTML(label(v))+' ('+escapeHTML(v.spanish||'')+')';
+  const recap=v=>VERB_FIELDS.map(f=>escapeHTML(verbDisplay(v,f))).filter(f=>f!=='—').join(' · ');
+  const alternatives=matches.slice(0,3).map(({other,forms})=>'<div style="margin:5px 0"><strong>'+describe(other)+'</strong> — '+escapeHTML(forms.map(f=>VERB_LABELS[f]).join(' / '))+'<br><span lang="sv">'+recap(other)+'</span></div>').join('');
+  messages.push('<div style="margin:6px 0"><strong>¡Cuidado!</strong> Has escrito <strong lang="sv">'+escapeHTML(typed)+'</strong>. Esa forma coincide con:'+alternatives+'<div style="margin-top:7px">Aquí necesitabas el '+escapeHTML(VERB_LABELS[field].toLowerCase())+' de <strong>'+describe(q.row)+'</strong>: <strong lang="sv">'+escapeHTML(verbDisplay(q.row,field))+'</strong>.<br><span lang="sv">'+recap(q.row)+'</span></div></div>');
+ }
+ if(!messages.length)return '';
+ return '<details style="position:relative;margin-left:auto;max-width:100%"><summary aria-label="Ver aviso de confusión entre verbos" title="Ver posible confusión entre verbos" style="cursor:pointer;list-style:none;text-align:right;font-size:16px;line-height:24px;padding:0 5px">⚠️</summary><div style="position:absolute;right:0;top:30px;z-index:5;width:min(340px,75vw);padding:13px;border:1px solid #e6d9cd;border-radius:12px;background:#fffaf5;color:#795845;box-shadow:0 6px 18px #0001;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere;max-height:45vh;overflow:auto">'+messages.join('<hr style="border:0;border-top:1px solid #e6d9cd;margin:10px 0">')+'</div></details>';
+}
 function verbStudyPage(){
  const level=activeLevel,st=verbSession(),q=verbCurrent();
  if(!st||!q)return topbar()+'<section class="study-panel grammar-panel verb-panel"><div class="card grammar-finish"><div class="finish-emoji">🌟</div><h1>Bra jobbat!</h1><p>Has terminado esta sesión de verbos. Podrás volver a practicar las formas más difíciles más adelante.</p><div class="answer-actions"><button class="btn btn-dark" data-action="verb-again">Otro repaso mixto ↗</button><button class="btn btn-plain" data-nav="cloze">Completa la frase</button></div></div></section>';
  const pct=Math.floor((st.index/st.questions.length)*100),answered=st.answered;
  const card=q.kind==='table'?verbTableCard(q,answered,st):verbContextCard(q,answered,st);
- const result=answered?'<div class="verb-study-feedback '+(st.isCorrect?'good':'not-yet')+'"><strong>'+ (st.isCorrect?'✓ ¡Bien!':'↻ Vamos a reforzarlo') +'</strong>'+
-  (st.corrected?' · Corregido manualmente':'')+'</div>':'';
+ const result=answered?'<div class="verb-study-feedback '+(st.isCorrect?'good':'not-yet')+'" style="display:flex;align-items:center;gap:8px;position:relative"><div><strong>'+ (st.isCorrect?'✓ ¡Bien!':'↻ Vamos a reforzarlo') +'</strong>'+
+  (st.corrected?' · Corregido manualmente':'')+'</div>'+verbConfusionNotice(q,st)+'</div>':'';
  const footer=answered?'<div class="answer-actions"><button type="button" class="btn btn-dark" data-action="verb-next">Siguiente verbo →</button>'+
   (!st.isCorrect?'<button type="button" class="btn btn-soft" data-action="verb-correct">✓ Estoy en lo correcto</button>':'')+
   '<button type="button" class="btn btn-plain" data-action="verb-audio">♫ Escuchar</button></div>':
