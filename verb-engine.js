@@ -179,8 +179,7 @@ function verbContextCard(q,answered,st){
  const sentence=escapeHTML(fragments[0])+'<span class="grammar-blank">'+(answered?escapeHTML(answerText):'_____')+'</span>'+escapeHTML(fragments[1]||'');
  return '<div class="q-kicker">VERBOS EN CONTEXTO</div><h2 class="verb-sentence" lang="sv">'+sentence+'</h2>'+
  '<p class="muted">'+escapeHTML(x.translation)+'</p>'+
- '<div class="verb-context-helper">Verbo: <strong lang="sv">'+escapeHTML(q.row.infinitive)+'</strong> · '+escapeHTML(VERB_LABELS[x.form])+'</div>'+
- (answered?'<p class="muted small">'+escapeHTML(x.why)+'</p>':'');
+ (answered?'<div role="group" aria-label="Formas del verbo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px;max-width:620px;margin:22px auto 0;color:#747b78;text-align:center">'+VERB_FIELDS.map(field=>'<div style="min-width:0;padding:8px 5px;border:1px solid #e4e6e3;border-radius:10px;background:#f5f6f4;overflow-wrap:anywhere"><div style="font-size:10px;font-weight:600;margin-bottom:5px">'+escapeHTML(VERB_LABELS[field])+'</div><strong lang="sv" style="font-size:12px;font-weight:650;line-height:1.4">'+escapeHTML(field==='infinitive'&&q.row.infinitive==='—'?'—':verbDisplay(q.row,field))+'</strong></div>').join('')+'</div>':'<div class="verb-context-helper">Verbo: <strong lang="sv">'+escapeHTML(q.row.infinitive)+'</strong> · '+escapeHTML(VERB_LABELS[x.form])+'</div>');
 }
 function verbStudyPage(){
  const level=activeLevel,st=verbSession(),q=verbCurrent();
