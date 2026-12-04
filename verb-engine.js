@@ -10,17 +10,39 @@ function verbContexts(){return VERB_DATA.contexts||[]}
 function verbFind(id){return verbRows().find(v=>v.id===id)||null}
 let selectedVerbSession=null;
 function verbSession(level=activeLevel){return selectedVerbSession?.scope===activeProfile+'|'+level&&page==='verb-drill'?selectedVerbSession:db.grammarSessions?.['verbs-'+level]||null}
-function startSelectedVerbs(ids,kind='context'){
- const rows=[...new Set(ids)].map(verbFind).filter(Boolean);
- const questions=rows.flatMap((v,i)=>{
-  const choices=verbContexts().filter(x=>x.verbId===v.id);
-  if(kind==='table'||(kind==='mixed'&&i%2===0))return [verbMakeTable(v)];
-  if(!choices.length)return kind==='mixed'?[verbMakeTable(v)]:[];
-  const x=shuffle([...choices])[0];return [{kind:'context',id:x.id,verbId:v.id}];
+function selectedVerbPool(ids,kind='context'){
+ const rows=[...new Set(ids)].map(verbFind).filter(Boolean),groups=new Map();
+ for(const v of rows){
+  if(kind!=='table')for(const x of verbContexts().filter(x=>x.verbId===v.id&&verbForms(v,x.form).length)){
+   const key=x.form;if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push({kind:'context',id:x.id,verbId:v.id});
+  }
+  if(kind!=='context')for(const f of verbDrillFields(v).filter(f=>f!=='infinitive')){
+   if(!groups.has('table-'+f))groups.set('table-'+f,[]);
+   groups.get('table-'+f).push({kind:'table',id:v.id,verbId:v.id,hidden:[f]});
+  }
+ }
+ // Alternate grammatical forms, rotating verbs within each form before repeating a verb.
+ const queues=[...groups.values()].map(items=>{
+  const byVerb=new Map();for(const item of shuffle([...items])){if(!byVerb.has(item.verbId))byVerb.set(item.verbId,[]);byVerb.get(item.verbId).push(item)}
+  const lists=shuffle([...byVerb.values()]),out=[];while(lists.some(x=>x.length))for(const list of lists)if(list.length)out.push(list.shift());return out;
  });
- if(!questions.length){toast('No hay ejercicios compatibles con esta selección.');return}
- selectedVerbSession={scope:activeProfile+'|'+activeLevel,custom:true,kind,questions,index:0,answered:false,isCorrect:null,corrected:false,inputs:{},graded:{},startedAt:NOW()};
- navigate('verb-drill');
+ const out=[];while(queues.some(x=>x.length))for(const queue of queues)if(queue.length)out.push(queue.shift());return out;
+}
+let selectedVerbConfig=null;
+function startSelectedVerbs(ids,kind='context'){
+ const pool=selectedVerbPool(ids,kind);
+ if(!pool.length){toast('No hay ejercicios compatibles con esta selección.');return}
+ selectedVerbConfig={ids:[...ids],kind,pool,scope:activeProfile+'|'+activeLevel};
+ const old=document.getElementById('selectedVerbSetup');if(old)old.remove();
+ const dialog=document.createElement('dialog');dialog.id='selectedVerbSetup';dialog.style.cssText='width:min(430px,90vw);border:1px solid #dfe7df;border-radius:20px;padding:24px;background:#f9faf6;color:#194b3d;box-shadow:0 12px 50px #0002';
+ dialog.innerHTML='<form method="dialog"><h2 style="margin:0 0 8px">Tu repaso de verbos</h2><p class="muted small">'+ids.length+' verbos seleccionados · '+pool.length+' ejercicios distintos disponibles</p><label for="selectedVerbCount" class="muted small">¿Cuántos ejercicios quieres hacer?</label><div style="display:flex;gap:8px;align-items:center;margin:12px 0"><input class="field" id="selectedVerbCount" type="number" min="1" max="'+pool.length+'" value="'+Math.min(10,pool.length)+'" required style="width:110px"> / '+pool.length+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px">'+[10,20,50,100,200].filter(n=>n<=pool.length).map(n=>'<button type="button" class="btn btn-sm btn-soft" data-verb-count="'+n+'">'+n+'</button>').join('')+'<button type="button" class="btn btn-sm btn-soft" data-verb-count="'+pool.length+'">Todos</button></div><div class="answer-actions"><button class="btn btn-dark" value="start">Empezar →</button><button type="button" class="btn btn-plain" data-verb-cancel>Cancelar</button></div></form>';
+ document.body.appendChild(dialog);
+ dialog.addEventListener('click',e=>{const b=e.target.closest('[data-verb-count]');if(b)dialog.querySelector('input').value=b.dataset.verbCount;if(e.target.closest('[data-verb-cancel]'))dialog.close('cancel')});
+ dialog.addEventListener('close',()=>{const n=Number(dialog.querySelector('input').value),go=dialog.returnValue==='start';dialog.remove();if(go&&Number.isInteger(n)&&n>=1&&n<=pool.length&&selectedVerbConfig?.scope===activeProfile+'|'+activeLevel){
+  selectedVerbSession={scope:activeProfile+'|'+activeLevel,custom:true,kind,questions:pool.slice(0,n),index:0,answered:false,isCorrect:null,corrected:false,inputs:{},graded:{},startedAt:NOW()};navigate('verb-drill');
+ }});
+ dialog.showModal();
 }
 function verbCurrent(){
  const st=verbSession();if(!st||!Array.isArray(st.questions)||st.index>=st.questions.length)return null;
