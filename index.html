@@ -1093,7 +1093,7 @@ function applyHistoryRating(entry,rating){
  save();toast('Valoración corregida.');return true;
 }
 
-function scheduleRating(id,rating){if(!session?.answered||session.id!==id)return;if(session.customIds)return customRate(rating);if(mode==='mix')return mixedRating(id,rating);const now=NOW(),r=record(id);if(!r)return;const m=exerciseMode(),outcome=ratingOutcome(r,rating,m,session.isCorrect,session.input,now);rememberRating(id,rating,r,outcome,m,now,null);db.records[recordKey(id)]=outcome.record;const a=todayActivity();a.reviews++;a.correct+=outcome.correct;session.completed++;nextQuestion();save();render()}
+function scheduleRating(id,rating){if(!session?.answered||session.id!==id)return;if(session.customIds)return customRate(rating);if(mode==='mix')return mixedRating(id,rating);const now=NOW(),r=record(id);if(!r)return;const m=exerciseMode(),outcome=ratingOutcome(r,rating,m,session.isCorrect,session.input,now);rememberRating(id,rating,r,outcome,m,now,null);db.records[recordKey(id)]=outcome.record;const a=todayActivity();a.reviews++;a.correct=(a.correct||0)+outcome.correct;session.completed++;nextQuestion();save();render()}
 
 function exerciseMode(){return mode==='mix'?session?.exerciseMode||'cards':mode}
 
@@ -1189,7 +1189,7 @@ function mixedRating(id,rating){
  const outcome=ratingOutcome(r,rating,m,session.isCorrect,session.input,now,st);if(!outcome)return;
  rememberRating(id,rating,r,outcome,m,now,st);
  db.records[recordKey(id)]=outcome.record;d.states[id]=outcome.state;d.errors+=outcome.errors;
- const a=todayActivity();a.reviews++;a.correct+=outcome.correct;d.cleared++;session.completed++;
+ const a=todayActivity();a.reviews++;a.correct=(a.correct||0)+outcome.correct;d.cleared++;session.completed++;
  nextMixed();save();render();
 }
 
@@ -1333,7 +1333,7 @@ function ettAnswerRevealed(){
 let reviewHistory={scope:null,session:null,index:-1,last:null,items:[]};
 function reviewHistoryState(){
  let st=null,index=-1;
- if(page==='study'&&session?.active&&!session.done&&session.id!=null){st=session;index=mode==='mix'?(st.mix?.questions||1)-1:st.completed||0}
+ if(page==='study'&&session?.active&&(session.done||session.id!=null)){st=session;index=st.done?(st.completed||0):mode==='mix'?(st.mix?.questions||1)-1:st.completed||0}
  else if(page==='verb-drill'){st=verbSession();index=st?.index??-1}
  else if(page==='grammar'){st=grammarSession();index=st?.index??-1}
  else if(page==='order'){st=orderSession();index=st?.index??-1}
@@ -1355,7 +1355,7 @@ function reviewHistoryOpen(){
  const live=document.querySelector('#content .study-panel');if(!live)return;
  let cursor=h.items.length-1,previous=null;
  const go=()=>{
-  if(cursor>=h.items.length){if(previous)previous.remove();live.hidden=false;live.style.display=originalDisplay;return}
+  if(cursor>=h.items.length){if(previous)previous.remove();live.hidden=false;live.style.display=originalDisplay;if(session?.done&&page==='study')render();return}
   if(previous)previous.remove();
   const holder=document.createElement('div');holder.innerHTML=h.items[cursor].html;previous=holder.firstElementChild;
   if(!previous)return;
@@ -1380,7 +1380,8 @@ function reviewHistoryRefresh(){
  const cur=reviewHistory;
  if(index>cur.index){if(cur.last)cur.items.push(cur.last);cur.index=index;cur.last=null}
  if(st.answered)cur.last={html:reviewHistorySnapshot(panel),rating:cur.last?.rating||null};
- const row=panel.querySelector('.study-exit-row,.study-heading');
+ let row=panel.querySelector('.study-exit-row,.study-heading');
+ if(!row&&st.done&&cur.items.length){row=document.createElement('div');row.className='study-exit-row';panel.prepend(row)}
  if(!row)return;
  const b=document.createElement('button');b.type='button';b.className='btn btn-sm btn-plain study-history-back';b.textContent='←';b.title='Ver ejercicio anterior';b.setAttribute('aria-label','Ver ejercicio anterior');b.disabled=!cur.items.length;
  b.style.cssText='margin-right:auto;min-width:34px;padding:5px 10px;font-size:17px;line-height:1;opacity:'+(b.disabled?'.35':'1');
