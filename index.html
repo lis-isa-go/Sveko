@@ -358,6 +358,7 @@ body.article-ett-revealed{
 .translation-editor textarea{width:100%;resize:vertical;min-height:84px;font:inherit;box-sizing:border-box}
 .translation-editor-reset{border:0;background:transparent;text-decoration:underline;color:#687e71;font-size:11px;padding:6px 0}
 .translation-editor .answer-actions{margin-top:16px;flex-wrap:wrap}
+.history-rating{margin:16px 0}.history-rating .rate[aria-pressed=true]{outline:2px solid #337b65;outline-offset:-2px;background:#e4f0e9}.history-rating p{text-align:center;margin:10px 0}
 </style>
 </head>
 <body>
@@ -1032,11 +1033,68 @@ function nextQuestion(){if(!session)return;if(mode==='mix')return nextMixed();if
 if(mode==='article'){session.options=shuffle(['en','ett']).map(x=>({txt:x,correct:x===articleFor(w)}))}
 if(mode==='tiles'){session.options=shuffle(EXAMPLES[w.sv][0].split(/\s+/).map((txt,i)=>({txt,original:i})));session.tileChoice=[]}
 if(mode==='quiz'){const opposite=session.dir==='sv-es'?'es':'sv';const raw=[w[opposite]];const alternatives=shuffle(WORDS.filter(x=>x.id!==w.id&&!x.duplicateOf&&x[opposite]!==w[opposite]));for(const x of alternatives){if(raw.length===4)break;if(!raw.includes(x[opposite]))raw.push(x[opposite])}session.options=shuffle(raw).map(s=>({txt:s,correct:s===w[opposite]}))}}
-function scheduleRating(id,rating){if(session?.customIds)return customRate(rating);if(mode==='mix')return mixedRating(id,rating);const now=NOW(),r=record(id);if(!r)return;const day=86400000;
-r.ease=Number(r.ease)||2.5;r.reps=Number(r.reps)||0;r.interval=Number(r.interval)||0;
+
+function ratingOutcome(before,rating,m,isCorrect,input,now,mixedState=null){
+ const r=structuredClone(before),day=86400000;
+ if(mixedState){
+ const st=structuredClone(mixedState),d={errors:0},session={input};
+  const auto=['quiz','write','gap','tiles','article'].includes(m)||(m==='speak'&&!!session.input);
+ if(auto&&isCorrect!==true&&rating==='master')return null;
+ const good=rating==='master'||(!['again','hard'].includes(rating)&&(!auto||isCorrect===true));
+ const skill=(r.skills||(r.skills={}))[m]||{right:0,wrong:0,streak:0};
+ if(good){skill.right++;skill.streak++;if(!st.passed.includes(m))st.passed.push(m)}
+ else{skill.wrong++;skill.streak=0;st.wrong[m]=(st.wrong[m]||0)+1;st.errors++;d.errors++}
+ skill.last=now;r.skills[m]=skill;st.attempted.push(m);
+ r.lastExercise=m;r.last=now;r.views=(r.views||0)+1;
+
+ r.ease=Number(r.ease)||2.5;r.reps=Number(r.reps)||0;r.interval=Number(r.interval)||0;
+ if(rating==='master'){
+  r.archived=true;r.due=null;
+ }else if(!good){
+  r.archived=false;r.ease=Math.max(1.3,r.ease-(rating==='hard'?.12:.2));
+  if(rating==='hard'&&(!auto||isCorrect===true)){
+   r.due=now+(r.reps>0?Math.max(30*60000,Math.round(r.interval*.2*day)):30*60000);
+  }else{
+   r.reps=0;r.interval=0;r.lapses=(r.lapses||0)+1;r.due=now+5*60000;
+  }
+ }else{
+  r.archived=false;
+  if(rating==='easy'){r.ease=Math.min(3.1,r.ease+.15);r.interval=r.reps===0?4:Math.max(5,Math.round(r.interval*r.ease*1.3));}
+  else r.interval=r.reps===0?1:r.reps===1?3:Math.max(2,Math.round(r.interval*r.ease));
+  r.reps++;r.due=now+r.interval*day;
+ }
+
+ return {record:r,state:st,correct:Number(good),errors:d.errors};
+ }
+ r.ease=Number(r.ease)||2.5;r.reps=Number(r.reps)||0;r.interval=Number(r.interval)||0;
 if(rating==='master'){r.archived=true;r.due=null;r.last=now;r.views=(r.views||0)+1}
 else{r.archived=false;if(rating==='again'){r.ease=Math.max(1.3,r.ease-.2);r.reps=0;r.interval=0;r.lapses=(r.lapses||0)+1;r.due=now+5*60000}else if(rating==='hard'){r.ease=Math.max(1.3,r.ease-.15);r.interval=r.reps===0?0:Math.max(1,Math.round(r.interval*1.2));r.due=now+(r.reps===0?15*60000:r.interval*day)}else if(rating==='good'){r.interval=r.reps===0?1:r.reps===1?3:Math.max(2,Math.round(r.interval*r.ease));r.reps++;r.due=now+r.interval*day}else if(rating==='easy'){r.ease=Math.min(3.1,r.ease+.15);r.interval=r.reps===0?4:Math.max(5,Math.round(r.interval*r.ease*1.3));r.reps++;r.due=now+r.interval*day}r.last=now;r.views=(r.views||0)+1}
-const a=todayActivity();a.reviews++;if((['cards','reverse','listen','speak'].includes(exerciseMode()))?(rating==='good'||rating==='easy'||rating==='master'):session.isCorrect===true)a.correct++;session.completed++;nextQuestion();save();render()}
+
+ return {record:r,correct:Number(['cards','reverse','listen','speak'].includes(m)?['good','easy','master'].includes(rating):isCorrect===true),errors:0};
+}
+function rememberRating(id,rating,before,outcome,m,now,mixedState){
+ const h=reviewHistory,{st,index,scope}=reviewHistoryState();
+ if(h.session!==st||h.scope!==scope||h.index!==index||!h.last)return;
+ h.last.rating={id,key:recordKey(id),day:activityKey(),rating,before:structuredClone(before),after:structuredClone(outcome.record),correct:outcome.correct,errors:outcome.errors,m,isCorrect:session.isCorrect,input:session.input||'',now,mixedState:mixedState?structuredClone(mixedState):null,afterState:outcome.state?structuredClone(outcome.state):null};
+}
+function applyHistoryRating(entry,rating){
+ const t=entry?.rating,h=reviewHistory;
+ if(!t||!['again','hard','good','easy','master'].includes(rating)||h.session!==session||h.scope!==reviewHistoryState().scope)return false;
+ if(t.rating===rating)return true;
+ const current=db.records[t.key],activity=db.activity[t.day];
+ if(!activity||JSON.stringify(current)!==JSON.stringify(t.after)||(t.mixedState&&JSON.stringify(session.mix?.states?.[t.id])!==JSON.stringify(t.afterState))){toast('Esta palabra ha cambiado después. No se puede modificar esta valoración sin afectar otro repaso.');return false}
+ const corrected=t.isCorrect===false&&['good','easy','master'].includes(rating)?true:t.isCorrect;
+ const outcome=ratingOutcome(t.before,rating,t.m,corrected,t.input,t.now,t.mixedState);
+ if(!outcome)return false;
+ db.records[t.key]=outcome.record;
+ activity.correct=Math.max(0,(activity.correct||0)-t.correct+outcome.correct);
+ if(t.mixedState){session.mix.states[t.id]=outcome.state;session.mix.errors=Math.max(0,(session.mix.errors||0)-t.errors+outcome.errors)}
+ Object.assign(t,{rating,after:structuredClone(outcome.record),afterState:outcome.state?structuredClone(outcome.state):null,correct:outcome.correct,errors:outcome.errors});
+ save();toast('Valoración corregida.');return true;
+}
+
+function scheduleRating(id,rating){if(!session?.answered||session.id!==id)return;if(session.customIds)return customRate(rating);if(mode==='mix')return mixedRating(id,rating);const now=NOW(),r=record(id);if(!r)return;const m=exerciseMode(),outcome=ratingOutcome(r,rating,m,session.isCorrect,session.input,now);rememberRating(id,rating,r,outcome,m,now,null);db.records[recordKey(id)]=outcome.record;const a=todayActivity();a.reviews++;a.correct+=outcome.correct;session.completed++;nextQuestion();save();render()}
+
 function exerciseMode(){return mode==='mix'?session?.exerciseMode||'cards':mode}
 
 function mixPossible(w){const m=['cards','reverse','quiz','write','listen','speak'];if(articleFor(w))m.push('article');if(hasGap(w))m.push('gap');if(activeLevel==='A1'&&EXAMPLES[w.sv])m.push('tiles');return m}
@@ -1126,35 +1184,12 @@ function nextMixed(){
 
 function mixedRating(id,rating){
  if(!session?.mix||session.id!==id||!session.answered)return;
- const d=session.mix,m=session.exerciseMode,st=d.states[id],r=record(id),now=NOW(),day=86400000;
- const auto=['quiz','write','gap','tiles','article'].includes(m)||(m==='speak'&&!!session.input);
- if(auto&&session.isCorrect!==true&&rating==='master')return;
- const good=rating==='master'||(!['again','hard'].includes(rating)&&(!auto||session.isCorrect===true));
- const skill=(r.skills||(r.skills={}))[m]||{right:0,wrong:0,streak:0};
- if(good){skill.right++;skill.streak++;if(!st.passed.includes(m))st.passed.push(m)}
- else{skill.wrong++;skill.streak=0;st.wrong[m]=(st.wrong[m]||0)+1;st.errors++;d.errors++}
- skill.last=now;r.skills[m]=skill;st.attempted.push(m);
- r.lastExercise=m;r.last=now;r.views=(r.views||0)+1;
- const a=todayActivity();a.reviews++;if(good)a.correct++;
- r.ease=Number(r.ease)||2.5;r.reps=Number(r.reps)||0;r.interval=Number(r.interval)||0;
- if(rating==='master'){
-  r.archived=true;r.due=null;
- }else if(!good){
-  r.archived=false;r.ease=Math.max(1.3,r.ease-(rating==='hard'?.12:.2));
-  if(rating==='hard'&&(!auto||session.isCorrect===true)){
-   r.due=now+(r.reps>0?Math.max(30*60000,Math.round(r.interval*.2*day)):30*60000);
-  }else{
-   r.reps=0;r.interval=0;r.lapses=(r.lapses||0)+1;r.due=now+5*60000;
-  }
- }else{
-  r.archived=false;
-  if(rating==='easy'){r.ease=Math.min(3.1,r.ease+.15);r.interval=r.reps===0?4:Math.max(5,Math.round(r.interval*r.ease*1.3));}
-  else r.interval=r.reps===0?1:r.reps===1?3:Math.max(2,Math.round(r.interval*r.ease));
-  r.reps++;r.due=now+r.interval*day;
- }
- // El reto se completa con una única valoración, incluso si ha sido difícil.
- // Nunca se inserta la misma palabra otra vez en esta sesión.
- d.cleared++;session.completed++;
+ const d=session.mix,m=session.exerciseMode,st=d.states[id],r=record(id),now=NOW();
+ if(!r||!st)return;
+ const outcome=ratingOutcome(r,rating,m,session.isCorrect,session.input,now,st);if(!outcome)return;
+ rememberRating(id,rating,r,outcome,m,now,st);
+ db.records[recordKey(id)]=outcome.record;d.states[id]=outcome.state;d.errors+=outcome.errors;
+ const a=todayActivity();a.reviews++;a.correct+=outcome.correct;d.cleared++;session.completed++;
  nextMixed();save();render();
 }
 
@@ -1322,13 +1357,14 @@ function reviewHistoryOpen(){
  const go=()=>{
   if(cursor>=h.items.length){if(previous)previous.remove();live.hidden=false;live.style.display=originalDisplay;return}
   if(previous)previous.remove();
-  const holder=document.createElement('div');holder.innerHTML=h.items[cursor];previous=holder.firstElementChild;
+  const holder=document.createElement('div');holder.innerHTML=h.items[cursor].html;previous=holder.firstElementChild;
   if(!previous)return;
   const row=document.createElement('div');row.className='study-exit-row';row.style.cssText='display:flex;align-items:center;gap:6px;justify-content:flex-start';
   const arrow=(symbol,label,disabled,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn btn-sm btn-plain';b.textContent=symbol;b.title=label;b.setAttribute('aria-label',label);b.disabled=disabled;b.style.cssText='min-width:34px;padding:5px 10px;font-size:17px;line-height:1;opacity:'+(disabled?'.35':'1');b.onclick=fn;return b};
   row.append(arrow('←','Ejercicio anterior',cursor===0,()=>{cursor--;go()}),arrow('→','Ejercicio siguiente',false,()=>{cursor++;go()}));
   const exit=document.createElement('button');exit.type='button';exit.className='btn btn-sm btn-plain';exit.textContent='✕ Salir';exit.style.marginLeft='auto';exit.onclick=()=>{cursor=h.items.length;go();live.querySelector('[data-nav]')?.click()};row.append(exit);
   previous.prepend(row);
+  const entry=h.items[cursor];if(entry.rating){const controls=document.createElement('div');controls.className='history-rating';const label=document.createElement('p');label.className='muted small';const names={again:'Otra vez',hard:'Difícil',good:'Bien',easy:'Fácil',master:'Me la sé'};label.textContent='Valoración guardada: '+names[entry.rating.rating]+' · Puedes cambiarla';controls.append(label);const grid=document.createElement('div');grid.innerHTML=ratingButtons();for(const b of grid.querySelectorAll('[data-rate]')){const value=b.dataset.rate;b.removeAttribute('data-rate');b.setAttribute('aria-pressed',String(value===entry.rating.rating));b.onclick=()=>{if(applyHistoryRating(entry,value))go()}}controls.append(grid);previous.append(controls)}
   previous.addEventListener('keydown',e=>e.stopPropagation());
   previous.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation()});
   live.after(previous);live.hidden=true;live.style.display='none';
@@ -1343,7 +1379,7 @@ function reviewHistoryRefresh(){
  if(h.scope!==scope||h.session!==st||index<h.index){reviewHistory={scope,session:st,index,last:null,items:[]}}
  const cur=reviewHistory;
  if(index>cur.index){if(cur.last)cur.items.push(cur.last);cur.index=index;cur.last=null}
- if(st.answered)cur.last=reviewHistorySnapshot(panel);
+ if(st.answered)cur.last={html:reviewHistorySnapshot(panel),rating:cur.last?.rating||null};
  const row=panel.querySelector('.study-exit-row,.study-heading');
  if(!row)return;
  const b=document.createElement('button');b.type='button';b.className='btn btn-sm btn-plain study-history-back';b.textContent='←';b.title='Ver ejercicio anterior';b.setAttribute('aria-label','Ver ejercicio anterior');b.disabled=!cur.items.length;
@@ -1353,7 +1389,7 @@ function reviewHistoryRefresh(){
 
 function render(){
  document.body.classList.toggle('article-ett-revealed',ettAnswerRevealed());
- updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v48</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();reviewHistoryRefresh()}
+ updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v49</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();reviewHistoryRefresh()}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style='position:fixed;z-index:70;bottom:88px;left:50%;transform:translateX(-50%);background:#174d46;color:white;padding:13px 19px;border-radius:14px;box-shadow:0 8px 24px #0024;max-width:90vw;text-align:center;font-size:13px';document.body.appendChild(el)}el.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.remove()},3500)}
 function speak(id){
  const w=byId(id);if(!w)return false;
