@@ -8,7 +8,20 @@ const VERB_LABELS={infinitive:'Infinitivo',imperative:'Imperativo',present:'Pres
 function verbRows(){return VERB_DATA.verbs||[]}
 function verbContexts(){return VERB_DATA.contexts||[]}
 function verbFind(id){return verbRows().find(v=>v.id===id)||null}
-function verbSession(level=activeLevel){return db.grammarSessions?.['verbs-'+level]||null}
+let selectedVerbSession=null;
+function verbSession(level=activeLevel){return selectedVerbSession?.scope===activeProfile+'|'+level&&page==='verb-drill'?selectedVerbSession:db.grammarSessions?.['verbs-'+level]||null}
+function startSelectedVerbs(ids,kind='context'){
+ const rows=[...new Set(ids)].map(verbFind).filter(Boolean);
+ const questions=rows.flatMap((v,i)=>{
+  const choices=verbContexts().filter(x=>x.verbId===v.id);
+  if(kind==='table'||(kind==='mixed'&&i%2===0))return [verbMakeTable(v)];
+  if(!choices.length)return kind==='mixed'?[verbMakeTable(v)]:[];
+  const x=shuffle([...choices])[0];return [{kind:'context',id:x.id,verbId:v.id}];
+ });
+ if(!questions.length){toast('No hay ejercicios compatibles con esta selección.');return}
+ selectedVerbSession={scope:activeProfile+'|'+activeLevel,custom:true,kind,questions,index:0,answered:false,isCorrect:null,corrected:false,inputs:{},graded:{},startedAt:NOW()};
+ navigate('verb-drill');
+}
 function verbCurrent(){
  const st=verbSession();if(!st||!Array.isArray(st.questions)||st.index>=st.questions.length)return null;
  const q=st.questions[st.index];if(!q)return null;
@@ -90,6 +103,7 @@ function verbSelectQuestions(kind){
  return questions;
 }
 function startVerbs(kind='mixed',force=false){
+ selectedVerbSession=null;
  if(!['table','context','mixed'].includes(kind))kind='mixed';
  const existing=verbSession();
  if(!force&&existing?.questions?.length&&existing.index<existing.questions.length&&existing.kind===kind){
@@ -140,6 +154,7 @@ function verbCorrection(){
 }
 function verbNext(){
  const st=verbSession(),q=verbCurrent();if(!st||!q||!st.answered)return;
+ if(st.custom){st.index++;st.answered=false;st.isCorrect=null;st.corrected=false;st.inputs={};st.graded={};render();return}
  const progress=verbRecords(),id='verb:'+q.row.id;
  const r=progress[id]||{reps:0,interval:0,seen:0,correct:0,wrong:0};
  r.seen++;r.last=NOW();r.lastResult=st.isCorrect?'good':'again';
@@ -209,6 +224,7 @@ function verbConfusionNotice(q,st){
 }
 function verbStudyPage(){
  const level=activeLevel,st=verbSession(),q=verbCurrent();
+ if(st?.custom&&!q)return topbar()+'<section class="study-panel grammar-panel verb-panel"><div class="card grammar-finish"><div class="finish-emoji">🌟</div><h1>Bra jobbat!</h1><p>Repaso personalizado terminado. Tu progreso habitual no ha cambiado.</p><div class="answer-actions"><button class="btn btn-dark" data-nav="words">Volver a mis palabras</button></div></div></section>';
  if(!st||!q)return topbar()+'<section class="study-panel grammar-panel verb-panel"><div class="card grammar-finish"><div class="finish-emoji">🌟</div><h1>Bra jobbat!</h1><p>Has terminado esta sesión de verbos. Podrás volver a practicar las formas más difíciles más adelante.</p><div class="answer-actions"><button class="btn btn-dark" data-action="verb-again">Otro repaso mixto ↗</button><button class="btn btn-plain" data-nav="cloze">Completa la frase</button></div></div></section>';
  const pct=Math.floor((st.index/st.questions.length)*100),answered=st.answered;
  const card=q.kind==='table'?verbTableCard(q,answered,st):verbContextCard(q,answered,st);
@@ -219,7 +235,7 @@ function verbStudyPage(){
   '<button type="button" class="btn btn-plain" data-action="verb-audio">♫ Escuchar</button></div>':
   '<div class="answer-actions"><button type="submit" form="verbForm" class="btn btn-dark">Comprobar</button><button type="button" class="btn btn-plain" data-action="verb-reveal">No me acuerdo · ver solución</button></div>';
  return topbar()+'<section class="study-panel grammar-panel verb-panel">'+
-  '<div class="study-exit-row"><button type="button" class="btn btn-sm btn-plain" data-nav="cloze">✕ Salir</button></div>'+
+  '<div class="study-exit-row"><button type="button" class="btn btn-sm btn-plain" data-nav="'+(st.custom?'words':'cloze')+'">✕ Salir</button></div>'+
   '<div class="study-progress-line"><span>'+(st.index+1)+' de '+st.questions.length+' · '+escapeHTML(level)+'</span><strong>'+pct+'%</strong></div>'+
   '<div class="progress-track study-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
   '<form id="verbForm"><div class="question-card verb-card">'+card+
