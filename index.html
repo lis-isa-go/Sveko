@@ -1076,9 +1076,65 @@ function ettAnswerRevealed(){
  if(page!=='study'||!session?.active||session.done||!session.id||!session.answered)return false;
  return exerciseMode()==='article'&&articleFor(byId(session.id))==='ett';
 }
+
+/* Historial visual de la sesión actual: nunca modifica las respuestas ni la repetición espaciada. */
+let reviewHistory={scope:null,session:null,index:-1,last:null,items:[]};
+function reviewHistoryState(){
+ let st=null,index=-1;
+ if(page==='study'&&session?.active&&!session.done&&session.id!=null){st=session;index=mode==='mix'?(st.mix?.questions||1)-1:st.completed||0}
+ else if(page==='verb-drill'){st=verbSession();index=st?.index??-1}
+ else if(page==='grammar'){st=grammarSession();index=st?.index??-1}
+ else if(page==='order'){st=orderSession();index=st?.index??-1}
+ else if(page==='cloze-mixed'){st=clozeMixedSession();index=st?.index??-1}
+ return {st,index,scope:[activeProfile,activeLevel,page,page==='study'?mode:''].join('|')};
+}
+function reviewHistorySnapshot(panel){
+ const clone=panel.cloneNode(true);
+ clone.querySelectorAll('.study-exit-row,.study-heading,.study-top,.study-history-back,.answer-actions,.rate-grid,.mixed-next,.writing-hints').forEach(el=>el.remove());
+ clone.querySelectorAll('button,input,select,textarea').forEach(el=>{el.disabled=true;el.removeAttribute('autofocus')});
+ clone.querySelectorAll('form').forEach(el=>{el.removeAttribute('id')});
+ clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ clone.querySelectorAll('[data-action],[data-rate],[data-answer],[data-mode],[data-nav],[data-tile],[data-tile-remove],[data-order-tile],[data-order-remove]').forEach(el=>{for(const a of [...el.attributes])if(a.name.startsWith('data-'))el.removeAttribute(a.name)});
+ clone.querySelectorAll('a').forEach(el=>el.removeAttribute('href'));
+ return clone.outerHTML;
+}
+function reviewHistoryOpen(){
+ const h=reviewHistory;if(!h.items.length)return;
+ let cursor=h.items.length-1;
+ const dialog=document.createElement('dialog');
+ dialog.style.cssText='width:min(980px,94vw);max-height:90vh;border:1px solid #dce5dc;border-radius:22px;padding:18px;background:var(--bg,#f7f8f4);color:inherit;overflow:auto;box-shadow:0 12px 50px #0002';
+ const bar=document.createElement('div');bar.style.cssText='display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:12px';
+ const prev=document.createElement('button'),next=document.createElement('button'),label=document.createElement('span'),body=document.createElement('div');
+ for(const b of [prev,next]){b.type='button';b.className='btn btn-sm btn-plain'}
+ prev.textContent='←';prev.setAttribute('aria-label','Ejercicio anterior');
+ label.className='muted small';label.style.textAlign='center';
+ bar.append(prev,label,next);dialog.append(bar,body);document.body.append(dialog);
+ function show(){body.innerHTML=h.items[cursor];label.textContent='Ejercicio anterior · '+(cursor+1)+' de '+h.items.length+' · Solo consulta';prev.disabled=cursor===0;next.textContent=cursor===h.items.length-1?'Volver al actual →':'→';next.setAttribute('aria-label','Ejercicio siguiente');dialog.scrollTop=0}
+ prev.onclick=()=>{if(cursor>0){cursor--;show()}};
+ next.onclick=()=>{if(cursor<h.items.length-1){cursor++;show()}else dialog.close()};
+ dialog.addEventListener('keydown',e=>e.stopPropagation());
+ dialog.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation()});
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ show();dialog.showModal();
+}
+function reviewHistoryRefresh(){
+ const {st,index,scope}=reviewHistoryState(),panel=document.querySelector('#content .study-panel');
+ const h=reviewHistory;
+ if(!st||index<0||!panel){reviewHistory={scope:null,session:null,index:-1,last:null,items:[]};return}
+ if(h.scope!==scope||h.session!==st||index<h.index){reviewHistory={scope,session:st,index,last:null,items:[]}}
+ const cur=reviewHistory;
+ if(index>cur.index){if(cur.last)cur.items.push(cur.last);cur.index=index;cur.last=null}
+ if(st.answered)cur.last=reviewHistorySnapshot(panel);
+ const row=panel.querySelector('.study-exit-row,.study-heading');
+ if(!row)return;
+ const b=document.createElement('button');b.type='button';b.className='btn btn-sm btn-plain study-history-back';b.textContent='←';b.title='Ver ejercicio anterior';b.setAttribute('aria-label','Ver ejercicio anterior');b.disabled=!cur.items.length;
+ b.style.cssText='margin-right:auto;min-width:34px;padding:5px 10px;font-size:17px;line-height:1;opacity:'+(b.disabled?'.35':'1');
+ b.onclick=reviewHistoryOpen;row.prepend(b);
+}
+
 function render(){
  document.body.classList.toggle('article-ett-revealed',ettAnswerRevealed());
- updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button></footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext()}
+ updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button></footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();reviewHistoryRefresh()}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style='position:fixed;z-index:70;bottom:88px;left:50%;transform:translateX(-50%);background:#174d46;color:white;padding:13px 19px;border-radius:14px;box-shadow:0 8px 24px #0024;max-width:90vw;text-align:center;font-size:13px';document.body.appendChild(el)}el.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.remove()},3500)}
 function speak(id){
  const w=byId(id);if(!w)return false;
