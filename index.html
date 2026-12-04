@@ -378,7 +378,7 @@ body.article-ett-revealed{
 <script src="./order-engine.js"></script>
 <script src="./cloze-engine.js"></script>
 <script src="./audio-engine.js"></script>
-<script src="./verb-bank.js?v=39"></script>
+<script src="./verb-bank.js?v=44"></script>
 <script src="./verb-engine.js?v=39"></script>
 <script src="./milestone-engine.js"></script>
 <script>
@@ -597,8 +597,7 @@ function universalGapIndex(level=activeLevel){
  for(const l of ['A1','A2'])for(const g of window.SVEKO_GAP_BANK?.[l]||[])scan(g.sentence,g.es,l===level?g.id:null);
  for(const [key,pair] of Object.entries(EXAMPLES)){const w=words.find(w=>w.sv===key);scan(pair[0],pair[1],w?.id)}
  for(const x of verbContexts()){
-  // Generated conjugation frames with Spanish infinitive-only hints are not suitable as translation questions for other vocabulary.
-  if(x.generatedFrame&&x.form!=='infinitive')continue;
+  // Conjugation contexts now contain complete Spanish translations and may be reused.
   const v=verbFind(x.verbId),forms=verbForms(v,x.form);let answer=forms.find(f=>!/^har\s/.test(f))||forms[0];
   if(!answer)continue;if(x.form==='supine')answer=answer.replace(/^har\s+/,'');
   scan(x.sentence.replace('_____',answer),x.translation,null)
