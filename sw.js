@@ -1,5 +1,5 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-a1-v29-2026-12-04-inline-history';
+const CACHE='sveko-studio-a1-v30-2026-12-04-context-error';
 const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js','./grammar-bank.js','./grammar-engine.js','./order-bank.js','./order-engine.js','./cloze-engine.js','./audio-engine.js','./verb-bank.js','./verb-engine.js','./milestone-engine.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
