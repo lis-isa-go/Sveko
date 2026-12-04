@@ -133,5 +133,5 @@ function clozeMixedPage(){
   '<div class="progress-track study-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
   '<div class="question-card grammar-card"><div class="q-decor" aria-hidden="true">✳</div>'+
   '<div class="q-kicker">'+escapeHTML(answered?ex.topic:(ex.kind==='grammar'?'GRAMÁTICA':'VOCABULARIO'))+'</div>'+
-  '<div class="grammar-question">'+sentence+'</div><p class="grammar-translation">'+escapeHTML(ex.translation)+'</p>'+detail+'</div>'+footer+'</section>';
+  '<div class="grammar-question">'+sentence+'</div><p class="grammar-translation">'+escapeHTML(translatedSentence(ex.sentence.replace('_____',ex.answer),ex.translation))+'</p>'+detail+'</div>'+footer+'</section>';
 }
