@@ -1,5 +1,5 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-a1-v27-2026-12-03-lis-only-photo-manager';
+const CACHE='sveko-studio-a1-v28-2026-12-04-review-history';
 const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js','./grammar-bank.js','./grammar-engine.js','./order-bank.js','./order-engine.js','./cloze-engine.js','./audio-engine.js','./verb-bank.js','./verb-engine.js','./milestone-engine.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
@@ -23,7 +23,7 @@ self.addEventListener('fetch',event=>{
  event.respondWith((async()=>{
   try{
    // Evita reutilizar HTML antiguo del navegador cuando GitHub publica una versión nueva.
-   const request=event.request.mode==='navigate'?new Request(event.request,{cache:'no-store'}):event.request;
+   const request=new Request(event.request,{cache:'no-store'});
    const response=await fetch(request);
    if(response.ok&&response.type==='basic'){
     const copy=response.clone();
