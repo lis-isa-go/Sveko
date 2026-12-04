@@ -122,7 +122,7 @@ function orderPage(){
   '<div class="progress-track study-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
   '<div class="question-card order-question-card"><div class="q-decor" aria-hidden="true">✳</div>'+
   '<div class="q-kicker">'+escapeHTML(answered?ex.topic:('ORDENAR · '+level))+'</div>'+
-  '<h2>Construye la frase</h2><p class="order-translation">'+escapeHTML(ex.translation)+'</p>'+
+  '<h2>Construye la frase</h2><p class="order-translation">'+escapeHTML(translatedSentence(ex.sentence,ex.translation))+'</p>'+
   '<div class="tile-area"><div class="tile-output">'+(selected||'<span class="muted">Pulsa cada palabra en el orden correcto…</span>')+'</div>'+
   '<div class="tile-bank">'+words+'</div></div></div>'+result+
   (answered?'<div class="answer-actions"><button class="btn btn-dark" data-action="order-next">Siguiente oración →</button>'+
