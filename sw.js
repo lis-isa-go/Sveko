@@ -1,5 +1,5 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-v50-valid-alternatives';
+const CACHE='sveko-studio-v51-compact-speaking';
 const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js','./grammar-bank.js','./grammar-engine.js','./order-bank.js','./order-engine.js','./cloze-engine.js','./audio-engine.js','./verb-bank.js','./verb-engine.js','./milestone-engine.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
