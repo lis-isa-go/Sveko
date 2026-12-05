@@ -1,6 +1,6 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-v55-selection-history';
-const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js','./grammar-bank.js','./grammar-engine.js','./order-bank.js','./order-engine.js','./cloze-engine.js','./audio-engine.js','./verb-bank.js','./verb-engine.js?v=54','./milestone-engine.js'];
+const CACHE='sveko-studio-v56-swedish-verb-labels';
+const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js','./a1-articles.js','./gap-bank.js','./grammar-bank.js','./grammar-engine.js','./order-bank.js','./order-engine.js','./cloze-engine.js','./audio-engine.js','./verb-bank.js','./verb-engine.js?v=56','./milestone-engine.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);

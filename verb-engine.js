@@ -4,7 +4,7 @@
 */
 const VERB_DATA=window.SVEKO_VERB_BANK||{verbs:[],contexts:[]};
 const VERB_FIELDS=['infinitive','imperative','present','past','supine'];
-const VERB_LABELS={infinitive:'Infinitivo',imperative:'Imperativo',present:'Presente',past:'Pretérito',supine:'Perfecto'};
+const VERB_LABELS={infinitive:'Infinitiv',imperative:'Imperativ',present:'Presens',past:'Preteritum',supine:'Supinum'};
 function verbRows(){return VERB_DATA.verbs||[]}
 function verbContexts(){return VERB_DATA.contexts||[]}
 function verbFind(id){return verbRows().find(v=>v.id===id)||null}
@@ -77,8 +77,7 @@ function verbForms(row,field){
 }
 function verbDisplay(row,field){
  const forms=verbForms(row,field);
- if(field==='supine'&&row.special)return (row.supine||[]).join(' / ')||'—';
- if(field==='supine')return (row.supine||[]).map(x=>'har '+x).join(' / ');
+ if(field==='supine')return (row.supine||[]).join(' / ')||'—';
  return forms.length?forms.join(' / '):'—';
 }
 function verbDrillFields(row){return VERB_FIELDS.filter(f=>verbForms(row,f).length&&!(row.special&&f==='infinitive'&&row.infinitive==='vara tvungen'))}
