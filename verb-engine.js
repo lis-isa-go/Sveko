@@ -186,10 +186,35 @@ const SVEKO_CONTEXT_SYNONYMS=[
  {a:['gilla','gilla','gillar','gillade','gillat'],b:['tycka om','tyck om','tycker om','tyckte om','tyckt om'],sense:/\bgust\w*\b/i},
  {a:['hjälpa','hjälp','hjälper','hjälpte','hjälpt'],b:['assistera','assistera','assisterar','assisterade','assisterat'],sense:/\b(?:ayud\w*|asist\w*)\b/i,context:/^\s+(?:patienten|läkaren|sjuksköterskan|kirurgen)\b/i}
 ];
+
+function contextUsageNote(expected){
+ const key=normSwedish(expected);
+ if(['före','innan'].includes(key))return ['före / innan','Ambos sirven antes de una hora o un sustantivo: före/innan klockan fyra. Ante una oración con sujeto y verbo, usa innan: innan du går. Före también indica orden: före mig. Förre significa anterior (p. ej. den förre chefen).'];
+ for(const [a,b,note] of [
+ ['studera','plugga','Plugga es coloquial (estudiar para clase o un examen). Studera es más neutro y también puede significar examinar algo detenidamente.'],
+ ['arbeta','jobba','Ambos significan trabajar. Jobba es más cotidiano; arbeta es más neutro o formal.'],
+ ['prata','tala','Prata es más conversacional; tala es más formal y se usa también en expresiones como tala om (contar, comunicar).'],
+ ['börja','starta','Börja sirve para empezar una actividad: börja läsa. Starta suele usarse al poner algo en marcha: starta bilen.'],
+ ['kolla','kontrollera','Kolla es coloquial y también significa mirar. Kontrollera se usa para comprobar o verificar.'],
+ ['gilla','tycka om','Ambos expresan que algo gusta. Tycka om es una expresión fija; om no se puede omitir.']
+ ]){
+ const pair=SVEKO_CONTEXT_SYNONYMS.find(p=>p.a[0]===a&&p.b[0]===b);
+ if(pair&&[...pair.a,...pair.b].some(x=>normSwedish(x)===key))return [a+' / '+b,note];
+ }
+ return null;
+}
+function contextUsageMarkup(expected){
+ const note=contextUsageNote(expected);if(!note)return '';
+ return '<details class="usage-tip"><summary aria-label="Ver diferencia de uso" title="Ver diferencia de uso"><span aria-hidden="true">⚠</span></summary><div class="usage-tip-body"><strong>'+escapeHTML(note[0])+'</strong><p>'+escapeHTML(note[1])+'</p></div></details>';
+}
+
 function contextSynonymAnswers(expected,masked,translation,form){
  const original=String(expected||'').trim(),sentence=String(masked||'');
  if(!original||!sentence.includes('_____'))return [];
  const gloss=String(translation||''),tail=sentence.split('_____')[1]||'',out=new Set();
+ // Only allow the temporal pair for explicitly recognized time expressions.
+ const temporal=normSwedish(original);
+ if(['före','innan'].includes(temporal)&&/^\s*(?:klockan\s+(?:\d{1,2}(?:[.:]\d{2})?|ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio|elva|tolv|halv\s+\p{L}+)|(?:lunch|frukost|middag|midnatt|mötet|lektionen|jobbet))(?=\s|[.,!?]|$)/iu.test(tail)&&/\bantes\b/i.test(gloss))out.add(temporal==='före'?'innan':'före');
  const fieldIndex=['infinitive','imperative','present','past','supine'].indexOf(form);
  // Never infer that a particle or reflexive construction is synonymous with the plain verb.
  if(/^\s+(?:(?:inte|alltid|ofta|redan)\s+)?(?:upp|ner|ned|ut|in|av|bort|kvar|fram|tillbaka|igenom|ihop|isär|undan|sig|mig|dig|oss|er)\b/i.test(tail))return [];
