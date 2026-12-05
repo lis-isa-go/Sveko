@@ -119,8 +119,8 @@ function verbDisplay(row,field){
 }
 function verbDrillFields(row){return VERB_FIELDS.filter(f=>verbForms(row,f).length&&!(row.special&&f==='infinitive'&&row.infinitive==='vara tvungen'))}
 function verbMakeTable(row){
- // El infinitivo aparece grande en la cabecera; nunca lo pedimos otra vez como hueco.
- const fields=verbDrillFields(row).filter(f=>f!=='infinitive');
+ // El presente aparece grande en la cabecera; nunca lo pedimos otra vez como hueco.
+ const fields=verbDrillFields(row).filter(f=>f!=='present');
  const count=Math.max(1,Math.min(3,fields.length>1?fields.length-1:fields.length));
  const hidden=shuffle([...fields]).slice(0,count);
  return {kind:'table',id:row.id,verbId:row.id,hidden};
@@ -197,7 +197,7 @@ function contextUsageNote(expected,masked=''){
 function contextUsageMarkup(expected,masked=''){
  const note=contextUsageNote(expected,masked);if(!note)return '';
  const esc=escapeHTML;
- return '<details class="usage-tip"><summary aria-label="Ver diferencia de uso" title="Ver diferencia de uso"><span aria-hidden="true">⚠</span></summary><div class="usage-tip-body"><strong>'+esc(note[1])+'</strong><div class="usage-comparison">'+note[2].map((r,i)=>'<div class="usage-comparison-row"><b lang="sv">'+esc(r[0])+'</b><div><span lang="sv">'+esc(r[1])+'</span><small>'+esc(r[2])+'</small></div></div>').join('')+'</div><p>'+esc(note[3])+'</p></div></details>';
+ return '<details class="usage-tip"><summary aria-label="Ver diferencia de uso" title="Ver diferencia de uso"><span aria-hidden="true">⚠</span></summary><div class="usage-tip-body"><strong>'+esc(note[1])+'</strong><div class="usage-comparison">'+note[2].map((r,i)=>'<div class="usage-comparison-row"><b lang="sv">'+esc(r[0].split(' / ').map(label=>{const row=verbRows().find(v=>v.infinitive===label);return row?verbDisplay(row,'present'):SVEKO_PRESENT_FORMS[label]||label}).join(' / '))+'</b><div><span lang="sv">'+esc(r[1])+'</span><small>'+esc(r[2])+'</small></div></div>').join('')+'</div><p>'+esc(note[3])+'</p></div></details>';
 }
 function contextSynonymAnswers(expected,masked,translation,form){
  const original=String(expected||'').trim(),sentence=String(masked||'');
@@ -313,12 +313,12 @@ function verbTableCard(q,answered,st){
   (hidden&&answered?'<span class="verb-result '+(correct?'right':'wrong')+'">'+(correct?'✓':'↻ '+escapeHTML(st.inputs?.[field]||''))+'</span>':'')+
   '</div>'
  }).join('');
- return '<div class="verb-headline"><div class="q-kicker">TABLA DE CONJUGACIÓN</div><h2 lang="sv">'+escapeHTML(q.row.infinitive==='—'?'ska / skall':q.row.infinitive)+'</h2><p class="muted">'+escapeHTML(known)+'</p></div>'+ 
+ return '<div class="verb-headline"><div class="q-kicker">TABLA DE CONJUGACIÓN</div><h2 lang="sv">'+escapeHTML(!answered&&q.hidden.includes('present')?q.row.infinitive:verbDisplay(q.row,'present'))+'</h2><p class="muted">'+escapeHTML(known)+'</p></div>'+ 
   '<div class="verb-table-grid">'+cols+'</div>'+helper;
 }
 function verbMeaningMarkup(q){
  const base=translationValue('verb:'+q.row.id,q.row.spanish||'');
- const lemma=q.row.infinitive==='—'?'ska / skall':q.row.infinitive;
+ const lemma=verbDisplay(q.row,'present');
  const labels={particle:'Partikelverb',preposition:'Verb + preposition',reflexive:'Reflexivt verb',expression:'Uttryck'};
  const lines=(q.context.usage||[]).map(u=>'<div style="margin-top:5px"><span style="font-size:11px;color:#7a877f">'+escapeHTML(labels[u.kind]||'Uttryck')+'</span> · <strong lang="sv">'+escapeHTML(u.sv)+'</strong> — '+escapeHTML(u.es)+'</div>').join('');
  const contextual=q.context.contextMeaning?'<div style="margin-top:5px"><span style="font-size:11px;color:#7a877f">En esta frase</span> · '+escapeHTML(q.context.contextMeaning)+'</div>':'';
@@ -332,7 +332,7 @@ function verbContextCard(q,answered,st){
  const sentence=escapeHTML(fragments[0])+(wrong?'<span style="display:inline-block;position:relative;vertical-align:baseline;margin-bottom:16px">'+blank+'<span lang="sv" aria-label="Tu respuesta incorrecta" style="position:absolute;top:100%;left:0;right:0;text-align:center;color:#ad625a;font-size:12px;font-weight:600;line-height:16px;overflow-wrap:anywhere;white-space:normal">'+escapeHTML(String(st.inputs.answer))+'</span></span>':blank)+escapeHTML(fragments[1]||'');
  return '<div class="q-kicker">VERBOS EN CONTEXTO</div><h2 class="verb-sentence" lang="sv">'+sentence+'</h2>'+
  '<p class="muted">'+escapeHTML(translatedSentence(verbFullSentence(x,q.row),x.translation))+'</p>'+
- (answered?verbMeaningMarkup(q)+synonymAcceptedMarkup(st.inputs?.answer,verbContextBaseAnswers(q),verbContextAlternatives(q))+contextUsageMarkup(q.row.infinitive,x.sentence)+'<div role="group" aria-label="Formas del verbo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px;max-width:620px;margin:22px auto 0;color:#747b78;text-align:center">'+VERB_FIELDS.map(field=>'<div style="min-width:0;padding:8px 5px;border:1px solid #e4e6e3;border-radius:10px;background:#f5f6f4;overflow-wrap:anywhere"><div style="font-size:10px;font-weight:600;margin-bottom:5px">'+escapeHTML(VERB_LABELS[field])+'</div><strong lang="sv" style="font-size:12px;font-weight:650;line-height:1.4">'+escapeHTML(field==='infinitive'&&q.row.infinitive==='—'?'—':verbDisplay(q.row,field))+'</strong></div>').join('')+'</div>':'<details class="verb-hint"><summary class="writing-hint-button">💡 Pista</summary><div class="verb-context-helper">Verbo: <strong lang="sv">'+escapeHTML(q.row.infinitive)+'</strong> · '+escapeHTML(VERB_LABELS[x.form])+'</div></details>');
+ (answered?verbMeaningMarkup(q)+synonymAcceptedMarkup(st.inputs?.answer,verbContextBaseAnswers(q),verbContextAlternatives(q))+contextUsageMarkup(q.row.infinitive,x.sentence)+'<div role="group" aria-label="Formas del verbo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px;max-width:620px;margin:22px auto 0;color:#747b78;text-align:center">'+VERB_FIELDS.map(field=>'<div style="min-width:0;padding:8px 5px;border:1px solid #e4e6e3;border-radius:10px;background:#f5f6f4;overflow-wrap:anywhere"><div style="font-size:10px;font-weight:600;margin-bottom:5px">'+escapeHTML(VERB_LABELS[field])+'</div><strong lang="sv" style="font-size:12px;font-weight:650;line-height:1.4">'+escapeHTML(field==='infinitive'&&q.row.infinitive==='—'?'—':verbDisplay(q.row,field))+'</strong></div>').join('')+'</div>':'<details class="verb-hint"><summary class="writing-hint-button">💡 Pista</summary><div class="verb-context-helper">Verbo: <strong lang="sv">'+escapeHTML(verbDisplay(q.row,'present'))+'</strong> · '+escapeHTML(VERB_LABELS[x.form])+'</div></details>');
 }
 function verbConfusionNotice(q,st){
  if(!st.answered||st.isCorrect!==false)return '';
