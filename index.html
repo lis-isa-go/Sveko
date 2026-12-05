@@ -384,14 +384,14 @@ body.article-ett-revealed{
 <script src="./a2.js?v=62"></script>
 <script src="./a1-articles.js"></script>
 <script src="./gap-bank.js?v=41"></script>
-<script src="./grammar-bank.js"></script>
+<script src="./grammar-bank.js?v=64"></script>
 <script src="./grammar-engine.js?v=45"></script>
 <script src="./order-bank.js"></script>
 <script src="./order-engine.js?v=45"></script>
 <script src="./cloze-engine.js?v=60"></script>
 <script src="./audio-engine.js"></script>
-<script src="./verb-bank.js?v=63"></script>
-<script src="./verb-engine.js?v=62"></script>
+<script src="./verb-bank.js?v=64"></script>
+<script src="./verb-engine.js?v=64"></script>
 <script src="./milestone-engine.js"></script>
 <script>
 'use strict';
@@ -597,7 +597,7 @@ function customFiltered(){customEnsureScope();const query=norm(dictQuery);const 
 function customOptions(obj,value){return Object.entries(obj).map(([k,v])=>'<option value="'+escapeHTML(k)+'" '+(k===value?'selected':'')+'>'+escapeHTML(v)+'</option>').join('')}
 function customVerbId(w){if(!w)return null;if(w.bookVerb)return w.bookVerb;const p=customPos(w);if(!['verb','aux verb'].includes(p))return null;const sv=w.sv.replace(/\s*\([^)]*\)/g,'');return verbRows().find(v=>(v.infinitive==='—'?'ska':v.infinitive)===sv)?.id||null}
 function customSelectedVerbIds(){const ws=[...customSelection].map(customWord).filter(Boolean);const ids=ws.map(customVerbId);return ids.length&&ids.every(Boolean)?ids:null}
-function customEligible(w,m){if(!w||w.duplicateOf)return false;if(m==='article')return !!articleFor(w);if(m==='gap'){const ids=customSelectedVerbIds();return ids?verbContexts().some(x=>x.verbId===customVerbId(w)):!!universalGapIndex().get(w.id)?.length}if(m==='tiles')return !!universalGapIndex().get(w.id)?.length;return true}
+function customEligible(w,m){if(!w||w.duplicateOf)return false;if(m==='article')return !!articleFor(w);if(m==='gap'){const ids=customSelectedVerbIds();return ids?activeVerbContexts().some(x=>x.verbId===customVerbId(w)):!!universalGapIndex().get(w.id)?.length}if(m==='tiles')return !!universalGapIndex().get(w.id)?.length;return true}
 const customModes=[['cards','🃏','Tarjetas','mode-purple'],['reverse','🔄','Inversas','mode-green'],['quiz','🎯','Opción múltiple','mode-peach'],['write','✍️','Escribir','mode-blue'],['listen','🎧','Escuchar','mode-green'],['gap','📝','Completa la frase','mode-yellow'],['tiles','🧱','Ordenar palabras','mode-purple'],['article','🧩','En / ett','mode-peach'],['speak','🎙️','Pronunciación','mode-blue']];
 function customToolbar(filtered){const ids=filtered.map(w=>w.id),n=customSelection.size;let html='<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 12px"><label style="display:flex;align-items:center;gap:7px;font-size:13px"><input type="checkbox" id="customSelectAll" '+(ids.length&&ids.every(id=>customSelection.has(id))?'checked':'')+' '+(!ids.length?'disabled':'')+'> Seleccionar todas las filtradas</label>';
  html+='<button type="button" class="btn btn-sm btn-plain" style="margin-left:auto" data-custom="history" aria-expanded="'+customHistoryOpen+'">↶ Últimas 5 selecciones</button>';if(n)html+='<span class="muted small">'+n+' seleccionadas</span><button class="btn btn-sm btn-plain" data-custom="clear">Limpiar</button><button class="btn btn-sm btn-dark" data-custom="menu">Repasar →</button>';html+='</div>'+customHistoryMarkup();
@@ -776,7 +776,7 @@ function universalGapIndex(level=activeLevel){
  }
  for(const l of ['A1','A2'])for(const g of window.SVEKO_GAP_BANK?.[l]||[])scan(g.sentence,g.es,l===level?g.id:null);
  for(const [key,pair] of Object.entries(EXAMPLES)){const w=words.find(w=>w.sv===key);scan(pair[0],pair[1],w?.id)}
- for(const x of verbContexts()){
+ for(const x of activeVerbContexts()){
   // Conjugation contexts now contain complete Spanish translations and may be reused.
   const v=verbFind(x.verbId),forms=verbForms(v,x.form);let answer=forms.find(f=>!/^har\s/.test(f))||forms[0];
   if(!answer)continue;if(x.form==='supine')answer=answer.replace(/^har\s+/,'');
@@ -1498,7 +1498,7 @@ function reviewHistoryRefresh(){
 
 function render(){
  document.body.classList.toggle('article-ett-revealed',ettAnswerRevealed());
- updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v63</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();reviewHistoryRefresh()}
+ updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v64</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();reviewHistoryRefresh()}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style='position:fixed;z-index:70;bottom:88px;left:50%;transform:translateX(-50%);background:#174d46;color:white;padding:13px 19px;border-radius:14px;box-shadow:0 8px 24px #0024;max-width:90vw;text-align:center;font-size:13px';document.body.appendChild(el)}el.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.remove()},3500)}
 function speak(id){
  const w=byId(id);if(!w)return false;

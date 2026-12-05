@@ -1,0 +1,548 @@
+{
+  "version": 64,
+  "criteria": "Prefer common, natural and useful Swedish. Avoid redundant examples and artificial coverage targets. Keep rare forms in conjugation reference rather than invent contexts. Separate expressions that change the target verb meaning.",
+  "basic": 348,
+  "other": 85,
+  "coverage": true,
+  "valid": true,
+  "retiredVisible": false,
+  "retained": 1287,
+  "active": 1212,
+  "retired": [
+    {
+      "id": "kg-A1-88-13",
+      "verb": "vara",
+      "sentence": "Jag vill _____ hemma idag.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v060-infinitive",
+      "verb": "vara",
+      "sentence": "Jag vill _____ hemma i kväll.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v060-imperative",
+      "verb": "vara",
+      "sentence": "_____ försiktig när du går ut!",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v060-past",
+      "verb": "vara",
+      "sentence": "Jag _____ sjuk förra veckan.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v060-941",
+      "verb": "vara",
+      "sentence": "Har du _____ i Sverige tidigare?",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "kg-A1-90-14",
+      "verb": "ha",
+      "sentence": "Jag vill _____ ett glas vatten.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc005",
+      "verb": "ha",
+      "sentence": "Vi _____ en hund.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc006",
+      "verb": "ha",
+      "sentence": "Vi _____ två katter förut.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v008-115",
+      "verb": "dricka",
+      "sentence": "Glöm inte att _____ vatten under dagen.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc019",
+      "verb": "dricka",
+      "sentence": "Jag _____ kaffe i morse.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc018",
+      "verb": "dricka",
+      "sentence": "Hon _____ vatten.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc021",
+      "verb": "äta",
+      "sentence": "Barnen _____ frukost.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc022",
+      "verb": "äta",
+      "sentence": "Jag _____ lunch klockan ett.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc061",
+      "verb": "äta",
+      "sentence": "_____ långsamt!",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "kg-A1-603-22",
+      "verb": "äta",
+      "sentence": "Jag vill _____ något varmt.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc023",
+      "verb": "äta",
+      "sentence": "Jag har redan _____.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v067-imperative",
+      "verb": "äta",
+      "sentence": "_____ något innan du går!",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v067-111",
+      "verb": "äta",
+      "sentence": "Vi _____ på en liten restaurang.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "kg-A1-1120-19",
+      "verb": "sova",
+      "sentence": "Jag vill _____ länge i helgen.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc025",
+      "verb": "sova",
+      "sentence": "Jag _____ dåligt igår natt.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc024",
+      "verb": "sova",
+      "sentence": "Jag _____ åtta timmar varje natt.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "kg-A1-201-10",
+      "verb": "veta",
+      "sentence": "Jag vill _____ mer om kursen.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v061-927",
+      "verb": "veta",
+      "sentence": "Jag skulle vilja _____ hur det gick.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v061-929",
+      "verb": "veta",
+      "sentence": "_____ du när läkaren kommer?",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v061-930",
+      "verb": "veta",
+      "sentence": "Jag _____ inte att du var sjuk.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc028",
+      "verb": "veta",
+      "sentence": "Jag _____ inte det då.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v061-supine",
+      "verb": "veta",
+      "sentence": "Vi har _____ det länge.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v053-past",
+      "verb": "stå",
+      "sentence": "Vi _____ i kö i en timme igår.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v053-592",
+      "verb": "stå",
+      "sentence": "Patienten har _____ på samma plats sedan klockan nio.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc040",
+      "verb": "ta",
+      "sentence": "Hon har _____ bussen.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v059-past",
+      "verb": "ta",
+      "sentence": "Vi _____ en taxi igår kväll.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v056-infinitive",
+      "verb": "säga",
+      "sentence": "Jag vill _____ något till dig.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v056-present",
+      "verb": "säga",
+      "sentence": "Vad _____ läkaren om det?",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc044",
+      "verb": "säga",
+      "sentence": "Jag har _____ sanningen.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc045",
+      "verb": "välja",
+      "sentence": "Hon _____ en ny bok.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc046",
+      "verb": "välja",
+      "sentence": "Vi _____ ett hotell igår.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc065",
+      "verb": "välja",
+      "sentence": "_____ en färg!",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v064-infinitive",
+      "verb": "välja",
+      "sentence": "Du får _____ vilken färg du vill.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v064-360",
+      "verb": "välja",
+      "sentence": "Det kan vara svårt att _____ rätt utbildning.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v064-supine",
+      "verb": "välja",
+      "sentence": "Har du _____ vilken kurs du ska gå?",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v063-760",
+      "verb": "vinna",
+      "sentence": "Vi hoppas _____ matchen imorgon.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc047",
+      "verb": "vinna",
+      "sentence": "De _____ matchen igår.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v063-present",
+      "verb": "vinna",
+      "sentence": "Hon _____ nästan varje gång.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc048",
+      "verb": "vinna",
+      "sentence": "Hon har _____ tävlingen.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v063-supine",
+      "verb": "vinna",
+      "sentence": "De har _____ tre matcher i rad.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v057-infinitive",
+      "verb": "sälja",
+      "sentence": "Vi ska _____ vår gamla bil.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "vc049",
+      "verb": "sälja",
+      "sentence": "Jag _____ bilen förra året.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v057-355",
+      "verb": "sälja",
+      "sentence": "De vill _____ lägenheten innan de flyttar.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v057-357",
+      "verb": "sälja",
+      "sentence": "Vi _____ bilen när vi flyttade.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "daily-v057-imperative",
+      "verb": "sälja",
+      "sentence": "_____ den inte ännu!",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "kg-A1-100-9",
+      "verb": "kunna",
+      "sentence": "Jag vill _____ prata svenska.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-v027-923",
+      "verb": "kunna",
+      "sentence": "Du måste _____ förklara vad som hänt.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "kg-A2-342-25",
+      "verb": "flyga",
+      "sentence": "Vi måste _____ till Stockholm på fredag.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-kelly-A1-223-636",
+      "verb": "vända",
+      "sentence": "Vi måste _____ om vid nästa korsning.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-kelly-A1-223-637",
+      "verb": "vända",
+      "sentence": "Kan du _____ bilen på parkeringen?",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-kelly-A1-223-631",
+      "verb": "vända",
+      "sentence": "Jag måste _____ mig till receptionen för att få hjälp.",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "frame-kelly-A1-223-641",
+      "verb": "vända",
+      "sentence": "_____ om och gå tillbaka till entrén!",
+      "reason": "Redundante frente a otros ejemplos del mismo verbo y forma."
+    },
+    {
+      "id": "book-basic-v010-imperative",
+      "verb": "falla",
+      "sentence": "_____ inte för frestelsen att ge upp!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "book-basic-v012-imperative",
+      "verb": "finna",
+      "sentence": "_____ en lösning som fungerar för alla!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "book-basic-v011-imperative",
+      "verb": "fara",
+      "sentence": "_____ försiktigt om vägen är hal!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "book-basic-v016-imperative",
+      "verb": "försvinna",
+      "sentence": "_____ härifrån!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "vc066",
+      "verb": "vinna",
+      "sentence": "_____ tävlingen!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "daily-v063-imperative",
+      "verb": "vinna",
+      "sentence": "_____ matchen tillsammans!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-v014-89",
+      "verb": "flyga",
+      "sentence": "_____ inte om du inte måste!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-v019-753",
+      "verb": "gråta",
+      "sentence": "_____ om du behöver det!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-kelly-A2-432-747",
+      "verb": "skratta",
+      "sentence": "_____ gärna, det gör inget!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-kelly-A2-1350-771",
+      "verb": "tävla",
+      "sentence": "_____ på ett schysst sätt!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-kelly-A2-269-848",
+      "verb": "godkänna",
+      "sentence": "_____ bara de uppgifter som stämmer!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-kelly-A2-947-860",
+      "verb": "anställa",
+      "sentence": "_____ någon som har rätt erfarenhet!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-kelly-A2-569-896",
+      "verb": "neka",
+      "sentence": "_____ inte till något som faktiskt har hänt!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-kelly-A2-566-449",
+      "verb": "samarbeta",
+      "sentence": "_____ och hjälp varandra!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-kelly-A2-97-629",
+      "verb": "återvända",
+      "sentence": "_____ hit om du behöver hjälp igen!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-kelly-A2-294-347",
+      "verb": "låna",
+      "sentence": "_____ en bok på biblioteket!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-kelly-A1-340-437",
+      "verb": "bygga",
+      "sentence": "_____ upp ett nätverk av kontakter!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    },
+    {
+      "id": "frame-kelly-A2-1184-818",
+      "verb": "ansvara",
+      "sentence": "_____ för din del av arbetet!",
+      "reason": "Imperativo o situación poco prioritarios; no se fuerza cobertura de todas las formas."
+    }
+  ],
+  "edits": [
+    {
+      "id": "book-basic-v042-infinitive",
+      "before": {
+        "sentence": "Solen verkar kunna _____ hela dagen.",
+        "translation": "Parece que el sol puede brillar todo el día."
+      },
+      "after": {
+        "sentence": "Solen brukar _____ här på sommaren.",
+        "translation": "El sol suele brillar aquí en verano."
+      }
+    },
+    {
+      "id": "book-basic-v033-infinitive",
+      "before": {
+        "sentence": "Det är jobbigt att _____ att vänta.",
+        "translation": "Es pesado tener que esperar."
+      },
+      "after": {
+        "sentence": "Det är jobbigt att _____ jobba när man är sjuk.",
+        "translation": "Es duro tener que trabajar cuando uno está enfermo."
+      }
+    },
+    {
+      "id": "frame-v038-594",
+      "before": {
+        "sentence": "Vill du _____ ner medan du väntar på läkaren?",
+        "translation": "¿Quieres sentarte mientras esperas al médico?"
+      },
+      "after": {
+        "sentence": "Vill du _____ ner medan du väntar på läkaren?",
+        "translation": "¿Quieres sentarte mientras esperas al médico?"
+      }
+    },
+    {
+      "id": "frame-v029-603",
+      "before": {
+        "sentence": "Han _____ på sjukhus i tre dagar förra veckan.",
+        "translation": "La semana pasada estuvo ingresado tres días en el hospital."
+      },
+      "after": {
+        "sentence": "Han _____ på sjukhus i tre dagar förra veckan.",
+        "translation": "La semana pasada estuvo ingresado tres días en el hospital."
+      }
+    },
+    {
+      "id": "frame-kelly-A2-188-209",
+      "before": {
+        "sentence": "_____ först var det gör ont!",
+        "translation": "¡Comprueba primero dónde duele!"
+      },
+      "after": {
+        "sentence": "_____ såret noggrant!",
+        "translation": "¡Examina la herida con cuidado!"
+      }
+    },
+    {
+      "id": "frame-kelly-A1-247-401",
+      "before": {
+        "sentence": "_____ på ordet i ordboken!",
+        "translation": "¡Busca la palabra en el diccionario!"
+      },
+      "after": {
+        "sentence": "_____ efter lediga tider på nätet!",
+        "translation": "¡Busca citas disponibles en internet!"
+      }
+    },
+    {
+      "id": "frame-kelly-A2-1152-485",
+      "before": {
+        "sentence": "_____ det viktigaste på två meningar!",
+        "translation": "¡Resume lo más importante en dos frases!"
+      },
+      "after": {
+        "sentence": "_____ det viktigaste i två meningar!",
+        "translation": "¡Resume lo más importante en dos frases!"
+      }
+    }
+  ],
+  "grammarEdits": [
+    "a2-g042",
+    "a2-g104",
+    "a2-g113"
+  ],
+  "limitations": "Targeted editorial pruning and structural checks, not full native-speaker review. Existing saved sessions can still resolve retired IDs; new sessions and shared vocabulary context index exclude them. No user records deleted."
+}

@@ -7,11 +7,12 @@ const VERB_FIELDS=['infinitive','imperative','present','past','supine'];
 const VERB_LABELS={infinitive:'Infinitiv',imperative:'Imperativ',present:'Presens',past:'Preteritum',supine:'Supinum'};
 function verbRows(){return VERB_DATA.verbs||[]}
 function verbContexts(){return VERB_DATA.contexts||[]}
+function activeVerbContexts(){return verbContexts().filter(x=>!x.retired)}
 function verbFind(id){return verbRows().find(v=>v.id===id)||null}
 let selectedVerbSession=null;
 function verbSession(level=activeLevel){return selectedVerbSession?.scope===activeProfile+'|'+level&&page==='verb-drill'?selectedVerbSession:db.grammarSessions?.['verbs-'+level]||null}
 function isBookVerb(row){return /^v\d+$/.test(row.id)}
-function verbPracticeContexts(row,expressions=false){return verbContexts().filter(x=>x.verbId===row.id&&verbForms(row,x.form).length&&(isBookVerb(row)?(expressions?x.bookBasic===false:x.bookBasic===true):!expressions))}
+function verbPracticeContexts(row,expressions=false){return activeVerbContexts().filter(x=>x.verbId===row.id&&verbForms(row,x.form).length&&(isBookVerb(row)?(expressions?x.bookBasic===false:x.bookBasic===true):!expressions))}
 function verbExerciseKey(q){return 'verb-exercise:'+q.kind+':'+q.id+(q.kind==='table'?':'+[...(q.hidden||[])].sort().join(','):'')}
 function verbExerciseRecord(q){return verbRecords()[verbExerciseKey(q)]}
 function verbExerciseEligible(q,includeMastered=false){return includeMastered||!verbExerciseRecord(q)?.archived}
