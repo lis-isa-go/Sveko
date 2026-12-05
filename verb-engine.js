@@ -208,6 +208,14 @@ function verbTableCard(q,answered,st){
  return '<div class="verb-headline"><div class="q-kicker">TABLA DE CONJUGACIÓN</div><h2 lang="sv">'+escapeHTML(q.row.infinitive==='—'?'ska / skall':q.row.infinitive)+'</h2><p class="muted">'+escapeHTML(known)+'</p></div>'+ 
   '<div class="verb-table-grid">'+cols+'</div>'+helper;
 }
+function verbMeaningMarkup(q){
+ const base=translationValue('verb:'+q.row.id,q.row.spanish||'');
+ const lemma=q.row.infinitive==='—'?'ska / skall':q.row.infinitive;
+ const labels={particle:'Partikelverb',preposition:'Verb + preposition',reflexive:'Reflexivt verb',expression:'Uttryck'};
+ const lines=(q.context.usage||[]).map(u=>'<div style="margin-top:5px"><span style="font-size:11px;color:#7a877f">'+escapeHTML(labels[u.kind]||'Uttryck')+'</span> · <strong lang="sv">'+escapeHTML(u.sv)+'</strong> — '+escapeHTML(u.es)+'</div>').join('');
+ const contextual=q.context.contextMeaning?'<div style="margin-top:5px"><span style="font-size:11px;color:#7a877f">En esta frase</span> · '+escapeHTML(q.context.contextMeaning)+'</div>':'';
+ return '<div class="verb-meaning" style="max-width:620px;margin:14px auto 0;color:#577363;font-size:13px;line-height:1.55;text-align:center;overflow-wrap:anywhere"><div><strong lang="sv">'+escapeHTML(lemma)+'</strong> — '+escapeHTML(base)+'</div>'+contextual+lines+'</div>';
+}
 function verbContextCard(q,answered,st){
  const x=q.context,fragments=x.sentence.split('_____');
  const answerText=x.form==='supine'?q.row.supine.join(' / '):verbDisplay(q.row,x.form);
@@ -216,7 +224,7 @@ function verbContextCard(q,answered,st){
  const sentence=escapeHTML(fragments[0])+(wrong?'<span style="display:inline-block;position:relative;vertical-align:baseline;margin-bottom:16px">'+blank+'<span lang="sv" aria-label="Tu respuesta incorrecta" style="position:absolute;top:100%;left:0;right:0;text-align:center;color:#ad625a;font-size:12px;font-weight:600;line-height:16px;overflow-wrap:anywhere;white-space:normal">'+escapeHTML(String(st.inputs.answer))+'</span></span>':blank)+escapeHTML(fragments[1]||'');
  return '<div class="q-kicker">VERBOS EN CONTEXTO</div><h2 class="verb-sentence" lang="sv">'+sentence+'</h2>'+
  '<p class="muted">'+escapeHTML(translatedSentence(verbFullSentence(x,q.row),x.translation))+'</p>'+
- (answered?'<div role="group" aria-label="Formas del verbo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px;max-width:620px;margin:22px auto 0;color:#747b78;text-align:center">'+VERB_FIELDS.map(field=>'<div style="min-width:0;padding:8px 5px;border:1px solid #e4e6e3;border-radius:10px;background:#f5f6f4;overflow-wrap:anywhere"><div style="font-size:10px;font-weight:600;margin-bottom:5px">'+escapeHTML(VERB_LABELS[field])+'</div><strong lang="sv" style="font-size:12px;font-weight:650;line-height:1.4">'+escapeHTML(field==='infinitive'&&q.row.infinitive==='—'?'—':verbDisplay(q.row,field))+'</strong></div>').join('')+'</div>':'<details class="verb-hint"><summary class="writing-hint-button">💡 Pista</summary><div class="verb-context-helper">Verbo: <strong lang="sv">'+escapeHTML(q.row.infinitive)+'</strong> · '+escapeHTML(VERB_LABELS[x.form])+'</div></details>');
+ (answered?verbMeaningMarkup(q)+'<div role="group" aria-label="Formas del verbo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px;max-width:620px;margin:22px auto 0;color:#747b78;text-align:center">'+VERB_FIELDS.map(field=>'<div style="min-width:0;padding:8px 5px;border:1px solid #e4e6e3;border-radius:10px;background:#f5f6f4;overflow-wrap:anywhere"><div style="font-size:10px;font-weight:600;margin-bottom:5px">'+escapeHTML(VERB_LABELS[field])+'</div><strong lang="sv" style="font-size:12px;font-weight:650;line-height:1.4">'+escapeHTML(field==='infinitive'&&q.row.infinitive==='—'?'—':verbDisplay(q.row,field))+'</strong></div>').join('')+'</div>':'<details class="verb-hint"><summary class="writing-hint-button">💡 Pista</summary><div class="verb-context-helper">Verbo: <strong lang="sv">'+escapeHTML(q.row.infinitive)+'</strong> · '+escapeHTML(VERB_LABELS[x.form])+'</div></details>');
 }
 function verbConfusionNotice(q,st){
  if(!st.answered||st.isCorrect!==false)return '';
