@@ -106,7 +106,7 @@ function grammarPage(){
   (st.hints>1&&answerSize>2?' · '+escapeHTML(answerChars.slice(0,Math.min(3,answerSize-1)).join(''))+'…':'')) : '';
  const result=answered?'<div class="grammar-revealed"><span class="'+(st.isCorrect?'grammar-good':'grammar-bad')+'">'+
   (st.isCorrect?'✓ Correcto':'↻ Sigue practicando')+(st.corrected?' · Corregido manualmente':'')+'</span>'+
-  '<p class="grammar-why">'+escapeHTML(ex.why)+'</p><button class="btn btn-sm btn-soft" type="button" data-action="audio-grammar">♫ Escuchar frase</button></div>':'';
+  '<p class="grammar-why">'+escapeHTML(ex.why)+'</p>'+contextUsageMarkup(ex.answer,ex.sentence)+'<button class="btn btn-sm btn-soft" type="button" data-action="audio-grammar">♫ Escuchar frase</button></div>':'';
  const footer=answered?
   '<div class="answer-actions"><button class="btn btn-dark" data-action="grammar-next">Siguiente ejercicio →</button>'+
    (!st.isCorrect?'<button class="btn btn-soft" data-action="grammar-correct">✓ Estoy en lo correcto</button>':'')+'</div>':
