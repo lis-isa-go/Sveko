@@ -1,0 +1,82 @@
+{
+  "version": 63,
+  "bookVerbs": 67,
+  "basic": 409,
+  "other": 85,
+  "coverage": true,
+  "valid": true,
+  "missing": [
+    [
+      "brinna",
+      [
+        "imperative"
+      ]
+    ],
+    [
+      "böra",
+      [
+        "infinitive"
+      ]
+    ],
+    [
+      "dö",
+      [
+        "imperative"
+      ]
+    ],
+    [
+      "glädja",
+      [
+        "imperative"
+      ]
+    ],
+    [
+      "hinna",
+      [
+        "imperative"
+      ]
+    ],
+    [
+      "rinna",
+      [
+        "imperative"
+      ]
+    ],
+    [
+      "skina",
+      [
+        "imperative"
+      ]
+    ],
+    [
+      "slippa",
+      [
+        "imperative"
+      ]
+    ],
+    [
+      "stiga",
+      [
+        "imperative"
+      ]
+    ],
+    [
+      "svida",
+      [
+        "imperative"
+      ]
+    ],
+    [
+      "växa",
+      [
+        "imperative"
+      ]
+    ]
+  ],
+  "particleLeak": 0,
+  "correctedTranslations": 20,
+  "glossCount": 10,
+  "added": 9,
+  "annotated": 21,
+  "limitations": "Editorial review of existing bank, not a fresh transcription from original book. No native-speaker certification. Rare imperatives and uncommon modal forms not forced into artificial examples. User-specific translation overrides unchanged."
+}
