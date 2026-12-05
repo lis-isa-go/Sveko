@@ -145,6 +145,52 @@ function verbEqual(typed,options){
  const input=normSwedish(typed);
  return !!input&&options.some(v=>normSwedish(v)===input);
 }
+const SVEKO_CONTEXT_SYNONYMS=[
+ {a:['studera','studera','studerar','studerade','studerat'],b:['plugga','plugga','pluggar','pluggade','pluggat'],sense:/\b(?:estudi\w*|prepar\w* (?:el|un) examen|aprend\w* sueco)\b/i,exclude:/\b(?:estudio de investigación|investig\w*|observar|examinar|analizar)\b/i},
+ {a:['arbeta','arbeta','arbetar','arbetade','arbetat'],b:['jobba','jobba','jobbar','jobbade','jobbat'],sense:/\btrabaj\w*\b/i},
+ {a:['prata','prata','pratar','pratade','pratat'],b:['tala','tala','talar','talade','talat'],sense:/\bhabl\w*\b/i},
+ {a:['börja','börja','börjar','började','börjat'],b:['starta','starta','startar','startade','startat'],sense:/\b(?:empez\w*|comenz\w*|inici\w*)\b/i,context:/^\s+(?:mötet|kursen|projektet|arbetet|lektionen)\b/i},
+ {a:['köpa','köp','köper','köpte','köpt'],b:['inhandla','inhandla','inhandlar','inhandlade','inhandlat'],sense:/\bcompr\w*\b/i,context:/^\s+(?:mat|grönsaker|kläder|en jacka|en vinterjacka|ingredienser)\b/i},
+ {a:['kolla','kolla','kollar','kollade','kollat'],b:['kontrollera','kontrollera','kontrollerar','kontrollerade','kontrollerat'],sense:/\b(?:comprob\w*|verific\w*|revis\w*|consult\w*)\b/i,context:/^\s+(?:att|om|biljetten|adressen|uppgifterna|tiderna|schemat)\b/i},
+ {a:['gilla','gilla','gillar','gillade','gillat'],b:['tycka om','tyck om','tycker om','tyckte om','tyckt om'],sense:/\bgust\w*\b/i},
+ {a:['hjälpa','hjälp','hjälper','hjälpte','hjälpt'],b:['assistera','assistera','assisterar','assisterade','assisterat'],sense:/\b(?:ayud\w*|asist\w*)\b/i,context:/^\s+(?:patienten|läkaren|sjuksköterskan|kirurgen)\b/i}
+];
+function contextSynonymAnswers(expected,masked,translation,form){
+ const original=String(expected||'').trim(),sentence=String(masked||'');
+ if(!original||!sentence.includes('_____'))return [];
+ const gloss=String(translation||''),tail=sentence.split('_____')[1]||'',out=new Set();
+ const fieldIndex=['infinitive','imperative','present','past','supine'].indexOf(form);
+ // Never infer that a particle or reflexive construction is synonymous with the plain verb.
+ if(/^\s+(?:(?:inte|alltid|ofta|redan)\s+)?(?:upp|ner|ned|ut|in|av|bort|kvar|fram|tillbaka|igenom|ihop|isär|undan|sig|mig|dig|oss|er)\b/i.test(tail))return [];
+ for(const p of SVEKO_CONTEXT_SYNONYMS){
+  if(!p.sense.test(gloss)||p.exclude?.test(gloss)||p.context&&!p.context.test(tail))continue;
+  // tala om (tell) is not interchangeable with prata om (talk about) in all contexts.
+  if(p.a[0]==='prata'&&/^\s+om\b/i.test(tail)&&!/^\s+om\s+(?:hur|vad|varför|framtiden|pengar|resan)\b/i.test(tail))continue;
+  if(p.a[0]==='gilla'&&/^\s+om\b/i.test(tail))continue;
+  for(const [a,b] of [[p.a,p.b],[p.b,p.a]])for(let i=0;i<a.length;i++){
+   if(fieldIndex>=0&&i!==fieldIndex)continue;
+   if(normSwedish(a[i])===normSwedish(original)&&normSwedish(b[i])!==normSwedish(original))out.add(b[i]);
+  }
+ }
+ return [...out];
+}
+function contextAcceptedAnswers(expected,masked,translation,form,manual=[]){
+ return [...new Set([String(expected||''),...contextSynonymAnswers(expected,masked,translation,form),...manual].filter(Boolean))];
+}
+function sentenceAnswerCorrect(typed,expected,masked,translation,form,manual=[]){
+ return verbEqual(typed,contextAcceptedAnswers(expected,masked,translation,form,manual));
+}
+function verbContextAlternatives(q){
+ const x=q.context,base=x.form==='supine'?q.row.supine:verbForms(q.row,x.form);
+ return [...new Set(base.flatMap(answer=>contextSynonymAnswers(answer,x.sentence,x.translation,x.form)).concat(x.acceptedAnswers||[]))];
+}
+function synonymAcceptedMarkup(typed,expected,alternatives){
+ if(!typed||verbEqual(typed,Array.isArray(expected)?expected:[expected])||!verbEqual(typed,alternatives))return '';
+ return '<div class="muted small" style="margin-top:7px;color:#36785e">✓ <strong lang="sv">'+escapeHTML(typed)+'</strong> también es válido en esta frase.</div>';
+}
+function vocabularyLemmaSynonyms(word,gloss){
+ const out=[];for(const p of SVEKO_CONTEXT_SYNONYMS){if(!p.sense.test(String(gloss||''))||p.exclude?.test(String(gloss||''))||p.context)continue;for(const [a,b] of [[p.a,p.b],[p.b,p.a]])if(normSwedish(word)===normSwedish(a[0]))out.push(b[0]);}return [...new Set(out)];
+}
 function verbAnswer(values){
  const st=verbSession(),q=verbCurrent();
  if(!st||!q||st.answered)return;
@@ -154,7 +200,7 @@ function verbAnswer(values){
   const val=String(entered.answer||'').trim();
   if(!val)return;
   answers.answer=val;
-  graded.answer=verbEqual(val,verbForms(q.row,q.context.form));
+  graded.answer=verbEqual(val,[...verbForms(q.row,q.context.form),...verbContextAlternatives(q)]);
  }else{
   for(const field of q.hidden){
    const val=String(entered[field]||'').trim();
@@ -226,7 +272,7 @@ function verbContextCard(q,answered,st){
  const sentence=escapeHTML(fragments[0])+(wrong?'<span style="display:inline-block;position:relative;vertical-align:baseline;margin-bottom:16px">'+blank+'<span lang="sv" aria-label="Tu respuesta incorrecta" style="position:absolute;top:100%;left:0;right:0;text-align:center;color:#ad625a;font-size:12px;font-weight:600;line-height:16px;overflow-wrap:anywhere;white-space:normal">'+escapeHTML(String(st.inputs.answer))+'</span></span>':blank)+escapeHTML(fragments[1]||'');
  return '<div class="q-kicker">VERBOS EN CONTEXTO</div><h2 class="verb-sentence" lang="sv">'+sentence+'</h2>'+
  '<p class="muted">'+escapeHTML(translatedSentence(verbFullSentence(x,q.row),x.translation))+'</p>'+
- (answered?verbMeaningMarkup(q)+'<div role="group" aria-label="Formas del verbo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px;max-width:620px;margin:22px auto 0;color:#747b78;text-align:center">'+VERB_FIELDS.map(field=>'<div style="min-width:0;padding:8px 5px;border:1px solid #e4e6e3;border-radius:10px;background:#f5f6f4;overflow-wrap:anywhere"><div style="font-size:10px;font-weight:600;margin-bottom:5px">'+escapeHTML(VERB_LABELS[field])+'</div><strong lang="sv" style="font-size:12px;font-weight:650;line-height:1.4">'+escapeHTML(field==='infinitive'&&q.row.infinitive==='—'?'—':verbDisplay(q.row,field))+'</strong></div>').join('')+'</div>':'<details class="verb-hint"><summary class="writing-hint-button">💡 Pista</summary><div class="verb-context-helper">Verbo: <strong lang="sv">'+escapeHTML(q.row.infinitive)+'</strong> · '+escapeHTML(VERB_LABELS[x.form])+'</div></details>');
+ (answered?verbMeaningMarkup(q)+synonymAcceptedMarkup(st.inputs?.answer,verbForms(q.row,x.form),verbContextAlternatives(q))+'<div role="group" aria-label="Formas del verbo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px;max-width:620px;margin:22px auto 0;color:#747b78;text-align:center">'+VERB_FIELDS.map(field=>'<div style="min-width:0;padding:8px 5px;border:1px solid #e4e6e3;border-radius:10px;background:#f5f6f4;overflow-wrap:anywhere"><div style="font-size:10px;font-weight:600;margin-bottom:5px">'+escapeHTML(VERB_LABELS[field])+'</div><strong lang="sv" style="font-size:12px;font-weight:650;line-height:1.4">'+escapeHTML(field==='infinitive'&&q.row.infinitive==='—'?'—':verbDisplay(q.row,field))+'</strong></div>').join('')+'</div>':'<details class="verb-hint"><summary class="writing-hint-button">💡 Pista</summary><div class="verb-context-helper">Verbo: <strong lang="sv">'+escapeHTML(q.row.infinitive)+'</strong> · '+escapeHTML(VERB_LABELS[x.form])+'</div></details>');
 }
 function verbConfusionNotice(q,st){
  if(!st.answered||st.isCorrect!==false)return '';

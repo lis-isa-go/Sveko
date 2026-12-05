@@ -67,7 +67,7 @@ function clozeMixedAnswer(value){
  const typed=String(value||'').trim();
  if(!typed)return;
  st.answered=true;st.typed=typed;
- st.isCorrect=ex.kind==='vocab'?checkWriting(typed,ex.answer,false):normSwedish(typed)===normSwedish(ex.answer);
+ st.isCorrect=ex.kind==='vocab'?(checkWriting(typed,ex.answer,false)||sentenceAnswerCorrect(typed,ex.answer,ex.sentence,ex.translation)):normSwedish(typed)===normSwedish(ex.answer);
  st.corrected=false;save();render();
 }
 function clozeMixedCorrection(){
