@@ -1,6 +1,6 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-v84-shared-context';
-const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js?v=62','./a1-articles.js','./gap-bank.js','./grammar-bank.js?v=64','./grammar-engine.js?v=70','./order-bank.js','./order-engine.js','./cloze-engine.js?v=70','./audio-engine.js','./verb-bank.js?v=64','./verb-engine.js?v=71','./milestone-engine.js'];
+const CACHE='sveko-studio-v85-opinion-tips';
+const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js?v=62','./a1-articles.js','./gap-bank.js','./grammar-bank.js?v=64','./grammar-engine.js?v=70','./order-bank.js','./order-engine.js','./cloze-engine.js?v=70','./audio-engine.js','./verb-bank.js?v=64','./verb-engine.js?v=85','./milestone-engine.js'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
