@@ -12,7 +12,38 @@ let selectedVerbSession=null;
 function verbSession(level=activeLevel){return selectedVerbSession?.scope===activeProfile+'|'+level&&page==='verb-drill'?selectedVerbSession:db.grammarSessions?.['verbs-'+level]||null}
 function isBookVerb(row){return /^v\d+$/.test(row.id)}
 function verbPracticeContexts(row,expressions=false){return verbContexts().filter(x=>x.verbId===row.id&&verbForms(row,x.form).length&&(isBookVerb(row)?(expressions?x.bookBasic===false:x.bookBasic===true):!expressions))}
-function selectedVerbPool(ids,kind='context'){
+function verbExerciseKey(q){return 'verb-exercise:'+q.kind+':'+q.id+(q.kind==='table'?':'+[...(q.hidden||[])].sort().join(','):'')}
+function verbExerciseRecord(q){return verbRecords()[verbExerciseKey(q)]}
+function verbExerciseEligible(q,includeMastered=false){return includeMastered||!verbExerciseRecord(q)?.archived}
+function verbPriority(q,now=NOW()){
+ const r=verbExerciseRecord(q);
+ if(r?.archived)return 4;
+ if(r&&Number(r.due)<=now)return 0;
+ if(!r)return 1;
+ return 2;
+}
+function verbOrderPool(pool){
+ const groups=[[],[],[],[],[]],now=NOW();
+ for(const q of shuffle([...pool]))groups[verbPriority(q,now)].push(q);
+ // Randomize within each due/new/future tier, interleaving verbs to avoid clusters.
+ return groups.flatMap(items=>{
+  const by=new Map();for(const q of items){if(!by.has(q.verbId))by.set(q.verbId,[]);by.get(q.verbId).push(q)}
+  const queues=shuffle([...by.values()]),out=[];while(queues.some(x=>x.length))for(const x of queues)if(x.length)out.push(x.shift());return out;
+ });
+}
+function verbFirstKey(kind,custom){return 'sveko-verb-first-v1:'+([typeof authUser!=='undefined'?authUser?.id||'':'',activeProfile,activeLevel,custom?'custom':'normal',kind].join('|'))}
+function verbFreshOrder(pool,kind,custom){
+ const out=verbOrderPool(pool),key=verbFirstKey(kind,custom);
+ try{const prev=localStorage.getItem(key);if(out.length>1&&verbExerciseKey(out[0])===prev){
+  // Prefer another item of the same priority, but do not repeat the opening exercise when alternatives exist.
+  let i=out.findIndex((q,j)=>j>0&&verbPriority(q)===verbPriority(out[0])&&verbExerciseKey(q)!==prev);
+  if(i<0)i=out.findIndex((q,j)=>j>0&&verbExerciseKey(q)!==prev);
+  if(i>0)[out[0],out[i]]=[out[i],out[0]];
+ }}catch(e){}
+ return out;
+}
+function verbRememberFirst(questions,kind,custom){if(questions.length)try{localStorage.setItem(verbFirstKey(kind,custom),verbExerciseKey(questions[0]))}catch(e){}}
+function selectedVerbPool(ids,kind='context',includeMastered=false){
  const rows=[...new Set(ids)].map(verbFind).filter(Boolean),groups=new Map();
  for(const v of rows){
   if(kind!=='table')for(const x of verbPracticeContexts(v,kind==='expressions')){
@@ -29,20 +60,22 @@ function selectedVerbPool(ids,kind='context'){
   const byVerb=new Map();for(const item of shuffle([...items])){if(!byVerb.has(item.verbId))byVerb.set(item.verbId,[]);byVerb.get(item.verbId).push(item)}
   const lists=shuffle([...byVerb.values()]),out=[];while(lists.some(x=>x.length))for(const list of lists)if(list.length)out.push(list.shift());return out;
  });
- const out=[];while(queues.some(x=>x.length))for(const queue of queues)if(queue.length)out.push(queue.shift());return out;
+ const out=[];while(queues.some(x=>x.length))for(const queue of queues)if(queue.length)out.push(queue.shift());return verbFreshOrder(out.filter(q=>verbExerciseEligible(q,includeMastered)),kind,true);
 }
 let selectedVerbConfig=null;
 function startSelectedVerbs(ids,kind='context'){
- const pool=selectedVerbPool(ids,kind);
- if(!pool.length){toast('No hay ejercicios compatibles con esta selección.');return}
+ const all=selectedVerbPool(ids,kind,true);let pool=all.filter(q=>verbExerciseEligible(q));
+ if(!all.length){toast('No hay ejercicios compatibles con esta selección.');return}
+ const mastered=all.length-pool.length;if(!pool.length)pool=all;
  selectedVerbConfig={ids:[...ids],kind,pool,scope:activeProfile+'|'+activeLevel};
  const old=document.getElementById('selectedVerbSetup');if(old)old.remove();
  const dialog=document.createElement('dialog');dialog.id='selectedVerbSetup';dialog.style.cssText='width:min(430px,90vw);border:1px solid #dfe7df;border-radius:20px;padding:24px;background:#f9faf6;color:#194b3d;box-shadow:0 12px 50px #0002';
- dialog.innerHTML='<form method="dialog"><h2 style="margin:0 0 8px">'+(kind==='expressions'?'Partikelverb y expresiones':'Tu repaso de verbos')+'</h2><p class="muted small">'+ids.length+' verbos seleccionados · '+pool.length+' ejercicios distintos disponibles</p><label for="selectedVerbCount" class="muted small">¿Cuántos ejercicios quieres hacer?</label><div style="display:flex;gap:8px;align-items:center;margin:12px 0"><input class="field" id="selectedVerbCount" type="number" min="1" max="'+pool.length+'" value="'+Math.min(10,pool.length)+'" required style="width:110px"> / '+pool.length+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px">'+[10,20,50,100,200].filter(n=>n<=pool.length).map(n=>'<button type="button" class="btn btn-sm btn-soft" data-verb-count="'+n+'">'+n+'</button>').join('')+'<button type="button" class="btn btn-sm btn-soft" data-verb-count="'+pool.length+'">Todos</button></div><div class="answer-actions"><button class="btn btn-dark" value="start">Empezar →</button><button type="button" class="btn btn-plain" data-verb-cancel>Cancelar</button></div></form>';
+ dialog.innerHTML='<form method="dialog"><h2 style="margin:0 0 8px">'+(kind==='expressions'?'Partikelverb y expresiones':'Tu repaso de verbos')+'</h2><p class="muted small">'+ids.length+' verbos seleccionados · '+pool.length+' ejercicios distintos disponibles</p><div id="verbMasteredOption" style="margin-bottom:10px">'+(mastered?'<label class="muted small" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="verbIncludeMastered" '+(mastered===all.length?'checked':'')+'> Incluir ejercicios dominados ('+mastered+')</label>':'')+'</div><label for="selectedVerbCount" class="muted small">¿Cuántos ejercicios quieres hacer?</label><div style="display:flex;gap:8px;align-items:center;margin:12px 0"><input class="field" id="selectedVerbCount" type="number" min="1" max="'+pool.length+'" value="'+Math.min(10,pool.length)+'" required style="width:110px"> / '+pool.length+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px">'+[10,20,50,100,200].filter(n=>n<=pool.length).map(n=>'<button type="button" class="btn btn-sm btn-soft" data-verb-count="'+n+'">'+n+'</button>').join('')+'<button type="button" class="btn btn-sm btn-soft" data-verb-count="'+pool.length+'">Todos</button></div><div class="answer-actions"><button class="btn btn-dark" value="start">Empezar →</button><button type="button" class="btn btn-plain" data-verb-cancel>Cancelar</button></div></form>';
  document.body.appendChild(dialog);
+ dialog.querySelector('#verbIncludeMastered')?.addEventListener('change',e=>{pool=e.target.checked?all:all.filter(q=>verbExerciseEligible(q));selectedVerbConfig.pool=pool;const input=dialog.querySelector('#selectedVerbCount');input.max=pool.length;input.value=pool.length?Math.max(1,Math.min(Number(input.value)||10,pool.length)):0;input.nextSibling.textContent=' / '+pool.length;dialog.querySelectorAll('[data-verb-count]').forEach(b=>{if(b.textContent==='Todos')b.dataset.verbCount=pool.length;b.disabled=Number(b.dataset.verbCount)>pool.length||!pool.length});dialog.querySelector('[value="start"]').disabled=!pool.length;dialog.querySelector('p').textContent=ids.length+' verbos seleccionados · '+pool.length+' ejercicios distintos disponibles'});
  dialog.addEventListener('click',e=>{const b=e.target.closest('[data-verb-count]');if(b)dialog.querySelector('input').value=b.dataset.verbCount;if(e.target.closest('[data-verb-cancel]'))dialog.close('cancel')});
  dialog.addEventListener('close',()=>{const n=Number(dialog.querySelector('input').value),go=dialog.returnValue==='start';dialog.remove();if(go&&Number.isInteger(n)&&n>=1&&n<=pool.length&&selectedVerbConfig?.scope===activeProfile+'|'+activeLevel){
-  selectedVerbSession={scope:activeProfile+'|'+activeLevel,custom:true,kind,questions:pool.slice(0,n),index:0,answered:false,isCorrect:null,corrected:false,inputs:{},graded:{},startedAt:NOW()};navigate('verb-drill');
+  const questions=verbFreshOrder(pool,kind,true).slice(0,n);verbRememberFirst(questions,kind,true);selectedVerbSession={scope:activeProfile+'|'+activeLevel,custom:true,kind,questions,index:0,answered:false,isCorrect:null,corrected:false,inputs:{},graded:{},startedAt:NOW()};navigate('verb-drill');
  }});
  dialog.showModal();
 }
@@ -94,36 +127,32 @@ function verbRecords(){return grammarRecords()}
 function verbRecord(row){return verbRecords()['verb:'+row.id]}
 function verbDueCount(){
  const now=NOW();
- return verbRows().filter(v=>!verbRecord(v)||!verbRecord(v).due||verbRecord(v).due<=now).length;
+ return verbRows().filter(v=>{
+  const questions=verbPracticeContexts(v).map(x=>({kind:'context',id:x.id,verbId:v.id})).concat(verbDrillFields(v).filter(f=>f!=='infinitive').map(f=>({kind:'table',id:v.id,verbId:v.id,hidden:[f]})));
+  return questions.some(q=>verbExerciseEligible(q)&&verbPriority(q,now)<=1);
+ }).length;
 }
 function verbSelectQuestions(kind){
- const now=NOW();
- const rows=[...verbRows()],byDue=rows.filter(v=>verbRecord(v)&&verbRecord(v).due<=now)
-  .sort((a,b)=>(verbRecord(a).due||0)-(verbRecord(b).due||0));
- const unseen=shuffle(rows.filter(v=>!verbRecord(v)));
- const future=rows.filter(v=>verbRecord(v)&&verbRecord(v).due>now)
-  .sort((a,b)=>(verbRecord(a).due||0)-(verbRecord(b).due||0));
- const ordered=[...byDue,...unseen,...future],seen=new Set(),picked=[];
- for(const v of ordered){if(seen.has(v.id))continue;seen.add(v.id);picked.push(v)}
- const contextsByVerb=new Map();
- for(const x of shuffle(rows.flatMap(v=>verbPracticeContexts(v)))){
-  const group=contextsByVerb.get(x.verbId)||[];group.push(x);contextsByVerb.set(x.verbId,group);
+ const rows=verbRows(),pool=[];
+ for(const v of rows){
+  if(kind!=='table')for(const x of verbPracticeContexts(v))pool.push({kind:'context',id:x.id,verbId:v.id});
+  if(kind!=='context')for(const field of verbDrillFields(v).filter(f=>f!=='infinitive'))pool.push({kind:'table',id:v.id,verbId:v.id,hidden:[field]});
  }
- const contextChoices=picked.filter(v=>contextsByVerb.has(v.id));
- const questions=[],used=new Set();
- const pickTable=()=>{const v=picked.find(v=>!used.has(v.id));if(!v)return false;
-  questions.push(verbMakeTable(v));used.add(v.id);return true};
- const pickContext=()=>{const v=contextChoices.find(v=>!used.has(v.id));if(!v)return false;
-  const x=contextsByVerb.get(v.id)[0];questions.push({kind:'context',id:x.id,verbId:v.id});used.add(v.id);return true};
- if(kind==='table')while(questions.length<10&&pickTable()){}
- else if(kind==='context')while(questions.length<10&&pickContext()){}
- else{
-  while(questions.length<10){
-   if((questions.length%2===0?pickTable():pickContext())||pickTable()||pickContext())continue;
-   break;
-  }
+ const ordered=verbFreshOrder(pool.filter(q=>verbExerciseEligible(q)),kind,false),out=[],seen=new Set();
+ // Preserve due priority and favor diversity, including both modes in a mixed session.
+ for(const tier of [0,1,2,3,4]){
+  const list=ordered.filter(q=>verbPriority(q)===tier);
+  if(out.length===0&&ordered.length&&verbPriority(ordered[0])!==tier&&tier<verbPriority(ordered[0]))continue;
+  for(const q of list)if(!seen.has(q.verbId)&&out.length<10){out.push(q);seen.add(q.verbId)}
+  if(out.length>=10)break;
  }
- return questions;
+ // Honor the non-repeating first item even when it needed to move across priority tiers.
+ if(ordered.length&&out.length&&verbExerciseKey(ordered[0])!==verbExerciseKey(out[0])){
+  const at=out.findIndex(q=>verbExerciseKey(q)===verbExerciseKey(ordered[0]));
+  if(at>=0)[out[0],out[at]]=[out[at],out[0]];else out[0]=ordered[0];
+ }
+ const keys=new Set(out.map(verbExerciseKey));for(const q of ordered)if(out.length<10&&!keys.has(verbExerciseKey(q))){out.push(q);keys.add(verbExerciseKey(q))}
+ return out;
 }
 function startVerbs(kind='mixed',force=false){
  selectedVerbSession=null;
@@ -134,7 +163,7 @@ function startVerbs(kind='mixed',force=false){
  }
  const questions=verbSelectQuestions(kind);
  if(!questions.length){toast('Todavía no hay ejercicios de verbos disponibles.');return}
- db.grammarSessions||={};
+ verbRememberFirst(questions,kind,false);db.grammarSessions||={};
  db.grammarSessions['verbs-'+activeLevel]={
   kind,questions,index:0,answered:false,isCorrect:null,corrected:false,inputs:{},
   graded:{},startedAt:NOW()
@@ -221,23 +250,35 @@ function verbCorrection(){
  const st=verbSession();if(!st||!verbCurrent()||!st.answered||st.isCorrect!==false)return;
  st.isCorrect=true;st.corrected=true;save();render();
 }
-function verbNext(){
+const VERB_RATINGS=['again','hard','good','easy','master'];
+function verbRatingOutcome(before,rating,correct,now){
+ if(!VERB_RATINGS.includes(rating)||(!correct&&['good','easy','master'].includes(rating)))return null;
+ const r={reps:0,interval:0,seen:0,correct:0,wrong:0,...before};
+ const outcome=ratingOutcome(r,rating,'gap',correct,'',now);
+ Object.assign(outcome.record,{seen:(r.seen||0)+1,correct:(r.correct||0)+Number(correct),wrong:(r.wrong||0)+Number(!correct),lastResult:rating});
+ return outcome.record;
+}
+function verbNext(rating){
  const st=verbSession(),q=verbCurrent();if(!st||!q||!st.answered)return;
- if(st.custom){st.index++;st.answered=false;st.isCorrect=null;st.corrected=false;st.inputs={};st.graded={};render();return}
- const progress=verbRecords(),id='verb:'+q.row.id;
- const r=progress[id]||{reps:0,interval:0,seen:0,correct:0,wrong:0};
- r.seen++;r.last=NOW();r.lastResult=st.isCorrect?'good':'again';
- if(st.isCorrect){
-  r.reps++;r.correct++;
-  r.interval=r.reps===1?1:r.reps===2?3:Math.max(4,Math.round((r.interval||3)*2.1));
-  r.due=NOW()+r.interval*86400000;
- }else{
-  r.reps=0;r.interval=0;r.wrong++;r.due=NOW()+20*60000;
- }
- progress[id]=r;
+ rating=rating|| (st.isCorrect?'good':'again');const now=NOW(),key=verbExerciseKey(q),records=verbRecords(),before=records[key]||null;
+ const after=verbRatingOutcome(before,rating,st.isCorrect===true,now);if(!after){toast('Si tu respuesta era válida, pulsa «Estoy en lo correcto» antes de valorarla.');return}
+ records[key]=after;
+ const h=reviewHistory,{scope,index}=reviewHistoryState();
+ if(h.session===st&&h.scope===scope&&h.index===index&&h.last)h.last.rating={type:'verb',key,rating,before:structuredClone(before),after:structuredClone(after),now,isCorrect:st.isCorrect===true};
  st.index++;st.answered=false;st.isCorrect=null;st.corrected=false;st.inputs={};st.graded={};
- if(st.index>=st.questions.length)db.grammarSessions['verbs-'+activeLevel]=null;
+ if(st.index>=st.questions.length)st.done=true;
  save();render();
+}
+function verbChangeHistoryRating(entry,rating){
+ const t=entry?.rating,h=reviewHistory,{st,scope}=reviewHistoryState();
+ if(t?.type!=='verb'||h.session!==st||h.scope!==scope)return false;
+ if(t.rating===rating)return true;
+ const records=verbRecords();if(JSON.stringify(records[t.key])!==JSON.stringify(t.after)){toast('Este ejercicio ya se ha vuelto a repasar.');return false}
+ const after=verbRatingOutcome(t.before,rating,t.isCorrect,t.now);if(!after){toast('Solo puedes marcar como dominada una respuesta correcta.');return false}
+ records[t.key]=after;t.rating=rating;t.after=structuredClone(after);save();toast('Valoración corregida.');return true;
+}
+function verbRatingButtons(correct){
+ return ratingButtons().replace(/data-rate="([^"]+)"/g,(_,r)=>'data-action="verb-rate" data-verb-rating="'+r+'"'+(!correct&&['good','easy','master'].includes(r)?' disabled aria-disabled="true"':''));
 }
 function verbTableCard(q,answered,st){
  const known=translationValue('verb:'+q.row.id,q.row.spanish),helper=q.row.special?'<p class="muted small">'+escapeHTML(q.row.note)+'</p>':'';
@@ -301,13 +342,13 @@ function verbConfusionNotice(q,st){
 }
 function verbStudyPage(){
  const level=activeLevel,st=verbSession(),q=verbCurrent();
- if(st?.custom&&!q)return topbar()+'<section class="study-panel grammar-panel verb-panel"><div class="card grammar-finish"><div class="finish-emoji">🌟</div><h1>Bra jobbat!</h1><p>Repaso personalizado terminado. Tu progreso habitual no ha cambiado.</p><div class="answer-actions"><button class="btn btn-dark" data-nav="words">Volver a mis palabras</button></div></div></section>';
+ if(st?.custom&&!q)return topbar()+'<section class="study-panel grammar-panel verb-panel"><div class="card grammar-finish"><div class="finish-emoji">🌟</div><h1>Bra jobbat!</h1><p>Repaso personalizado terminado. Tus valoraciones de verbos se han guardado.</p><div class="answer-actions"><button class="btn btn-dark" data-nav="words">Volver a mis palabras</button></div></div></section>';
  if(!st||!q)return topbar()+'<section class="study-panel grammar-panel verb-panel"><div class="card grammar-finish"><div class="finish-emoji">🌟</div><h1>Bra jobbat!</h1><p>Has terminado esta sesión de verbos. Podrás volver a practicar las formas más difíciles más adelante.</p><div class="answer-actions"><button class="btn btn-dark" data-action="verb-again">Otro repaso mixto ↗</button><button class="btn btn-plain" data-nav="cloze">Completa la frase</button></div></div></section>';
  const pct=Math.floor((st.index/st.questions.length)*100),answered=st.answered;
  const card=q.kind==='table'?verbTableCard(q,answered,st):verbContextCard(q,answered,st);
  const result=answered?'<div class="verb-study-feedback '+(st.isCorrect?'good':'not-yet')+'" style="display:flex;align-items:center;gap:8px;position:relative"><div><strong>'+ (st.isCorrect?'✓ ¡Bien!':'↻ Vamos a reforzarlo') +'</strong>'+
   (st.corrected?' · Corregido manualmente':'')+'</div>'+verbConfusionNotice(q,st)+'</div>':'';
- const footer=answered?'<div class="answer-actions"><button type="button" class="btn btn-dark" data-action="verb-next">Siguiente verbo →</button>'+
+ const footer=answered?verbRatingButtons(st.isCorrect===true)+'<div class="answer-actions">'+
   (!st.isCorrect?'<button type="button" class="btn btn-soft" data-action="verb-correct">✓ Estoy en lo correcto</button>':'')+
   '<button type="button" class="btn btn-plain" data-action="verb-audio">♫ Escuchar</button></div>':
   '<div class="answer-actions"><button type="submit" form="verbForm" class="btn btn-dark">Comprobar</button><button type="button" class="btn btn-plain" data-action="verb-reveal">No me acuerdo · ver solución</button></div>';
