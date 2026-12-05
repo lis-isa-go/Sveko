@@ -379,6 +379,15 @@ body.article-ett-revealed{
 
 .usage-tip{position:relative;text-align:right;margin:9px 0 0}.usage-tip summary{display:inline-flex;list-style:none;cursor:pointer;color:#af8052;background:#faf1e6;border-radius:9px;width:29px;height:29px;align-items:center;justify-content:center;font-size:17px;font-weight:600}.usage-tip summary::-webkit-details-marker{display:none}.usage-tip-body{text-align:left;margin:8px 0 0 auto;max-width:470px;border:1px solid #ecdfcf;background:#fffaf4;color:#795845;border-radius:13px;padding:12px 15px;font-size:12px;line-height:1.55}.usage-tip-body strong{color:#926c49;font-size:13px}.usage-tip-body p{margin:4px 0 0}
 .usage-comparison{display:grid;gap:4px;margin:9px 0}.usage-comparison-row{display:grid;grid-template-columns:minmax(65px, 30%) 1fr;gap:10px;align-items:center;padding:8px 9px;border-radius:8px;background:#f4eadf}.usage-comparison-row:nth-child(2){background:#e8f1e8}.usage-comparison-row b{color:#805b42;overflow-wrap:anywhere}.usage-comparison-row:nth-child(2) b{color:#376650}.usage-comparison-row span{display:block;font-weight:650;color:#40584c}.usage-comparison-row small{display:block;color:#777c72;font-size:11px}.usage-tip-body>p{font-size:11px;margin-top:8px}
+.folk-mixed-strip{display:flex;align-items:center;text-align:left;width:100%;gap:16px;padding:17px 20px;margin:9px 0 18px;border:1px solid #d5e5da;border-radius:20px;background:#e5f1e8;color:#254d40;font-family:inherit;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.folk-mixed-strip:hover{background:#dcece1;border-color:#accaba}
+.folk-mixed-mark{display:grid;place-items:center;flex:0 0 43px;height:43px;background:#f8fbf6;border-radius:13px;font-size:23px;color:#42755f}
+.folk-mixed-copy{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.folk-mixed-copy strong{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.folk-mixed-copy small{font-size:12px;color:#657e70;font-weight:500}
+.folk-mixed-cta{font-size:13px;font-weight:750;white-space:nowrap;color:#315d4c}
+@media(max-width:550px){.folk-mixed-strip{gap:10px;padding:13px 12px;border-radius:16px}.folk-mixed-mark{flex-basis:35px;height:35px;font-size:19px}.folk-mixed-copy strong{font-size:15px}.folk-mixed-copy small{font-size:11px}.folk-mixed-cta{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -1287,6 +1296,8 @@ function mixMode(w,state,mix,index=0){
 }
 
 function mixedIntro(folkOnly=false){
+ if(folkOnly)return `<button type="button" class="folk-mixed-strip" data-mode="folk-mix"><span class="folk-mixed-mark" aria-hidden="true">✦</span><span class="folk-mixed-copy"><strong>Repaso mixto</strong><small>10 palabras · A tu ritmo</small></span><span class="folk-mixed-cta">${savedStudySession('folk-mix')?'Continuar':'Empezar'} <span aria-hidden="true">↗</span></span></button>`;
+
  return `<div class="mixed-intro"><div class="mixed-spark">✦</div><div class="mixed-intro-copy"><span class="eyebrow">TU SESIÓN RECOMENDADA</span><h3>Repaso mixto inteligente ✨</h3><p>Una palabra por reto. Las que te cuesten volverán más adelante, mezcladas con otras y en diferentes modalidades.</p><span class="mixed-tags">10 palabras distintas · Sin repeticiones obligatorias · A tu ritmo</span></div><button class="btn mixed-btn" data-mode="${folkOnly?'folk-mix':'mix'}">${savedStudySession(folkOnly?'folk-mix':'mix')?'Continuar repaso ↗':'Empezar repaso mixto ↗'}</button></div>`
 }
 
@@ -1577,7 +1588,7 @@ function reviewHistoryRefresh(){
 
 function render(){
  document.body.classList.toggle('article-ett-revealed',ettAnswerRevealed());
- updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v81</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();reviewHistoryRefresh()}
+ updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v82</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();reviewHistoryRefresh()}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style='position:fixed;z-index:70;bottom:88px;left:50%;transform:translateX(-50%);background:#174d46;color:white;padding:13px 19px;border-radius:14px;box-shadow:0 8px 24px #0024;max-width:90vw;text-align:center;font-size:13px';document.body.appendChild(el)}el.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.remove()},3500)}
 function speak(id){
  const w=byId(id);if(!w)return false;
