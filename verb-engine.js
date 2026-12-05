@@ -194,10 +194,23 @@ function contextUsageNote(expected,masked=''){
  if(key==='kort'&&/sustantivo|noun/i.test(masked))return null;
  return SVEKO_USAGE_TIPS.find(t=>t[0].includes(key))||null;
 }
+function usageComparisonState(r,expected){
+ if(r[3]==='error')return ' is-error';
+ const key=normSwedish(expected);if(!key)return '';
+ const labels=r[0].split(' / ');
+ const forms=new Set(labels.map(normSwedish));
+ for(const label of labels){
+  const row=verbRows().find(v=>v.infinitive===label||verbDisplay(v,'present')===label);
+  if(row)for(const field of VERB_FIELDS)for(const form of verbForms(row,field))forms.add(normSwedish(form));
+  if(SVEKO_PRESENT_FORMS[label])forms.add(normSwedish(SVEKO_PRESENT_FORMS[label]));
+ }
+ const example=normSwedish(r[1]);
+ return forms.has(key)||(!['en','ett','i','om','för','var','de','dem','kan','får','under','sin','sitt','sina','hans','hennes'].includes(key)&&(' '+example+' ').includes(' '+key+' '))?' is-current':'';
+}
 function contextUsageMarkup(expected,masked=''){
  const note=contextUsageNote(expected,masked);if(!note)return '';
  const esc=escapeHTML;
- return '<details class="usage-tip"><summary aria-label="Ver diferencia de uso" title="Ver diferencia de uso"><span aria-hidden="true">⚠</span></summary><div class="usage-tip-body"><strong>'+esc(note[1])+'</strong><div class="usage-comparison">'+note[2].map((r,i)=>'<div class="usage-comparison-row"><b lang="sv">'+esc(r[0].split(' / ').map(label=>{const row=verbRows().find(v=>v.infinitive===label);return row?verbDisplay(row,'present'):SVEKO_PRESENT_FORMS[label]||label}).join(' / '))+'</b><div><span lang="sv">'+esc(r[1])+'</span><small>'+esc(r[2])+'</small></div></div>').join('')+'</div><p>'+esc(note[3])+'</p></div></details>';
+ return '<details class="usage-tip"><summary aria-label="Ver diferencia de uso" title="Ver diferencia de uso"><span aria-hidden="true">⚠</span></summary><div class="usage-tip-body"><strong>'+esc(note[1])+'</strong><div class="usage-comparison">'+note[2].map(r=>'<div class="usage-comparison-row'+usageComparisonState(r,expected)+'"><b lang="sv">'+esc(r[0].split(' / ').map(label=>{const row=verbRows().find(v=>v.infinitive===label);return row?verbDisplay(row,'present'):SVEKO_PRESENT_FORMS[label]||label}).join(' / '))+'</b><div><span lang="sv">'+esc(r[1])+'</span><small>'+esc(r[2])+'</small></div></div>').join('')+'</div><p>'+esc(note[3])+'</p></div></details>';
 }
 function contextSynonymAnswers(expected,masked,translation,form){
  const original=String(expected||'').trim(),sentence=String(masked||'');
