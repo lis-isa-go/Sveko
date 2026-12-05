@@ -410,7 +410,7 @@ body.article-ett-revealed{
 <script src="./cloze-engine.js?v=70"></script>
 <script src="./audio-engine.js"></script>
 <script src="./verb-bank.js?v=64"></script>
-<script src="./verb-engine.js?v=70"></script>
+<script src="./verb-engine.js?v=71"></script>
 <script src="./milestone-engine.js"></script>
 <script>
 'use strict';
@@ -1544,7 +1544,7 @@ function reviewHistoryRefresh(){
 
 function render(){
  document.body.classList.toggle('article-ett-revealed',ettAnswerRevealed());
- updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v70</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();reviewHistoryRefresh()}
+ updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v71</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();reviewHistoryRefresh()}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style='position:fixed;z-index:70;bottom:88px;left:50%;transform:translateX(-50%);background:#174d46;color:white;padding:13px 19px;border-radius:14px;box-shadow:0 8px 24px #0024;max-width:90vw;text-align:center;font-size:13px';document.body.appendChild(el)}el.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.remove()},3500)}
 function speak(id){
  const w=byId(id);if(!w)return false;
