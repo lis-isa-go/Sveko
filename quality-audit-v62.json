@@ -1,0 +1,587 @@
+{
+  "version": 62,
+  "base": "8e41d0b77010a58888c1b5c94993cb8cd8df5b13",
+  "counts": {
+    "A1": 1404,
+    "A2": 1404,
+    "verbs": 544,
+    "verbContexts": 1278,
+    "gaps": 350,
+    "grammar": 307,
+    "order": 78
+  },
+  "changes": [
+    {
+      "lv": "A1",
+      "id": 65,
+      "sv": "syssling",
+      "old": "primo/a segundo/a",
+      "es": "primo/a segundo/a (hijos de primos hermanos)"
+    },
+    {
+      "lv": "A1",
+      "id": 136,
+      "sv": "finna",
+      "old": "encontrar; existir",
+      "es": "encontrar; hallar"
+    },
+    {
+      "lv": "A1",
+      "id": 149,
+      "sv": "äga",
+      "old": "poseer; tener (lugar)",
+      "es": "poseer; ser dueño/a de"
+    },
+    {
+      "lv": "A1",
+      "id": 199,
+      "sv": "tycka",
+      "old": "opinar; parecer; gustar (tycka om)",
+      "es": "opinar; parecer (en preguntas de opinión); gustar (tycka om)"
+    },
+    {
+      "lv": "A1",
+      "id": 219,
+      "sv": "stå",
+      "old": "estar de pie",
+      "es": "estar de pie; estar situado (según el sujeto)"
+    },
+    {
+      "lv": "A1",
+      "id": 254,
+      "sv": "ligga",
+      "old": "estar tumbado/a; encontrarse",
+      "es": "estar tumbado/a; estar situado; encontrarse"
+    },
+    {
+      "lv": "A1",
+      "id": 335,
+      "sv": "lära",
+      "old": "enseñar; aprender",
+      "es": "enseñar; aprender (lära sig)"
+    },
+    {
+      "lv": "A1",
+      "id": 336,
+      "sv": "sätta",
+      "old": "poner; sentar",
+      "es": "poner; colocar; sentarse (sätta sig)"
+    },
+    {
+      "lv": "A1",
+      "id": 366,
+      "sv": "kl. (klockan)",
+      "old": "hora; a las...",
+      "es": "a las... (abreviatura de klockan)"
+    },
+    {
+      "lv": "A1",
+      "id": 392,
+      "sv": "heller",
+      "old": "tampoco",
+      "es": "tampoco (en oraciones negativas)"
+    },
+    {
+      "lv": "A1",
+      "id": 403,
+      "sv": "sitta",
+      "old": "estar sentado/a",
+      "es": "estar sentado/a; estar colocado o sujeto"
+    },
+    {
+      "lv": "A1",
+      "id": 594,
+      "sv": "hem",
+      "old": "a casa",
+      "es": "a casa; hacia casa"
+    },
+    {
+      "lv": "A1",
+      "id": 659,
+      "sv": "eget",
+      "old": "propio (neutro)",
+      "es": "propio/a (forma neutra)"
+    },
+    {
+      "lv": "A1",
+      "id": 944,
+      "sv": "befinna",
+      "old": "encontrarse; estar situado",
+      "es": "encontrarse; hallarse (befinna sig)"
+    },
+    {
+      "lv": "A1",
+      "id": 1018,
+      "sv": "allra",
+      "old": "el/la más (superlativo)",
+      "es": "el/la más (refuerzo del superlativo)"
+    },
+    {
+      "lv": "A1",
+      "id": 1038,
+      "sv": "helg",
+      "old": "fin de semana; festivo",
+      "es": "fin de semana; festividad"
+    },
+    {
+      "lv": "A1",
+      "id": 1156,
+      "sv": "utgå",
+      "old": "partir de; desaparecer",
+      "es": "partir de; tener como punto de partida; dejar de estar disponible"
+    },
+    {
+      "lv": "A1",
+      "id": 1227,
+      "sv": "stänga",
+      "old": "cerrar; apagar",
+      "es": "cerrar; clausurar; apagar (stänga av)"
+    },
+    {
+      "lv": "A1",
+      "id": 1243,
+      "sv": "dyka",
+      "old": "bucear; aparecer",
+      "es": "bucear; zambullirse; aparecer (dyka upp)"
+    },
+    {
+      "lv": "A1",
+      "id": 1282,
+      "sv": "bry sig",
+      "old": "importarle; preocuparse por",
+      "es": "importarle a alguien; preocuparse por (bry sig om)"
+    },
+    {
+      "lv": "A1",
+      "id": 1362,
+      "sv": "borta",
+      "old": "fuera; lejos",
+      "es": "ausente; fuera; lejos"
+    },
+    {
+      "lv": "A1",
+      "id": 1378,
+      "sv": "ända",
+      "old": "hasta; completamente",
+      "es": "hasta; completamente (en ciertas construcciones)"
+    },
+    {
+      "lv": "A2",
+      "id": 18,
+      "sv": "respektive",
+      "old": "respectivamente",
+      "es": "respectivamente; respectivo/a; y (al coordinar elementos)"
+    },
+    {
+      "lv": "A2",
+      "id": 19,
+      "sv": "para",
+      "old": "emparejar",
+      "es": "emparejar; aparear"
+    },
+    {
+      "lv": "A2",
+      "id": 49,
+      "sv": "akta",
+      "old": "tener cuidado; respetar",
+      "es": "cuidar; proteger; tener cuidado (akta sig)"
+    },
+    {
+      "lv": "A2",
+      "id": 75,
+      "sv": "roligt",
+      "old": "de manera divertida; de forma graciosa",
+      "es": "de forma divertida; divertidamente"
+    },
+    {
+      "lv": "A2",
+      "id": 139,
+      "sv": "påminna",
+      "old": "recordar",
+      "es": "recordarle algo a alguien; recordar a alguien o algo (påminna om)"
+    },
+    {
+      "lv": "A2",
+      "id": 168,
+      "sv": "skyldig",
+      "old": "culpable",
+      "es": "culpable; deudor/a; obligado/a (skyldig att)"
+    },
+    {
+      "lv": "A2",
+      "id": 209,
+      "sv": "middag",
+      "old": "comida principal; cena",
+      "es": "cena; comida principal"
+    },
+    {
+      "lv": "A2",
+      "id": 265,
+      "sv": "bäst",
+      "old": "mejor",
+      "es": "mejor; de la mejor manera (superlativo)"
+    },
+    {
+      "lv": "A2",
+      "id": 294,
+      "sv": "låna",
+      "old": "pedir prestado",
+      "es": "tomar prestado; prestar (según la construcción)"
+    },
+    {
+      "lv": "A2",
+      "id": 343,
+      "sv": "gifta",
+      "old": "casarse; casar",
+      "es": "casar; casarse (gifta sig)"
+    },
+    {
+      "lv": "A2",
+      "id": 367,
+      "sv": "sjunka",
+      "old": "hundirse",
+      "es": "hundirse; descender; bajar"
+    },
+    {
+      "lv": "A2",
+      "id": 382,
+      "sv": "uppskatta",
+      "old": "apreciar",
+      "es": "apreciar; valorar; estimar (una cantidad)"
+    },
+    {
+      "lv": "A2",
+      "id": 387,
+      "sv": "fritt",
+      "old": "libre",
+      "es": "libremente; sin restricciones"
+    },
+    {
+      "lv": "A2",
+      "id": 404,
+      "sv": "gott",
+      "old": "bien; de forma agradable",
+      "es": "bien; a gusto"
+    },
+    {
+      "lv": "A2",
+      "id": 418,
+      "sv": "gripa",
+      "old": "agarrar",
+      "es": "agarrar; detener; arrestar"
+    },
+    {
+      "lv": "A2",
+      "id": 440,
+      "sv": "svenska",
+      "old": "idioma sueco; sueca (mujer)",
+      "es": "sueco (idioma); sueca (mujer)"
+    },
+    {
+      "lv": "A2",
+      "id": 455,
+      "sv": "torde",
+      "old": "debería; probablemente (verbo modal)",
+      "es": "probablemente; cabe suponer que (verbo modal formal)"
+    },
+    {
+      "lv": "A2",
+      "id": 460,
+      "sv": "gård",
+      "old": "granja",
+      "es": "granja; finca; patio"
+    },
+    {
+      "lv": "A2",
+      "id": 470,
+      "sv": "lugn",
+      "old": "tranquilo/a; calma",
+      "es": "tranquilo/a; calmado/a"
+    },
+    {
+      "lv": "A2",
+      "id": 497,
+      "sv": "i stort sett",
+      "old": "en general",
+      "es": "en líneas generales; prácticamente"
+    },
+    {
+      "lv": "A2",
+      "id": 504,
+      "sv": "dess",
+      "old": "desde entonces; cuanto más (en comparaciones)",
+      "es": "desde entonces (sedan dess); tanto más (ju ... dess ...)"
+    },
+    {
+      "lv": "A2",
+      "id": 527,
+      "sv": "lätta",
+      "old": "aligerar; aliviar",
+      "es": "aligerar; aliviar; disminuir; despegar"
+    },
+    {
+      "lv": "A2",
+      "id": 572,
+      "sv": "lokal",
+      "old": "local",
+      "es": "local; recinto; espacio físico"
+    },
+    {
+      "lv": "A2",
+      "id": 595,
+      "sv": "logga",
+      "old": "registrar; iniciar sesión (logga in)",
+      "es": "registrar datos; iniciar sesión (logga in); cerrar sesión (logga ut)"
+    },
+    {
+      "lv": "A2",
+      "id": 664,
+      "sv": "än",
+      "old": "aunque; incluso si",
+      "es": "aunque; incluso si (en construcciones concesivas)"
+    },
+    {
+      "lv": "A2",
+      "id": 678,
+      "sv": "medge",
+      "old": "permitir",
+      "es": "admitir; reconocer; permitir; conceder"
+    },
+    {
+      "lv": "A2",
+      "id": 687,
+      "sv": "doktor",
+      "old": "médico (dr)",
+      "es": "doctor/a; médico/a"
+    },
+    {
+      "lv": "A2",
+      "id": 761,
+      "sv": "tjänsteman",
+      "old": "funcionario",
+      "es": "empleado/a administrativo/a; funcionario/a"
+    },
+    {
+      "lv": "A2",
+      "id": 802,
+      "sv": "motivera",
+      "old": "justificar",
+      "es": "motivar; justificar"
+    },
+    {
+      "lv": "A2",
+      "id": 870,
+      "sv": "ont",
+      "old": "dolor; mal (göra ont = doler)",
+      "es": "mal; dolor (ha ont = tener dolor; göra ont = doler)"
+    },
+    {
+      "lv": "A2",
+      "id": 871,
+      "sv": "engagera",
+      "old": "involucrarse",
+      "es": "implicar; comprometer; involucrarse (engagera sig)"
+    },
+    {
+      "lv": "A2",
+      "id": 913,
+      "sv": "visst",
+      "old": "sí",
+      "es": "claro que sí; desde luego"
+    },
+    {
+      "lv": "A2",
+      "id": 1016,
+      "sv": "ledig",
+      "old": "libre; de vacaciones; desocupado/a",
+      "es": "libre; desocupado/a; disponible; de permiso"
+    },
+    {
+      "lv": "A2",
+      "id": 1049,
+      "sv": "webb",
+      "old": "web (el. web)",
+      "es": "web; sitio web"
+    },
+    {
+      "lv": "A2",
+      "id": 1056,
+      "sv": "godkänd",
+      "old": "autorizado",
+      "es": "aprobado/a; autorizado/a"
+    },
+    {
+      "lv": "A2",
+      "id": 1058,
+      "sv": "därtill",
+      "old": "junto con",
+      "es": "además; a ello; para eso"
+    },
+    {
+      "lv": "A2",
+      "id": 1159,
+      "sv": "till dess",
+      "old": "hasta entonces",
+      "es": "hasta entonces; hasta ese momento"
+    },
+    {
+      "lv": "A2",
+      "id": 1181,
+      "sv": "skämma",
+      "old": "avergonzar; malcriar",
+      "es": "avergonzar; malcriar (skämma bort)"
+    },
+    {
+      "lv": "A2",
+      "id": 1188,
+      "sv": "bygd",
+      "old": "zonas rurales",
+      "es": "comarca; región; zona rural"
+    },
+    {
+      "lv": "A2",
+      "id": 1211,
+      "sv": "förhålla",
+      "old": "privar de; ocultar",
+      "es": "privar a alguien de algo; ocultarle algo a alguien (formal)"
+    },
+    {
+      "lv": "A2",
+      "id": 1221,
+      "sv": "boka",
+      "old": "reservar",
+      "es": "reservar; pedir cita"
+    },
+    {
+      "lv": "A2",
+      "id": 1222,
+      "sv": "sådan här",
+      "old": "este/a tipo de; así",
+      "es": "de este tipo; así; como este/a"
+    },
+    {
+      "lv": "A2",
+      "id": 1242,
+      "sv": "tillbringa",
+      "old": "pasar",
+      "es": "pasar (tiempo)"
+    },
+    {
+      "lv": "A2",
+      "id": 1256,
+      "sv": "ju",
+      "old": "porque; pues; ya que",
+      "es": "como se sabe; ya; pues (partícula); cuanto más (ju ... desto ...)"
+    },
+    {
+      "lv": "A2",
+      "id": 1259,
+      "sv": "ryka",
+      "old": "echar humo; fumar; volar",
+      "es": "echar humo; humear; salir despedido (coloquial)"
+    },
+    {
+      "lv": "A2",
+      "id": 1273,
+      "sv": "kliva",
+      "old": "dar un paso; subirse; bajar",
+      "es": "dar un paso; subirse (kliva på); bajarse (kliva av)"
+    },
+    {
+      "lv": "A2",
+      "id": 1280,
+      "sv": "kommunicera",
+      "old": "comunicarse",
+      "es": "comunicar; comunicarse"
+    },
+    {
+      "lv": "A2",
+      "id": 1282,
+      "sv": "förmån",
+      "old": "ventaja",
+      "es": "beneficio; prestación; ventaja"
+    },
+    {
+      "lv": "A2",
+      "id": 1316,
+      "sv": "slita",
+      "old": "desgastar",
+      "es": "desgastar; tirar con fuerza; trabajar duro"
+    },
+    {
+      "lv": "A2",
+      "id": 1321,
+      "sv": "anhängare",
+      "old": "seguidores",
+      "es": "seguidor/a; partidario/a"
+    },
+    {
+      "lv": "A2",
+      "id": 1327,
+      "sv": "gårdag",
+      "old": "ayer",
+      "es": "día de ayer"
+    },
+    {
+      "lv": "A2",
+      "id": 1368,
+      "sv": "umgås",
+      "old": "socializar; pasar tiempo con",
+      "es": "relacionarse; pasar tiempo con alguien"
+    }
+  ],
+  "updatedVerbs": [
+    "kelly-A1-199",
+    "kelly-A1-944",
+    "kelly-A1-1156",
+    "kelly-A1-1227",
+    "kelly-A1-1243",
+    "kelly-A2-19",
+    "kelly-A2-49",
+    "kelly-A2-139",
+    "kelly-A2-343",
+    "kelly-A2-367",
+    "kelly-A2-382",
+    "kelly-A2-418",
+    "kelly-A2-527",
+    "kelly-A2-595",
+    "kelly-A2-871",
+    "kelly-A2-1211",
+    "kelly-A2-1221",
+    "kelly-A2-1242",
+    "kelly-A2-1273",
+    "kelly-A2-1280",
+    "kelly-A2-1316"
+  ],
+  "sentenceChanges": 2,
+  "checks": [
+    "syntax a2.js",
+    "syntax verb-bank.js",
+    "syntax verb-engine.js",
+    "syntax gap-bank.js",
+    "syntax grammar-bank.js",
+    "syntax order-bank.js",
+    "syntax a1-articles.js",
+    "syntax sw.js",
+    "syntax audio-engine.js",
+    "syntax cloze-engine.js",
+    "syntax grammar-engine.js",
+    "syntax order-engine.js",
+    "syntax milestone-engine.js",
+    "syntax index",
+    "A1 1404 ids and nonempty translations",
+    "A2 1404 ids and nonempty translations",
+    "verb exercise ids unique",
+    "verb exercise data valid",
+    "grammar bank valid",
+    "order bank valid",
+    "gap bank references valid",
+    "32 simulated profile/level/rating tests"
+  ],
+  "limitations": [
+    "No authentication as Lis or Carla; simulated client-side state only.",
+    "No live browser/phone or live database verification.",
+    "Editorial review of all base vocabulary glosses; not independent lexicographic validation of each sense or every example.",
+    "Personal translation overrides retained; not inspected."
+  ]
+}
