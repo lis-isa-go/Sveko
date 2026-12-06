@@ -7,8 +7,10 @@ const VERB_FIELDS=['infinitive','imperative','present','past','supine'];
 const VERB_LABELS={infinitive:'Infinitiv',imperative:'Imperativ',present:'Presens',past:'Preteritum',supine:'Supinum'};
 function verbRows(){return VERB_DATA.verbs||[]}
 function verbContexts(){return VERB_DATA.contexts||[]}
-function activeVerbContexts(){return verbContexts().filter(x=>!x.retired)}
-function verbFind(id){return verbRows().find(v=>v.id===id)||null}
+const VERB_BY_ID=new Map(verbRows().map(v=>[v.id,v]));
+const ACTIVE_VERB_CONTEXTS=verbContexts().filter(x=>!x.retired);
+function activeVerbContexts(){return ACTIVE_VERB_CONTEXTS}
+function verbFind(id){return VERB_BY_ID.get(id)||null}
 let selectedVerbSession=null;
 function verbSession(level=activeLevel){return selectedVerbSession?.scope===activeProfile+'|'+level&&page==='verb-drill'?selectedVerbSession:db.grammarSessions?.['verbs-'+level]||null}
 function isBookVerb(row){return /^v\d+$/.test(row.id)}
@@ -242,7 +244,7 @@ hit:'<ellipse cx="57" cy="40" rx="17" ry="7"/><path d="M40 40v10h34V40M9 9l38 24
 function contextUsageMarkup(expected,masked=''){
  const note=contextUsageNote(expected,masked);if(!note)return '';
  const esc=escapeHTML;
- return '<details class="usage-tip"><summary aria-label="Ver diferencia de uso" title="Ver diferencia de uso"><span aria-hidden="true">⚠</span></summary><div class="usage-tip-body"><strong>'+esc(note[1])+'</strong><div class="usage-comparison">'+note[2].map(r=>'<div class="usage-comparison-row'+usageComparisonState(r,expected)+(usageDiagram(r[3])?' has-diagram':'')+'">'+usageDiagram(r[3])+'<b lang="sv">'+esc(r[0].split(' / ').map(label=>{const row=verbRows().find(v=>v.infinitive===label);return row?verbDisplay(row,'present'):SVEKO_PRESENT_FORMS[label]||label}).join(' / '))+'</b><div><span lang="sv">'+esc(r[1])+'</span><small>'+esc(r[2])+'</small></div></div>').join('')+'</div><p>'+esc(note[3])+'</p></div></details>';
+ return '<details class="usage-tip"><summary aria-label="Ver diferencia de uso" title="Ver diferencia de uso"><span aria-hidden="true">⚠</span></summary><div class="usage-tip-body"><strong>'+esc(note[1])+'</strong><div class="usage-comparison">'+note[2].map(r=>{const diagram=usageDiagram(r[3]);return '<div class="usage-comparison-row'+usageComparisonState(r,expected)+(diagram?' has-diagram':'')+'">'+diagram+'<b lang="sv">'+esc(r[0].split(' / ').map(label=>{const row=verbRows().find(v=>v.infinitive===label);return row?verbDisplay(row,'present'):SVEKO_PRESENT_FORMS[label]||label}).join(' / '))+'</b><div><span lang="sv">'+esc(r[1])+'</span><small>'+esc(r[2])+'</small></div></div>'}).join('')+'</div><p>'+esc(note[3])+'</p></div></details>';
 }
 function contextSynonymAnswers(expected,masked,translation,form){
  const original=String(expected||'').trim(),sentence=String(masked||'');
