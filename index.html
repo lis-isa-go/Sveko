@@ -555,7 +555,7 @@ function resumeStudySession(m){
  mode=m==='folk-mix'?'mix':m;
  // Un Set no es serializable en JSON: se recupera expresamente.
  session={...structuredClone(snap.session),shown:new Set(snap.session.shown||[])};
- if(mode==='mix')migrateOldMixedSession();
+ if(mode==='mix'){migrateOldMixedSession();if(!session.done){const d=session.mix,w=byId(session.id);if(!w){nextMixed()}else{d.states[session.id]||=freshMixedState();if(!mixPossible(w).includes(session.exerciseMode)){session.exerciseMode='cards';session.dir='sv-es';session.answered=false;session.options=[];session.input='';session.isCorrect=null;}}}}
  navigate('study');
  return true;
 }
@@ -1299,7 +1299,7 @@ function openSessionRecap(){
  document.body.appendChild(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
 }
 
-function scheduleRating(id,rating){if(!session?.answered||session.id!==id)return;recapRecord(id,rating);if(session.folk)return folkRate(id,rating);if(session.customIds)return customRate(rating);if(mode==='mix')return mixedRating(id,rating);const now=NOW(),r=record(id);if(!r)return;const m=exerciseMode(),outcome=ratingOutcome(r,rating,m,session.isCorrect,session.input,now);rememberRating(id,rating,r,outcome,m,now,null);db.records[recordKey(id)]=outcome.record;const a=todayActivity();a.reviews++;a.correct=(a.correct||0)+outcome.correct;session.completed++;nextQuestion();save();render()}
+function scheduleRating(id,rating){if(!session?.answered||session.id!==id)return;try{recapRecord(id,rating)}catch(error){console.warn('Sveko: recap',error)}if(session.folk)return folkRate(id,rating);if(session.customIds)return customRate(rating);if(mode==='mix')return mixedRating(id,rating);const now=NOW(),r=record(id);if(!r)return;const m=exerciseMode(),outcome=ratingOutcome(r,rating,m,session.isCorrect,session.input,now);rememberRating(id,rating,r,outcome,m,now,null);db.records[recordKey(id)]=outcome.record;const a=todayActivity();a.reviews++;a.correct=(a.correct||0)+outcome.correct;session.completed++;nextQuestion();save();render()}
 
 function exerciseMode(){return mode==='mix'?session?.exerciseMode||'cards':mode}
 
@@ -1399,21 +1399,32 @@ function startMixed(folkOnly=false){if(session?.active&&!session.customIds)check
  nextMixed();save();navigate('study');
 }
 
+function freshMixedState(){return {passed:[],attempted:[],wrong:{},errors:0}}
 function nextMixed(){
- const d=session.mix;if(!d.queue.length){session.id=null;session.done=true;return}
- const task=d.queue.shift(),id=task.id,w=byId(id),m=task.mode;
- session.id=id;session.exerciseMode=m;session.done=false;d.currentRetry=!!task.retry;d.questions++;
- session.answered=false;session.listenSpellingVisible=false;session.selected=-1;session.isCorrect=null;session.input='';session.dir=questionDir();session.options=[];session.tileChoice=[];session.hintCount=0;
- if(!session.customIds&&!record(id)){db.records[recordKey(id)]={reps:0,ease:2.5,interval:0,due:0,archived:false,firstSeen:localDate(),last:0,lapses:0,views:0};if(id<20001)todayActivity().new++;save()}
- if(m==='article')session.options=shuffle(['en','ett']).map(x=>({txt:x,correct:x===articleFor(w)}));
- if(m==='tiles')session.options=shuffle(EXAMPLES[w.sv][0].split(/\s+/).map((txt,i)=>({txt,original:i})));
- if(m==='quiz')vocabSetQuiz(w);
+ const d=session.mix;
+ // A stale saved queue may contain missing words or an exercise that is no longer available.
+ while(d.queue.length){
+  const task=d.queue.shift(),id=Number(task?.id),w=byId(id);
+  if(!w)continue;
+  const possible=mixPossible(w),m=possible.includes(task.mode)?task.mode:'cards';
+  d.states[id]||=freshMixedState();
+  session.id=id;session.exerciseMode=m;session.done=false;d.currentRetry=!!task.retry;d.questions=(Number(d.questions)||0)+1;
+  session.answered=false;session.listenSpellingVisible=false;session.selected=-1;session.isCorrect=null;session.input='';session.dir=questionDir();session.options=[];session.tileChoice=[];session.hintCount=0;
+  if(!session.customIds&&!record(id)){db.records[recordKey(id)]={reps:0,ease:2.5,interval:0,due:0,archived:false,firstSeen:localDate(),last:0,lapses:0,views:0};if(id<20001)todayActivity().new++}
+  try{
+   if(m==='article')session.options=shuffle(['en','ett']).map(x=>({txt:x,correct:x===articleFor(w)}));
+   if(m==='tiles')session.options=shuffle(EXAMPLES[w.sv][0].split(/\s+/).map((txt,i)=>({txt,original:i})));
+   if(m==='quiz'){vocabSetQuiz(w);if(session.options.length<2)throw Error('Insufficient quiz options')}
+  }catch(error){console.warn('Sveko: exercise fallback',error);session.exerciseMode='cards';session.dir='sv-es';session.options=[];session.tileChoice=[];}
+  return;
+ }
+ session.id=null;session.done=true;
 }
 
 function mixedRating(id,rating){
  if(!session?.mix||session.id!==id||!session.answered)return;
- const d=session.mix,m=session.exerciseMode,st=d.states[id],r=record(id),now=NOW();
- if(!r||!st)return;
+ const d=session.mix,m=session.exerciseMode,now=NOW();
+ const st=d.states[id]||(d.states[id]=freshMixedState()),r=record(id)||{reps:0,ease:2.5,interval:0,due:0,archived:false,firstSeen:localDate(),last:0,lapses:0,views:0};
  const outcome=ratingOutcome(r,rating,m,session.isCorrect,session.input,now,st);if(!outcome)return;
  rememberRating(id,rating,r,outcome,m,now,st);
  db.records[recordKey(id)]=outcome.record;d.states[id]=outcome.state;d.errors+=outcome.errors;
@@ -1655,7 +1666,7 @@ function reviewHistoryRefresh(){
  if(!st||index<0||!panel){reviewHistory={scope:null,session:null,index:-1,last:null,items:[]};return}
  if(h.scope!==scope||h.session!==st||index<h.index){reviewHistory={scope,session:st,index,last:null,items:[]}}
  const cur=reviewHistory;
- if(index>cur.index){if(cur.last)cur.items.push(cur.last);cur.index=index;cur.last=null}
+ if(index>cur.index){if(cur.last)cur.items.push(cur.last);if(cur.items.length>30)cur.items.shift();cur.index=index;cur.last=null}
  if(st.answered)cur.last={html:reviewHistorySnapshot(panel),rating:cur.last?.rating||null};
  let row=panel.querySelector('.study-exit-row,.study-heading');
  if(!row&&st.done&&cur.items.length){row=document.createElement('div');row.className='study-exit-row';panel.prepend(row)}
@@ -1667,7 +1678,7 @@ function reviewHistoryRefresh(){
 
 function render(){
  document.body.classList.toggle('article-ett-revealed',ettAnswerRevealed());
- updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v103</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();reviewHistoryRefresh()}
+ updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v104</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();try{reviewHistoryRefresh()}catch(error){console.warn('Sveko: history',error)}}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style='position:fixed;z-index:70;bottom:88px;left:50%;transform:translateX(-50%);background:#174d46;color:white;padding:13px 19px;border-radius:14px;box-shadow:0 8px 24px #0024;max-width:90vw;text-align:center;font-size:13px';document.body.appendChild(el)}el.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.remove()},3500)}
 function speak(id){
  const w=byId(id);if(!w)return false;
