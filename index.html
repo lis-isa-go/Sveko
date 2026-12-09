@@ -790,7 +790,13 @@ function customFinish(){return topbar()+'<div class="study-panel"><div class="fi
 
 /* Private translation overlays: keep the original bank and learning IDs unchanged. */
 function translationKey(sentence){return 'sentence:'+String(sentence||'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('sv-SE')}
-function translationValue(key,fallback){const edits=db.settings?.translationEdits;return edits&&Object.prototype.hasOwnProperty.call(edits,key)&&typeof edits[key]==='string'&&edits[key].trim()?edits[key]:fallback}
+let sharedTranslations=Object.create(null),sharedTranslationReady=false,sharedTranslationSequence=0;
+function sharedTranslationKey(key){return /^(word|alternatives):A[12]:\d+/.test(key)&&FOLK_WORDS.some(w=>w.id===Number(key.split(':')[2]))?key.replace(/:A[12]:/,':folk:'):key}
+function translationValue(key,fallback){const k=sharedTranslationKey(key);if(Object.hasOwn(sharedTranslations,k))return sharedTranslations[k]||fallback;const edits=db.settings?.translationEdits;return edits&&typeof edits[key]==='string'&&edits[key].trim()?edits[key]:fallback}
+async function loadSharedTranslations(){if(!cloud||!authUser)return false;const account=authUser.id,seq=++sharedTranslationSequence;try{const {data,error}=await cloud.from('sveko_shared_translations').select('key,value');if(error)throw error;if(account!==authUser?.id||seq!==sharedTranslationSequence)return false;sharedTranslations=Object.assign(Object.create(null),Object.fromEntries((data||[]).map(r=>[r.key,r.value])));sharedTranslationReady=true;return true}catch(e){console.warn('Shared translations',e.message);return false}}
+async function saveSharedTranslations(rows){if(!cloud||!authUser)throw Error('Sin conexión');const account=authUser.id;const {error}=await cloud.from('sveko_shared_translations').upsert(rows,{onConflict:'key'});if(error)throw error;if(account!==authUser?.id)throw Error('Perfil cambiado');++sharedTranslationSequence;for(const row of rows)sharedTranslations[row.key]=row.value;sharedTranslationReady=true;}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syncReady&&authUser)loadSharedTranslations().then(ok=>{if(ok&&['words','favorites'].includes(page))render()})});
+
 function translatedSentence(sentence,fallback){return translationValue(translationKey(sentence),fallback)}
 function translatedWord(w){if(!w)return w;const es=translationValue('word:'+activeLevel+':'+w.id,w.es);return es===w.es?w:{...w,es}}
 function vocabGlossParts(text){
@@ -804,7 +810,7 @@ function vocabUnique(values,lang){
 function vocabGlosses(w,level){return new Set([w.es,...vocabManual(level,w.id,'es')].flatMap(vocabGlossParts))}
 let vocabRelatedIndex=null,vocabRelatedIndexSignature=null;
 function vocabRelated(w,level=activeLevel){
- const signature=JSON.stringify(db.settings?.translationEdits||{});
+ const signature=JSON.stringify([db.settings?.translationEdits||{},sharedTranslations]);
  if(!vocabRelatedIndex||vocabRelatedIndexSignature!==signature){
   const index=new Map();
   for(const [lv,bank] of [['A1',WORDS_A1],['A2',WORDS_A2]])for(const raw of bank){
@@ -896,7 +902,7 @@ function editCurrentTranslation(customTargets=null,onSaved=null){
  const d=document.createElement('dialog');d.id='translationEditor';d.className='translation-editor';
  const form=document.createElement('form');form.method='dialog';
  const heading=document.createElement('h2');heading.textContent='Editar traducción';form.append(heading);
- const note=document.createElement('p');note.className='muted small';note.textContent='Solo para tu perfil. Se conservará la frase original en sueco y tu progreso.';form.append(note);
+ 
  const fields=targets.map((t,i)=>{
   const label=document.createElement('label');label.htmlFor='translationEdit'+i;label.className='muted small';label.textContent=t.label;
   const sv=document.createElement('p');sv.className='translation-editor-sv';sv.lang='sv';sv.textContent=t.sv;
@@ -911,7 +917,7 @@ function editCurrentTranslation(customTargets=null,onSaved=null){
      form.append(lab,input);alternatives.push({key,input});
     }
    }
-  const reset=document.createElement('button');reset.type='button';reset.className='translation-editor-reset';reset.textContent='Restaurar original';reset.hidden=!Object.prototype.hasOwnProperty.call(db.settings?.translationEdits||{},t.key);
+  const reset=document.createElement('button');reset.type='button';reset.className='translation-editor-reset';reset.textContent='Restaurar original';reset.hidden=translationValue(t.key,t.original)===t.original;
   reset.onclick=()=>{area.value=t.original;reset.dataset.restore='yes';reset.hidden=true};form.append(reset);
   return {t,area,reset,alternatives};
  });
@@ -919,15 +925,16 @@ function editCurrentTranslation(customTargets=null,onSaved=null){
  const submit=document.createElement('button');submit.className='btn btn-dark';submit.type='submit';submit.value='save';submit.textContent='Guardar';const cancel=document.createElement('button');cancel.type='button';cancel.className='btn btn-plain';cancel.textContent='Cancelar';cancel.onclick=()=>d.close('cancel');actions.append(submit,cancel);form.append(actions);d.append(form);document.body.append(d);
  // Retain unfinished input in the active card when the editor redraws it.
  const inputs=[...document.querySelectorAll('#content .study-panel input:not([type=hidden])')].map(e=>({id:e.id,name:e.name,value:e.value}));
- d.addEventListener('close',()=>{const go=d.returnValue==='save';d.remove();if(!go||scope!==activeProfile+'|'+activeLevel||account!==authUser?.id||st!==session)return;
+ d.addEventListener('close',async()=>{const go=d.returnValue==='save';d.remove();if(!go||scope!==activeProfile+'|'+activeLevel||account!==authUser?.id||st!==session)return;
   if(fields.some(f=>!f.area.value.trim())){toast('La traducción no puede estar vacía.');return}
+  const pending=new Map();for(const {t,area,reset,alternatives} of fields){for(const {key,input} of alternatives)pending.set(sharedTranslationKey(key),input.value.trim()||null);const value=area.value.trim();pending.set(sharedTranslationKey(t.key),reset.dataset.restore==='yes'&&value===t.original||value===t.original&&!Object.hasOwn(sharedTranslations,sharedTranslationKey(t.key))?null:value)}try{await saveSharedTranslations([...pending].map(([key,value])=>({key,value})))}catch(e){toast('No se pudo guardar la corrección compartida. Vuelve a intentarlo.');return}if(scope!==activeProfile+'|'+activeLevel||account!==authUser?.id)return;
   const edits=db.settings.translationEdits={...(db.settings.translationEdits||{})};
   for(const {t,area,reset,alternatives} of fields){for(const {key,input} of alternatives){const v=input.value.trim();if(v)edits[key]=v;else delete edits[key]}const value=area.value.trim();if((reset.dataset.restore==='yes'&&value===t.original)||value===t.original)delete edits[t.key];else edits[t.key]=value;
    if(!customTargets&&t.key.startsWith('word:')&&session?.options&&exerciseMode()==='quiz'&&session.dir==='sv-es')session.options=session.options.map(o=>o.correct?{...o,txt:value}:o)
   }
   if(!customTargets&&session?.id&&!session.answered&&exerciseMode()==='quiz'&&fields.some(f=>f.t.key.startsWith('word:')))vocabSetQuiz(byId(session.id));
    save();render();for(const f of inputs){const el=[...document.querySelectorAll('#content .study-panel input')].find(e=>(f.id&&e.id===f.id)||(f.name&&e.name===f.name));if(el)el.value=f.value}
-  if(onSaved)onSaved();toast('Traducción guardada en tu perfil.');
+  if(onSaved)onSaved();toast('Traducción compartida guardada.');
  });
  d.showModal();
 }
@@ -1179,7 +1186,7 @@ async function cloudLoad(user){
     cloudVersion=null;syncReady=true;
     queueCloudSave();
   }
-  loadedAccount=account;render();
+  await loadSharedTranslations();if(generation!==authGeneration||account!==authUser?.id)return;loadedAccount=account;render();
  }catch(e){
   if(generation!==authGeneration)return;
   authFeedback='No se pudo recuperar el progreso de la nube: '+(e.message||'error de conexión')+'. Comprueba la conexión y vuelve a entrar.';
@@ -1817,7 +1824,7 @@ function reviewHistoryRefresh(){
 
 function render(){
  document.body.classList.toggle('article-ett-revealed',ettAnswerRevealed());
- updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage,korsord:korsPage,favorites:favoriteDeckPage,"grammar-library":grammarLibraryPage,spraktips:spraktipsPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v132</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(['study','verb-drill'].includes(page)){const card=c.querySelector('.question-card')||c.querySelector('.verb-panel');const star=favoriteReviewButton();if(card&&star){card.classList.add('favorite-card');card.insertAdjacentHTML('afterbegin',star)}}if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();try{reviewHistoryRefresh()}catch(error){console.warn('Sveko: history',error)}}
+ updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage,korsord:korsPage,favorites:favoriteDeckPage,"grammar-library":grammarLibraryPage,spraktips:spraktipsPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v133</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(['study','verb-drill'].includes(page)){const card=c.querySelector('.question-card')||c.querySelector('.verb-panel');const star=favoriteReviewButton();if(card&&star){card.classList.add('favorite-card');card.insertAdjacentHTML('afterbegin',star)}}if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();try{reviewHistoryRefresh()}catch(error){console.warn('Sveko: history',error)}}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style='position:fixed;z-index:70;bottom:88px;left:50%;transform:translateX(-50%);background:#174d46;color:white;padding:13px 19px;border-radius:14px;box-shadow:0 8px 24px #0024;max-width:90vw;text-align:center;font-size:13px';document.body.appendChild(el)}el.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.remove()},3500)}
 function speak(id){
  const w=byId(id);if(!w)return false;
