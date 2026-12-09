@@ -16,3 +16,6 @@ Los cuatro PDF anotados aportados por Lis: A1.1.pdf, A1.2.pdf, A2.1.pdf y A2.2.p
 - Ejemplos iniciales observados: A1.1 páginas PDF 5–7 y 16 (funciones sintácticas, V2, negación); A1.2 página 7 (posesivos y concordancia); A2.1 páginas 8–12 (acuerdo/desacuerdo, también/tampoco); A2.2 páginas 5–6 y 14–16 (finalidad, método, ausencia de acción y relativas).
 
 Esta guía registra la preferencia del usuario, no certifica una revisión exhaustiva de todas las páginas ni modifica por sí misma la aplicación.
+
+## Terminología preferida
+Usar huvudsats/bisats (plural huvudsatser/bisatser), V1 para el verbo finito y V2 para el segundo verbo no finito en esquemas de una cláusula. Distinguir V2-regeln (posición sintáctica 2) de V2 como etiqueta del segundo verbo. Agrupar alternativas equivalentes en un único ejemplo completo, con conectores apilados y sin duplicar la frase.
