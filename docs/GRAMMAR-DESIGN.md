@@ -1,0 +1,18 @@
+# Sveko — criterio pedagógico y visual
+
+Preferencia explícita de Lis, 9 de diciembre de 2026. Aplicar a futuras modificaciones de Grammatik, Språktips, diccionario y ayudas de repaso.
+
+## Referencias prioritarias
+Los cuatro PDF anotados aportados por Lis: A1.1.pdf, A1.2.pdf, A2.1.pdf y A2.2.pdf (adaptaciones visuales de Rivstart). Consultar el PDF y sus páginas relevantes antes de diseñar cada explicación, no solo el texto extraído: gran parte de la información está en imágenes. Si no están accesibles, solicitar las páginas pertinentes. No publicar los PDF originales en el repositorio.
+
+## Principios
+- Explicar desde cero: qué es, cuándo se usa, por qué, cómo se construye, cómo distinguir alternativas, ejemplos y errores frecuentes. Sencillo no significa incompleto.
+- Primero explicación, después ejemplos contrastados. Utilizar preguntas concretas que ayuden a decidir la forma correcta.
+- Colores con significado estable (sujeto verde, verbo azul, adverbio oracional amarillo, subordinante lila en Sveko); etiquetas además del color.
+- Preferir tablas comparativas, flechas, diagramas, ilustraciones originales cuando aclaren conceptos, conversaciones y transformación de frases. Evitar decoración que no enseñe.
+- Términos técnicos clicables con definiciones, traducciones y listas de ejemplos frecuentes; enlazar reglas relacionadas.
+- Mantener la estética minimalista de Sveko, tarjetas compactas en la biblioteca, explicaciones progresivas dentro de las fichas y adaptación móvil.
+- Aprovechar los ejemplos y organización de las referencias sin reproducir páginas enteras; redactar explicaciones propias, comprobar la exactitud y ampliar donde el libro sea insuficiente.
+- Ejemplos iniciales observados: A1.1 páginas PDF 5–7 y 16 (funciones sintácticas, V2, negación); A1.2 página 7 (posesivos y concordancia); A2.1 páginas 8–12 (acuerdo/desacuerdo, también/tampoco); A2.2 páginas 5–6 y 14–16 (finalidad, método, ausencia de acción y relativas).
+
+Esta guía registra la preferencia del usuario, no certifica una revisión exhaustiva de todas las páginas ni modifica por sí misma la aplicación.
