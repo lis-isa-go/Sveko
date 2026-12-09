@@ -64,7 +64,7 @@ function glTwoTopicIntro(id){
 function gl138Intro(id){
  if(id==='opinions'){
  const groups=[['Att uttrycka en åsikt','Expresar una opinión','tycker','Opinar','anser','Considerar (más formal)'],['Att inte veta säkert','No saber con certeza','tror','Creer','antar','Suponer']];
- return '<section class="gl-foundations gl138"><div class="gl138-duo">'+groups.map(([sv,es,a,b,c,d])=>'<div class="gl138-panel"><small>'+sv+'</small><h3>'+es+'</h3><div class="gl138-word"><b>'+a+'</b><span>'+b+'</span></div><div class="gl138-word"><b>'+c+'</b><span>'+d+'</span></div></div>').join('')+'</div><p class="gl-cause-caption">Los cuatro pueden utilizarse con <b>att + bisats</b>.</p><div class="gl138-duo gl138-secondary"><div class="gl138-panel"><b>tänker på</b><span>Pensar en algo.</span><b>tänker + infinitiv</b><span>Tener intención de hacer algo.</span></div><div class="gl138-panel"><b>tycker om</b><span>Gustar.</span></div></div></section>';
+ return '<section class="gl-foundations gl138"><div class="gl138-duo">'+groups.map(([sv,es,a,b,c,d])=>'<div class="gl138-panel"><small>'+sv+'</small><h3>'+es+'</h3><div class="gl138-word"><b>'+gl141Ending(a)+'</b><span>'+b+'</span></div><div class="gl138-word"><b>'+gl141Ending(c)+'</b><span>'+d+'</span></div></div>').join('')+'</div><p class="gl-cause-caption">Los cuatro pueden utilizarse con <b>att + bisats</b>.</p><div class="gl138-duo gl138-secondary"><div class="gl138-panel"><b>tänker på</b><span>Pensar en algo.</span><b>tänker + infinitiv</b><span>Tener intención de hacer algo.</span></div><div class="gl138-panel"><b>tycker om</b><span>Gustar.</span></div></div></section>';
  }
  if(id==='reflexive'){
  const pic=own=>'<svg viewBox="0 0 220 124" width="100%" aria-hidden="true"><g fill="#377368" stroke="#377368" stroke-width="5" stroke-linecap="round"><circle cx="48" cy="21" r="10" stroke="none"/><path d="M48 38 V65 M34 46 H62 M48 65 L35 82 M48 65 L61 82" fill="none"/></g><g fill="#9d87bd" stroke="#9d87bd" stroke-width="5" stroke-linecap="round"><circle cx="172" cy="21" r="10" stroke="none"/><path d="M172 38 V65 M158 46 H186 M172 65 L159 82 M172 65 L185 82" fill="none"/></g><path d="'+(own?'M48 87 Q48 103 83 105':'M172 87 Q172 103 137 105')+'" fill="none" stroke="'+(own?'#377368':'#9d87bd')+'" stroke-width="2.5" stroke-dasharray="5 4"/><g fill="'+(own?'#9dbdb0':'#c5b7d9')+'"><rect x="79" y="99" width="62" height="18" rx="5"/><path d="M87 99 L96 86 H124 L133 99Z"/></g><g fill="#64748b"><circle cx="92" cy="117" r="6"/><circle cx="128" cy="117" r="6"/></g></svg>';
@@ -76,3 +76,5 @@ function gl138Intro(id){
  }
  return '';
 }
+
+function gl141Ending(word){return ['tycker','anser'].includes(word)?glE(word.slice(0,-2))+'<span class="gl141-ending">er</span>':glE(word)}
