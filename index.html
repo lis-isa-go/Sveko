@@ -507,6 +507,7 @@ body.article-ett-revealed{
 @container(max-width:540px){.gl-found-grid,.gl-compare{grid-template-columns:1fr}.gl-token{padding:7px 8px;flex:0 1 auto}.gl-token strong{font-size:14px}.gl-token .gl-term{font-size:10px}.gl-cause-line{padding:9px;gap:5px;grid-template-columns:minmax(90px,.9fr) 16px minmax(0,1.3fr)}.gl-cause-words b{font-size:15px}.gl-cause-line b{font-size:13px}.gl-cause-line small{font-size:11px}.gl-connector{display:none}}
 @container(max-width:330px){.gl-cause-line{grid-template-columns:1fr 16px 1.25fr}.gl-cause-line{padding:7px}.gl-token{padding:6px}.gl-lesson .gl-actions .btn{white-space:normal}}
 </style>
+<style>.quick-dict-edit{display:block;border:0;background:transparent;color:var(--muted);font-size:11px;padding:3px 0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.quick-dict-edit:hover{color:var(--accent)}</style>
 </head>
 <body>
 <div class="app">
@@ -884,9 +885,9 @@ function currentTranslationTargets(){
  else if(page==='cloze-mixed'){const q=clozeMixedCurrent();if(q)sentence(q.sentence.replace('_____',q.answer),q.translation)}
  return targets;
 }
-function editCurrentTranslation(){
- if(document.querySelector('#content .study-panel[hidden]')){toast('Vuelve a la tarjeta actual para editarla.');return}
- const targets=currentTranslationTargets();if(!targets.length)return;
+function editCurrentTranslation(customTargets=null,onSaved=null){
+ if(!customTargets&&document.querySelector('#content .study-panel[hidden]')){toast('Vuelve a la tarjeta actual para editarla.');return}
+ const targets=customTargets||currentTranslationTargets();if(!targets.length)return;
  const scope=activeProfile+'|'+activeLevel,account=authUser?.id,st=session,old=document.getElementById('translationEditor');if(old)old.remove();
  const d=document.createElement('dialog');d.id='translationEditor';d.className='translation-editor';
  const form=document.createElement('form');form.method='dialog';
@@ -901,7 +902,7 @@ function editCurrentTranslation(){
    if(t.key.startsWith('word:')){
     const id=Number(t.key.split(':').pop());
     for(const [lang,caption] of [['sv','Otras respuestas válidas en sueco'],['es','Otras respuestas válidas en español']]){
-     const key=vocabManualKey(activeLevel,id,lang),lab=document.createElement('label'),input=document.createElement('textarea');
+     const key=vocabManualKey(t.key.split(':')[1],id,lang),lab=document.createElement('label'),input=document.createElement('textarea');
      lab.className='muted small';lab.textContent=caption+' (separadas por punto y coma)';input.id=lab.htmlFor='translationAlt'+i+lang;input.className='field';input.rows=2;input.maxLength=1000;input.value=translationValue(key,'');input.placeholder=lang==='sv'?'Ej. änkling; änkeman':'Ej. viudo';
      form.append(lab,input);alternatives.push({key,input});
     }
@@ -918,11 +919,11 @@ function editCurrentTranslation(){
   if(fields.some(f=>!f.area.value.trim())){toast('La traducción no puede estar vacía.');return}
   const edits=db.settings.translationEdits={...(db.settings.translationEdits||{})};
   for(const {t,area,reset,alternatives} of fields){for(const {key,input} of alternatives){const v=input.value.trim();if(v)edits[key]=v;else delete edits[key]}const value=area.value.trim();if((reset.dataset.restore==='yes'&&value===t.original)||value===t.original)delete edits[t.key];else edits[t.key]=value;
-   if(t.key.startsWith('word:')&&session?.options&&exerciseMode()==='quiz'&&session.dir==='sv-es')session.options=session.options.map(o=>o.correct?{...o,txt:value}:o)
+   if(!customTargets&&t.key.startsWith('word:')&&session?.options&&exerciseMode()==='quiz'&&session.dir==='sv-es')session.options=session.options.map(o=>o.correct?{...o,txt:value}:o)
   }
-  if(session?.id&&!session.answered&&exerciseMode()==='quiz'&&fields.some(f=>f.t.key.startsWith('word:')))vocabSetQuiz(byId(session.id));
+  if(!customTargets&&session?.id&&!session.answered&&exerciseMode()==='quiz'&&fields.some(f=>f.t.key.startsWith('word:')))vocabSetQuiz(byId(session.id));
    save();render();for(const f of inputs){const el=[...document.querySelectorAll('#content .study-panel input')].find(e=>(f.id&&e.id===f.id)||(f.name&&e.name===f.name));if(el)el.value=f.value}
-  toast('Traducción guardada en tu perfil.');
+  if(onSaved)onSaved();toast('Traducción guardada en tu perfil.');
  });
  d.showModal();
 }
@@ -1812,7 +1813,7 @@ function reviewHistoryRefresh(){
 
 function render(){
  document.body.classList.toggle('article-ett-revealed',ettAnswerRevealed());
- updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage,korsord:korsPage,favorites:favoriteDeckPage,"grammar-library":grammarLibraryPage,spraktips:spraktipsPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v128</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(['study','verb-drill'].includes(page)){const card=c.querySelector('.question-card')||c.querySelector('.verb-panel');const star=favoriteReviewButton();if(card&&star){card.classList.add('favorite-card');card.insertAdjacentHTML('afterbegin',star)}}if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();try{reviewHistoryRefresh()}catch(error){console.warn('Sveko: history',error)}}
+ updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage,korsord:korsPage,favorites:favoriteDeckPage,"grammar-library":grammarLibraryPage,spraktips:spraktipsPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v129</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(['study','verb-drill'].includes(page)){const card=c.querySelector('.question-card')||c.querySelector('.verb-panel');const star=favoriteReviewButton();if(card&&star){card.classList.add('favorite-card');card.insertAdjacentHTML('afterbegin',star)}}if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();try{reviewHistoryRefresh()}catch(error){console.warn('Sveko: history',error)}}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style='position:fixed;z-index:70;bottom:88px;left:50%;transform:translateX(-50%);background:#174d46;color:white;padding:13px 19px;border-radius:14px;box-shadow:0 8px 24px #0024;max-width:90vw;text-align:center;font-size:13px';document.body.appendChild(el)}el.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.remove()},3500)}
 function speak(id){
  const w=byId(id);if(!w)return false;
@@ -1915,14 +1916,16 @@ function quickDictionary(){
  }
  function showEntry(e){viewingEntry=true;
   const examples=new Map(),tips=new Map(),tables=new Map();
-  function example(x){if(x?.sentence&&x.translation&&!x.sentence.includes('_____'))examples.set(clean(x.sentence),{sentence:x.sentence,translation:x.translation})}
+  const editTargets=[...e.words.map(({w,level})=>({key:'word:'+level+':'+w.id,sv:w.sv,original:w.es,label:'Traducción · '+(w.folk?'Folkuniversitetet':level)})),...e.verbs.map(v=>({key:'verb:'+v.id,sv:v.infinitive,original:v.spanish||'',label:'Significado · banco de verbos'}))];
+  function example(x){if(x?.sentence&&x.translation&&!x.sentence.includes('_____'))examples.set(clean(x.sentence),{sentence:x.sentence,translation:translatedSentence(x.sentence,x.translation)})}
   function tip(k){const n=contextUsageNote(k);if(n&&!tips.has(n[1]))tips.set(n[1],k)}
   function table(labels,forms){if(forms?.length)tables.set(labels.join('|')+'|'+forms.join('|'),'<div class="quick-dict-forms" style="--form-count:'+forms.length+'">'+forms.map((f,i)=>'<div><small>'+esc(labels[i]||'')+'</small><strong lang="sv">'+esc(f)+'</strong></div>').join('')+'</div>')}
   const vl=['Infinitiv','Imperativ','Presens','Preteritum','Supinum'];
   for(const {w,level} of e.words){example(w.example);const ex=EXAMPLES[w.sv];if(ex)example({sentence:ex[0],translation:ex[1]});const ref=w.folk?w.kelly:{level,id:w.id};if(ref)for(const x of GAP_SOURCES[ref.level]?.get(ref.id)||[])example(x);if(w.verbForms)table(vl,[w.sv,...w.verbForms]);else if(!e.verbs.length&&SVEKO_EXTRA_CONJUGATIONS[w.sv]){const f=SVEKO_EXTRA_CONJUGATIONS[w.sv];table(vl,[w.sv,f[0],vocabularyPresent(w,level),f[1],f[2]])}const inf=w.folk?(w.forms?{kind:'noun',forms:w.forms}:SVEKO_INFLECTIONS[w.kelly?.level]?.[w.kelly?.id]):SVEKO_INFLECTIONS[level]?.[w.id];if(inf)table(inf.kind==='noun'?['Sing. indef.','Sing. def.','Plural indef.','Plural def.']:['En','Ett','Plural','Definido'],inf.forms);if(inf?.ant)tables.set('ant:'+inf.ant,'<p class="muted small">Antónimo: '+esc(inf.ant)+'</p>')}
   for(const v of e.verbs){table(VERB_FIELDS.map(f=>VERB_LABELS[f]),VERB_FIELDS.map(f=>verbDisplay(v,f)));for(const x of activeVerbContexts())if(x.verbId===v.id&&verbForms(v,x.form).length)example({sentence:verbFullSentence(x,v),translation:x.translation});for(const x of bookVerbContextExamples(v))example(x);if(v.note)tables.set('note:'+v.note,'<p class="muted small">'+esc(v.note)+'</p>')}
   for(const k of [e.lemma,e.title,...e.forms]){tip(k);for(const x of SVEKO_SENSE_EXAMPLES[clean(k)]||[])example(x)}
-  out.innerHTML='<button type="button" class="quick-dict-back">‹ Resultados</button><div class="quick-dict-word"><div><h2 lang="sv">'+esc(e.title)+'</h2><p>'+esc(e.meanings.join(' · '))+'</p><small>'+esc([...e.sources].join(' · '))+'</small></div><div class="quick-dict-word-actions">'+favoriteButton(favoriteEntryKey(e))+'<button type="button" class="quick-dict-audio" aria-label="Escuchar palabra">♫</button></div></div>'+synonymMarkup(e)+(tables.size?'<div class="quick-dict-section"><h3>Formas</h3>'+[...tables.values()].join('')+'</div>':'')+(tips.size?'<div class="quick-dict-notes"><h3>Diferencias de uso</h3>'+[...tips.values()].map(k=>contextUsageMarkup(k)).join('')+'</div>':'')+(examples.size?'<h3>Ejemplos · '+examples.size+'</h3>'+compactContextExamplesMarkup([...examples.values()]):'<p class="muted small">Todavía no tenemos ejemplos asociados a esta palabra.</p>');
+  out.innerHTML='<button type="button" class="quick-dict-back">‹ Resultados</button><div class="quick-dict-word"><div><h2 lang="sv">'+esc(e.title)+'</h2><p>'+esc(e.meanings.join(' · '))+'</p><small>'+esc([...e.sources].join(' · '))+'</small>'+(editTargets.length?'<button type="button" class="quick-dict-edit">Editar</button>':'')+'</div><div class="quick-dict-word-actions">'+favoriteButton(favoriteEntryKey(e))+'<button type="button" class="quick-dict-audio" aria-label="Escuchar palabra">♫</button></div></div>'+synonymMarkup(e)+(tables.size?'<div class="quick-dict-section"><h3>Formas</h3>'+[...tables.values()].join('')+'</div>':'')+(tips.size?'<div class="quick-dict-notes"><h3>Diferencias de uso</h3>'+[...tips.values()].map(k=>contextUsageMarkup(k)).join('')+'</div>':'')+(examples.size?'<h3>Ejemplos · '+examples.size+'</h3>'+compactContextExamplesMarkup([...examples.values()]):'<p class="muted small">Todavía no tenemos ejemplos asociados a esta palabra.</p>');
+  const edit=out.querySelector('.quick-dict-edit');if(edit)edit.onclick=()=>editCurrentTranslation(editTargets,()=>{entries=index();const updated=entries.find(x=>favoriteEntryKey(x)===favoriteEntryKey(e));if(updated)showEntry(updated);else showList()});
   out.querySelector('.quick-dict-audio').onclick=()=>audioSpeak(e.title);out.querySelector('.quick-dict-back').onclick=showList;out.scrollTop=0;
  }
  launch.onclick=()=>{try{entries=index();dialog.showModal();input.value='';onlyFavorites=false;favToggle.classList.remove('selected');favToggle.setAttribute('aria-pressed','false');favToggle.textContent='☆ Favoritas';showList();input.focus()}catch(error){console.warn('Sveko dictionary',error);toast('No se pudo abrir el diccionario.')}};
