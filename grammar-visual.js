@@ -19,6 +19,7 @@ const GL_TERMS={
 };
 const GL_TOPIC_TERMS={Ordföljd:['huvudsats','bisats','subordinator','subjekt','satsadverbial','finit','objekt'],Substantiv:['substantiv','adjektiv'],Verb:['finit','infinitiv','hjälpverb','supinum'],Adjektiv:['adjektiv','substantiv'],Pronomen:['pronomen','subjekt','objekt'],Adverb:['satsadverbial','finit'],Prepositioner:['preposition','substantiv'],Konjunktioner:['konjunktion','subordinator','bisats','huvudsats'],Räkneord:['substantiv'],Uttryck:['finit','infinitiv']};
 const GL_SCHEMES={
+ 'kan-far':[[['Jag','subjekt'],['kan','hjälpverb'],['simma','infinitiv']],[['Jag','subjekt'],['får','hjälpverb'],['inte','satsadverbial'],['simma','infinitiv'],['här','adverb']],[['Får','hjälpverb'],['jag','subjekt'],['simma','infinitiv'],['här','adverb']]],
  biff:[[['eftersom','subordinator'],['jag','subjekt'],['inte','satsadverbial'],['kan','finit'],['komma','infinitiv']]],
  v2:[[['I dag',''],['läser','finit'],['jag','subjekt'],['svenska','objekt']]],
  inte:[[['I dag',''],['kan','finit'],['jag','subjekt'],['inte','satsadverbial'],['komma','infinitiv']]],
