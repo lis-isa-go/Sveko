@@ -19,3 +19,6 @@ Esta guía registra la preferencia del usuario, no certifica una revisión exhau
 
 ## Terminología preferida
 Usar huvudsats/bisats (plural huvudsatser/bisatser), V1 para el verbo finito y V2 para el segundo verbo no finito en esquemas de una cláusula. Distinguir V2-regeln (posición sintáctica 2) de V2 como etiqueta del segundo verbo. Agrupar alternativas equivalentes en un único ejemplo completo, con conectores apilados y sin duplicar la frase.
+
+## Bandeja de vocabulario pendiente
+Antes de cada actualización solicitada de Sveko, consultar las filas pendientes de `public.sveko_vocabulary_requests` en Supabase (solo term, context, id; resolved_at IS NULL). Revisar duplicados y flexiones, confirmar sentidos/traducciones con fuentes fiables, elegir banco según procedencia/nivel, incluir formas y ejemplos cuando proceda. No atribuir una palabra al libro sin evidencia. Tras verificar que la entrada se ha incorporado al código, marcar la solicitud resuelta con fecha y una breve resolución; si ya existía, indicar dónde. No tocar el progreso ni divulgar datos de cuenta. Si no se puede acceder a Supabase, indicarlo.
