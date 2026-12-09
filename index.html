@@ -491,6 +491,22 @@ body.article-ett-revealed{
 .sp-cause-flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:12px 0}.sp-cause-flow>div{background:#eee5f7;border-radius:12px;padding:12px}.sp-cause-flow>div:last-child{background:#e4efe3}.sp-cause-flow b,.sp-cause-flow small{display:block}.sp-cause-flow small{font-size:11px;color:#586e64}.sp-cause-flow b{margin:5px 0;font-size:15px}.sp-cause-flow>span{font-size:22px;color:#718278}.sp-cause-legend{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0}.sp-cause-cards{display:grid;gap:10px}.sp-cause-card{border:1px solid #dfe8df;border-radius:14px;padding:15px;background:#fcfdfb}.sp-cause-tag{color:#60786b;font-size:10px;letter-spacing:1px}.sp-cause-card h3{font-size:20px;margin:4px 0 7px}.sp-cause-card h3 span{font-size:13px;font-weight:500;color:#64796e}.sp-cause-card p{font-size:14px;line-height:1.55;margin:5px 0 10px}.sp-pattern{background:#edf2eb;border-radius:7px;padding:7px 10px;font-size:12px;color:#426355;font-weight:650;margin-bottom:8px}.sp-cause-example{font-size:15px;line-height:2;margin:5px 0;color:#24594c}.sp-chip{border-radius:5px;padding:3px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:650}.sp-cause-card>small:last-child,.sp-detail>.gl-lesson small{color:#657b6f;font-size:12px}.sp-order-table{display:grid;gap:5px;margin:10px 0}.sp-order-table>div{display:grid;grid-template-columns:minmax(100px,1fr) 1.5fr;gap:8px;align-items:center;padding:9px;background:#f4f7f1;border-radius:8px;font-size:13px}.sp-order-table span{line-height:2}.sp-detail .gl-source{margin-top:14px}@media(max-width:520px){.sp-cause-flow{grid-template-columns:1fr}.sp-cause-flow>span{transform:rotate(90deg);text-align:center;line-height:1}.sp-order-table>div{grid-template-columns:1fr}.sp-cause-card{padding:11px}}
 </style>
 <style>.gl-basic h3{margin-top:5px}.gl-basic-example{padding:10px 12px;border-radius:10px;background:#e8f0e5;color:#24594c;font-weight:650;font-size:15px;line-height:1.55}.gl-basic .gl-basic-note{font-size:12px;color:#74633f;background:#fbf2df;border-radius:8px;padding:8px 10px}.gl-basic+.gl-explain{font-size:13px;color:#526c60}</style>
+<style>
+.gl-lesson{box-sizing:border-box;width:100%;min-width:0;max-width:820px;padding:clamp(14px,2.4vw,28px);overflow-wrap:anywhere;container-type:inline-size}
+.gl-lesson h2{font-size:clamp(22px,3vw,30px);line-height:1.2}
+.gl-cause-map{display:grid;gap:8px;margin:12px 0}
+.gl-cause-line{display:grid;grid-template-columns:minmax(105px, .85fr) 22px minmax(0,1.35fr);gap:8px;align-items:center;padding:11px 12px;border-radius:12px;background:#f4f7f1}
+.gl-cause-line:nth-child(2){background:#f1edf7}.gl-cause-line:nth-child(3){background:#edf2f9}
+.gl-cause-line b,.gl-cause-line small{display:block;line-height:1.35}.gl-cause-line b{font-size:14px;color:#24594c}.gl-cause-line small{font-size:11px;color:#607568;margin-top:3px}
+.gl-cause-words b{font-size:17px}.gl-cause-arrow{color:#718278;text-align:center;font-size:19px}
+.gl-braced{border-right:2px solid #aa96c3;border-radius:0 12px 12px 0;padding-right:8px}
+.gl-cause-caption{font-size:13px;line-height:1.5;color:#526c60}
+.gl-role-adverb{background:#e5ece3;color:#426355}
+.gl-scheme-row{gap:4px;align-items:stretch}.gl-token{min-width:0;max-width:100%;padding:8px 10px}.gl-token strong{overflow-wrap:anywhere}.gl-token .gl-term{white-space:normal;line-height:1.2}.gl-lesson .gl-rule{padding:12px}
+.gl-place-table{overflow-x:auto}.gl-lesson .gl-actions{gap:6px}
+@container(max-width:540px){.gl-found-grid,.gl-compare{grid-template-columns:1fr}.gl-token{padding:7px 8px;flex:0 1 auto}.gl-token strong{font-size:14px}.gl-token .gl-term{font-size:10px}.gl-cause-line{padding:9px;gap:5px;grid-template-columns:minmax(90px,.9fr) 16px minmax(0,1.3fr)}.gl-cause-words b{font-size:15px}.gl-cause-line b{font-size:13px}.gl-cause-line small{font-size:11px}.gl-connector{display:none}}
+@container(max-width:330px){.gl-cause-line{grid-template-columns:1fr 16px 1.25fr}.gl-cause-line{padding:7px}.gl-token{padding:6px}.gl-lesson .gl-actions .btn{white-space:normal}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -526,8 +542,8 @@ body.article-ett-revealed{
 <script src="./milestone-engine.js"></script>
 <script src="./korsord.js?v=117"></script>
 <script src="./grammar-library-bank.js?v=126"></script>
-<script src="./grammar-library.js?v=126"></script>
-<script src="./grammar-visual.js?v=123"></script>
+<script src="./grammar-library.js?v=127"></script>
+<script src="./grammar-visual.js?v=127"></script>
 <script src="./spraktips.js?v=125"></script>
 <script>
 'use strict';
@@ -1796,7 +1812,7 @@ function reviewHistoryRefresh(){
 
 function render(){
  document.body.classList.toggle('article-ett-revealed',ettAnswerRevealed());
- updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage,korsord:korsPage,favorites:favoriteDeckPage,"grammar-library":grammarLibraryPage,spraktips:spraktipsPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v126</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(['study','verb-drill'].includes(page)){const card=c.querySelector('.question-card')||c.querySelector('.verb-panel');const star=favoriteReviewButton();if(card&&star){card.classList.add('favorite-card');card.insertAdjacentHTML('afterbegin',star)}}if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();try{reviewHistoryRefresh()}catch(error){console.warn('Sveko: history',error)}}
+ updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage,korsord:korsPage,favorites:favoriteDeckPage,"grammar-library":grammarLibraryPage,spraktips:spraktipsPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v127</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(['study','verb-drill'].includes(page)){const card=c.querySelector('.question-card')||c.querySelector('.verb-panel');const star=favoriteReviewButton();if(card&&star){card.classList.add('favorite-card');card.insertAdjacentHTML('afterbegin',star)}}if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();milestoneShowNext();try{reviewHistoryRefresh()}catch(error){console.warn('Sveko: history',error)}}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style='position:fixed;z-index:70;bottom:88px;left:50%;transform:translateX(-50%);background:#174d46;color:white;padding:13px 19px;border-radius:14px;box-shadow:0 8px 24px #0024;max-width:90vw;text-align:center;font-size:13px';document.body.appendChild(el)}el.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.remove()},3500)}
 function speak(id){
  const w=byId(id);if(!w)return false;
