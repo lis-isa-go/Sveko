@@ -53,7 +53,7 @@ function glAuditDiagram(id){
  if(id==='numbers')return '<div class="gl-audit-cards">'+[[2,15,'kvart över två'],[2,30,'halv tre'],[2,45,'kvart i tre']].map(([h,m,t])=>'<div class="gl-audit-card"><svg viewBox="0 0 100 100" width="100%" height="85" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="2"/>'+Array.from({length:12},(_,k)=>'<path d="M50 10 V15" stroke="currentColor" transform="rotate('+(k*30)+' 50 50)"/>').join('')+'<path d="M50 50 V26" stroke="currentColor" stroke-width="4" stroke-linecap="round" transform="rotate('+((h+m/60)*30)+' 50 50)"/><path d="M50 50 V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" transform="rotate('+(m*6)+' 50 50)"/></svg><b>'+t+'</b><small>02:'+m+'</small></div>').join('')+'</div><p class="gl-cause-caption">Halv tre indica media hora antes de las tres. Para fechas se usan ordinales: den tredje maj.</p>';
  return '';
 }
-function glAuditIntro(x){if(['opinions','reflexive','past'].includes(x[0]))return gl138Intro(x[0]);if(['opinions','reciprocal'].includes(x[0]))return glTwoTopicIntro(x[0]);const id=x[0],d=x[13],table=GL_AUDIT_TABLES[id],cards=GL_AUDIT_CARDS[id],diagram=glAuditDiagram(id);if(!table&&!cards&&!diagram)return '';return '<section class="gl-foundations gl-audit-intro"><h3>'+glE(d?.[0]||x[3])+'</h3>'+(table?glAuditTable(table):cards?'<div class="gl-audit-cards">'+cards.map(([title,rule,ex])=>'<div class="gl-audit-card"><b>'+glE(title)+'</b><p>'+glE(rule)+'</p><strong lang="sv">'+glE(ex)+'</strong></div>').join('')+'</div>':diagram)+(GL_AUDIT_NOTES[id]?'<p class="gl-cause-caption">'+glE(GL_AUDIT_NOTES[id])+'</p>':'')+'</section>'}
+function glAuditIntro(x){if(['opinions','reflexive','past'].includes(x[0]))return gl138Intro(x[0]);if(['opinions','reciprocal'].includes(x[0]))return glTwoTopicIntro(x[0]);const id=x[0],d=x[13],table=GL_AUDIT_TABLES[id],cards=GL_AUDIT_CARDS[id],diagram=glAuditDiagram(id);if(!table&&!cards&&!diagram)return '';return '<section class="gl-foundations gl-audit-intro"><h3>'+glE(d?.[0]||x[3])+'</h3>'+(table?(id==='before'?gl142Before():'')+glAuditTable(table)+(id==='before'?'<p class="gl-cause-caption">Före suele ir delante de un sustantivo o una hora; innan también puede ir delante de un sustantivo, pero para introducir una bisats se usa innan: innan du går.</p>':''):cards?'<div class="gl-audit-cards">'+cards.map(([title,rule,ex])=>'<div class="gl-audit-card"><b>'+glE(title)+'</b><p>'+glE(rule)+'</p><strong lang="sv">'+glE(ex)+'</strong></div>').join('')+'</div>':diagram)+(GL_AUDIT_NOTES[id]?'<p class="gl-cause-caption">'+glE(GL_AUDIT_NOTES[id])+'</p>':'')+'</section>'}
 function glAuditHas(x){return !!(GL_AUDIT_TABLES[x[0]]||GL_AUDIT_CARDS[x[0]]||['frequency','numbers'].includes(x[0]))}
 function glTwoTopicIntro(id){
  if(id==='opinions'){const groups=[['Opinión','tycker','opinar','anser','considerar · más formal'],['Creencia o suposición','tror','creer','antar','suponer / partir de una hipótesis']];return '<div class="gl-foundations"><h3>¿Es una opinión o algo que no sabes con certeza?</h3><div class="gl-found-grid">'+groups.map(([t,a,b,c,d])=>'<div><strong>'+t+'</strong><div class="gl-audit-pair"><b>'+a+'</b><small>'+b+'</small><b>'+c+'</b><small>'+d+'</small></div><small>Ambos pueden ir con att + bisats.</small></div>').join('')+'</div><div class="gl-found-grid" style="margin-top:8px"><div><b>tänker på / tänker + infinitiv</b><small>Pensar en algo / tener intención de hacer algo.</small></div><div><b>tycker om</b><small>Gustar de algo o de una actividad.</small></div></div></div>'}
@@ -78,3 +78,16 @@ function gl138Intro(id){
 }
 
 function gl141Ending(word){return ['tycker','anser'].includes(word)?glE(word.slice(0,-2))+'<span class="gl141-ending">er</span>':glE(word)}
+
+function gl142Before(){
+ const base='<path d="M12 37 H148" stroke="currentColor" opacity=".35" stroke-width="1.5"/>';
+ const dot=(x)=>'<circle cx="'+x+'" cy="37" r="5" fill="currentColor"/>';
+ const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="10" text-anchor="middle" fill="currentColor">'+t+'</text>';
+ const rows=[
+ ['förr','Antes, en otra época',base+'<rect x="14" y="29" width="57" height="16" rx="5" fill="currentColor" opacity=".25"/>'+dot(125)+label(42,19,'förr')+label(125,57,'nu')],
+ ['förra','El período anterior','<rect x="16" y="17" width="60" height="35" rx="5" fill="currentColor" opacity=".18"/><rect x="84" y="17" width="60" height="35" rx="5" fill="none" stroke="currentColor" opacity=".6"/>'+label(46,38,'förra')+label(114,38,'den här')+label(80,65,'veckan')],
+ ['före','Antes de un momento o cosa',base+dot(40)+'<path d="M105 23 V50" stroke="currentColor" stroke-width="2"/>'+label(40,19,'före')+label(105,64,'lunch')],
+ ['innan','Antes de que ocurra algo',base+dot(35)+dot(120)+'<path d="M47 25 H108 L103 21 M108 25 L103 29" stroke="currentColor" fill="none" stroke-linecap="round"/>'+label(35,57,'ring mig')+label(120,57,'du går')]
+ ];
+ return '<div class="gl142-grid">'+rows.map(([t,d,p])=>'<div class="gl142-panel"><b>'+t+'</b><svg viewBox="0 0 160 72" width="100%" aria-hidden="true">'+p+'</svg><small>'+d+'</small></div>').join('')+'</div>';
+}
