@@ -219,3 +219,28 @@ function gl172Frequency(){
  const rows=[[1,'varje dag','varje år','Cada día / año'],[2,'varannan dag','vartannat år','Cada 2 días / años'],[3,'var tredje dag','vart tredje år','Cada 3 días / años'],[4,'var fjärde dag','vart fjärde år','Cada 4 días / años']];
  return '<section class="gl-foundations gl153"><h3>1. Cada cuánto tiempo</h3><div class="gl-audit-table"><table><thead><tr><th>Intervalo</th><th>En-ord · en dag</th><th>Ett-ord · ett år</th></tr></thead><tbody>'+rows.map(([n,a,b,es])=>'<tr><td><b>'+n+'</b><div style="display:flex;gap:3px;margin-top:5px">'+Array.from({length:8},(_,j)=>'<span style="width:9px;height:9px;border-radius:50%;background:'+(j%n===0?'#317467':'#dce7df')+'"></span>').join('')+'</div><small>'+es+'</small></td><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</tbody></table></div><div class="gl153-pair"><div><b>En-ord</b><small>varannan vecka · var femte minut</small></div><div><b>Ett-ord</b><small>vartannat dygn · vart tionde år</small></div></div><small>Varje no cambia. Para 2 se usa varannan/vartannat; desde 3 se usa var/vart + ordningstal + sustantivo singular.</small><h3>2. Exempel</h3>'+glAuditTable([['Svenska','Español'],['Jag tvättar håret var tredje dag.','Me lavo el pelo cada tres días.'],['Det är val vart fjärde år.','Hay elecciones cada cuatro años.'],['Barnen bor hos sin pappa varannan vecka.','Los niños viven con su padre semanas alternas.'],['Var femte elev klarade inte provet.','Uno de cada cinco alumnos no aprobó.']])+'<h3>3. Veces por unidad de tiempo</h3>'+glAuditTable([['Preposición','Ejemplo'],['om','en gång om året / fyra koppar om dagen'],['i','två gånger i veckan / i månaden'],['per','fyra gånger per dag / tre gånger per natt'],['på','på måndagar · los lunes habitualmente']])+'<div class="gl153-note"><b>Ejemplo sanitario</b><small>Ta medicinen fyra gånger per dag. · Tome el medicamento cuatro veces al día.</small></div><div class="gl-actions">'+glButton('numbers','open','↗ Ordningstal')+glButton('preptime','open','↗ Tidsprepositioner')+'</div></section>';
 }
+
+function gl174Adjectives(){
+ const rows=[
+ ['ny','nytt','nya','nya','nuevo','Vocal larga → -tt'],
+ ['kort','kort','korta','korta','corto','Consonante + t → sin otra t'],
+ ['svart','svart','svarta','svarta','negro','Consonante + t'],
+ ['vit','vitt','vita','vita','blanco','Vocal larga + t → -tt'],
+ ['hård','hårt','hårda','hårda','duro','Consonante + d → t'],
+ ['röd','rött','röda','röda','rojo','Vocal + d → tt (en estos ejemplos)'],
+ ['god','gott','goda','goda','rico / bueno','Vocal + d → tt'],
+ ['vacker','vackert','vackra','vackra','bonito','-er → -ra'],
+ ['enkel','enkelt','enkla','enkla','sencillo','-el → -la'],
+ ['mogen','moget','mogna','mogna','maduro','-en → -et / -na'],
+ ['vuxen','vuxet','vuxna','vuxna','adulto','-en → -et / -na'],
+ ['vaken','vaket','vakna','vakna','despierto','-en → -et / -na'],
+ ['gammal','gammalt','gamla','gamla','viejo','-al → -la'],
+ ['dum','dumt','dumma','dumma','tonto','-m → -mm antes de a'],
+ ['bra','bra','bra','bra','bueno','Invariable'],
+ ['liten','litet','små','lilla / små','pequeño','Bestämd: lilla singular, små plural']
+ ];
+ const colors=['#345785','#a63b61','#317467','#805c13'],bg=['#e6edf9','#f9e3ed','#e1efe4','#ffe9a1'];
+ const fmt=(w,base,i)=>{let k=0;while(k<w.length&&k<base.length&&w[k]===base[k])k++;if(i===0||k===w.length)return glE(w);return glE(w.slice(0,k))+'<b style="color:'+colors[i]+';background:'+bg[i]+';border-radius:3px;padding:0 2px">'+glE(w.slice(k))+'</b>'};
+ const table=(rs)=>'<div class="gl-audit-table" style="overflow-x:auto"><table style="min-width:520px"><thead><tr><th colspan="3" style="background:#dce7fa;color:#345785;text-align:center">Obestämd</th><th style="background:#ffe17a;color:#684b00;text-align:center">Bestämd</th><th rowspan="2">Español / patrón</th></tr><tr>'+['En','Ett','Plural','Sing. / plur.'].map((h,i)=>'<th style="background:'+bg[i]+';color:'+colors[i]+'">'+h+'</th>').join('')+'</tr></thead><tbody>'+rs.map(r=>'<tr>'+r.slice(0,4).map((w,i)=>'<td style="white-space:nowrap;'+(i===3?'background:#fff5d5;':'')+'">'+fmt(w,r[0],i)+'</td>').join('')+'<td><b>'+glE(r[4])+'</b><small style="display:block;color:#526c60">'+glE(r[5])+'</small></td></tr>').join('')+'</tbody></table></div>';
+ return '<section class="gl-foundations gl153"><h3>1. Regla regular · Adjektivets former</h3>'+table([['gul','gult','gula','gula','amarillo','En: base · Ett: +t · plural y bestämd: +a']])+'<div class="gl153-pair"><div><b>Atributivo</b><small>en gul jacka · ett rött bälte · bruna byxor</small><small>Adjetivo delante del sustantivo.</small></div><div><b>Predicativo</b><small>Jackan är lång. Bältet är smalt. Byxorna är korta.</small><small>Después de är: concuerda con género y número, no con definitud.</small></div></div><h3>2. Formas especiales · Special</h3>'+table(rows)+'<div class="gl153-note"><b>Invariables</b><small>bra · kul · lila · rosa · gratis. También los adjetivos terminados en -ande y -ende.</small><small>Una sola forma para en, ett, plural y bestämd.</small></div><h3>3. Forma determinada</h3><div class="gl153-pair"><div><b>Obestämd</b><small>en gul tröja · ett gult linne · två gula tröjor</small></div><div><b>Bestämd</b><small>den gula tröjan · det gula linnet · de gula tröjorna</small></div></div><small>La -a del plural no significa necesariamente que el adjetivo sea determinado.</small><div class="gl-actions">'+glButton('adjdef','open','↗ Dubbel bestämdhet')+glButton('comparison','open','↗ Komparativ och superlativ')+'</div></section>';
+}
