@@ -69,6 +69,7 @@ function grammarNext(){
  if(!st||!ex||!st.answered)return;
  const records=grammarRecords(),prev=records[ex.id]||{reps:0,interval:0,seen:0,correct:0,wrong:0};
  prev.seen+=1;prev.last=NOW();prev.lastResult=st.isCorrect?'good':'again';
+ const a=todayActivity();a.reviews++;a.correct=(a.correct||0)+(st.isCorrect?1:0);
  if(st.isCorrect){
   prev.reps+=1;prev.correct+=1;
   prev.interval=prev.reps===1?1:prev.reps===2?3:Math.max(4,Math.round((prev.interval||3)*2.1));
