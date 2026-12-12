@@ -61,7 +61,7 @@ function glQuestionFeedback(x){
  const key=x[0],answer=String(x[10]||'').toLowerCase(),question=String(x[9]||'');
  const row=(label,body)=>'<div style="margin-top:7px"><span style="font-weight:700">'+label+'</span><div style="font-weight:400">'+body+'</div></div>';
  if(key==='how'&&answer==='många'&&/böcker/i.test(question))return '<div style="margin-top:7px;font-weight:600">Hur många böcker har du?</div><small>¿Cuántos libros tienes?</small>'+row('✓ Hur många + sustantivo contable en plural','Böcker es el plural de bok; los libros se pueden contar.')+row('✗ Hur mycket','Cantidad no contable: Hur mycket vatten? — ¿Cuánta agua?')+row('✗ Hur länge','Duración: ¿Cuánto tiempo?');
- if(key==='preptime'&&answer==='om'&&/två dagar/i.test(question))return '<div style="margin-top:7px;font-weight:600">Vi ses om två dagar.</div><small>Nos vemos dentro de dos días.</small>'+row('✓ om + tiempo','Indica cuánto falta para un momento futuro.')+row('✗ i + tiempo','Indica duración: i två dagar = durante dos días.')+row('✗ för … sedan','Indica cuánto tiempo ha pasado: för två dagar sedan = hace dos días.');
+ if(key==='preptime'&&answer==='om'&&/två dagar/i.test(question))return (typeof glTimeMiniPath==='function'?glTimeMiniPath():'')+'<div style="margin-top:7px;font-weight:600">Vi ses om två dagar.</div><small>Nos vemos dentro de dos días.</small>'+row('✓ om + tiempo','Indica cuánto falta para un momento futuro.')+row('✗ i + tiempo','Indica duración: i två dagar = durante dos días.')+row('✗ för … sedan','Indica cuánto tiempo ha pasado: för två dagar sedan = hace dos días.');
  return '<p>'+glE(x[4])+'</p>';
 }
 function grammarLibraryPage(){
