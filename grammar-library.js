@@ -87,7 +87,7 @@ function glPronounPage(head){
  if(x[0]==='personal')return '<p>Subjekt: quien realiza o protagoniza la acción. Objekt: quien recibe la acción; después de una preposición se usa normalmente la forma de objeto.</p>'+examples(x)+'<small>De es sujeto y dem objeto; dom es habitual en el habla. Hen es la forma de objeto habitual (henom también existe).</small>';
  if(x[0]==='poss')return '<p>El posesivo concuerda con lo poseído, no con el dueño. Las formas que se repiten en las tres columnas son invariables. El sustantivo va en forma indefinida: min bok, no min boken.</p>'+glAuditTable([['En','Ett','Plural'],['min bil','mitt hus','mina skor']])+examples(x);
  if(x[0]==='reflexive')return gl138Intro('reflexive')+examples(x,[2,5,6]);
- if(x[0]==='reflexverbs')return '<p>El pronombre reflexivo remite al sujeto: se utiliza la columna Reflexiva de la tabla inicial.</p>'+glAuditIntro(x);
+ if(x[0]==='reflexverbs')return gl162Reflexive().replace(/<div class="gl-audit-table"><table><thead><tr><th>Subjekt<\/th><th>Pronomen<\/th><th>Exempel<\/th><\/tr><\/thead><tbody>[\s\S]*?<\/tbody><\/table><\/div>/,'').replace(glButton('personal','open','↗ Subjekt och objekt'),'').replace(glButton('reflexive','open','↗ Sin, sitt, sina'),'');
  if(x[0]==='indef')return gl161Quantity();
  if(x[0]==='demonstrative'||x[0]==='relative'||x[0]==='both')return glAuditIntro(x)+'<p>'+glE(x[4])+'</p>'+examples(x);
  return '';
