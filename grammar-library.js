@@ -6,10 +6,10 @@ const GL_ORDER_NEW=[
  ['Du läser svenska.','Läser du svenska?','Varför läser du svenska?','Läs texten!','Vad roligt!'],
  ['Estudias sueco.','¿Estudias sueco?','¿Por qué estudias sueco?','¡Lee el texto!','¡Qué divertido!'],
  'Du läser svenska. → Läser du svenska?','_____ svenska? (pregunta de sí o no)',['Läser du','Du läser','Var du läser'],'Síntesis de Ordföljd · Rivstart A1/A2, cap. 1, 3 y 14.'],
- ['uppmaningar','A1','Ordföljd','Uppmaningar · Instrucciones','Empieza por el imperativo. Para prohibir algo, coloca inte después del verbo.','Imperativ · inte · objekt · plats · tid',
+ ['uppmaningar','A1','Ordföljd','Uppmaningar · Imperativ','Empieza por el imperativo. Para prohibir algo, coloca inte después del verbo.','Imperativ · inte · objekt · plats · tid',
  ['Öppna dörren!','Öppna inte dörren!','Läs boken hemma i kväll!'],
  ['¡Abre la puerta!','¡No abras la puerta!','¡Lee el libro en casa esta noche!'],
- 'Inte öppna dörren! → Öppna inte dörren!','_____ här! (¡No fumes aquí!)',['Rök inte','Röker inte','Inte röker'],'Rivstart A1/A2, cap. 3 · På svenska! 1, Studiebok, p. 43.'],
+ 'Inte öppna dörren! → Öppna inte dörren!','_____ här! (¡No fumes aquí!)',['Rök inte','Röker inte','Inte röker'],'Rivstart A1/A2, cap. 3 · På svenska! 1, Studiebok, pp. 43–44.'],
  ['utrop','A1','Ordföljd','Utrop · Exclamaciones','Vilken acompaña a palabras en en, vilket a palabras en ett y vilka al plural.','Vad / så + adjetivo · vilken / vilket / vilka',
  ['Vad roligt!','Så fint!','Vilken fin dag!','Vilket fint hus!','Vilka fina hus!'],
  ['¡Qué divertido!','¡Qué bonito!','¡Qué día tan bonito!','¡Qué casa tan bonita!','¡Qué casas tan bonitas!'],
@@ -38,10 +38,7 @@ function glOrderLesson(x){
    '<h3>Explora Ordföljd</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px">'+links.join('')+'</div>';
  }
  if(key==='questions')return home+gl150Order(key)+'<div class="gl-tip">'+glVisualError(x[8])+'</div>';
- if(key==='uppmaningar')return home+cards([
-  ['Imperativ','El sujeto queda implícito.',x[6][0],x[7][0]],
-  ['Imperativ + inte','Inte va detrás del verbo.',x[6][1],x[7][1]]
- ])+'<h3>¿Qué va después del verbo?</h3>'+glAuditTable([['Imperativ','Objekt','Plats','Tid'],['Läs','boken','hemma','i kväll!']])+'<p>'+glE(x[7][2])+'</p>'+jump('imperative','Cómo formar el imperativo');
+ if(key==='uppmaningar')return home+gl150Order(key)+jump('imperative','Cómo formar el imperativo');
  if(key==='utrop')return home+cards([['Vad + adjetivo','Para reaccionar a algo.',x[6][0],x[7][0]],['Så + adjetivo','Para destacar una cualidad.',x[6][1],x[7][1]]])+'<h3>Con sustantivo</h3>'+glAuditTable([['Forma','Utrop','Español'],...['En','Ett','Plural'].map((t,i)=>[t,x[6][i+2],x[7][i+2]])]);
  if(key==='biff')return home+glBiffBasics()+'<h3>Relativa bisatser</h3>'+cards([
   ['Som','Añade información sobre alguien o algo.','Jag har en vän som inte äter kött.','Tengo un amigo que no come carne.'],
