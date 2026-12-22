@@ -1,6 +1,67 @@
 
 /* Grammar reference: independent of the existing grammar exercise engine. */
-const GL=window.SVEKO_GRAMMAR_LIBRARY||[];
+const GL_ORDER_PATH=['satstyper','v2','questions','uppmaningar','utrop','biff','indirect'];
+const GL_ORDER_NEW=[
+ ['satstyper','A1','Ordföljd','Satstyper · Tipos de oraciones','Una ja/nej-fråga empieza por el verbo conjugado.','Påstående · Ja/nej-fråga · Frågeordsfråga · Uppmaning · Utrop',
+ ['Du läser svenska.','Läser du svenska?','Varför läser du svenska?','Läs texten!','Vad roligt!'],
+ ['Estudias sueco.','¿Estudias sueco?','¿Por qué estudias sueco?','¡Lee el texto!','¡Qué divertido!'],
+ 'Du läser svenska. → Läser du svenska?','_____ svenska? (pregunta de sí o no)',['Läser du','Du läser','Var du läser'],'Síntesis de Ordföljd · Rivstart A1/A2, cap. 1, 3 y 14.'],
+ ['uppmaningar','A1','Ordföljd','Uppmaningar · Instrucciones','Empieza por el imperativo. Para prohibir algo, coloca inte después del verbo.','Imperativ · inte · objekt · plats · tid',
+ ['Öppna dörren!','Öppna inte dörren!','Läs boken hemma i kväll!'],
+ ['¡Abre la puerta!','¡No abras la puerta!','¡Lee el libro en casa esta noche!'],
+ 'Inte öppna dörren! → Öppna inte dörren!','_____ här! (¡No fumes aquí!)',['Rök inte','Röker inte','Inte röker'],'Rivstart A1/A2, cap. 3 · På svenska! 1, Studiebok, p. 43.'],
+ ['utrop','A1','Ordföljd','Utrop · Exclamaciones','Vilken acompaña a palabras en en, vilket a palabras en ett y vilka al plural.','Vad / så + adjetivo · vilken / vilket / vilka',
+ ['Vad roligt!','Så fint!','Vilken fin dag!','Vilket fint hus!','Vilka fina hus!'],
+ ['¡Qué divertido!','¡Qué bonito!','¡Qué día tan bonito!','¡Qué casa tan bonita!','¡Qué casas tan bonitas!'],
+ 'Vilken fint hus! → Vilket fint hus!','_____ fin bil!',['Vilken','Vilket','Vilka'],'Introducción en A1 · Rivstart A1/A2, cap. 14, Övningsbok p. 179.']
+].map(row=>{const [answer,...wrong]=row[10];return [...row.slice(0,10),answer,wrong,row[11]]});
+const GL=[...GL_ORDER_NEW,...(window.SVEKO_GRAMMAR_LIBRARY||[])].map(x=>{
+ if(x[0]==='indirect')return [x[0],'A2',...x.slice(2)];
+ if(x[0]==='questions')return [...x.slice(0,4),'En una ja/nej-fråga empieza el verbo. Con frågeord, primero va la palabra interrogativa y después el verbo. Si vem es el sujeto, ya no hace falta otro sujeto.',...x.slice(5)];
+ if(x[0]==='biff')return [...x.slice(0,3),'Bisatser · BIFF',...x.slice(4)];
+ return x;
+}).sort((a,b)=>orderRank(a)-orderRank(b));
+function orderRank(x){const i=GL_ORDER_PATH.indexOf(x[0]);return i<0?99:i}
+function glOrderLesson(x){
+ const key=x[0];
+ const cards=rows=>'<div class="gl-audit-cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))">'+rows.map(([title,text,sv,es])=>'<div class="gl-audit-card"><b>'+glE(title)+'</b><p>'+glE(text)+'</p><strong lang="sv">'+glE(sv)+'</strong><small>'+glE(es)+'</small></div>').join('')+'</div>';
+ const jump=(id,text)=>glButton(id,'open',text+' ↗');
+ const home='<div class="gl-actions">'+jump('satstyper','Satstyper')+'</div>';
+ if(key==='satstyper'){
+  const kinds=['Påstående','Ja/nej-fråga','Frågeordsfråga','Uppmaning','Utrop'];
+  const uses=['Informar','Preguntar sí o no','Pedir información','Dar una instrucción','Expresar emoción'];
+  const links=GL_ORDER_PATH.slice(1).map(id=>{
+   const row=GL.find(y=>y[0]===id);
+   return jump(id,row[1]+' · '+(id==='v2'?'Påstående · V2-regeln':row[3]));
+  });
+  return '<h3>¿Qué quieres expresar?</h3>'+glAuditTable([['Tipo','Uso','Ejemplo'],...kinds.map((k,i)=>[k,uses[i],x[6][i]])])+
+   '<h3>Explora Ordföljd</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px">'+links.join('')+'</div>';
+ }
+ if(key==='questions')return home+gl150Order(key).replace('Påstående, Frågeord o Ja/Nej?','Påstående · Frågeordsfråga · Ja/nej-fråga')+'<h3>Preguntas con dos verbos</h3>'+cards([
+  ['Ja/nej-fråga','V1 abre la pregunta.','Vill du läsa?','¿Quieres leer?'],
+  ['Frågeordsfråga','Frågeord + V1 + sujeto.','Vad vill du läsa?','¿Qué quieres leer?'],
+  ['Con inte','Coloca inte después del sujeto y antes del infinitivo.','Vill du inte läsa?','¿No quieres leer?'],
+  ['Vem como sujeto','Vem ya ocupa el lugar del sujeto.','Vem vill läsa?','¿Quién quiere leer?']
+ ])+'<div class="gl-tip">'+glVisualError(x[8])+'</div>';
+ if(key==='uppmaningar')return home+cards([
+  ['Imperativ','El sujeto queda implícito.',x[6][0],x[7][0]],
+  ['Imperativ + inte','Inte va detrás del verbo.',x[6][1],x[7][1]]
+ ])+'<h3>¿Qué va después del verbo?</h3>'+glAuditTable([['Imperativ','Objekt','Plats','Tid'],['Läs','boken','hemma','i kväll!']])+'<p>'+glE(x[7][2])+'</p>'+jump('imperative','Cómo formar el imperativo');
+ if(key==='utrop')return home+cards([['Vad + adjetivo','Para reaccionar a algo.',x[6][0],x[7][0]],['Så + adjetivo','Para destacar una cualidad.',x[6][1],x[7][1]]])+'<h3>Con sustantivo</h3>'+glAuditTable([['Forma','Utrop','Español'],...['En','Ett','Plural'].map((t,i)=>[t,x[6][i+2],x[7][i+2]])]);
+ if(key==='biff')return home+glBiffBasics()+'<h3>Relativa bisatser</h3>'+cards([
+  ['Som','Añade información sobre alguien o algo.','Jag har en vän som inte äter kött.','Tengo un amigo que no come carne.'],
+  ['Där','Indica el lugar donde ocurre algo.','Här är skolan där jag studerar.','Aquí está la escuela donde estudio.']
+ ])+'<div class="gl-actions">'+jump('subj','Subjunktioner')+jump('relative','Relativa pronomen')+'</div>';
+ if(key==='indirect')return home+'<p>Al integrar la pregunta en otra frase, usa el orden de una <b>bisats</b>.</p>'+glAuditTable([
+  ['Tipo','Directa','Indirecta'],['Ja/nej','Kommer du?','Jag undrar om du kommer.'],['Frågeord','Var bor du?','Jag undrar var du bor.'],['Sujeto','Vem kommer?','Jag undrar vem som kommer.']
+ ])+cards([
+  ['Om','Introduce una pregunta de sí o no.','Vet du om hon kommer?','¿Sabes si viene?'],
+  ['Frågeord','Después de var va el sujeto y luego el verbo.','Vet du var hon bor?','¿Sabes dónde vive?'],
+  ['Som','Añade som cuando vem es el sujeto.','Vet du vem som kommer?','¿Sabes quién viene?'],
+  ['BIFF','Inte precede al verbo de la bisats.','Jag undrar varför hon inte kommer.','Me pregunto por qué no viene.']
+ ])+'<div class="gl-tip">'+glVisualError(x[8])+'</div>';
+}
+
 let glLevel='all',glCategory='all',glQuery='',glOpen='',glRun=null;
 function glStore(){db.settings.grammarLibrary ||= {};return db.settings.grammarLibrary}
 function glStatus(id){const st=db.settings.grammarLibrary?.[id]||{};const legacy=typeof SP_GRAMMAR_MAP!=='undefined'&&Object.entries(SP_GRAMMAR_MAP).some(([i,target])=>target===id&&db.settings?.spraktips?.[i]);return legacy?{...st,star:true}:st}
@@ -114,7 +175,7 @@ function glPronounPage(head){
  }
  return glAuditIntro(x)+'<p>'+glE(x[4])+'</p>'+examples(x);
  };
- const sections=GL_PRONOUN_IDS.map(id=>{const x=GL.find(y=>y[0]===id);if(!x)return '';const st=glStatus(id);return '<details class="gl-pronoun-part" '+(id==='personal'?'open':'')+' style="border:1px solid var(--line,#dce5df);border-radius:10px;padding:12px;margin:10px 0"><summary style="cursor:pointer;font-weight:750">'+glE(names[id])+(st.archived?' · ✓ Me la sé':'')+(st.star?' · ★':'')+'</summary><div style="margin-top:10px">'+body(x)+'<div class="gl-actions">'+glButton(id,'practice-one','Öva ↗','btn btn-dark')+glButton(id,'star',st.star?'★ Favorita':'☆ Favorita')+glButton(id,'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(id,'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12])+(x[0]==='relative'?' · På svenska! 1, Studiebok, p. 59 · Rivstart ÖB, pp. 176–177 · A2.2, cap. 16 · Ampliación: Nationalencyklopedin, Relativa pronomen.':x[0]==='indef'?' · Rivstart ÖB, p. 186.':'')+'</details></div></details>'}).join('');
+ const sections=GL_PRONOUN_IDS.map(id=>{const x=GL.find(y=>y[0]===id);if(!x)return '';const st=glStatus(id);return '<details class="gl-pronoun-part" '+(id===glOpen?'open':'')+' style="border:1px solid var(--line,#dce5df);border-radius:10px;padding:12px;margin:10px 0"><summary style="cursor:pointer;font-weight:750">'+glE(names[id])+(st.archived?' · ✓ Me la sé':'')+(st.star?' · ★':'')+'</summary><div style="margin-top:10px">'+body(x)+'<div class="gl-actions">'+glButton(id,'practice-one','Öva ↗','btn btn-dark')+glButton(id,'star',st.star?'★ Favorita':'☆ Favorita')+glButton(id,'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(id,'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12])+(x[0]==='relative'?' · På svenska! 1, Studiebok, p. 59 · Rivstart ÖB, pp. 176–177 · A2.2, cap. 16 · Ampliación: Nationalencyklopedin, Relativa pronomen.':x[0]==='indef'?' · Rivstart ÖB, p. 186.':'')+'</details></div></details>'}).join('');
  return head+'<section class="card gl-lesson"><div class="gl-top">'+glButton('','back','‹ Biblioteca','btn btn-sm btn-plain')+'</div><div class="eyebrow">A1–A2 · PRONOMEN</div><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:6px 0 16px"><h2 style="margin:0">Pronomen</h2>'+glButton('personal','unit','Repasar esta unidad ↗','btn btn-dark')+'</div><h3>Tabla general</h3>'+table+sections+'</section>';
 }
 function grammarLibraryPage(){
@@ -122,11 +183,11 @@ function grammarLibraryPage(){
  if(glRun?.unit)return glUnitPage(head);if(glRun){const r=glRun,x=r.rows[r.i];if(!x)return head+'<section class="card gl-lesson gl-center"><h2>✦ Bra jobbat!</h2><p>'+r.score+' / '+r.rows.length+' correctas</p>'+glButton('','back','Tillbaka')+'</section>';return head+'<section class="card gl-lesson"><div class="gl-top"><span class="eyebrow">'+glE(x[2])+' · '+(r.i+1)+' / '+r.rows.length+'</span>'+glButton('','back','✕','btn btn-sm btn-plain')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+(100*r.i/r.rows.length)+'%"></div></div><h2 lang="sv">'+glE(x[9])+'</h2><div class="gl-options">'+r.options.map((o,i)=>'<button type="button" data-gl-answer="'+i+'" class="gl-choice '+(r.answer!==null?(o===x[10]?'right':i===r.answer?'wrong':''):'')+'" '+(r.answer!==null?'disabled':'')+'>'+glE(o)+'</button>').join('')+'</div>'+(r.answer!==null?'<div class="gl-rule"><strong>'+(r.options[r.answer]===x[10]?'Rätt!':'Inte riktigt!')+'</strong>'+glQuestionFeedback(x)+'</div>'+glRatingButtons(r.options[r.answer]===x[10]):'')+'</section>'}
  if(GL_PRONOUN_IDS.includes(glOpen))return glPronounPage(head);
  const x=GL.find(y=>y[0]===(glOpen==='inte'?'v2':glOpen));
- if(x){const st=glStatus(x[0]);return head+'<section class="card gl-lesson"><div class="gl-top">'+glButton('','back','‹ Biblioteca','btn btn-sm btn-plain')+glButton(x[0],'star',st.star?'★':'☆','sveko-favorite '+(st.star?'selected':''))+'</div><div class="eyebrow">'+glE(x[1]+' · '+x[2])+'</div><h2>'+glE(x[0]==='cause'?'För / därför att / eftersom / därför':x[3])+'</h2>'+(x[0]==='adverbadj'?gl179AdverbComparison():x[0]==='adj'?gl174Adjectives():x[0]==='adjdef'?gl156Definiteness():x[0]==='biff'?glBiffBasics():x[0]==='cause'?glCauseIntro():x[0]==='kan-far'?glKanFarIntro():x[0]==='modal'?glModalIntro():x[0]==='imperative'?glImperativeIntro():x[0]==='preploc'?glSpatialPrepositions():x[0]==='place'?glPlaceIntro():glAuditHas(x)?glAuditIntro(x):x[13]?glFoundation(x):'<p class="gl-explain">'+glE(x[4])+'</p>')+(['adverbadj','adj','adjdef','biff','modal','imperative','preploc'].includes(x[0])?'':x[0]==='cause'?glCauseExamples():glAuditHas(x)?'':'<div class="gl-rule"><small>REGLA EN UN VISTAZO</small><div>'+glVisualScheme(x)+'</div></div>')+(['adverbadj','adj','biff','reciprocal'].includes(x[0])?'':glVisualCompare(x))+(x[0]==='modal'?'<div class="gl-actions">'+glButton('kan-far','open','Kan / får ↗')+'</div>':'')+(['v2','adverbadj','adj','cause','adjdef','biff','reciprocal','modal','imperative','preploc'].includes(x[0])?'':'<h3>Exempel</h3><div class="gl-examples">'+x[6].map((e,i)=>'<div><strong lang="sv">'+(x[0]==='goodat'?gl146HighlightAtt(e):glE(e))+'</strong><small>'+glE(x[7][i])+'</small></div>').join('')+'</div>')+(['adverbadj','adj','comparison','adjdef','biff','reciprocal','how','imperative','preploc'].includes(x[0])?'':'<div class="gl-tip"><small>△ OJO</small>'+(x[0]==='goodat'?glVisualError(x[8]).replace(/\batt\b/g,'<mark class="gl146-att">att</mark>'):glVisualError(x[8]))+'</div>')+'<div class="gl-actions">'+glButton(x[0],'unit','Repasar esta unidad ↗','btn btn-dark')+glButton(x[0],'practice','Öva ↗')+glButton(x[0],'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(x[0],'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12])+'</details></section>'}
+ if(x){const st=glStatus(x[0]);return head+'<section class="card gl-lesson"><div class="gl-top">'+glButton('','back','‹ Biblioteca','btn btn-sm btn-plain')+glButton(x[0],'star',st.star?'★':'☆','sveko-favorite '+(st.star?'selected':''))+'</div><div class="eyebrow">'+glE(x[1]+' · '+x[2])+'</div><h2>'+glE(x[0]==='cause'?'För / därför att / eftersom / därför':x[3])+'</h2>'+(GL_ORDER_PATH.includes(x[0])&&x[0]!=='v2'?glOrderLesson(x):((x[0]==='adverbadj'?gl179AdverbComparison():x[0]==='adj'?gl174Adjectives():x[0]==='adjdef'?gl156Definiteness():x[0]==='biff'?glBiffBasics():x[0]==='cause'?glCauseIntro():x[0]==='kan-far'?glKanFarIntro():x[0]==='modal'?glModalIntro():x[0]==='imperative'?glImperativeIntro():x[0]==='preploc'?glSpatialPrepositions():x[0]==='place'?glPlaceIntro():glAuditHas(x)?glAuditIntro(x):x[13]?glFoundation(x):'<p class="gl-explain">'+glE(x[4])+'</p>')+(['adverbadj','adj','adjdef','biff','modal','imperative','preploc'].includes(x[0])?'':x[0]==='cause'?glCauseExamples():glAuditHas(x)?'':'<div class="gl-rule"><small>REGLA EN UN VISTAZO</small><div>'+glVisualScheme(x)+'</div></div>')+(['adverbadj','adj','biff','reciprocal'].includes(x[0])?'':glVisualCompare(x))+(x[0]==='modal'?'<div class="gl-actions">'+glButton('kan-far','open','Kan / får ↗')+'</div>':'')+(['v2','adverbadj','adj','cause','adjdef','biff','reciprocal','modal','imperative','preploc'].includes(x[0])?'':'<h3>Exempel</h3><div class="gl-examples">'+x[6].map((e,i)=>'<div><strong lang="sv">'+(x[0]==='goodat'?gl146HighlightAtt(e):glE(e))+'</strong><small>'+glE(x[7][i])+'</small></div>').join('')+'</div>')+(['adverbadj','adj','comparison','adjdef','biff','reciprocal','how','imperative','preploc'].includes(x[0])?'':'<div class="gl-tip"><small>△ OJO</small>'+(x[0]==='goodat'?glVisualError(x[8]).replace(/\batt\b/g,'<mark class="gl146-att">att</mark>'):glVisualError(x[8]))+'</div>')))+'<div class="gl-actions">'+glButton(x[0],'unit','Repasar esta unidad ↗','btn btn-dark')+glButton(x[0],'practice','Öva ↗')+glButton(x[0],'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(x[0],'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12])+'</details></section>'}
  const rows=glFiltered(),cats=[...new Set(GL.map(x=>x[2]))];
  return head+'<section class="gl-hero"><div><small>MIN GRAMMATIK</small><h2>Lite bättre varje dag.</h2></div>'+glButton('','mixed','✦ Repaso mixto','btn btn-primary')+'</section><div class="gl-controls"><input class="field" id="glSearch" placeholder="Buscar: V2, sin, adverbios…" value="'+glE(glQuery)+'"><select class="field" id="glLevel" aria-label="Nivel">'+[['all','Todos los niveles'],['A1','A1'],['A2','A2'],['B1','B1 · Avanzar']].map(([k,v])=>'<option value="'+k+'" '+(glLevel===k?'selected':'')+'>'+v+'</option>').join('')+'</select><select class="field" id="glCategory" aria-label="Tema">'+['all',...cats].map(c=>'<option value="'+glE(c)+'" '+(glCategory===c?'selected':'')+'>'+glE(c==='all'?'Todos los temas':c)+'</option>').join('')+'</select></div><div id="glResults">'+glResults(rows)+'</div><div class="gl-actions"><button class="btn btn-plain" data-nav="grammar">Banco de ejercicios anterior ↗</button></div>';
 }
-function glResults(rows){const pron=rows.filter(x=>GL_PRONOUN_IDS.includes(x[0]));rows=rows.filter(x=>x[0]!=='inte'&&!GL_PRONOUN_IDS.includes(x[0]));if(pron.length){const base=[...pron[0]];base[0]='personal';base[1]='A1–A2';base[2]='Pronomen';base[3]='Pronomen';rows=[base,...rows]}return rows.length?'<div class="gl-grid">'+rows.map(x=>{const st=x[0]==='personal'?{star:GL_PRONOUN_IDS.some(id=>glStatus(id).star),archived:GL_PRONOUN_IDS.every(id=>glStatus(id).archived)}:glStatus(x[0]);return '<button type="button" class="gl-tile" data-gl-action="open" data-gl-id="'+glE(x[0])+'"><span class="gl-meta">'+glE(x[2])+' <span>'+glE(x[1])+'</span></span><strong>'+glE(x[3])+'</strong>'+(st.archived?'<small>✓ Me la sé</small>':'')+(st.star?'<span class="gl-saved" aria-label="Favorita" title="Favorita">★</span>':'')+'</button>'}).join('')+'</div>':'<p class="muted">No hay lecciones con estos filtros.</p>'}
+function glResults(rows){const pron=rows.filter(x=>GL_PRONOUN_IDS.includes(x[0]));rows=rows.filter(x=>x[0]!=='inte'&&!GL_PRONOUN_IDS.includes(x[0]));if(pron.length){const base=[...pron[0]];base[0]='personal';base[1]='A1–A2';base[2]='Pronomen';base[3]='Pronomen';rows=[base,...rows]}return rows.length?'<div class="gl-grid">'+rows.map(x=>{const st=x[0]==='personal'?{star:GL_PRONOUN_IDS.some(id=>glStatus(id).star),archived:GL_PRONOUN_IDS.every(id=>glStatus(id).archived)}:glStatus(x[0]);return '<button type="button" class="gl-tile" data-gl-action="open" data-gl-id="'+glE(x[0])+'"><span class="gl-meta">'+glE(x[2])+' <span>'+glE(x[1])+'</span></span><strong>'+glE(x[0]==='v2'?'Påstående · '+x[3]:x[3])+'</strong>'+(st.archived?'<small>✓ Me la sé</small>':'')+(st.star?'<span class="gl-saved" aria-label="Favorita" title="Favorita">★</span>':'')+'</button>'}).join('')+'</div>':'<p class="muted">No hay lecciones con estos filtros.</p>'}
 function glSchedule(st,rating,now=Date.now()){
  const day=86400000,interval=Math.max(0,Number(st.interval)||0);
  const next={...st,lastRated:now,lastRating:rating,archived:rating==='master'};
@@ -154,6 +215,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-gl-actio
 
 // Each row selects a bilingual example, the missing expression and two alternatives.
 const GL_UNIT_GAPS={
+ satstyper:['0|Du läser|Du läsa|Du läst','2|läser du|du läser|läsa du','3|Läs|Läser|Läste'],
+ uppmaningar:['0|Öppna|Öppnar|Öppnade','1|Öppna inte|Öppnar inte|Inte öppnar','2|Läs|Läser|Läste'],
+ utrop:['2|Vilken|Vilket|Vilka','3|Vilket|Vilken|Vilka','4|Vilka|Vilken|Vilket'],
  v2:['1|läser jag|jag läser|läsa jag'],inte:['0|läser inte|inte läser|läsa inte'],
  questions:['0|bor du|du bor|bo du'],biff:['0|inte mår|mår inte|inte må'],
  indirect:['0|tåget går|går tåget|tåget gå'],noun:['0|En|Ett|Ettan'],
@@ -204,6 +268,12 @@ function glUnitQuestions(id,all=false){
    {key:'relative',prompt:'Jag har en vän som _____ kött.',answer:'inte äter',wrong:['äter inte','inte äta'],why:'Som introduce una subordinada. Inte precede al verbo conjugado.'},
    {key:'relative',prompt:'Boken _____ jag läser är bra.',answer:'Se puede usar som u omitirlo',wrong:['solo som','solo där'],why:'Jag es el sujeto. Som representa el objeto y puede omitirse.',solution:'Boken (som) jag läser är bra.'});
  }
+ const extra={
+ questions:[['_____ inte läsa? (ja/nej)','Vill du','Du vill','Vill att du','V1 va antes del sujeto y después va inte.'],['Vem _____ läsa?','vill','vill vem','vilja','Vem ya es el sujeto.']],
+ indirect:[['Jag undrar _____ du kommer. (si)','om','att','som','Om introduce la pregunta indirecta de sí o no.'],['Jag undrar vem _____ kommer.','som','om','att','Vem es el sujeto de la bisats.']],
+ biff:[['När jag kommer hem _____ mat.','lagar jag','jag lagar','laga jag','La bisats ocupa el fundament. El verbo conjugado viene justo después.'],['Jag har en vän som _____ fisk.','inte äter','äter inte','inte äta','En una relativa bisats, inte va delante del verbo conjugado.']]
+ };
+ for(const [prompt,answer,a,b,why] of extra[id]||[])items.push({key:id,prompt,answer,wrong:[a,b],why});
  return shuffle(items);
 }
 function glUnitFeedback(q,correct){
