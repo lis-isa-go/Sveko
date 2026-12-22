@@ -236,24 +236,34 @@ function glNounFormsLesson(){
   });
   return '<div class="gl150-wrap" tabindex="0"><table class="gl150-table"><thead><tr><th rowspan="2">Grupp</th><th colspan="2" style="text-align:center">Singular</th><th colspan="2" style="text-align:center">Plural</th><th rowspan="2">Español</th></tr><tr>'+('<th>Obestämd</th><th>Bestämd</th>').repeat(2)+'</tr></thead>'+body+'</table></div>';
  };
- const more=(title,body)=>'<details style="padding:.55rem 0;border-bottom:1px solid #dae5df"><summary style="cursor:pointer"><b>'+title+'</b></summary><p>'+body+'</p></details>';
+ const groups=glFormsRows.slice(0,14).filter((_,i)=>i%2===0);
+ const shade=i=>i===4||i===5?'#fff3d8':'#fae9ec';
+ const row=(title,values,color)=>'<tr><th scope="row" style="position:sticky;left:0;background:#e4ede8">'+title+'</th>'+values.map((v,i)=>'<td style="text-align:center;background:'+(color||shade(i))+'">'+v+'</td>').join('')+'</tr>';
+ const cues=['Final <b>-a</b><br>Quita la a','Una sílaba o final <b>-ing, -is</b>','Acento final frecuente<br><b>-ion, -ist</b>','Vocal distinta de <b>-a</b>','Vocal final','Consonante final','Profesiones en <b>-are, -iker</b>'];
+ const example=n=>{
+  const words=groups.map((_,i)=>glFormsRows[2*i+n]);
+  return ['Singular<br>Obestämd','Singular<br>Bestämd','Plural<br>Obestämd','Plural<br>Bestämd','Español'].map((label,j)=>row(label,words.map(w=>w[j+1].replace(/\|(.+)$/,'<b style="color:#953d45">$1</b>')),['#fafbf8','#e0f1e7','#e8eefb','#f4e7f1','#f5f6f1'][j])).join('');
+ };
+ const grid='<div class="gl150-wrap" tabindex="0" style="overflow-x:auto"><table class="gl150-table" style="min-width:800px;font-size:14px"><thead><tr><th>Genus</th>'+
+ [[4,'En-ord',0],[2,'Ett-ord',4],[1,'En-ord',6]].map(([span,title,i])=>'<th scope="colgroup" colspan="'+span+'" style="background:'+shade(i)+';text-align:center">'+title+'</th>').join('')+
+ '</tr><tr><th>Grupp</th>'+groups.map(([name],i)=>'<th scope="col" style="text-align:center;font-size:15px;background:'+shade(i)+'">'+name+'</th>').join('')+'</tr></thead><tbody>'+
+ row('Pistas',cues)+row('Plural<br>Obestämd',['+ or','+ ar','+ er','+ r','+ n','Ø','Ø'])+
+ row('Plural<br>Bestämd',['+ na','+ na','+ na','+ na','+ a','+ en','+ na'])+'</tbody>'+
+ [0,1].map(n=>'<tbody style="border-top:2px solid #91ada3">'+example(n)+'</tbody>').join('')+
+ '<tbody>'+row('Otros casos',['lampa<br>lamp<b>or</b>','pojke → pojkar<br>cykel → cyklar','También ett<br>kafé → kaféer','ko → kor','hjärta → hjärtan','ett bord<br>två bord','en elektriker<br>två elektriker'])+'</tbody></table></div>';
+ const singular=[
+ ['Consonante','<b>+ en</b> · bil → bilen','<b>+ et</b> · hus → huset'],
+ ['Vocal','<b>+ n</b> · flicka → flickan','<b>+ t</b> · äpple → äpplet'],
+ ['-el, -er, -or átonos','Solo <b>+ n</b><br>nyckel → nyckel<b>n</b><br>vinter → vinter<b>n</b><br>dator → dator<b>n</b>','En muchos <b>-er</b> cae la e antes de <b>-et</b><br>fönster → fönstr<b>et</b><br>papper → pappr<b>et</b>'],
+ ['Sonido largo de m o n','Se duplica la n entre vocales<br>man → ma<b>nn</b>en','Se duplica la m entre vocales<br>rum → ru<b>mm</b>et<br>program → progra<b>mm</b>et']
+ ];
  return '<section class="gl-foundations"><h3>Singular och plural</h3>'+
  '<div class="gl150-note"><b>Obestämd</b> · un coche / coches<br><b>Bestämd</b> · el coche / los coches</div>'+
- table(glFormsRows.slice(0,14))+
- '<h3>Singular · Bestämd form</h3><div class="gl150-note">Tras consonante → bil<b>en</b> · hus<b>et</b><br>Tras vocal → flicka<b>n</b> · äpple<b>t</b></div>'+
- more('Cambios de escritura','<b>en nyckel → nyckeln</b> · Se añade solo -n.<br><b>ett fönster → fönstret</b> · Se pierde la e de -er.<br><b>ett rum → rummet</b> · Se duplica la m.')+
- '<h3>Plural · Obestämd form</h3><small>Pistas para reconocer el grupo. Ø indica que la forma se mantiene.</small>'+
- [
- ['1 · -or','Muchos en-ord en <b>-a</b> pierden la a. En lampa → lampor.'],
- ['2 · -ar','Frecuente en en-ord de una sílaba y en palabras en -ing o -is. En hund → hundar · en kompis → kompisar.<br>A veces cae una e. En pojke → pojkar · en cykel → cyklar.'],
- ['3 · -er','Frecuente con acento final, como en -ion e -ist. En station → stationer · en turist → turister.<br>También hay ett-ord en este grupo. Ett kafé → kaféer.'],
- ['4 · -r','Algunos en-ord que terminan en vocal conservan la vocal y añaden -r. En ko → kor.'],
- ['5 · -n','Muchos ett-ord terminados en vocal. Ett hjärta → hjärtan.'],
- ['6a · Ø','Muchos ett-ord terminados en consonante. Ett bord → två bord.'],
- ['6b · Ø','Muchos en-ord de persona terminados en -are o -iker. En elektriker → två elektriker.']
- ].map(r=>more(...r)).join('')+
- '<h3>Plural · Bestämd form</h3><div class="gl150-note"><b>1–4 y 6b · -na</b> → bilarna · lärarna (se pierde la e de -are)<br><b>5 · -a</b> → äpplena<br><b>6a · -en</b> → husen</div>'+
- more('Vokalbyte och oregelbundna former · Cambios de vocal e irregulares','').replace('<p></p>',table(glFormsRows.slice(14)))+
+ '<h3>Plural · Grupper</h3><p>Lee cada columna de arriba abajo. Las pistas son orientativas. <b>Ø</b> indica que el plural no cambia.</p>'+grid+
+ '<div class="gl150-note"><b>Grupp 2</b> · En pojke y cykel se pierde la e antes de -ar.<br><b>Grupp 6b</b> · En -are se pierde la e antes de -na. Lärare → lärarna.</div>'+
+ '<h3>Singular · Bestämd form</h3><div class="gl150-wrap" tabindex="0"><table class="gl150-table" style="min-width:480px"><thead><tr><th>Terminación</th><th>En-ord</th><th>Ett-ord</th></tr></thead><tbody>'+
+ singular.map(([label,en,ett])=>'<tr><th scope="row">'+label+'</th><td style="background:'+shade(0)+'">'+en+'</td><td style="background:'+shade(4)+'">'+ett+'</td></tr>').join('')+
+ '</tbody></table></div><h3>Vokalbyte och oregelbundna former</h3>'+table(glFormsRows.slice(14))+
  '<div class="gl-actions">'+glButton('noun','open','En eller ett ↗')+'</div></section>';
 }
 function glFormsQuestions(){
