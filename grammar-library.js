@@ -39,7 +39,18 @@ function glOrderLesson(x){
  }
  if(key==='questions')return home+gl150Order(key)+'<div class="gl-tip">'+glVisualError(x[8])+'</div>';
  if(key==='uppmaningar')return home+gl150Order(key)+jump('imperative','Cómo formar el imperativo');
- if(key==='utrop')return home+cards([['Vad + adjetivo','Para reaccionar a algo.',x[6][0],x[7][0]],['Så + adjetivo','Para destacar una cualidad.',x[6][1],x[7][1]]])+'<h3>Con sustantivo</h3>'+glAuditTable([['Forma','Utrop','Español'],...['En','Ett','Plural'].map((t,i)=>[t,x[6][i+2],x[7][i+2]])]);
+ if(key==='utrop'){
+  const forms=['Sin sustantivo','','En','Ett','Plural'];
+  const rows=x[6].map((sv,i)=>{
+   const [start,adj,noun='—']=sv.split(' ');
+   const label=i===1?'':'<th class="gl152-type" '+(i===0?'rowspan="2"':'')+' style="vertical-align:middle;'+(i===2?'border-top:2px solid #90aaa0':'')+'">'+forms[i]+'</th>';
+   return '<tr>'+label+'<td class="gl152-v2">'+glE(start)+'</td><td class="gl150-sa">'+glE(adj)+'</td><td class="gl152-object">'+glE(noun)+'</td><td lang="es">'+glE(x[7][i])+'</td></tr>';
+  }).join('');
+  return home+'<section class="gl-foundations"><h3>Vad · Så · Vilken / vilket / vilka</h3>'+
+   '<div class="gl150-wrap"><table class="gl150-table"><thead><tr><th class="gl152-type">Tipo</th><th>Inicio</th><th>Adjektiv</th><th>Substantiv</th><th>Español</th></tr></thead><tbody lang="sv">'+rows+'</tbody></table></div>'+
+   '<div class="gl150-note"><ul style="margin:0;padding-left:1.2em;line-height:1.65"><li><b>Vad / Så</b> · En estas exclamaciones breves se usa la forma de <b>ett</b>, normalmente en <b>-t</b>.</li><li><b>Invariables</b> · Algunos adjetivos mantienen su forma, como en <i>Vad kul!</i> (¡Qué divertido!).</li><li><b>Con sustantivo</b> · Cambian las dos palabras que lo acompañan. Fíjate en <b>fin, fint, fina</b>.</li></ul></div>'+
+   '<details><summary>¿Cómo alargar la exclamación?</summary><div class="gl-examples"><div><strong lang="sv">Vilket fint hus du har!</strong><small>¡Qué casa tan bonita tienes!</small></div></div></details></section>';
+ }
  if(key==='biff')return home+glBiffBasics()+'<h3>Relativa bisatser</h3>'+cards([
   ['Som','Añade información sobre alguien o algo.','Jag har en vän som inte äter kött.','Tengo un amigo que no come carne.'],
   ['Där','Indica el lugar donde ocurre algo.','Här är skolan där jag studerar.','Aquí está la escuela donde estudio.']
