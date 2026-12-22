@@ -193,31 +193,58 @@ function glPronounPage(head){
  return head+'<section class="card gl-lesson"><div class="gl-top">'+glButton('','back','‹ Biblioteca','btn btn-sm btn-plain')+'</div><div class="eyebrow">A1–A2 · PRONOMEN</div><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:6px 0 16px"><h2 style="margin:0">Pronomen</h2>'+glButton('personal','unit','Repasar esta unidad ↗','btn btn-dark')+'</div><h3>Tabla general</h3>'+table+sections+'</section>';
 }
 const GL_GENUS_HINTS=[
- ['Personas','kvinna','mujer'],['Profesiones','läkare','médico/a'],['Animales','hund','perro'],
- ['-a','flicka','niña'],['-are','lärare','profesor/a'],['-dom','sjukdom','enfermedad'],
+ ['Familia','mamma','madre'],['Familia','pappa','padre'],['Familia','bror','hermano'],['Familia','syster','hermana'],['Familia','son','hijo'],['Familia','dotter','hija'],
+ ['Personas','kvinna','mujer'],['Personas','man','hombre'],['Profesiones','läkare','médico/a'],['Animales','hund','perro'],['Animales','katt','gato'],
+ ['-a','flicka','niña'],['-are','lärare','profesor/a'],['-ska','sjuksköterska','enfermero/a'],['-ion','station','estación'],['-dom','sjukdom','enfermedad'],
  ['-het','möjlighet','posibilidad'],['-else','händelse','acontecimiento'],['-ing','tidning','periódico']
 ];
-const GL_GENUS_ETT=[['barn','niño/a'],['syskon','hermano/a'],['djur','animal'],['öga','ojo']];
+const GL_GENUS_ETT=[
+ ['barn','niño/a','Familia'],['syskon','hermano/a','Familia'],['barnbarn','nieto/a','Familia'],['syskonbarn','sobrino/a','Familia'],
+ ['djur','animal','Animales'],['lejon','león','Animales'],['husdjur','mascota','Animales'],['öga','ojo','Final en -a']
+];
 function glGenusLesson(){
  const link=(id,label)=>glButton(id,'open',label+' ↗');
- const table=(headers,rows,styles)=>'<div class="gl150-wrap" tabindex="0"><table class="gl150-table"><thead><tr>'+headers.map(h=>'<th scope="col">'+glE(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,i)=>i===0?'<th class="gl152-type" scope="row">'+glE(v)+'</th>':'<td class="'+styles[i-1]+'">'+glE(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const table=(headers,rows,styles)=>{
+  const groups=[];
+  for(const row of rows){
+   if(groups.at(-1)?.[0][0]!==row[0])groups.push([]);
+   groups.at(-1).push(row);
+  }
+  return '<div class="gl150-wrap" tabindex="0"><table class="gl150-table"><thead><tr>'+headers.map(h=>'<th scope="col">'+glE(h)+'</th>').join('')+'</tr></thead>'+
+   groups.map((group,n)=>'<tbody'+(n&&group.length>1?' style="border-top:2px solid #90aaa0"':'')+'>'+group.map(([label,...cells],j)=>'<tr>'+(j?'':'<th class="gl152-type" scope="rowgroup" rowspan="'+group.length+'" style="vertical-align:middle">'+glE(label)+'</th>')+cells.map((v,i)=>'<td class="'+styles[i]+'">'+glE(v)+'</td>').join('')+'</tr>').join('')+'</tbody>').join('')+'</table></div>';
+ };
  return '<section class="gl-foundations"><h3>Genus · Género gramatical</h3>'+
  '<div class="gl150-note"><ul style="padding-left:1.2em;margin:0;line-height:1.7"><li><b>Utrum</b> · Género común (en-ord). Aproximadamente el 80 % de los sustantivos.</li><li><b>Neutrum</b> · Género neutro (ett-ord).</li><li>Aprende el artículo y el plural juntos. Por ejemplo, <b>en bok → böcker</b> y <b>ett hus → hus</b>.</li></ul></div>'+
  '<h3>¿Cómo cambia la forma?</h3>'+table(['Genus','Obestämd','Bestämd','Pronomen','Adjektiv','Español'],[
  ['En','en bok','boken','den','en fin bok','un libro bonito'],
- ['Ett','ett hus','huset','det','ett fint hus','una casa bonita'],
  ['En','en stol','stolen','den','en ny stol','una silla nueva'],
+ ['Ett','ett hus','huset','det','ett fint hus','una casa bonita'],
  ['Ett','ett fönster','fönstret','det','ett nytt fönster','una ventana nueva']
  ],['gl150-v','gl152-object','gl150-s','gl150-sa',''])+
- '<h3>¿Cuándo suele usarse en?</h3>'+table(['Pista','Ejemplo','Español'],GL_GENUS_HINTS.map(([hint,sv,es])=>[hint,'en '+sv,es]),['gl150-v',''])+
- '<div class="gl-tip"><b>Son pistas, no reglas fijas.</b><p>También hay palabras que llevan <b>ett</b>.</p>'+
- GL_GENUS_ETT.map(([sv,es])=>'<span style="display:inline-block;margin:2px 14px 2px 0"><b lang="sv">ett '+sv+'</b> · '+es+'</span>').join('')+'</div>'+
+ '<h3>En-ord · Personas, familia y animales</h3><p>La mayoría de los nombres de personas, familiares, profesiones y animales llevan <b>en</b>.</p>'+
+ table(['Grupo','Ejemplo','Español'],GL_GENUS_HINTS.filter(([h])=>!h.startsWith('-')).map(([h,sv,es])=>[h,'en '+sv,es]),['gl150-v',''])+
+ '<details style="margin:12px 0"><summary style="cursor:pointer"><b>Terminaciones frecuentes de en-ord</b></summary>'+
+ table(['Final','Ejemplo','Español'],GL_GENUS_HINTS.filter(([h])=>h.startsWith('-')).map(([h,sv,es])=>[h,'en '+sv,es]),['gl150-v',''])+'</details>'+
+ '<h3>Ett-ord · Excepciones que conviene aprender</h3>'+
+ table(['Grupo','Ejemplo','Español'],GL_GENUS_ETT.map(([sv,es,h])=>[h,'ett '+sv,es]),['gl150-v',''])+
+ '<div class="gl150-note"><b>¿Empieza o termina en barn?</b><p>En los compuestos, el último sustantivo suele determinar el género.</p><ul style="padding-left:1.2em;margin:0"><li>ett barn → ett barn<b>barn</b> · nieto/a</li><li>en bok → en barn<b>bok</b> · libro infantil</li><li>ett djur → ett hus<b>djur</b> · mascota</li></ul></div>'+
+ '<h3>¿Cómo reconocer un ett-ord?</h3>'+
+ table(['Pista','Forma conocida','Singular'],[
+ ['Bestämd singular · -et','huset','ett hus'],['Bestämd singular · -t','äpplet','ett äpple'],
+ ['Plural con -n añadida','kvitto → kvitton','ett kvitto'],['Plural sin cambio','hus → hus','ett hus']
+ ],['gl152-object','gl150-v'])+
+ '<div class="gl-tip"><b>Son pistas.</b> El plural sin cambio también aparece en <b>en lärare → lärare</b>. Y algunos ett-ord cambian en plural, como <b>ett land → länder</b>.</div>'+
  '<div class="gl-actions">'+link('adj','Kongruens')+link('personal','Pronomen')+link('nounforms','Substantivets fyra former')+'</div></section>';
 }
 function glGenusQuestions(){
- const rows=[...GL_GENUS_HINTS.map(([hint,sv,es])=>[sv,es,'en',hint]),...GL_GENUS_ETT.map(([sv,es])=>[sv,es,'ett']),['fönster','ventana','ett'],['bok','libro','en']];
- const qs=rows.map(([sv,es,answer,hint])=>({key:'noun',prompt:'_____ '+sv,answer,wrong:[answer==='en'?'ett':'en'],hint:es,why:hint?'En '+sv+' · '+(hint.startsWith('-')?'La terminación '+hint+' suele indicar en.':'En este grupo predominan los en-ord.'):'Ett '+sv+' es un ett-ord.'}));
+ const rows=[...GL_GENUS_HINTS.map(([hint,sv,es])=>[sv,es,'en',hint]),...GL_GENUS_ETT.map(([sv,es])=>[sv,es,'ett']),['fönster','ventana','ett'],['bok','libro','en'],['barnbok','libro infantil','en','Compuesto'],['äpple','manzana','ett'],['kvitto','recibo','ett'],['land','país','ett']];
+ const clues={barnbok:'Termina en bok → en bok.',barnbarn:'Termina en barn → ett barn.',syskonbarn:'Termina en barn → ett barn.',husdjur:'Termina en djur → ett djur.',barn:'Ett barn es una excepción entre los nombres de personas.',syskon:'Ett syskon es una excepción entre los términos de parentesco.',lejon:'Aunque muchos animales llevan en, se dice ett lejon.',öga:'La terminación -a también aparece en ett öga.',land:'Ett land → flera länder.'};
+ const qs=rows.map(([sv,es,answer,hint])=>({key:'noun',prompt:'_____ '+sv,answer,wrong:[answer==='en'?'ett':'en'],hint:es,why:clues[sv]||(hint?'En '+sv+' · '+(hint.startsWith('-')?'La terminación '+hint+' suele indicar en.':'En este grupo predominan los en-ord.'):'Aprende el artículo junto con la palabra → '+answer+' '+sv+'.')}));
  for(const [prompt,answer,other,hint,why] of [
+ ['Huset → _____ hus','ett','en','La casa → una casa','Huset termina en -et en bestämd singular.'],
+ ['Äpplet → _____ äpple','ett','en','La manzana → una manzana','Äpple añade -t en bestämd singular.'],
+ ['Två kvitton → _____ kvitto','ett','en','Dos recibos → un recibo','Kvitto añade -n en plural.'],
+ ['Två lärare → _____ lärare','en','ett','Dos profesores → un profesor','Los sustantivos en -are suelen llevar en y conservar la misma forma en plural.'],
  ['Var är boken? _____ ligger här.','Den','Det','¿Dónde está el libro? Está aquí.','En bok → boken → den.'],
  ['Var är huset? _____ ligger där.','Det','Den','¿Dónde está la casa? Está allí.','Ett hus → huset → det.'],
  ['En _____ bok.','fin','fint','Un libro bonito.','En bok → fin.'],
@@ -231,7 +258,7 @@ function grammarLibraryPage(){
  if(glRun?.unit)return glUnitPage(head);if(glRun){const r=glRun,x=r.rows[r.i];if(!x)return head+'<section class="card gl-lesson gl-center"><h2>✦ Bra jobbat!</h2><p>'+r.score+' / '+r.rows.length+' correctas</p>'+glButton('','back','Tillbaka')+'</section>';return head+'<section class="card gl-lesson"><div class="gl-top"><span class="eyebrow">'+glE(x[2])+' · '+(r.i+1)+' / '+r.rows.length+'</span>'+glButton('','back','✕','btn btn-sm btn-plain')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+(100*r.i/r.rows.length)+'%"></div></div><h2 lang="sv">'+glE(x[9])+'</h2><div class="gl-options">'+r.options.map((o,i)=>'<button type="button" data-gl-answer="'+i+'" class="gl-choice '+(r.answer!==null?(o===x[10]?'right':i===r.answer?'wrong':''):'')+'" '+(r.answer!==null?'disabled':'')+'>'+glE(o)+'</button>').join('')+'</div>'+(r.answer!==null?'<div class="gl-rule"><strong>'+(r.options[r.answer]===x[10]?'Rätt!':'Inte riktigt!')+'</strong>'+glQuestionFeedback(x)+'</div>'+glRatingButtons(r.options[r.answer]===x[10]):'')+'</section>'}
  if(GL_PRONOUN_IDS.includes(glOpen))return glPronounPage(head);
  const x=GL.find(y=>y[0]===(glOpen==='inte'?'v2':glOpen));
- if(x){const st=glStatus(x[0]);return head+'<section class="card gl-lesson"><div class="gl-top">'+glButton('','back','‹ Biblioteca','btn btn-sm btn-plain')+glButton(x[0],'star',st.star?'★':'☆','sveko-favorite '+(st.star?'selected':''))+'</div><div class="eyebrow">'+glE((x[0]==='satstyper'?'A1–A2':x[1])+' · '+x[2])+'</div><h2>'+glE(x[0]==='cause'?'För / därför att / eftersom / därför':x[3])+'</h2>'+(x[0]==='noun'?glGenusLesson():GL_ORDER_PATH.includes(x[0])&&x[0]!=='v2'?glOrderLesson(x):((x[0]==='adverbadj'?gl179AdverbComparison():x[0]==='adj'?gl174Adjectives():x[0]==='adjdef'?gl156Definiteness():x[0]==='biff'?glBiffBasics():x[0]==='cause'?glCauseIntro():x[0]==='kan-far'?glKanFarIntro():x[0]==='modal'?glModalIntro():x[0]==='imperative'?glImperativeIntro():x[0]==='preploc'?glSpatialPrepositions():x[0]==='place'?glPlaceIntro():glAuditHas(x)?glAuditIntro(x):x[13]?glFoundation(x):'<p class="gl-explain">'+glE(x[4])+'</p>')+(['adverbadj','adj','adjdef','biff','modal','imperative','preploc'].includes(x[0])?'':x[0]==='cause'?glCauseExamples():glAuditHas(x)?'':'<div class="gl-rule"><small>REGLA EN UN VISTAZO</small><div>'+glVisualScheme(x)+'</div></div>')+(['adverbadj','adj','biff','reciprocal'].includes(x[0])?'':glVisualCompare(x))+(x[0]==='modal'?'<div class="gl-actions">'+glButton('kan-far','open','Kan / får ↗')+'</div>':'')+(['coord','v2','adverbadj','adj','cause','adjdef','biff','reciprocal','modal','imperative','preploc'].includes(x[0])?'':'<h3>Exempel</h3><div class="gl-examples">'+x[6].map((e,i)=>'<div><strong lang="sv">'+(x[0]==='goodat'?gl146HighlightAtt(e):glE(e))+'</strong><small>'+glE(x[7][i])+'</small></div>').join('')+'</div>')+(['adverbadj','adj','comparison','adjdef','biff','reciprocal','how','imperative','preploc'].includes(x[0])?'':'<div class="gl-tip"><small>△ OJO</small>'+(x[0]==='goodat'?glVisualError(x[8]).replace(/\batt\b/g,'<mark class="gl146-att">att</mark>'):glVisualError(x[8]))+'</div>')))+'<div class="gl-actions">'+glButton(x[0],'unit','Repasar esta unidad ↗','btn btn-dark')+glButton(x[0],'practice','Öva ↗')+glButton(x[0],'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(x[0],'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12])+(x[0]==='noun'?' · På svenska! 1, Studiebok, p. 49 · Rivstart A1/A2, Textbok, pp. 24, 36 y 59 · Övningsbok, p. 62.':x[0]==='questions'?' · På svenska! 1, Studiebok, p. 44.':'')+'</details></section>'}
+ if(x){const st=glStatus(x[0]);return head+'<section class="card gl-lesson"><div class="gl-top">'+glButton('','back','‹ Biblioteca','btn btn-sm btn-plain')+glButton(x[0],'star',st.star?'★':'☆','sveko-favorite '+(st.star?'selected':''))+'</div><div class="eyebrow">'+glE((x[0]==='satstyper'?'A1–A2':x[1])+' · '+x[2])+'</div><h2>'+glE(x[0]==='cause'?'För / därför att / eftersom / därför':x[3])+'</h2>'+(x[0]==='noun'?glGenusLesson():GL_ORDER_PATH.includes(x[0])&&x[0]!=='v2'?glOrderLesson(x):((x[0]==='adverbadj'?gl179AdverbComparison():x[0]==='adj'?gl174Adjectives():x[0]==='adjdef'?gl156Definiteness():x[0]==='biff'?glBiffBasics():x[0]==='cause'?glCauseIntro():x[0]==='kan-far'?glKanFarIntro():x[0]==='modal'?glModalIntro():x[0]==='imperative'?glImperativeIntro():x[0]==='preploc'?glSpatialPrepositions():x[0]==='place'?glPlaceIntro():glAuditHas(x)?glAuditIntro(x):x[13]?glFoundation(x):'<p class="gl-explain">'+glE(x[4])+'</p>')+(['adverbadj','adj','adjdef','biff','modal','imperative','preploc'].includes(x[0])?'':x[0]==='cause'?glCauseExamples():glAuditHas(x)?'':'<div class="gl-rule"><small>REGLA EN UN VISTAZO</small><div>'+glVisualScheme(x)+'</div></div>')+(['adverbadj','adj','biff','reciprocal'].includes(x[0])?'':glVisualCompare(x))+(x[0]==='modal'?'<div class="gl-actions">'+glButton('kan-far','open','Kan / får ↗')+'</div>':'')+(['coord','v2','adverbadj','adj','cause','adjdef','biff','reciprocal','modal','imperative','preploc'].includes(x[0])?'':'<h3>Exempel</h3><div class="gl-examples">'+x[6].map((e,i)=>'<div><strong lang="sv">'+(x[0]==='goodat'?gl146HighlightAtt(e):glE(e))+'</strong><small>'+glE(x[7][i])+'</small></div>').join('')+'</div>')+(['adverbadj','adj','comparison','adjdef','biff','reciprocal','how','imperative','preploc'].includes(x[0])?'':'<div class="gl-tip"><small>△ OJO</small>'+(x[0]==='goodat'?glVisualError(x[8]).replace(/\batt\b/g,'<mark class="gl146-att">att</mark>'):glVisualError(x[8]))+'</div>')))+'<div class="gl-actions">'+glButton(x[0],'unit','Repasar esta unidad ↗','btn btn-dark')+glButton(x[0],'practice','Öva ↗')+glButton(x[0],'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(x[0],'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12])+(x[0]==='noun'?' · På svenska! 1, Studiebok, p. 49 · Rivstart A1/A2, Textbok, pp. 24, 36, 59 y 273–274 · Övningsbok, pp. 19–20, 48 y 62.':x[0]==='questions'?' · På svenska! 1, Studiebok, p. 44.':'')+'</details></section>'}
  const rows=glFiltered(),cats=[...new Set(GL.map(x=>x[2]))];
  return head+'<section class="gl-hero"><div><small>MIN GRAMMATIK</small><h2>Lite bättre varje dag.</h2></div>'+glButton('','mixed','✦ Repaso mixto','btn btn-primary')+'</section><div class="gl-controls"><input class="field" id="glSearch" placeholder="Buscar: V2, sin, adverbios…" value="'+glE(glQuery)+'"><select class="field" id="glLevel" aria-label="Nivel">'+[['all','Todos los niveles'],['A1','A1'],['A2','A2'],['B1','B1 · Avanzar']].map(([k,v])=>'<option value="'+k+'" '+(glLevel===k?'selected':'')+'>'+v+'</option>').join('')+'</select><select class="field" id="glCategory" aria-label="Tema">'+['all',...cats].map(c=>'<option value="'+glE(c)+'" '+(glCategory===c?'selected':'')+'>'+glE(c==='all'?'Todos los temas':c)+'</option>').join('')+'</select></div><div id="glResults">'+glResults(rows)+'</div><div class="gl-actions"><button class="btn btn-plain" data-nav="grammar">Banco de ejercicios anterior ↗</button></div>';
 }
