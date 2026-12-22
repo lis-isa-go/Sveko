@@ -184,7 +184,7 @@ const GL_UNIT_GAPS={
  goodat:['1|på|för|av'],'kan-far':['2|Får|Måste|Vill'],
  lagom:['3|stort|stor|stora']
 };
-function glUnitQuestions(id){
+function glUnitQuestions(id,all=false){
  const pron=GL_PRONOUN_IDS.includes(id);
  const ids=pron?[...GL_PRONOUN_IDS,'reciprocal']:id==='v2'?['v2','inte']:[id];
  const items=[];
@@ -195,7 +195,7 @@ function glUnitQuestions(id){
    const [i,answer,...wrong]=line.split('|');
    return {key,prompt:x[6][i].replace(answer,'_____'),answer,wrong,hint:x[7][i],why:x[4]};
   });
-  items.push(...(pron?shuffle(gaps).slice(0,1):gaps));
+  items.push(...(pron&&!all?shuffle(gaps).slice(0,1):gaps));
  }
  if(pron){
   items.push(
@@ -230,33 +230,65 @@ function glUnitFeedback(q,correct){
  const rule=tip.length>145?'<details><summary>Ver la regla</summary>'+glE(tip)+'</details>':glE(tip);
  return status+'<div class="gl-audit-card" style="margin-top:8px"><div lang="sv" style="margin-bottom:5px">'+sentence+'</div>'+rule+'</div></div>';
 }
+function glUnitKey(q){return q.key+'|'+q.prompt}
+function glUnitState(q){return db.settings.grammarUnitReviews?.[glUnitKey(q)]||{}}
+function glUnitQueue(unit,now=Date.now()){
+ const candidates=glUnitQuestions(unit,true);
+ const available=candidates.filter(q=>!glUnitState(q).archived&&!(glUnitState(q).due>now));
+ const due=q=>glUnitState(q).due||Infinity;
+ if(!GL_PRONOUN_IDS.includes(unit))return available.sort((a,b)=>due(a)-due(b));
+ const selected=new Set(glUnitQuestions(unit).map(glUnitKey));
+ return available.sort((a,b)=>due(a)-due(b)||Number(selected.has(glUnitKey(b)))-Number(selected.has(glUnitKey(a)))).slice(0,22);
+}
+function glUnitRatings(q,correct){
+ const labels={again:'Otra vez · 5 min',hard:'Difícil · 30 min',good:'Bien',easy:'Fácil',master:'Me la sé'};
+ return (q.rating?'<p>Valoración guardada · '+labels[q.rating]+'</p>':'')+(correct?glRatingButtons(true):glRatingButtons(false).replace('data-gl-action="rate-good"','data-gl-action="rate-good" disabled'));
+}
 function glUnitPage(head){
  const r=glRun,q=r.rows[r.i],close=glButton('','return','‹ Volver a la unidad');
- const card=html=>head+'<section class="card gl-lesson">'+close+html+'</section>';
+ const card=html=>head+'<section class="card gl-lesson"><div class="gl-actions">'+close+(r.i>0?glButton('','prev','← Anterior'):'')+'</div>'+html+'</section>';
+ if(!r.rows.length){
+  const pool=glUnitQuestions(r.unit,true),next=Math.min(...pool.map(t=>glUnitState(t).due||Infinity));
+  return card('<h2>Estás al día</h2>'+(isFinite(next)?'<p>Próximo repaso en '+Math.max(1,Math.ceil((next-Date.now())/60000))+' min.</p>':'')+glButton(r.unit,'unit','Comprobar pendientes')+(pool.some(t=>glUnitState(t).archived)?glButton(r.unit,'recover-unit','Recuperar las que me sé'):''));
+ }
  if(!q)return card('<h2>'+r.score+' / '+r.rows.length+' correctas</h2><div class="gl-actions">'+(r.misses.length?glButton('','retry','Repetir fallos ('+r.misses.length+')','btn btn-dark'):'')+glButton(r.unit,'unit','Repasar de nuevo')+'</div>');
  const done=r.answer!==null;
  const options=r.options.map((o,i)=>'<button type="button" data-gl-answer="'+i+'" class="gl-choice '+(done?(o===q.answer?'right':i===r.answer?'wrong':''):'')+'" '+(done?'disabled':'')+'>'+glE(o)+'</button>').join('');
- const feedback=done?glUnitFeedback(q,r.options[r.answer]===q.answer)+glButton('','next',r.i+1===r.rows.length?'Ver resultado':'Siguiente →','btn btn-dark'):'';
+ const feedback=done?glUnitFeedback(q,r.options[r.answer]===q.answer)+glUnitRatings(q,r.options[r.answer]===q.answer)+glButton('','next',r.i+1===r.rows.length?'Ver resultado':'Siguiente →','btn btn-dark'):'';
  return card('<p class="eyebrow">'+glE(GL_PRONOUN_IDS.includes(r.unit)?'Pronomen':GL.find(x=>x[0]===r.unit)[3])+' · '+(r.i+1)+' / '+r.rows.length+'</p><h2 lang="sv">'+glE(q.prompt)+'</h2>'+(q.hint?'<p>'+glE(q.hint)+'</p>':'')+'<div class="gl-options">'+options+'</div>'+feedback);
 }
 function glUnitEvent(b,a){
  const action=b?.dataset.glAction;
  if(action==='return'){glRun=null;render();window.scrollTo(0,0);return}
- if(action==='unit'||action==='retry'){
+ if(action==='recover-unit'){
+  for(const item of glUnitQuestions(glRun.unit,true))if(glUnitState(item).archived)delete db.settings.grammarUnitReviews[glUnitKey(item)];
+  save();
+ }
+ if(action==='unit'||action==='retry'||action==='recover-unit'){
   const unit=action==='retry'?glRun.unit:b.dataset.glId;
-  const rows=action==='retry'?shuffle([...glRun.misses]):glUnitQuestions(unit);
+  const rows=action==='retry'?shuffle(glRun.misses.map(({choice,order,rating,before,...question})=>question)):glUnitQueue(unit);
   glRun={unit,rows,misses:[],i:0,score:0,answer:null};
  }else if(a&&glRun.answer===null){
   const r=glRun,q=r.rows[r.i];
-  r.answer=Number(a.dataset.glAnswer);
+  r.answer=q.choice=Number(a.dataset.glAnswer);
   const correct=r.options[r.answer]===q.answer;
   if(correct)r.score++;else r.misses.push(q);
   const activity=todayActivity();activity.reviews++;activity.correct=(activity.correct||0)+Number(correct);
   save();render();return;
+ }else if(action==='prev'&&glRun.i>0)glRun.i--;
+ else if(action?.startsWith('rate-')&&glRun.answer!==null){
+  const r=glRun,item=r.rows[r.i],rating=action.slice(5);
+  const correct=r.options[r.answer]===item.answer;
+  if(!['again','hard','good','easy','master'].includes(rating)||(!correct&&['easy','master'].includes(rating)))return;
+  item.before??={...glUnitState(item)};
+  item.rating=!correct&&rating==='good'?'again':rating;
+  db.settings.grammarUnitReviews??={};
+  db.settings.grammarUnitReviews[glUnitKey(item)]=glSchedule(item.before,item.rating);
+  save();r.i++;
  }else if(action==='next'&&glRun.answer!==null)glRun.i++;
  else return;
  const q=glRun.rows[glRun.i];
- glRun.answer=null;
- glRun.options=q?shuffle([q.answer,...q.wrong]):[];
+ glRun.answer=q?.choice??null;
+ glRun.options=q?(q.order??=shuffle([q.answer,...q.wrong])):[];
  render();window.scrollTo(0,0);
 }
