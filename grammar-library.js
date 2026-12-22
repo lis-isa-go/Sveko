@@ -238,19 +238,32 @@ function glNounFormsLesson(){
  };
  const groups=glFormsRows.slice(0,14).filter((_,i)=>i%2===0);
  const shade=i=>i===4||i===5?'#fff3d8':'#fae9ec';
- const row=(title,values,color)=>'<tr><th scope="row" style="position:sticky;left:0;background:#e4ede8">'+title+'</th>'+values.map((v,i)=>'<td style="text-align:center;background:'+(color||shade(i))+'">'+v+'</td>').join('')+'</tr>';
- const cues=['Final <b>-a</b><br>Quita la a','Una sílaba o final <b>-ing, -is</b>','Acento final frecuente<br><b>-ion, -ist</b>','Vocal distinta de <b>-a</b>','Vocal final','Consonante final','Profesiones en <b>-are, -iker</b>'];
- const example=n=>{
-  const words=groups.map((_,i)=>glFormsRows[2*i+n]);
-  return ['Singular<br>Obestämd','Singular<br>Bestämd','Plural<br>Obestämd','Plural<br>Bestämd','Español'].map((label,j)=>row(label,words.map(w=>w[j+1].replace(/\|(.+)$/,'<b style="color:#953d45">$1</b>')),['#fafbf8','#e0f1e7','#e8eefb','#f4e7f1','#f5f6f1'][j])).join('');
- };
- const grid='<div class="gl150-wrap" tabindex="0" style="overflow-x:auto"><table class="gl150-table" style="min-width:800px;font-size:14px"><thead><tr><th>Genus</th>'+
- [[4,'En-ord',0],[2,'Ett-ord',4],[1,'En-ord',6]].map(([span,title,i])=>'<th scope="colgroup" colspan="'+span+'" style="background:'+shade(i)+';text-align:center">'+title+'</th>').join('')+
- '</tr><tr><th>Grupp</th>'+groups.map(([name],i)=>'<th scope="col" style="text-align:center;font-size:15px;background:'+shade(i)+'">'+name+'</th>').join('')+'</tr></thead><tbody>'+
- row('Pistas',cues)+row('Plural<br>Obestämd',['+ or','+ ar','+ er','+ r','+ n','Ø','Ø'])+
- row('Plural<br>Bestämd',['+ na','+ na','+ na','+ na','+ a','+ en','+ na'])+'</tbody>'+
- [0,1].map(n=>'<tbody style="border-top:2px solid #91ada3">'+example(n)+'</tbody>').join('')+
- '<tbody>'+row('Otros casos',['lampa<br>lamp<b>or</b>','pojke → pojkar<br>cykel → cyklar','También ett<br>kafé → kaféer','ko → kor','hjärta → hjärtan','ett bord<br>två bord','en elektriker<br>två elektriker'])+'</tbody></table></div>';
+ const cues=['Final <b>-a</b><br>Quita la a','Una sílaba<br>o <b>-ing, -is</b>','Acento final<br><b>-ion, -ist</b>','Otra vocal<br>final','Vocal<br>final','Consonante<br>final','Profesiones<br><b>-are, -iker</b>'];
+ const art=(word)=>word.replace(/\|(.+)$/,'<strong>$1</strong>');
+ const grid=`<style>
+ .nf226{container-type:inline-size;margin:12px 0 20px}
+ .nf226 .nfboard{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:14px 0}
+ .nf226 .nfcol{border:1px solid #dfe7e2;border-radius:12px;overflow:hidden;text-align:center;color:#23483f;font-size:14px;line-height:1.45;background:white}
+ .nf226 .nfhead{padding:10px 1px;background:var(--wash);font-size:13px;font-weight:700}
+ .nf226 .nfend{display:block;color:var(--ink);font-size:24px;line-height:1.3}
+ .nf226 .nfcue{font-size:13px;padding:10px 0;min-height:3em;box-sizing:content-box;background:#f8faf7}
+ .nf226 .nfpair{padding:12px 0;border-top:1px solid #e6ebe7}
+ .nf226 .nfpair strong{color:var(--ink);font-weight:850}
+ .nf226 .nfpair small{display:block;color:#63736e;font-size:12px;margin-top:5px}
+ .nf226 input{position:absolute;opacity:0;width:1px;height:1px}
+ .nf226 label{display:inline-block;padding:7px 13px;background:#edf3ee;border-radius:9px;cursor:pointer;font-size:14px;font-weight:bold}
+ .nf226 input:checked+label{background:#1b5649;color:white}
+ .nf226 input:focus-visible+label{outline:2px solid #ad6812}
+ #nfob:checked~.nfboard .nfdef,#nfdef:checked~.nfboard .nfob{display:none}
+ @container(max-width:810px){.nf226 .nfboard{grid-template-columns:repeat(4,minmax(0,1fr))}}
+ @container(max-width:470px){.nf226 .nfboard{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ </style><div class="nf226"><input type="radio" name="nfmode" id="nfob" checked><label for="nfob">Obestämd</label> <input type="radio" name="nfmode" id="nfdef"><label for="nfdef">Bestämd</label>
+ <div class="nfboard">`+groups.map(([name],i)=>{
+  const [num,end]=name.split(' · ');
+  const [ink,wash]=[['#a33754','#fbe8ed'],['#773c94','#f2eafb'],['#285ca2','#e8effc'],['#0b705c','#def4ec'],['#915706','#fff0cc'],['#915706','#fff0cc'],['#773c94','#f2eafb']][i];
+  const pair=([,a,b,c,d,es])=>'<div class="nfpair"><div lang="sv" class="nfob">'+a+'<br>'+art(c)+'</div><div lang="sv" class="nfdef">'+art(b)+'<br>'+art(d)+'</div><small>'+es+'</small></div>';
+  return '<div class="nfcol" style="--ink:'+ink+';--wash:'+wash+'"><div class="nfhead">Grupp '+num+'<span class="nfend nfob">'+end+'</span><span class="nfend nfdef">'+(['-na','-na','-na','-na','-a','-en','-na'][i])+'</span>'+([4,5].includes(i)?'Ett-ord':'En-ord')+'</div><div class="nfcue">'+cues[i]+'</div>'+glFormsRows.slice(i*2,i*2+2).map(pair).join('')+'</div>';
+ }).join('')+'</div><small>Singular → plural · Ø = sin cambio. Las pistas son orientativas.</small></div>';
  const singular=[
  ['Consonante','<b>+ en</b> · bil → bilen','<b>+ et</b> · hus → huset'],
  ['Vocal','<b>+ n</b> · flicka → flickan','<b>+ t</b> · äpple → äpplet'],
@@ -259,8 +272,8 @@ function glNounFormsLesson(){
  ];
  return '<section class="gl-foundations"><h3>Singular och plural</h3>'+
  '<div class="gl150-note"><b>Obestämd</b> · un coche / coches<br><b>Bestämd</b> · el coche / los coches</div>'+
- '<h3>Plural · Grupper</h3><p>Lee cada columna de arriba abajo. Las pistas son orientativas. <b>Ø</b> indica que el plural no cambia.</p>'+grid+
- '<div class="gl150-note"><b>Grupp 2</b> · En pojke y cykel se pierde la e antes de -ar.<br><b>Grupp 6b</b> · En -are se pierde la e antes de -na. Lärare → lärarna.</div>'+
+ grid+
+ '<div class="gl150-note"><b>2</b> · Cae la e en pojke → pojkar y cykel → cyklar.<br><b>3</b> · También hay ett-ord, como ett kafé → kaféer.<br><b>6b</b> · -are pierde la e antes de -na. Lärare → lärarna.</div>'+
  '<h3>Singular · Bestämd form</h3><div class="gl150-wrap" tabindex="0"><table class="gl150-table" style="min-width:480px"><thead><tr><th>Terminación</th><th>En-ord</th><th>Ett-ord</th></tr></thead><tbody>'+
  singular.map(([label,en,ett])=>'<tr><th scope="row">'+label+'</th><td style="background:'+shade(0)+'">'+en+'</td><td style="background:'+shade(4)+'">'+ett+'</td></tr>').join('')+
  '</tbody></table></div><h3>Vokalbyte och oregelbundna former</h3>'+table(glFormsRows.slice(14))+
