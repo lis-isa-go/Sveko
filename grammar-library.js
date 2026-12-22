@@ -225,24 +225,12 @@ const glFormsRows=[
  ['Extra','ett öga','öga|t','ög|on','ögon|en','ojo']
 ];
 function glNounFormsLesson(){
- const table=rows=>{
-  let body='';
-  rows.forEach(([group,word,...cells],i)=>{
-   const start=rows[i-1]?.[0]!==group;
-   if(start)body+='<tbody style="border-top:2px solid #99b5ae">';
-   body+='<tr>'+(start?'<th scope="rowgroup" style="vertical-align:middle;background:'+(['5','6a'].includes(group.split(' ')[0])?'#fcf1d8':'#f8e4e6')+'" rowspan="'+rows.filter(r=>r[0]===group).length+'">'+group+'</th>':'')+
-    '<th scope="row" lang="sv">'+word+'</th>'+cells.map((v,j)=>'<td class="'+['gl150-v','gl150-sa','gl152-object',''][j]+'">'+v.replace(/\|(.+)$/,'<strong>$1</strong>')+'</td>').join('')+'</tr>';
-   if(rows[i+1]?.[0]!==group)body+='</tbody>';
-  });
-  return '<div class="gl150-wrap" tabindex="0"><table class="gl150-table"><thead><tr><th rowspan="2">Grupp</th><th colspan="2" style="text-align:center">Singular</th><th colspan="2" style="text-align:center">Plural</th><th rowspan="2">Español</th></tr><tr>'+('<th>Obestämd</th><th>Bestämd</th>').repeat(2)+'</tr></thead>'+body+'</table></div>';
- };
  const groups=glFormsRows.slice(0,14).filter((_,i)=>i%2===0);
- const shade=i=>i===4||i===5?'#fff3d8':'#fae9ec';
  const cues=['Final <b>-a</b><br>Quita la a','Una sílaba<br>o <b>-ing, -is</b>','Acento final<br><b>-ion, -ist</b>','Otra vocal<br>final','Vocal<br>final','Consonante<br>final','Profesiones<br><b>-are, -iker</b>'];
  const art=(word)=>word.replace(/\|(.+)$/,'<strong>$1</strong>');
  const grid=`<style>
  .nf226{container-type:inline-size;margin:12px 0 20px}
- .nf226 .nfboard{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:14px 0}
+ .nf226 .nfboard{display:grid;grid-template-columns:repeat(7,minmax(102px,1fr));gap:5px;margin:14px 0}
  .nf226 .nfcol{border:1px solid #dfe7e2;border-radius:12px;overflow:hidden;text-align:center;color:#23483f;font-size:14px;line-height:1.45;background:white}
  .nf226 .nfhead{padding:10px 1px;background:var(--wash);font-size:13px;font-weight:700}
  .nf226 .nfend{display:block;color:var(--ink);font-size:24px;line-height:1.3}
@@ -255,29 +243,53 @@ function glNounFormsLesson(){
  .nf226 input:checked+label{background:#1b5649;color:white}
  .nf226 input:focus-visible+label{outline:2px solid #ad6812}
  #nfob:checked~.nfboard .nfdef,#nfdef:checked~.nfboard .nfob{display:none}
- @container(max-width:810px){.nf226 .nfboard{grid-template-columns:repeat(4,minmax(0,1fr))}}
- @container(max-width:470px){.nf226 .nfboard{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .nf226 .nfboard{overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:5px}
+ .nf226 .nfcol{scroll-snap-align:start}
+ .nf226 .nfsing,.nf226 .nfchanges,.nf226 .nfwords{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .nf226 .nfchanges,.nf226 .nfwords{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+ .nf226 .nfchange,.nf226 .nfwords>div{background:#f3f7f3;border-radius:12px;padding:12px;font-size:14px;line-height:1.55}
+ .nf226 .nfchange:nth-child(2){background:#fef6e6}
+ .nf226 .nfchange:nth-child(3){background:#eff2fc}
+ .nf226 .nfchange>div:first-of-type{margin:6px 0 10px}
+ .nf226 .nfchange b,.nf226 .nfwords b{color:#145c50}
+ .nf226 .nfspecial{border-top:1px solid #dfe7df;padding:12px 0}
+ .nf226 .nfspecial summary{cursor:pointer;font-weight:700;color:#20574b}
+ .nf226 .nfwords{margin-top:10px}
+ .nf226 .nfwords small{color:#526a63}
+ @container(max-width:620px){.nf226 .nfsing{grid-template-columns:repeat(2,minmax(0,1fr))}}
  </style><div class="nf226"><input type="radio" name="nfmode" id="nfob" checked><label for="nfob">Obestämd</label> <input type="radio" name="nfmode" id="nfdef"><label for="nfdef">Bestämd</label>
- <div class="nfboard">`+groups.map(([name],i)=>{
+ <div class="nfboard" tabindex="0" aria-label="Grupos del plural">`+groups.map(([name],i)=>{
   const [num,end]=name.split(' · ');
   const [ink,wash]=[['#a33754','#fbe8ed'],['#773c94','#f2eafb'],['#285ca2','#e8effc'],['#0b705c','#def4ec'],['#915706','#fff0cc'],['#915706','#fff0cc'],['#773c94','#f2eafb']][i];
   const pair=([,a,b,c,d,es])=>'<div class="nfpair"><div lang="sv" class="nfob">'+a+'<br>'+art(c)+'</div><div lang="sv" class="nfdef">'+art(b)+'<br>'+art(d)+'</div><small>'+es+'</small></div>';
   return '<div class="nfcol" style="--ink:'+ink+';--wash:'+wash+'"><div class="nfhead">Grupp '+num+'<span class="nfend nfob">'+end+'</span><span class="nfend nfdef">'+(['-na','-na','-na','-na','-a','-en','-na'][i])+'</span>'+([4,5].includes(i)?'Ett-ord':'En-ord')+'</div><div class="nfcue">'+cues[i]+'</div>'+glFormsRows.slice(i*2,i*2+2).map(pair).join('')+'</div>';
  }).join('')+'</div><small>Singular → plural · Ø = sin cambio. Las pistas son orientativas.</small></div>';
  const singular=[
- ['Consonante','<b>+ en</b> · bil → bilen','<b>+ et</b> · hus → huset'],
- ['Vocal','<b>+ n</b> · flicka → flickan','<b>+ t</b> · äpple → äpplet'],
- ['-el, -er, -or átonos','Solo <b>+ n</b><br>nyckel → nyckel<b>n</b><br>vinter → vinter<b>n</b><br>dator → dator<b>n</b>','En muchos <b>-er</b> cae la e antes de <b>-et</b><br>fönster → fönstr<b>et</b><br>papper → pappr<b>et</b>'],
- ['Sonido largo de m o n','Se duplica la n entre vocales<br>man → ma<b>nn</b>en','Se duplica la m entre vocales<br>rum → ru<b>mm</b>et<br>program → progra<b>mm</b>et']
- ];
+ ['En-ord','Consonante','-en','en bil → bil|en'],
+ ['En-ord','Vocal','-n','en flicka → flicka|n'],
+ ['Ett-ord','Consonante','-et','ett hus → hus|et'],
+ ['Ett-ord','Vocal','-t','ett äpple → äpple|t']
+ ].map(([type,rule,end,example])=>'<div class="nfcol" style="'+(type==='En-ord'?'--ink:#a33754;--wash:#fbe8ed':'--ink:#915706;--wash:#fff0cc')+'"><div class="nfhead">'+type+' · '+rule+'<span class="nfend">'+end+'</span></div><div class="nfpair">'+art(example)+'</div></div>').join('');
+ const changes=[
+ ['Solo -n','En-ord en <b>-el, -er, -or</b> sin acento final.','nyckel → nyckel<b>n</b>','vinter → vinter<b>n</b>','dator → dator<b>n</b>'],
+ ['Cae la e','Muchos ett-ord en <b>-er</b> pierden la e antes de <b>-et</b>.','fönst<del>e</del>r → fönstr<b>et</b>','papp<del>e</del>r → pappr<b>et</b>'],
+ ['Se duplica m o n','Si el sonido final es largo, se duplica entre vocales.','rum → ru<b>mm</b>et','program → progra<b>mm</b>et','man → ma<b>nn</b>en']
+ ].map(([title,rule,...examples])=>'<div class="nfchange"><strong>'+title+'</strong><div>'+rule+'</div><div lang="sv">'+examples.join('<br>')+'</div></div>').join('');
+ const special=(title,rows)=>'<details class="nfspecial"><summary>'+title+'</summary><div class="nfwords">'+rows.map(([a,b,c,d,es])=>'<div><small>'+es+'</small><div lang="sv">'+a+' → '+b+'<br><b>'+c+'</b> → '+d+'</div></div>').join('')+'</div></details>';
  return '<section class="gl-foundations"><h3>Singular och plural</h3>'+
- '<div class="gl150-note"><b>Obestämd</b> · un coche / coches<br><b>Bestämd</b> · el coche / los coches</div>'+
- grid+
- '<div class="gl150-note"><b>2</b> · Cae la e en pojke → pojkar y cykel → cyklar.<br><b>3</b> · También hay ett-ord, como ett kafé → kaféer.<br><b>6b</b> · -are pierde la e antes de -na. Lärare → lärarna.</div>'+
- '<h3>Singular · Bestämd form</h3><div class="gl150-wrap" tabindex="0"><table class="gl150-table" style="min-width:480px"><thead><tr><th>Terminación</th><th>En-ord</th><th>Ett-ord</th></tr></thead><tbody>'+
- singular.map(([label,en,ett])=>'<tr><th scope="row">'+label+'</th><td style="background:'+shade(0)+'">'+en+'</td><td style="background:'+shade(4)+'">'+ett+'</td></tr>').join('')+
- '</tbody></table></div><h3>Vokalbyte och oregelbundna former</h3>'+table(glFormsRows.slice(14))+
- '<div class="gl-actions">'+glButton('noun','open','En eller ett ↗')+'</div></section>';
+ '<div class="gl150-note"><b>Obestämd</b> · un coche / coches<br><b>Bestämd</b> · el coche / los coches</div>'+grid+
+ '<div class="gl150-note"><b>2</b> · También -dom (sjukdomar). Cae la e en pojke → pojkar y cykel → cyklar.<br><b>3</b> · También -het (nyheter) y algunos ett-ord (kafé → kaféer).<br><b>6b</b> · En -are cae la e antes de -na (lärare → lärarna).</div>'+
+ '<div class="nf226"><h3>Singular · Bestämd form</h3><div class="nfsing">'+singular+'</div>'+
+ '<h3>¿Cuándo cambia la escritura?</h3><div class="nfchanges">'+changes+'</div>'+
+ '<h3>Plural · Formas especiales</h3>'+
+ special('Pérdida de vocal · cykel → cyklar',[
+ ['en cykel','cykeln','cyklar','cyklarna','bicicleta'],['en nyckel','nyckeln','nycklar','nycklarna','llave'],['en syster','systern','systrar','systrarna','hermana'],['en vinter','vintern','vintrar','vintrarna','invierno'],['en morgon','morgonen','morgnar','morgnarna','mañana'],['en sommar','sommaren','somrar','somrarna','verano'],['en semester','semestern','semestrar','semestrarna','vacaciones'],['en teater','teatern','teatrar','teatrarna','teatro']])+
+ special('Cambio de vocal · bok → böcker',[
+ ...glFormsRows.slice(14,17).map(r=>r.slice(1).map(w=>w.replace('|',''))),
+ ['en dotter','dottern','döttrar','döttrarna','hija'],['en son','sonen','söner','sönerna','hijo'],['en bror','brodern','bröder','bröderna','hermano'],['en natt','natten','nätter','nätterna','noche'],['en stad','staden','städer','städerna','ciudad'],['en tand','tanden','tänder','tänderna','diente'],['en strand','stranden','stränder','stränderna','playa'],['en bokstav','bokstaven','bokstäver','bokstäverna','letra'],['ett land','landet','länder','länderna','país']])+
+ special('Otros cambios · öga → ögon',[
+ ['ett öga','ögat','ögon','ögonen','ojo'],['ett öra','örat','öron','öronen','oreja'],['en man','mannen','män','männen','hombre'],['ett museum','museet','museer','museerna','museo'],['ett fönster','fönstret','fönster','fönstren','ventana'],['ett huvud','huvudet','huvuden','huvudena','cabeza']])+
+ '</div><div class="gl-actions">'+glButton('noun','open','En eller ett ↗')+'</div></section>';
 }
 function glFormsQuestions(){
  return glFormsRows.flatMap(([,word,...cells])=>{
