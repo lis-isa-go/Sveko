@@ -206,13 +206,37 @@ function glUnitQuestions(id){
  }
  return shuffle(items);
 }
+function glUnitFeedback(q,correct){
+ const mark=word=>'<mark style="background:#c9e8d9;color:#164c40;border-radius:4px;padding:1px 4px;font-weight:700">'+glE(word)+'</mark>';
+ const tips={
+  personal:{dem:'Después de på, de cambia a dem.',henne:'La forma de objeto de hon es henne.',oss:'Después de på, vi cambia a oss.',det:'Ett hus → det.'},
+  poss:{Mina:'Skor está en plural → mina.',Vårt:'Ett rum → vårt.',mina:'Pennorna está en plural → mina.'},
+  reflexive:{sin:'Hon lee su propio libro. En bok → sin bok.',sitt:'Han lleva su propio paraguas. Ett paraply → sitt paraply.'},
+  reflexverbs:{oss:'Vi → oss. Nos acostamos.',sig:'Daniel → sig. Se siente enfermo.',dig:'Du → dig. Te quitas la ropa.',er:'Ni → er. Os sentáis.',mig:'Jag → mig. Me concentro.'},
+  indef:{inga:'Usa inga para negar un sustantivo en plural.',några:q.prompt.startsWith('Har du pennor')?'Några sustituye a pennor, en plural.':'Frågor es plural → några.'},
+  demonstrative:{Det:'Ett äpple → det här äpplet.',Dessa:'Dessa va con el plural sin artículo → dessa böcker.'},
+  relative:{som:'Som es el sujeto de la relativa. Aquí es obligatorio.',där:'Där equivale a «donde». Indica el lugar en el que vivimos.','inte äter':'En la subordinada, inte va delante de äter.'},
+  both:{Båda:'Båda två significa «los dos».',både:'Både … och une dos cosas que te gustan.'},
+  reciprocal:{ses:'Vi ses significa «nos vemos».',varandra:'Varandra significa «el uno al otro».',pussas:'La terminación -s expresa que se besan mutuamente.'}
+ };
+ const status='<div role="status" style="margin:14px 0;font-weight:400;line-height:1.5"><b>'+(correct?'✓ Rätt!':'Revisa la respuesta')+'</b>';
+ if(q.key==='reflexive'&&q.answer==='hennes'){
+  return status+'<div class="gl-audit-cards" style="margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">'+
+   '<div class="gl-audit-card"><b>¿Quiénes van al cine?</b><p lang="sv">Åsa och '+mark('hennes')+' pojkvän går på bio.</p>Åsa y su novio forman el sujeto.</div>'+
+   '<div class="gl-audit-card"><b>¿Con quién va Åsa?</b><p lang="sv">Åsa går på bio med '+mark('sin')+' pojkvän.</p>Solo Åsa es el sujeto. Sin se refiere a ella.</div></div></div>';
+ }
+ const tip=tips[q.key]?.[q.answer]||q.why;
+ const sentence=q.solution?glE(q.solution):q.prompt.split('_____').map(glE).join(mark(q.answer));
+ const rule=tip.length>145?'<details><summary>Ver la regla</summary>'+glE(tip)+'</details>':glE(tip);
+ return status+'<div class="gl-audit-card" style="margin-top:8px"><div lang="sv" style="margin-bottom:5px">'+sentence+'</div>'+rule+'</div></div>';
+}
 function glUnitPage(head){
  const r=glRun,q=r.rows[r.i],close=glButton('','return','‹ Volver a la unidad');
  const card=html=>head+'<section class="card gl-lesson">'+close+html+'</section>';
  if(!q)return card('<h2>'+r.score+' / '+r.rows.length+' correctas</h2><div class="gl-actions">'+(r.misses.length?glButton('','retry','Repetir fallos ('+r.misses.length+')','btn btn-dark'):'')+glButton(r.unit,'unit','Repasar de nuevo')+'</div>');
  const done=r.answer!==null;
  const options=r.options.map((o,i)=>'<button type="button" data-gl-answer="'+i+'" class="gl-choice '+(done?(o===q.answer?'right':i===r.answer?'wrong':''):'')+'" '+(done?'disabled':'')+'>'+glE(o)+'</button>').join('');
- const feedback=done?'<div class="gl-rule" role="status"><b>'+(r.options[r.answer]===q.answer?'Rätt!':'Revisa la respuesta')+'</b><p>'+glE(q.solution||q.prompt.replace('_____',q.answer))+'</p>'+glE(q.why)+'</div>'+glButton('','next',r.i+1===r.rows.length?'Ver resultado':'Siguiente →','btn btn-dark'):'';
+ const feedback=done?glUnitFeedback(q,r.options[r.answer]===q.answer)+glButton('','next',r.i+1===r.rows.length?'Ver resultado':'Siguiente →','btn btn-dark'):'';
  return card('<p class="eyebrow">'+glE(GL_PRONOUN_IDS.includes(r.unit)?'Pronomen':GL.find(x=>x[0]===r.unit)[3])+' · '+(r.i+1)+' / '+r.rows.length+'</p><h2 lang="sv">'+glE(q.prompt)+'</h2>'+(q.hint?'<p>'+glE(q.hint)+'</p>':'')+'<div class="gl-options">'+options+'</div>'+feedback);
 }
 function glUnitEvent(b,a){
