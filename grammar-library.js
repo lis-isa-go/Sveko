@@ -225,6 +225,49 @@ const glFormsRows=[
  ['Extra','ett öga','öga|t','ög|on','ögon|en','ojo'],
  ['Extra','ett öra','öra|t','ör|on','öron|en','oreja']
 ];
+const glPresentPatterns=[
+ ['Grupp 1','-ar','Añade <b>-r</b> al infinitivo en -a.','#fbe8ed','#953556',[
+ ['prata','prat|ar','hablar','Vi pratar svenska.','Hablamos sueco.'],
+ ['jobba','jobb|ar','trabajar','Jag jobbar i dag.','Hoy trabajo.'],
+ ['arbeta','arbet|ar','trabajar','Vi arbetar i dag.','Trabajamos hoy.']]],
+ ['Grupp 2a / 2b','-er','Cambia la <b>-a</b> final por <b>-er</b>.','#eeeafb','#744090',[
+ ['ringa','ring|er','llamar','Hon ringer sin syster.','Llama a su hermana.'],
+ ['köpa','köp|er','comprar','Vi köper mat.','Compramos comida.'],
+ ['läsa','läs|er','leer','Jag läser en bok.','Leo un libro.']]],
+ ['Grupp 3','-r','Añade <b>-r</b> tras la vocal larga.','#e3effc','#245d93',[
+ ['bo','bo|r','vivir','Hon bor i Sverige.','Vive en Suecia.'],
+ ['tro','tro|r','creer','Jag tror det.','Eso creo.'],
+ ['må','må|r','sentirse','Hur mår du?','¿Cómo estás?']]],
+ ['Grupp 4','Varía','Aprende cada verbo con su presente.','#def4ec','#126451',[
+ ['skriva','skriv|er','escribir','Du skriver ett brev.','Escribes una carta.'],
+ ['gå','gå|r','ir a pie','Vi går hem.','Vamos a casa.'],
+ ['vara','|är','ser / estar','De är hemma.','Están en casa.']]]
+];
+function glPresentLesson(){
+ const cards=glPresentPatterns.map(([group,end,rule,bg,ink,verbs])=>
+ '<div style="border:1px solid #dfe7e2;border-radius:12px;overflow:hidden;text-align:center;line-height:1.45;font-size:14px"><div style="background:'+bg+';padding:10px"><b>'+group+'</b><strong style="display:block;font-size:22px;color:'+ink+'">'+end+'</strong></div><div style="padding:8px;min-height:3em;box-sizing:content-box;background:#f7f9f6">'+rule+'</div>'+
+ verbs.map(([inf,pres,es])=>'<div style="padding:10px 0;border-top:1px solid #e6ebe7"><span lang="sv">'+inf+' → '+pres.replace('|','<b style="color:'+ink+'">')+'</b></span><small style="display:block;color:#546960">'+es+'</small></div>').join('')+'</div>').join('');
+ const notes=[
+ ['Grupp 2 · ¿Por qué kör y no körer?','Si la raíz de un verbo del grupo 2 termina en <b>r</b>, se queda tal cual.','köra → kör · conducir','lära → lär · enseñar','höra → hör · oír'],
+ ['Grupp 4 · Más formas frecuentes','La terminación del presente por sí sola no indica el grupo.','ha → har · tener','göra → gör · hacer','äta → äter · comer','se → ser · ver'],
+ ['Infinitiv o presens','Con un hjälpverb, el segundo verbo va en infinitivo.','Jag <b>läser</b>. · Leo.','Jag vill <b>läsa</b>. · Quiero leer.']
+ ].map(([title,rule,...examples])=>'<details style="padding:12px 0;border-bottom:1px solid #dae5df"><summary style="cursor:pointer;font-weight:700">'+title+'</summary><p>'+rule+'</p>'+examples.map(e=>'<div>'+e+'</div>').join('')+'</details>').join('');
+ return '<section class="gl-foundations"><h3>Una forma para todas las personas</h3><div class="gl150-note" lang="sv">Jag <b>läser</b> · Du <b>läser</b> · Hon <b>läser</b> · Vi <b>läser</b> · Ni <b>läser</b> · De <b>läser</b></div>'+
+ '<h3>Infinitiv → Presens</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px">'+cards+'</div>'+notes+
+ '<h3>¿Cuándo se usa?</h3><div class="gl150-wrap"><table class="gl150-table"><thead><tr><th>Uso</th><th>Svenska</th><th>Español</th></tr></thead><tbody>'+
+ [['Nu','Jag <b>läser</b> nu.','Ahora estoy leyendo.'],['Rutina','Jag <b>läser</b> varje kväll.','Leo cada noche.'],['Hecho','Oslo <b>ligger</b> i Norge.','Oslo está en Noruega.'],['Horario futuro','Bussen <b>går</b> om fem minuter.','El autobús sale en cinco minutos.']].map(([label,sv,es])=>'<tr><th scope="row">'+label+'</th><td lang="sv">'+sv+'</td><td>'+es+'</td></tr>').join('')+
+ '</tbody></table></div><div class="gl-actions">'+glButton('groups','open','Verbgrupper ↗')+glButton('modal','open','Hjälpverb och infinitiv ↗')+'</div></section>';
+}
+function glPresentPractice(){
+ const sets=glPresentPatterns.map(([group,,rule,,,verbs])=>[group,rule.replace(/<[^>]+>/g,''),verbs]);
+ sets.push(['Grupp 2a','La raíz termina en r y no añade -er.',[['köra','kör','conducir','Hon kör bil.','Ella conduce.'],['höra','hör','oír','Jag hör dig.','Te oigo.'],['lära','lär','enseñar','Vi lär oss svenska.','Aprendemos sueco.']]]);
+ const past={prata:'pratade',jobba:'jobbade',arbeta:'arbetade',ringa:'ringde',köpa:'köpte',läsa:'läste',bo:'bodde',tro:'trodde',må:'mådde',skriva:'skrev',gå:'gick',vara:'var',köra:'körde',höra:'hörde',lära:'lärde'};
+ return sets.flatMap(([group,rule,verbs])=>verbs.map(([inf,pres,,sv,hint])=>{
+  const answer=pres.replace('|','');
+  return {key:'present',prompt:sv.replace(answer,'_____')+' ('+inf+' · presens)',hint,answer,wrong:[inf,past[inf]],why:group+' · '+inf+' → '+answer+'. '+rule};
+ }));
+}
+
 function glNounFormsLesson(){
  const groups=glFormsRows.slice(0,14).filter((_,i)=>i%2===0);
  const cues=['Final <b>-a</b><br>Quita la a','Una sílaba<br>o <b>-ing, -is</b>','Acento final<br><b>-ion, -ist</b>','Otra vocal<br>final','Vocal<br>final','Consonante<br>final','Profesiones<br><b>-are, -iker</b>'];
@@ -366,7 +409,7 @@ function grammarLibraryPage(){
  if(glRun?.unit)return glUnitPage(head);if(glRun){const r=glRun,x=r.rows[r.i];if(!x)return head+'<section class="card gl-lesson gl-center"><h2>✦ Bra jobbat!</h2><p>'+r.score+' / '+r.rows.length+' correctas</p>'+glButton('','back','Tillbaka')+'</section>';return head+'<section class="card gl-lesson"><div class="gl-top"><span class="eyebrow">'+glE(x[2])+' · '+(r.i+1)+' / '+r.rows.length+'</span>'+glButton('','back','✕','btn btn-sm btn-plain')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+(100*r.i/r.rows.length)+'%"></div></div><h2 lang="sv">'+glE(x[9])+'</h2><div class="gl-options">'+r.options.map((o,i)=>'<button type="button" data-gl-answer="'+i+'" class="gl-choice '+(r.answer!==null?(o===x[10]?'right':i===r.answer?'wrong':''):'')+'" '+(r.answer!==null?'disabled':'')+'>'+glE(o)+'</button>').join('')+'</div>'+(r.answer!==null?'<div class="gl-rule"><strong>'+(r.options[r.answer]===x[10]?'Rätt!':'Inte riktigt!')+'</strong>'+glQuestionFeedback(x)+'</div>'+glRatingButtons(r.options[r.answer]===x[10]):'')+'</section>'}
  if(GL_PRONOUN_IDS.includes(glOpen))return glPronounPage(head);
  const x=GL.find(y=>y[0]===(glOpen==='inte'?'v2':glOpen));
- if(x){const st=glStatus(x[0]);return head+'<section class="card gl-lesson"><div class="gl-top">'+glButton('','back','‹ Biblioteca','btn btn-sm btn-plain')+glButton(x[0],'star',st.star?'★':'☆','sveko-favorite '+(st.star?'selected':''))+'</div><div class="eyebrow">'+glE((x[0]==='satstyper'?'A1–A2':x[1])+' · '+x[2])+'</div><h2>'+glE(x[0]==='cause'?'För / därför att / eftersom / därför':x[3])+'</h2>'+(x[0]==='nounforms'?glNounFormsLesson():x[0]==='noun'?glGenusLesson():GL_ORDER_PATH.includes(x[0])&&x[0]!=='v2'?glOrderLesson(x):((x[0]==='adverbadj'?gl179AdverbComparison():x[0]==='adj'?gl174Adjectives():x[0]==='adjdef'?gl156Definiteness():x[0]==='biff'?glBiffBasics():x[0]==='cause'?glCauseIntro():x[0]==='kan-far'?glKanFarIntro():x[0]==='modal'?glModalIntro():x[0]==='imperative'?glImperativeIntro():x[0]==='preploc'?glSpatialPrepositions():x[0]==='place'?glPlaceIntro():glAuditHas(x)?glAuditIntro(x):x[13]?glFoundation(x):'<p class="gl-explain">'+glE(x[4])+'</p>')+(['adverbadj','adj','adjdef','biff','modal','imperative','preploc'].includes(x[0])?'':x[0]==='cause'?glCauseExamples():glAuditHas(x)?'':'<div class="gl-rule"><small>REGLA EN UN VISTAZO</small><div>'+glVisualScheme(x)+'</div></div>')+(['adverbadj','adj','biff','reciprocal'].includes(x[0])?'':glVisualCompare(x))+(x[0]==='modal'?'<div class="gl-actions">'+glButton('kan-far','open','Kan / får ↗')+'</div>':'')+(['coord','v2','adverbadj','adj','cause','adjdef','biff','reciprocal','modal','imperative','preploc'].includes(x[0])?'':'<h3>Exempel</h3><div class="gl-examples">'+x[6].map((e,i)=>'<div><strong lang="sv">'+(x[0]==='goodat'?gl146HighlightAtt(e):glE(e))+'</strong><small>'+glE(x[7][i])+'</small></div>').join('')+'</div>')+(['adverbadj','adj','comparison','adjdef','biff','reciprocal','how','imperative','preploc'].includes(x[0])?'':'<div class="gl-tip"><small>△ OJO</small>'+(x[0]==='goodat'?glVisualError(x[8]).replace(/\batt\b/g,'<mark class="gl146-att">att</mark>'):glVisualError(x[8]))+'</div>')))+'<div class="gl-actions">'+glButton(x[0],'unit','Repasar esta unidad ↗','btn btn-dark')+glButton(x[0],'practice','Öva ↗')+glButton(x[0],'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(x[0],'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12])+(x[0]==='noun'?' · På svenska! 1, Studiebok, p. 49 · Rivstart A1/A2, Textbok, pp. 24, 36, 59 y 273–274 · Övningsbok, pp. 19–20, 48 y 62.':x[0]==='questions'?' · På svenska! 1, Studiebok, p. 44.':'')+'</details></section>'}
+ if(x){const st=glStatus(x[0]);return head+'<section class="card gl-lesson"><div class="gl-top">'+glButton('','back','‹ Biblioteca','btn btn-sm btn-plain')+glButton(x[0],'star',st.star?'★':'☆','sveko-favorite '+(st.star?'selected':''))+'</div><div class="eyebrow">'+glE((x[0]==='satstyper'?'A1–A2':x[1])+' · '+x[2])+'</div><h2>'+glE(x[0]==='cause'?'För / därför att / eftersom / därför':x[3])+'</h2>'+(x[0]==='present'?glPresentLesson():x[0]==='nounforms'?glNounFormsLesson():x[0]==='noun'?glGenusLesson():GL_ORDER_PATH.includes(x[0])&&x[0]!=='v2'?glOrderLesson(x):((x[0]==='adverbadj'?gl179AdverbComparison():x[0]==='adj'?gl174Adjectives():x[0]==='adjdef'?gl156Definiteness():x[0]==='biff'?glBiffBasics():x[0]==='cause'?glCauseIntro():x[0]==='kan-far'?glKanFarIntro():x[0]==='modal'?glModalIntro():x[0]==='imperative'?glImperativeIntro():x[0]==='preploc'?glSpatialPrepositions():x[0]==='place'?glPlaceIntro():glAuditHas(x)?glAuditIntro(x):x[13]?glFoundation(x):'<p class="gl-explain">'+glE(x[4])+'</p>')+(['adverbadj','adj','adjdef','biff','modal','imperative','preploc'].includes(x[0])?'':x[0]==='cause'?glCauseExamples():glAuditHas(x)?'':'<div class="gl-rule"><small>REGLA EN UN VISTAZO</small><div>'+glVisualScheme(x)+'</div></div>')+(['adverbadj','adj','biff','reciprocal'].includes(x[0])?'':glVisualCompare(x))+(x[0]==='modal'?'<div class="gl-actions">'+glButton('kan-far','open','Kan / får ↗')+'</div>':'')+(['coord','v2','adverbadj','adj','cause','adjdef','biff','reciprocal','modal','imperative','preploc'].includes(x[0])?'':'<h3>Exempel</h3><div class="gl-examples">'+x[6].map((e,i)=>'<div><strong lang="sv">'+(x[0]==='goodat'?gl146HighlightAtt(e):glE(e))+'</strong><small>'+glE(x[7][i])+'</small></div>').join('')+'</div>')+(['adverbadj','adj','comparison','adjdef','biff','reciprocal','how','imperative','preploc'].includes(x[0])?'':'<div class="gl-tip"><small>△ OJO</small>'+(x[0]==='goodat'?glVisualError(x[8]).replace(/\batt\b/g,'<mark class="gl146-att">att</mark>'):glVisualError(x[8]))+'</div>')))+'<div class="gl-actions">'+glButton(x[0],'unit','Repasar esta unidad ↗','btn btn-dark')+glButton(x[0],'practice','Öva ↗')+glButton(x[0],'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(x[0],'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12])+(x[0]==='present'?' · Rivstart A1/A2, Textbok, pp. 270–272 · Gastón, A1.1, pp. 6 y 40 (posición del verbo).':x[0]==='noun'?' · På svenska! 1, Studiebok, p. 49 · Rivstart A1/A2, Textbok, pp. 24, 36, 59 y 273–274 · Övningsbok, pp. 19–20, 48 y 62.':x[0]==='questions'?' · På svenska! 1, Studiebok, p. 44.':'')+'</details></section>'}
  const rows=glFiltered(),cats=[...new Set(GL.map(x=>x[2]))];
  return head+'<section class="gl-hero"><div><small>MIN GRAMMATIK</small><h2>Lite bättre varje dag.</h2></div>'+glButton('','mixed','✦ Repaso mixto','btn btn-primary')+'</section><div class="gl-controls"><input class="field" id="glSearch" placeholder="Buscar: V2, sin, adverbios…" value="'+glE(glQuery)+'"><select class="field" id="glLevel" aria-label="Nivel">'+[['all','Todos los niveles'],['A1','A1'],['A2','A2'],['B1','B1 · Avanzar']].map(([k,v])=>'<option value="'+k+'" '+(glLevel===k?'selected':'')+'>'+v+'</option>').join('')+'</select><select class="field" id="glCategory" aria-label="Tema">'+['all',...cats].map(c=>'<option value="'+glE(c)+'" '+(glCategory===c?'selected':'')+'>'+glE(c==='all'?'Todos los temas':c)+'</option>').join('')+'</select></div><div id="glResults">'+glResults(rows)+'</div><div class="gl-actions"><button class="btn btn-plain" data-nav="grammar">Banco de ejercicios anterior ↗</button></div>';
 }
@@ -593,6 +636,7 @@ function glUnitQuestions(id,all=false){
   for(const q of items)q.wrong=[q.answer==='En'?'Ett':q.answer==='en'?'ett':'en'];
   items.push(...glGenusQuestions());
  }
+ if(id==='present')items.push(...glPresentPractice());
  if(id==='nounforms')items.push(...glFormsQuestions());
  return shuffle(items);
 }
