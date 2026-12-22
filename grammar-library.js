@@ -10,13 +10,13 @@ const GL_ORDER_NEW=[
  ['Öppna dörren!','Öppna inte dörren!','Läs boken hemma i kväll!'],
  ['¡Abre la puerta!','¡No abras la puerta!','¡Lee el libro en casa esta noche!'],
  'Inte öppna dörren! → Öppna inte dörren!','_____ här! (¡No fumes aquí!)',['Rök inte','Röker inte','Inte röker'],'Rivstart A1/A2, cap. 3 · På svenska! 1, Studiebok, pp. 43–44.'],
- ['utrop','A1','Ordföljd','Utrop · Exclamaciones','Vilken acompaña a palabras en en, vilket a palabras en ett y vilka al plural.','Vad / så + adjetivo · vilken / vilket / vilka',
+ ['utrop','A1','Ordföljd','Utrop · Exclamaciones','Vilken + en, vilket + ett y vilka + plural. El adjetivo concuerda con el sustantivo.','Vad / så + adjetivo · vilken / vilket / vilka',
  ['Vad roligt!','Så fint!','Vilken fin dag!','Vilket fint hus!','Vilka fina hus!'],
  ['¡Qué divertido!','¡Qué bonito!','¡Qué día tan bonito!','¡Qué casa tan bonita!','¡Qué casas tan bonitas!'],
  'Vilken fint hus! → Vilket fint hus!','_____ fin bil!',['Vilken','Vilket','Vilka'],'Introducción en A1 · Rivstart A1/A2, cap. 14, Övningsbok p. 179.']
 ].map(row=>{const [answer,...wrong]=row[10];return [...row.slice(0,10),answer,wrong,row[11]]});
 const GL=[...GL_ORDER_NEW,...(window.SVEKO_GRAMMAR_LIBRARY||[])].map(x=>{
- if(x[0]==='indirect')return [x[0],'A2',...x.slice(2)];
+ if(x[0]==='indirect')return [x[0],'A2',...x.slice(2,12),'Rivstart A1/A2, cap. 14 · Övningsbok, p. 175 · På svenska! 1, Studiebok, pp. 45–46 · '+x[12],...x.slice(13)];
  if(x[0]==='questions')return [...x.slice(0,4),'En una ja/nej-fråga empieza el verbo. Con frågeord, primero va la palabra interrogativa y después el verbo. Si vem es el sujeto, ya no hace falta otro sujeto.',...x.slice(5)];
  if(x[0]==='biff')return [...x.slice(0,3),'Bisatser · BIFF',...x.slice(4)];
  return x;
@@ -55,14 +55,24 @@ function glOrderLesson(x){
   ['Som','Añade información sobre alguien o algo.','Jag har en vän som inte äter kött.','Tengo un amigo que no come carne.'],
   ['Där','Indica el lugar donde ocurre algo.','Här är skolan där jag studerar.','Aquí está la escuela donde estudio.']
  ])+'<div class="gl-actions">'+jump('subj','Subjunktioner')+jump('relative','Relativa pronomen')+'</div>';
- if(key==='indirect')return home+'<p>Al integrar la pregunta en otra frase, usa el orden de una <b>bisats</b>.</p>'+glAuditTable([
-  ['Tipo','Directa','Indirecta'],['Ja/nej','Kommer du?','Jag undrar om du kommer.'],['Frågeord','Var bor du?','Jag undrar var du bor.'],['Sujeto','Vem kommer?','Jag undrar vem som kommer.']
- ])+cards([
-  ['Om','Introduce una pregunta de sí o no.','Vet du om hon kommer?','¿Sabes si viene?'],
-  ['Frågeord','Después de var va el sujeto y luego el verbo.','Vet du var hon bor?','¿Sabes dónde vive?'],
-  ['Som','Añade som cuando vem es el sujeto.','Vet du vem som kommer?','¿Sabes quién viene?'],
-  ['BIFF','Inte precede al verbo de la bisats.','Jag undrar varför hon inte kommer.','Me pregunto por qué no viene.']
- ])+'<div class="gl-tip">'+glVisualError(x[8])+'</div>';
+ if(key==='indirect'){
+  const rows=[
+   ['Ja/nej','Kommer du?','Jag undrar','om','du','—','kommer.','—','Me pregunto si vienes.'],
+   ['Ja/nej','Kan hon komma?','Vet du','ifall','hon','—','kan','komma?','¿Sabes si puede venir?'],
+   ['Frågeord','Var bor du?','Jag undrar','var','du','—','bor.','—','Me pregunto dónde vives.'],
+   ['Frågeord','Varför kommer hon inte?','Jag undrar','varför','hon','inte','kommer.','—','Me pregunto por qué no viene.'],
+   ['Vem','Vem ringer du?','Jag undrar','vem','du','—','ringer.','—','Me pregunto a quién llamas.'],
+   ['Vem','Vem ringer?','Jag undrar','vem','som','—','ringer.','—','Me pregunto quién llama.']
+  ];
+  const colors=['gl152-type','','','gl152-particle','gl150-s','gl150-sa','gl150-v','gl152-v2',''];
+  return home+'<section class="gl-foundations"><h3>Direkt fråga → Indirekt fråga</h3>'+
+   '<div class="gl150-wrap" tabindex="0"><table class="gl150-table"><thead><tr>'+['Tipo','Direkt fråga','Inicio','Bisatsinledare','Subjekt','Satsadverbial','V1','V2','Español'].map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead>'+
+   rows.map((r,i)=>(i%2?'':'<tbody style="border-top:2px solid #90aaa0">')+'<tr>'+(i%2?'':'<th class="gl152-type" rowspan="2" scope="rowgroup" style="text-align:center;vertical-align:middle">'+r[0]+'</th>')+r.slice(1).map((t,j)=>'<td class="'+colors[j+1]+'" style="'+(j===7?'min-width:130px':j===0?'min-width:98px':'')+'">'+glE(t)+'</td>').join('')+'</tr>'+(i%2?'</tbody>':'')).join('')+'</table></div>'+
+   '<ul class="gl150-note" style="padding-left:2em;line-height:1.65;list-style:disc"><li><b>Ja/nej</b> · Usa <b>om</b> o <b>ifall</b> (si).</li><li><b>Frågeord</b> · Conserva la palabra interrogativa y coloca el sujeto antes de V1.</li><li><b>Vem</b> · Si preguntas quién llama, usa <b>vem som</b>. Si preguntas a quién llamas tú, usa <b>vem du</b>.</li><li><b>BIFF</b> · En la bisats, el satsadverbial va antes de V1.</li></ul>'+
+   '<details><summary>¿Punto o signo de interrogación?</summary><p><b>Jag undrar</b> var du bor. · Me pregunto dónde vives.</p><p><b>Vet du</b> var hon bor? · ¿Sabes dónde vive?</p></details></section>'+
+   '<div class="gl-tip">'+glVisualError(x[8])+'</div>'+jump('biff','Bisatser · BIFF');
+ }
+
 }
 
 let glLevel='all',glCategory='all',glQuery='',glOpen='',glRun=null;
@@ -217,9 +227,125 @@ document.addEventListener('change',ev=>{if(ev.target.id==='glLevel'){glLevel=ev.
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-gl-action]'),a=ev.target.closest('[data-gl-answer]');if(!b&&!a)return;if(page!=='grammar-library')return;if(glRun?.unit||b?.dataset.glAction==='unit')return glUnitEvent(b,a);if(a&&glRun&&glRun.answer===null){const r=glRun,x=r.rows[r.i],i=Number(a.dataset.glAnswer),correct=r.options[i]===x[10];r.answer=i;r.score+=Number(correct);const st=glStore()[x[0]]||{};glStore()[x[0]]={...st,seen:(st.seen||0)+1,correct:(st.correct||0)+Number(correct),...(!correct?{due:Date.now()+300000,lastRating:'again',archived:false}:{})};const activity=todayActivity();activity.reviews++;activity.correct=(activity.correct||0)+Number(correct);save();render();return}if(!b)return;const id=b.dataset.glId,act=b.dataset.glAction;if(act==='open'){glOpen=id==='inte'?'v2':id;glRun=null;render();window.scrollTo(0,0)}else if(act==='back'){glOpen='';glRun=null;render()}else if(act==='star'||act==='read'){const st=glStatus(id);glStore()[id]={...st,[act]:!st[act]};if(act==='star'&&typeof SP_GRAMMAR_MAP!=='undefined'&&db.settings.spraktips){for(const [i,target] of Object.entries(SP_GRAMMAR_MAP))if(target===id)delete db.settings.spraktips[i]}save();render()}else if(act==='practice'){glStart(GL.filter(x=>x[0]===id||(id==='v2'&&x[0]==='inte')||(id==='personal'&&GL_PRONOUN_IDS.includes(x[0]))))}else if(act==='practice-one'){glStart(GL.filter(x=>x[0]===id))}else if(act==='mixed'){const rows=glDueRows(glFiltered());if(!rows.length)return toast('No tienes reglas pendientes ahora. Puedes practicar una ficha desde la biblioteca.');glStart(rows.slice(0,10))}else if(act==='restore'){const st=glStatus(id);glStore()[id]={...st,archived:false,due:Date.now()};save();render()}else if(act.startsWith('rate-')&&glRun&&glRun.answer!==null){const r=glRun,x=r.rows[r.i],rating=act.slice(5),correct=r.options[r.answer]===x[10];if(!['again','hard','good','easy','master'].includes(rating)||(!correct&&['easy','master'].includes(rating)))return;glStore()[x[0]]=glSchedule(glStatus(x[0]),!correct&&rating==='good'?'again':rating);r.i++;glPrepare();save();render()}});
 
 // Each row selects a bilingual example, the missing expression and two alternatives.
+// Derive exercises from the existing banks. Keys are stable across sessions.
+function glExtraPractice(id){
+ const result=[];
+ const order=window.SVEKO_ORDER_BANK?.levels||{};
+ const grammar=window.SVEKO_GRAMMAR_BANK?.levels||{};
+ const add=(source,answer,wrong,why)=>{
+  if(!source?.sentence.includes(answer))return;
+  result.push({key:id,prompt:source.sentence.replace(answer,'_____'),answer,wrong,hint:source.translation,why});
+ };
+ const biff='En la bisats, el satsadverbial va antes de V1.';
+ const v2='El fundament ocupa la primera posición. Después vienen V1 y el sujeto.';
+ const indirect='Dentro de la bisats, el sujeto va antes de V1.';
+ const groups={
+  biff:[['A2',1,['inte mår','inte kan','inte går','inte arbetar','inte har','inte är','aldrig dricker','ofta läser','inte känner','inte behöver'],biff],
+        ['A2',11,['lagar jag','tar vi','stannar jag','kan vi','kan du','går vi','går jag','börjar vi','tvättar vi','åker vi'],v2]],
+  v2:[['A1',1,['pluggar jag','läser hon','arbetar min syster','går vi','äter vi','bor min kompis','ska vi','vill jag','cyklar jag'],v2],['A1',18,['dricker inte','arbetar inte','kan inte','brukar ofta','är alltid','vill inte'],'En estos ejemplos el satsadverbial sigue a V1.']],
+  questions:[['A1',10,['heter din lärare','bor din mamma','börjar din lektion','studerar du','mår du','Kan du','Vill du','Bor ni'],'En esta pregunta directa, V1 precede al sujeto.']],
+  indirect:[['A2',31,['min jacka ligger','filmen börjar','jag vill','tåget är','vi ska','närmaste apotek ligger','läkaren kommer','du brukar'],indirect]]
+ };
+ for(const [level,start,chunks,why] of groups[id]||[]){
+  chunks.forEach((chunk,i)=>{
+   const src=order[level]?.find(x=>x.id===level.toLowerCase()+'-o'+String(start+i).padStart(3,'0'));
+   if(id==='biff'&&i===0)return;
+   const parts=chunk.split(' '),verb=id==='indirect'?parts.pop():parts.shift(),other=parts.join(' ');
+   const reversed=id==='indirect'?verb+' '+other:other+' '+verb.toLowerCase();
+   const swap=/^[A-Z]/.test(verb)?reversed[0].toUpperCase()+reversed.slice(1):reversed;
+   const infinitive=word=>({är:'vara',har:'ha',kan:'kunna',ska:'skola',går:'gå',vill:'vilja',tar:'ta',bor:'bo',mår:'må',heter:'heta',läser:'läsa',dricker:'dricka',ligger:'ligga',kommer:'komma',vet:'veta',känner:'känna',behöver:'behöva',äter:'äta',åker:'åka',säger:'säga'})[word.toLowerCase()]||word.slice(0,-1);
+   const lemma=infinitive(verb);
+   const bad=id==='biff'&&start===1?verb+' '+infinitive(other):id==='indirect'?other+' '+lemma:(/^[A-Z]/.test(verb)?lemma[0].toUpperCase()+lemma.slice(1):lemma)+' '+other;
+   add(src,chunk,[swap,bad],why);
+  });
+ }
+ const sets={
+  indirect:['A2','78 79 153','var när varför'],
+  questions:['A1','18 19 20 21 22 23 24 115','Var När Vem Varför Hur Vad'],
+  satstyper:['A1','19 20 21 23 24 66 67 68 69 116','Vad Vem Hur Varför När'],
+  imperative:['A1','66 67 68 69 116',''],uppmaningar:['A1','66 67 68 69 116',''],
+  noun:['A1','35 36 37 38 99 100','en ett den'],
+  nounforms:['A2','34 35 36 37 38 39 40 41 132 133 134 135',''],
+  definite:['A1','39 40 41 42 43 44 101 102',''],
+  adj:['A1','52 53 54 55 56 57 58 60 107 108 109 111 112',''],
+  adjdef:['A2','42 43 44 51 53 54 55 56',''],
+  comparison:['A2','57 58 59 60 61 62 63 64 141 142 143 144',''],
+  place:['A2','100 101 102 103 104 105 106 107 164 165 166 167','hem hemma hit här dit där'],
+  preptime:['A2','108 109 110 118 168 169 170 171 172 173','i om på för'],
+  preploc:['A1','76 77 79 80 122','i på från till'],
+  subj:['A2','70 71 72 73 74','när medan innan om eftersom'],
+  coord:['A2','76 115 116 162 163','men utan både varken'],
+  cause:['A2','70 77 151 152','eftersom därför för'],
+  opinions:['A2','178 179 180','tycker tänker tror'],
+  how:['A1','21 22 25 26','När Hur Vad'],
+  modal:['A1','61 62 63 64 113 114',''],
+  present:['A1','1 2 3 4 5 6 7 8 9 10 11 12 87 88 89',''],
+  past:['A2','1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26',''],
+  groups:['A2','1 2 3 4 5 6 7 8 9 10 11 12 13 14 121 122 123 124 125 126 127 128 129 130',''],
+  reciprocal:['A2','93 158 159','varandra sig ses'],
+  future:['A2','27 28 179','ska tänker kommer att'],
+  frequency:['A2','108 109 117 119 174','varje varannan på'],
+  time:['A2','118 168 169 170 175 176 177','i om på för'],
+  take:['A2','181 182','ta har tar'],
+  goodat:['A2','183','i på av']
+ };
+ const families=[
+ 'Lyssna Lyssnar Lyssnade','Skriv Skriver Skriva','Kom Kommer Komma','Tala Talar Talade','Stäng Stänger Stänga',
+ 'röd rött röda','stor stort stora','liten litet små lilla','gul gult gula','dyr dyrt dyra','intressant intressanta intressantare','ny nytt nya',
+ 'bok böcker böckerna','barn barnen barnet','vän vänner vännerna','fönster fönstren fönstret','bil bilar bilarna','tidning tidningar tidningarna','äpple äpplen äpplena','nyckel nycklar nycklarna',
+ 'Bilarna Bilar Bilen','Böckerna Böcker Boken','Husen Hus Huset','Barnen Barn Barnet','Äpplena Äpplen Äpplet','Nycklarna Nycklar Nyckeln',
+ 'Katten Katt Katter','Äpplet Äpple Äpplen','Boken Bok Böcker','Rummet Rum Rummen','Väskan Väska Väskor','Jobbet Jobb Jobben','Läraren Lärare Lärarna','Fönstret Fönster Fönstren',
+ 'stor större störst största','liten mindre minst minsta','bra bättre bäst bästa','gammal äldre äldst äldsta','billig billigare billigast','lång längre längst','ung yngre yngst','dålig sämre sämst sämsta',
+ 'arbetar arbetade arbetat','bor bodde bott','går gick gått','får fick fått','kommer kom kommit','äter åt ätit','dricker drack druckit','skriver skrev skrivit','köper köpte köpt','ringer ringde ringt','är var varit','har hade haft','gör gjorde gjort','ser såg sett','sover sov sovit sova','springer sprang sprungit','tar tog tagit','sitter satt suttit','ger gav gett','springer sprang sprungit','väljer valde valt','läser läste läst','träffar träffade träffat','glömmer glömde glömt','lär lära lärt','reser resa rest','pratar prata pratat','förstår förstå förstått',
+ 'Vart Var Varifrån','framme fram hem','inne in ute ut','ses ser sett'
+ ].map(t=>t.split(' '));
+ if(sets[id]){
+  const [level,nums,pool]=sets[id];
+  for(const num of nums.split(' ')){
+   const src=grammar[level]?.find(x=>x.id===level.toLowerCase()+'-g'+num.padStart(3,'0'));
+   if(!src)continue;
+   const answer=src.answer;
+   const family=['indirect','questions','satstyper','how'].includes(id)&&!['Lyssna','Skriv','Kom','Tala','Stäng'].includes(answer)?null:families.find(f=>f.includes(answer));
+   const custom={ 'a2-g027':['skulle ha','ska att'],'a2-g028':['tänka','tänkte att'],'a2-g179':['tänka','tänkt'],'a2-g077':['Eftersom','För att'],'a2-g152':['eftersom','för att'],'a2-g070':['därför','trots'],'a2-g151':['därför','på grund av'],'a2-g164':['fram','hit'],'a2-g165':['framme','här'],'a2-g166':['ut','in'],'a2-g167':['ute','inne'],'a2-g117':['bruka','brukat'],'a2-g163':['Både','Bådas'],'a2-g051':['svart','svartare än'],'a1-g035':['ett','det'],'a1-g036':['en','den'],'a1-g037':['ett','det'],'a1-g038':['en','den'],'a1-g099':['en','den'],'a1-g100':['ett','det']};
+   const wrong=custom[src.id]||(family||pool.split(' ')).filter(t=>t&&t.toLowerCase()!==answer.toLowerCase()).slice(0,2).map(t=>/^[A-Z]/.test(answer)?t[0].toUpperCase()+t.slice(1):t);
+   if(wrong.length===2&&src.sentence.includes('_____'))result.push({key:id,prompt:src.sentence.replace(/ +([.?!)])/g,'$1'),answer,wrong,hint:src.translation,why:src.why});
+  }
+ }
+ // Additional contrasts for lessons without a dedicated bank topic.
+ const contrasts={
+  biff:['Jag vet att hon _ komma.|inte vill|vill inte|inte vilja|Sé que ella no quiere venir.','Eftersom det regnar _ inne.|äter vi|vi äter|äta vi|Como llueve, comemos dentro.'],
+  utrop:['Vad _!|roligt|roliga|rolig|¡Qué divertido!','Så _!|fint|fina|fin|¡Qué bonito!','Vilken _ dag!|fin|fint|fina|¡Qué día tan bonito!','Vilket _ hus du har!|fint|fin|fina|¡Qué casa tan bonita tienes!','Vilka _ hus!|fina|fin|fint|¡Qué casas tan bonitas!'],
+  indirect:['Vet du _ kan komma?|ifall hon|hon ifall|om att hon|¿Sabes si puede venir?','Jag undrar varför _ kommer.|hon inte|inte hon|hon att|Me pregunto por qué no viene.','Jag undrar vem _ ringer.|du|du som|dig|Me pregunto a quién llamas.','Vet du _ här?|vem som bor|vem bor|vem som bo|¿Sabes quién vive aquí?','Hon frågar _ tåget går.|när|om när|att när|Pregunta cuándo sale el tren.','Jag undrar _ bussen inte kommer.|varför|att varför|varför att|Me pregunto por qué no viene.'],
+  uppmaningar:['_ dit!|Gå inte|Går inte|Gå att|¡No vayas allí!','_ mig i kväll!|Ring|Ringer|Ringa|¡Llámame esta noche!','_ fönstret!|Stäng inte|Stänger inte|Stänga inte|¡No cierres la ventana!'],
+  bare:['Vi åker _ till skolan.|buss|en bussen|ett buss|Vamos al colegio en autobús.','Hon är _ .|läkare|en läkaren|ett läkare|Es médica.','Min mamma är _ .|lärare|en läraren|ett lärare|Mi madre es profesora.','Jag är _ .|student|ett student|en studenten|Soy estudiante.','Vi åker _ till jobbet.|tåg|en tåg|ett tåget|Vamos al trabajo en tren.'],
+  gen:['Det är _ bok.|Eriks|Erik|Erik är|Es el libro de Erik.','_ bil är ny.|Annas|Anna|Anna är|El coche de Anna es nuevo.','Det är Annas _.|bok|boken|en bok|Es el libro de Anna.','Jag ser Eriks _.|hus|huset|ett hus|Veo la casa de Erik.'],
+  att:['Hon gillar _ promenera.|att|på att|för att|Le gusta pasear.','Jag vill _ svenska.|lära mig|att lära mig|lär mig|Quiero aprender sueco.','Jag är bra på _ läsa.|att|för att|om|Se me da bien leer.','Vi måste _ mat.|köpa|att köpa|köpt|Tenemos que comprar comida.'],
+  passive:['Boken _ i går.|lästes|läst|läses|El libro se leyó ayer.','Breven har _.|skickats|skickades|skickas|Se han enviado las cartas.','Dörren ska _ nu.|stängas|stängdes|stängs|La puerta debe cerrarse ahora.','Fönstret är _.|stängt|stängda|stängs|La ventana está cerrada.'],
+  conditional:['Om jag _ tid skulle jag resa.|hade|haft|ha|Si tuviera tiempo, viajaría.','Jag skulle _ ha te.|vilja|vill|ville|Querría té.','Om jag kunde _ jag komma.|skulle|ska att|skulle att|Si pudiera, vendría.','Jag skulle gärna _ svenska.|lära mig|lär mig|lärde mig|Me gustaría aprender sueco.'],
+  particles:['Hon tar _ sig jackan.|på|upp|ut|Se pone la chaqueta.','Hon tar _ sig skorna.|av|på|upp|Se quita los zapatos.','Renate äter _ maten.|upp|av sig|på sig|Renate se acaba la comida.','Jag vill _ tidigt.|stiga upp|upp stiga|stiger upp|Quiero levantarme temprano.'],
+  transitive:['Jag _ boken på bordet.|lägger|ligger|ligga|Pongo el libro en la mesa.','Glaset _ på bordet.|står|ställer|ställa|El vaso está sobre la mesa.','Jag _ glaset på bordet.|ställer|står|stå|Pongo el vaso sobre la mesa.','Hon _ på stolen.|sitter|sätter|sätta|Está sentada en la silla.'],
+  adverbadj:['Hon sjunger _.|vackert|vacker|vackra|Canta de maravilla.','Hon är _.|snabb|snabbt|snabba|Ella es rápida.','De springer _.|snabbt|snabba|snabb|Corren rápido.','Han talar _.|tydligt|tydlig|tydliga|Habla con claridad.','De är _.|snabba|snabbt|snabb|Son rápidos.'],
+  before:['_ bodde jag i stan.|Förr|Före|Förr än|Antes vivía en la ciudad.','Vi ses _ mötet.|före|förr|för att|Nos vemos antes de la reunión.','Jag duschar _ jag går till jobbet.|innan|förr|före att|Me ducho antes de ir a trabajar.','Ring mig _ du kommer hem.|innan|före|förr|Llámame antes de llegar a casa.'],
+  numbers:['Det är den _ april.|fjärde|fyra|fyran|Es el cuatro de abril.','Klockan är halv _.|åtta|åttonde|åttan|Son las siete y media.','Det är den _ maj.|första|ett|en|Es el uno de mayo.','Hon bor på _ våningen.|andra|två|tvåan|Vive en la segunda planta.','Det är den _ juni.|sjätte|sex|sexan|Es el seis de junio.'],
+  short:['Läser du? Ja, det _ jag.|gör|är|har|¿Lees? Sí.','Är du trött? Ja, det _ jag.|är|gör|har|¿Estás cansada? Sí.','Har du ätit? Ja, det _ jag.|har|gör|är|¿Has comido? Sí.','Vill du resa? Ja, det _ jag.|vill|gör|har|¿Quieres viajar? Sí.'],
+  similar:['Vi har _ åsikter.|olika|olikt|annorlunda än|Tenemos opiniones diferentes.','De är _ varandra.|lika|lik|likt|Se parecen.','Hon är _ sin mamma.|lik|likt|lika|Se parece a su madre.','Vi har _ bok.|samma|samt|samma en|Tenemos el mismo libro.'],
+  goodat:['Hon är bra _ att förklara.|på|i|till|Se le da bien explicar.','Hon är bra på _ laga mat.|att|för att|på|Se le da bien cocinar.','Jag är dålig på _ simma.|att|i|på|Se me da mal nadar.'],
+  'kan-far':['Jag _ simma. (habilidad)|kan|får|måste|Sé nadar.','_ du spela piano? (habilidad)|Kan|Får|Ska|¿Sabes tocar el piano?','Man _ inte röka här. (prohibición)|får|vill|behöver|Está prohibido fumar aquí.','_ jag gå hem? (permiso)|Får|Vill|Måste|¿Tengo permiso para irme a casa?'],
+  lagom:['Jackan är _ liten.|för|tillräckligt|lagom|La chaqueta es demasiado pequeña.','Är rummet _ stort?|tillräckligt|för|aldrig|¿Es la habitación suficientemente grande?','Kaffet är _ varmt.|lagom|för|alldeles för|El café está a la temperatura justa.','Jackan är lagom _.|stor|stort|stora|La chaqueta es de la talla justa.'],
+  take:['Jag har _ mig min bok.|med|till|av|Llevo mi libro conmigo.','Ta med _ nycklarna!|dig|sig|mig själv|¡Llévate las llaves!'],
+  future:['I morgon kommer vi _ resa.|att|ska|för att|Mañana viajaremos.'],
+  opinions:['Jag _ på dig.|tänker|tycker|anser|Pienso en ti.']
+ };
+ for(const line of contrasts[id]||[]){
+  const [sentence,answer,a,b,hint]=line.split('|');
+  result.push({key:id,prompt:sentence.replace('_','_____').replace(' .','.'),answer,wrong:[a,b],hint,why:id==='biff'&&answer==='äter vi'?v2:GL.find(x=>x[0]===id)[4]});
+ }
+ return result;
+}
+
 const GL_UNIT_GAPS={
  satstyper:['0|Du läser|Du läsa|Du läst','2|läser du|du läser|läsa du','3|Läs|Läser|Läste'],
- uppmaningar:['0|Öppna|Öppnar|Öppnade','1|Öppna inte|Öppnar inte|Inte öppnar','2|Läs|Läser|Läste'],
+ uppmaningar:['0|Öppna|Öppnar|Öppnade','1|inte|ingen|inget','2|Läs|Läser|Läste'],
  utrop:['2|Vilken|Vilket|Vilka','3|Vilket|Vilken|Vilka','4|Vilka|Vilken|Vilket'],
  v2:['1|läser jag|jag läser|läsa jag'],inte:['0|läser inte|inte läser|läsa inte'],
  questions:['0|bor du|du bor|bo du'],biff:['0|inte mår|mår inte|inte må'],
@@ -273,10 +399,16 @@ function glUnitQuestions(id,all=false){
  }
  const extra={
  questions:[['_____ inte läsa? (ja/nej)','Vill du','Du vill','Vill att du','V1 va antes del sujeto y después va inte.'],['Vem _____ läsa?','vill','vill vem','vilja','Vem ya es el sujeto.']],
- indirect:[['Jag undrar _____ du kommer. (si)','om','att','som','Om introduce la pregunta indirecta de sí o no.'],['Jag undrar vem _____ kommer.','som','om','att','Vem es el sujeto de la bisats.']],
+ indirect:[['Jag undrar _____ du kommer. (si)','om','att','som','Om e ifall introducen preguntas indirectas de sí o no.'],['Jag undrar vem _____ kommer.','som','om','att','Vem es el sujeto de la bisats.']],
  biff:[['När jag kommer hem _____ mat.','lagar jag','jag lagar','laga jag','La bisats ocupa el fundament. El verbo conjugado viene justo después.'],['Jag har en vän som _____ fisk.','inte äter','äter inte','inte äta','En una relativa bisats, inte va delante del verbo conjugado.']]
  };
  for(const [prompt,answer,a,b,why] of extra[id]||[])items.push({key:id,prompt,answer,wrong:[a,b],why});
+ const known=new Set(items.map(q=>q.prompt.split(' (')[0]));
+ for(const q of glExtraPractice(id)){
+  const signature=q.prompt.split(' (')[0];
+  if(known.has(signature))continue;
+  known.add(signature);items.push(q);
+ }
  return shuffle(items);
 }
 function glUnitFeedback(q,correct){
@@ -298,7 +430,7 @@ function glUnitFeedback(q,correct){
    '<div class="gl-audit-card"><b>¿Quiénes van al cine?</b><p lang="sv">Åsa och '+mark('hennes')+' pojkvän går på bio.</p>Åsa y su novio forman el sujeto.</div>'+
    '<div class="gl-audit-card"><b>¿Con quién va Åsa?</b><p lang="sv">Åsa går på bio med '+mark('sin')+' pojkvän.</p>Solo Åsa es el sujeto. Sin se refiere a ella.</div></div></div>';
  }
- const tip=tips[q.key]?.[q.answer]||q.why;
+ const tip=q.key==='utrop'&&/^(Vad|Så) /.test(q.prompt)?'En esta exclamación breve se usa la forma de ett.':tips[q.key]?.[q.answer]||q.why;
  const sentence=q.solution?glE(q.solution):q.prompt.split('_____').map(glE).join(mark(q.answer));
  const rule=tip.length>145?'<details><summary>Ver la regla</summary>'+glE(tip)+'</details>':glE(tip);
  return status+'<div class="gl-audit-card" style="margin-top:8px"><div lang="sv" style="margin-bottom:5px">'+sentence+'</div>'+rule+'</div></div>';
