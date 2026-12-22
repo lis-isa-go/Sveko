@@ -222,7 +222,8 @@ const glFormsRows=[
  ['3 · -er','en hand','hand|en','h|änder','händer|na','mano'],
  ['3 · -er','en fot','fot|en','f|ötter','fötter|na','pie'],
  ['Extra','en man','man|nen','m|än','män|nen','hombre'],
- ['Extra','ett öga','öga|t','ög|on','ögon|en','ojo']
+ ['Extra','ett öga','öga|t','ög|on','ögon|en','ojo'],
+ ['Extra','ett öra','öra|t','ör|on','öron|en','oreja']
 ];
 function glNounFormsLesson(){
  const groups=glFormsRows.slice(0,14).filter((_,i)=>i%2===0);
@@ -291,10 +292,21 @@ function glNounFormsLesson(){
  ['ett öga','ögat','ögon','ögonen','ojo'],['ett öra','örat','öron','öronen','oreja'],['en man','mannen','män','männen','hombre'],['ett museum','museet','museer','museerna','museo'],['ett fönster','fönstret','fönster','fönstren','ventana'],['ett huvud','huvudet','huvuden','huvudena','cabeza']])+
  '</div><div class="gl-actions">'+glButton('noun','open','En eller ett ↗')+'</div></section>';
 }
+function glFormNote(word,forms,i){
+ const [sing,pl,def]=forms;
+ if(!i)return word==='en man'?['Cambio de escritura','La n larga se duplica entre vocales. Man → mannen.']:null;
+ const noun=word.split(' ')[1];
+ if(noun==='öga'||noun==='öra')return ['Excepción · Grupp 5',noun+' → '+pl+' · La -a cambia a -on.',i===2?pl+' + en → '+def+' · Aquí se añade -en en lugar de -a.':'El plural regular del grupo suele añadir -n.'];
+ if(noun==='man')return ['Plural irregular','man → män · La a cambia a ä.',i===2?'En männen se duplica la n antes de -en.':''];
+ const change={bok:'o → ö y k → ck',hand:'a → ä',fot:'o → ö y t → tt'}[noun];
+ if(change)return ['Cambio de raíz · Grupp 3',noun+' → '+pl+' · '+change,i===2?pl+' + na → '+def:''];
+ if(i===2&&noun.endsWith('are'))return ['Cambio de escritura · Grupp 6b',pl+' → '+def+' · Cae la e antes de -na.'];
+ return null;
+}
 function glFormsQuestions(){
  return glFormsRows.flatMap(([,word,...cells])=>{
   const forms=cells.slice(0,3).map(v=>v.replace('|',''));
-  return forms.map((answer,i)=>({key:'nounforms',prompt:word+' · '+['Singular bestämd','Plural obestämd','Plural bestämd'][i]+' → _____',answer,wrong:forms.filter(v=>v!==answer),why:[word,...forms].join(' → ')}));
+  return forms.map((answer,i)=>({key:'nounforms',prompt:word+' · '+['Singular bestämd','Plural obestämd','Plural bestämd'][i]+' → _____',answer,wrong:forms.filter(v=>v!==answer),formNote:glFormNote(word,forms,i),why:[word,...forms].join(' → ')}));
  });
 }
 
@@ -605,7 +617,7 @@ function glUnitFeedback(q,correct){
  }
  const tip=q.key==='utrop'&&/^(Vad|Så) /.test(q.prompt)?'En esta exclamación breve se usa la forma de ett.':tips[q.key]?.[q.answer]||q.why;
  const sentence=q.solution?glE(q.solution):q.prompt.split('_____').map(glE).join(mark(q.answer));
- const rule=tip.length>145?'<details><summary>Ver la regla</summary>'+glE(tip)+'</details>':glE(tip);
+ const rule=q.formNote?'<strong>'+glE(q.formNote[0])+'</strong>'+q.formNote.slice(1).filter(Boolean).map(line=>'<div>'+glE(line)+'</div>').join(''):tip.length>145?'<details><summary>Ver la regla</summary>'+glE(tip)+'</details>':glE(tip);
  return status+'<div class="gl-audit-card" style="margin-top:8px"><div lang="sv" style="margin-bottom:5px">'+sentence+'</div>'+rule+'</div></div>';
 }
 function glUnitKey(q){return q.key+'|'+q.prompt}
