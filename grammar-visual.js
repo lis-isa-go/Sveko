@@ -128,7 +128,14 @@ function glV2Conjunctions(){
  '<details><summary style="cursor:pointer">och (y) · eller (o) · men (pero) · så (así que) · för (porque)</summary><div class="gl-examples">'+links.map(([sv,es,role,left,right,tr])=>'<div><strong>'+sv+' · '+es+'</strong><small>'+role+'</small><div lang="sv">'+left+' <b>'+sv+'</b> '+right+'</div><small>'+tr+'</small></div>').join('')+'</div></details></div>';
 }
 function gl150Order(id){
- const table=(heads,rows)=>'<div class="gl150-wrap"><table class="gl150-table"><thead><tr>'+heads.map((h,j)=>'<th class="'+(j===0?'gl152-type':'')+'">'+glE(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((t,j)=>'<td class="'+(j===0?'gl152-type':j===2?'gl150-v':j===3?'gl150-s':j===4?'gl150-sa':j===1&&(t==='Renate'||t==='Vem')?'gl150-s':heads[j]==='V2'?'gl152-v2':heads[j]==='Partikel'?'gl152-particle':heads[j]==='Objekt'?'gl152-object':heads[j]==='Plats'?'gl152-place':heads[j]==='Tid'?'gl152-time':'')+'">'+glE(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const typeCell=(rows,i)=>{
+  const label=rows[i][0];
+  if(i && rows[i-1][0]===label)return '';
+  let span=1;
+  while(rows[i+span]?.[0]===label)span++;
+  return '<th class="gl152-type" rowspan="'+span+'" style="vertical-align:middle;text-align:center">'+glE(label)+'</th>';
+ };
+ const table=(heads,rows)=>'<div class="gl150-wrap"><table class="gl150-table"><thead><tr>'+heads.map((h,j)=>'<th class="'+(j===0?'gl152-type':'')+'">'+glE(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr>'+r.map((t,j)=>j===0&&id==='questions'?typeCell(rows,i):'<td class="'+(j===0?'gl152-type':j===2?'gl150-v':j===3?'gl150-s':j===4?'gl150-sa':j===1&&(t==='Renate'||t==='Vem')?'gl150-s':heads[j]==='V2'?'gl152-v2':heads[j]==='Partikel'?'gl152-particle':heads[j]==='Objekt'?'gl152-object':heads[j]==='Plats'?'gl152-place':heads[j]==='Tid'?'gl152-time':'')+'">'+glE(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  const h=['Tipo','Fundament (1)','V1 (2)','Subjekt','Satsadv.','Resto'];
  if(id==='v2')return '<section class="gl-foundations"><div class="gl150-note"><b>¿Qué es una huvudsats?</b><ul style="padding-left:1.3em;margin:6px 0 0;list-style:disc;line-height:1.65"><li>Puede funcionar por sí sola.</li><li>Suele tener un <b>sujeto</b> y un <b>verbo conjugado</b> (V1).</li><li>En el <b>imperativo</b>, el sujeto puede quedar implícito.</li></ul></div><h3>V1 en la posición 2 (afirmaciones)</h3>'+table([...h.slice(0,5),'Objekt','Plats','Tid'],[['Rak','Renate','läser','—','inte','boken','hemma','i kväll.'],['Omvänd','I kväll','läser','Renate','inte','boken','hemma','—'],['Omvänd','Boken','läser','Renate','inte','—','hemma','i kväll.']])+'<div class="gl150-note"><b>Fundament</b> = primera posición: puede contener una palabra o un grupo entero, incluso una Bisats completa. Si contiene el sujeto, la casilla Subjekt queda vacía. El satsadverbial (inte, aldrig, ofta, alltid) va normalmente después de V1 y del sujeto.</div><h3>¿Qué puede ocupar el Fundament?</h3>'+table(h,[['Subjekt','Renate','äter','—','ofta','frukost.'],['Tid','På morgonen','äter','Renate','ofta','frukost.'],['Plats','I köket','äter','Renate','ofta','frukost.'],['Objekt','Frukost','äter','Renate','ofta','i köket.'],['Bisats','När hon vaknar','äter','Renate','ofta','frukost.']])+'<h3>Con dos verbos</h3>'+table(['Tipo','Fundament','V1','Subjekt','Satsadv.','V2','Partikel','Objekt','Plats','Tid'],[['Rak','Renate','vill','—','inte','läsa','—','boken','hemma','i dag.'],['Omvänd','I dag','vill','Renate','inte','läsa','—','boken','hemma','—'],['Rak','Renate','vill','—','inte','äta','upp','maten','hemma','nu.'],['Rak','Renate','äter','—','inte','—','upp','maten','hemma','nu.']])+'<div class="gl150-note">V2 puede ser infinitiv o supinum. La partikel (upp, ut, in…) no es V2: puede seguir al verbo aunque no haya V2. Orden habitual: V2 → partikel → objekt → plats → tid. Plats y tid pueden cambiar según el contexto.</div>'+glV2Conjunctions()+'</section>';
  if(id==='uppmaningar')return '<section class="gl-foundations"><h3>Imperativ · Imperativ + inte</h3>'+table([...h.slice(0,5),'Objekt','Plats','Tid','Español'],[
@@ -139,12 +146,12 @@ function gl150Order(id){
  if(id==='questions')return '<section class="gl-foundations"><h3>Påstående · Frågeordsfråga · Ja/nej-fråga</h3>'+table([...h.slice(0,5),'V2','Resto','Español'],[
   ['Påstående','Renate','läser','—','inte','—','boken.','Renate no lee el libro.'],
   ['Frågeord','När','läser','Renate','—','—','boken?','¿Cuándo lee Renate el libro?'],
+  ['Frågeord','Vad','vill','du','—','läsa?','—','¿Qué quieres leer?'],
+  ['Frågeord','Vem','vill','—','—','läsa?','—','¿Quién quiere leer?'],
   ['Ja/nej','—','Läser','Renate','inte','—','boken?','¿No lee Renate el libro?'],
   ['Ja/nej','—','Vill','du','—','läsa?','—','¿Quieres leer?'],
-  ['Ja/nej','—','Vill','du','inte','läsa?','—','¿No quieres leer?'],
-  ['Frågeord','Vad','vill','du','—','läsa?','—','¿Qué quieres leer?'],
-  ['Frågeord','Vem','vill','—','—','läsa?','—','¿Quién quiere leer?']
- ])+'<div class="gl150-note"><ul style="margin:0;padding-left:1.2em;line-height:1.6"><li><b>Ja/nej</b> · El fundament queda vacío.</li><li><b>Vem</b> ya es el sujeto en la última fila.</li><li><b>V1</b> es el verbo conjugado. Si hay un segundo verbo (<b>V2</b>), <i>inte</i> va antes de él.</li></ul></div></section>';
+  ['Ja/nej','—','Vill','du','inte','läsa?','—','¿No quieres leer?']
+ ])+'<div class="gl150-note"><ul style="margin:0;padding-left:1.2em;line-height:1.6"><li><b>Ja/nej</b> · El fundament queda vacío.</li><li><b>Vem</b> es el sujeto en <i>Vem vill läsa?</i>.</li><li><b>V1</b> es el verbo conjugado. Si hay un segundo verbo (<b>V2</b>), <i>inte</i> va antes de él.</li></ul></div></section>';
  if(id==='inte')return '<section class="gl-foundations"><h3>¿Dónde va el Satsadverbial?</h3>'+table(h,[['Rak','Renate','vill','—','inte','läsa.'],['Omvänd','I dag','vill','Renate','inte','läsa.'],['Ja/Nej','—','Vill','Renate','inte','läsa?']])+'<div class="gl150-note">Orden habitual: V1 y sujeto antes de inte. También: aldrig, ofta, alltid. En Bisats, el satsadverbial va normalmente antes de V1.</div>'+glAuditTable([['Bisatsinledare','Subjekt','Satsadverbial','V1','V2'],['eftersom','Renate','inte','vill','läsa']])+'</section>';
  return '';
 }
