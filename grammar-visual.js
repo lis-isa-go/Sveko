@@ -101,6 +101,22 @@ function gl142Before(){
 
 function gl146HighlightAtt(text){return glE(text).replace(/\batt\b/g,'<mark class="gl146-att">att</mark>')}
 
+function glCoordExamples(){
+ const examples={
+  och:['Jag läser och du skriver.','Yo leo y tú escribes.'],
+  men:['Jag vill följa med, men jag måste jobba.','Quiero acompañarte, pero tengo que trabajar.'],
+  eller:['Vi kan gå eller vi kan ta bussen.','Podemos ir andando o podemos coger el autobús.'],
+  för:['Jag går hem, för jag är trött.','Me voy a casa porque estoy cansada.'],
+  så:['Det regnar, så vi stannar hemma.','Llueve, así que nos quedamos en casa.'],
+  utan:['Jag dricker inte kaffe utan te.','No bebo café, sino té.']
+ };
+ const meanings=new Map(GL_TERMS.konjunktion[2]);
+ return '<div class="gl-audit-table"><table><thead><tr><th>Konjunktion</th><th>Español</th><th>Función</th><th>Ejemplo y traducción</th></tr></thead><tbody>'+
+ GL_AUDIT_TABLES.coord.slice(1).map(([word,role])=>{
+  const [sv,es]=examples[word];
+  return '<tr><th scope="row">'+glE(word)+'</th><td>'+glE(meanings.get(word))+'</td><td>'+glE(role)+'</td><td style="min-width:175px;white-space:normal"><span lang="sv">'+glE(sv).replace(' '+word+' ',' <b>'+glE(word)+'</b> ')+'</span><small style="display:block;color:#526c60;margin-top:3px">'+glE(es)+'</small></td></tr>';
+ }).join('')+'</tbody></table></div>';
+}
 function gl148Order(id){
  const token=(label,value,type)=>'<div class="gl148-token gl148-'+type+'"><small>'+label+'</small><b>'+value+'</b></div>';
  const row=(items)=>'<div class="gl148-row">'+items.map(t=>token(...t)).join('')+'</div>';
@@ -116,7 +132,7 @@ function gl148Order(id){
   '<div class="gl218-link">Konjunktion<b lang="sv">så</b></div>'+
   clause(2,'jag','går','Plats','hem.','gl152-place')+
   '</div><div style="text-align:center;margin-top:12px">Estoy cansada, así que me voy a casa.</div></div>'+
-  '<ul class="gl-cause-caption" style="padding-left:1.3em;list-style:disc"><li>La <b>konjunktion</b> queda fuera del recuento.</li><li>En cada <b>huvudsats</b> afirmativa, V1 ocupa la segunda posición.</li><li>Si comparten sujeto, a veces puede omitirse en la segunda.</li></ul>'+glAuditTable(GL_AUDIT_TABLES.coord)+'</section>';
+  '<ul class="gl-cause-caption" style="padding-left:1.3em;list-style:disc"><li>La <b>konjunktion</b> queda fuera del recuento.</li><li>En cada <b>huvudsats</b> afirmativa, V1 ocupa la segunda posición.</li><li>Si comparten sujeto, a veces puede omitirse en la segunda.</li></ul>'+glCoordExamples()+'</section>';
 }
 
 function glV2Conjunctions(){
