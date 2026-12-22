@@ -133,7 +133,7 @@ function gl150Order(id){
   if(i && rows[i-1][0]===label)return '';
   let span=1;
   while(rows[i+span]?.[0]===label)span++;
-  return '<th class="gl152-type" rowspan="'+span+'" style="vertical-align:middle;text-align:center">'+glE(label)+'</th>';
+  return '<th class="gl152-type" rowspan="'+span+'" style="vertical-align:middle;text-align:center;'+(i?'border-top:2px solid #90aaa0':'')+'">'+glE(label)+'</th>';
  };
  const table=(heads,rows)=>'<div class="gl150-wrap"><table class="gl150-table"><thead><tr>'+heads.map((h,j)=>'<th class="'+(j===0?'gl152-type':'')+'">'+glE(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr>'+r.map((t,j)=>j===0&&id==='questions'?typeCell(rows,i):'<td class="'+(j===0?'gl152-type':j===2?'gl150-v':j===3?'gl150-s':j===4?'gl150-sa':j===1&&(t==='Renate'||t==='Vem')?'gl150-s':heads[j]==='V2'?'gl152-v2':heads[j]==='Partikel'?'gl152-particle':heads[j]==='Objekt'?'gl152-object':heads[j]==='Plats'?'gl152-place':heads[j]==='Tid'?'gl152-time':'')+'">'+glE(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  const h=['Tipo','Fundament (1)','V1 (2)','Subjekt','Satsadv.','Resto'];
