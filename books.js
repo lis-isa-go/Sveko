@@ -192,6 +192,116 @@ function storyLoad(id){
  return cache.get(id)
 }
 function storyWait(x){return x===false?'<p>No se pudo abrir la lectura. Comprueba tu conexión y tu cuenta de Sveko.</p>'+bkBtn('reload','Reintentar'):'<p role="status">Abriendo la lectura…</p>'}
+const dnTests=`Var föddes Daniel?|Stockholm|Lund|Göteborg
+Hur gammal var han när familjen flyttade?|20 år|24 år|22 år
+Vad läser han på universitetet?|Kemi|Historia|Medicin
+Vem ringer Daniel till?|Sin mamma|Jonas|Åsa
+Vilken dag börjar resan?|Fredag|Tisdag|Torsdag
+Vad vill Margit att han ska skicka?|Ett vykort|Ett paket|Ett foto
+När ringer väckarklockan?|7.00|8.15|16.00
+Hur tar han sig hem?|Han cyklar|Han går|Han tar bussen
+¿Por qué no corre por la noche?|Está cansado|El parque está cerrado|Trabaja
+Vad ligger på golvet?|Många saker|En katt|En matta
+Vad köpte Daniel?|Jeans|En ryggsäck|En soffa
+Var ska Jonas möta honom?|På stationen|På universitetet|På hotellet
+Varifrån kommer Margit?|Estland|Danmark|Frankrike
+Vad arbetar Åsa som?|Polis|Läkare|Lärare
+¿Qué parentesco tiene Oscar con Daniel?|Abuelo paterno|Abuelo materno|Tío
+Vad finns till vänster om hallen när man kommer in?|Köket|Badrummet|Balkongen
+Vilken färg har soffan?|Gul|Vit|Blå
+Vem är på fotot vid fönstren?|Åsa|Daniel|Jonas
+Vad beställer Åsa att äta?|En sallad|Biff|En smörgås
+Varför kan Åsa inte följa med?|Hon måste jobba|Hon är sjuk|Hon ska studera
+Var vill Daniel dricka kaffe?|Hemma hos sig|På restaurangen|Hos Jonas
+När tittar de på bilderna?|Efter middagen|Före frukosten|Vid lunch
+Vem är med Daniel i Paris på bilden?|Hans syster|Hans bror|Hans pappa
+¿Qué significa «huller om buller»?|En desorden|Por parejas|En blanco y negro
+Vad kan Jonas laga i köket?|Kaffe|Soppa|Pasta
+Vad har farfar fått pris för?|Sina rosor|Sina foton|Sitt hus
+Vem är Elvis?|Mammans katt|Elsas hund|Daniels farbror
+Var paddlade de?|I Småland|I Paris|I Lund
+Hur fick de tag på kanoten?|De hyrde den|De köpte den|De byggde den
+Vad fotograferade Daniel på examen enligt honom själv?|Diplomen|Skolan|Blommorna
+När går tåget till Göteborg?|7.21|10.55|6.00
+Vem möter Daniel på stationen?|Jonas|Pelle|Åsa
+¿De quién van a tomar prestado el velero?|Del padre de Pelle|De Jonas|Del padre de Daniel
+Vem har fixat biljetterna?|Pelle|Jonas|Daniel
+Var spelas matchen?|På Ullevi|I Globen|På Liseberg
+När ska de handla?|Efter matchen|Före matchen|Nästa morgon
+Vad läser Daniel?|En tidning|Ett brev|En bok
+Vem badar på söndagskvällarna?|Mona|Karl|Filippa
+Varför badar Christer varje kväll?|Han tänker bäst då|Han vill leka|Han sparar vatten
+Hur många kan sova i båten?|Fyra|Sex|Två
+¿Qué hacen cuando «kastar ankar»?|Echan el ancla|Montan la tienda|Encienden el fuego
+Vad gör de innan solen går ner?|De badar|De åker hem|De somnar
+Vad äter de på bryggan?|Räkor|Korv|Glass
+Hur reser Daniel och Jonas till Abisko?|Med tåg|Med bil|Med båt
+Hur länge ska de vandra?|En vecka|En dag|En månad
+Varifrån skickar Daniel vykortet?|Kiruna|Stockholm|Lund
+Hur gick vandringen enligt kortet?|Bra|Dåligt|Den blev inställd
+Vart åker de i morgon?|Stockholm|Göteborg|Kiruna
+Vad hände när de gick över en fors?|Daniel föll i vattnet|Jonas tappade sin gitarr|De såg en björn
+Vilka djur såg de mest av?|Mygg|Renar|Björnar
+¿Por qué le pide a Åsa que llame a su madre?|Le pareció preocupada|Perdió su teléfono|Olvidó su dirección
+Vem oroar sig för Daniel?|Margit|Gunnar|Jonas
+Vad är Margit rädd att de ska göra?|Lifta|Ta tåget|Flyga
+¿Qué opina Gunnar?|Daniel debe vivir su vida|Daniel debe regresar|Daniel necesita ayuda
+Vad är af Chapman i berättelsen?|Ett vandrarhem|Ett slott|Ett museum
+Varifrån kommer Petra?|Holland|Lettland|Sverige
+Vad gör de efter konserten?|Går till Kungsträdgården|Tar tåget till Kiruna|Åker till Lund
+Vem forskar i svensk historia?|Juris|Aldis|Daniel
+Hur länge har Aldis läst svenska?|Tre år|Fem dagar|Två år
+¿Por qué duda Daniel en ir a Letonia?|No lleva el pasaporte|Tiene un examen|No conoce a nadie
+Vilken kväll träffas väninnorna?|Torsdag|Fredag|Lördag
+Vad vill Åsa och Daniel göra först?|Bo ihop|Gifta sig|Flytta utomlands
+Vem är Sofia?|Daniels kusin|Åsas syster|Ulrikas mamma
+Vad vill Daniel köpa?|En bokhylla|Ett bord|En soffa
+Var finns bokhyllorna?|På andra våningen|I källaren|Vid ingången
+¿Qué le parece a Åsa el precio de la elegida?|Muy caro|Muy barato|Razonable
+Hur hög är febern nästa morgon?|39,2|37,9|38,5
+Hur kommer Daniel till läkaren?|Han cyklar|Han tar tåget|Han går
+Vart går han direkt efter läkarbesöket?|Till apoteket|Till kiosken|Till jobbet
+Hos vem äter de middag?|Åsas föräldrar|Daniels föräldrar|Jonas
+Vad får de till efterrätt?|Glass med chokladsås|Kakor med mjölk|Frukt
+Vad brukar Erik och Daniel göra efter maten?|Spela schack|Se på tv|Promenera
+Vem fyllde 50 år?|Magnus|Gunnar|Daniel
+Vad fick han av sina arbetskamrater?|En vas|En kokbok|Ett kastspö
+¿Qué significa «småtimmarna»?|La madrugada|El mediodía|El atardecer
+Vad drömde Sofia om att bli?|Sångerska|Läkare|Lärare
+Vad arbetade Tobias med när de träffades?|Han reparerade tv-apparater|Han sjöng i kör|Han sålde bilar
+Vem bor kvar med Sofia?|Harald|Tobias|Daniel
+Vad gjorde Magnus när olyckan hände?|Han städade|Han lagade mat|Han läste
+Vad gick sönder?|Vasen|Bordet|Dammsugaren
+¿Qué le aconseja Bodil?|Dar las gracias sin contar todo|Comprar otra igual|Devolver el regalo
+Var läser Åsa tidningen?|På jobbet|Hemma|På tåget
+Vem vill ha en hundvalp?|Ida|Ulrika|Linnéa
+Vilken högtid firar Lars-Ove alltid i Sverige?|Midsommar|Jul|Påsk
+Vad äter familjen på våffeldagen?|Våfflor|Ägg|Kräftor
+Vad får Erik på fars dag?|En slips|En bok|En skjorta
+¿Qué sirve la familia en la cama en los cumpleaños?|Café|Champán|Helado
+`.trim().split('\n').map(l=>l.split('|'));
+function dnExam(p,idx){
+ const result=db.settings.dnTests?.[p],answers=result?.answers||[],i=answers.length;
+ let body='';
+ if(result&&i===3){
+ body='<div class="dn-row"><strong>'+answers.filter(x=>x===0).length+' / 3 correctas</strong>'+bkBtn('test-reset','Repetir')+'</div>'+answers.map((a,j)=>{const q=dnTests[idx*3+j];return '<p style="font-size:15px">'+(a?'✗ ':'✓ ')+bkE(q[0])+'<br><b>'+bkE(q[1])+'</b></p>'}).join('')
+ }else if(result){
+ const q=dnTests[idx*3+i];
+ body='<small>Mini test · '+(i+1)+' / 3</small><h3 style="margin:10px 0">'+bkE(q[0])+'</h3>'+result.order[i].map(a=>'<button class="dn-opt" data-bk="pick-'+i+'-'+a+'">'+bkE(q[a+1])+'</button>').join('');
+ }
+ return '<div id="dn-exam" style="border-top:1px solid var(--line);margin:18px 0;padding-top:16px"><div class="dn-row">'+bkBtn('test-toggle',result?.open?'Cerrar test':i===3?'Mini test · '+answers.filter(x=>x===0).length+'/3':i?'Continuar test':'Mini test · 3 preguntas')+'</div>'+(result?.open?'<div style="padding:16px;margin-top:12px;background:#edf5ef;color:#19483e;border-radius:16px">'+body+'</div>':'')+'</div>'
+}
+function dnAnswer(action,prefs){
+ const p=prefs.danielPage,bag=prefs.dnTests??={};
+ if(!bag[p]||action==='test-reset')bag[p]={answers:[],order:Array.from({length:3},()=>shuffle([0,1,2])),open:true};
+ else if(action==='test-toggle')bag[p].open=!bag[p].open;
+ else{
+ const [,step,pick]=action.split('-').map(Number);
+ if(step!==bag[p].answers.length||step>=3||![0,1,2].includes(pick))return;
+ bag[p].answers.push(pick)
+ }
+ bkSave();document.getElementById('dn-exam')?.scrollIntoView({block:'nearest'})
+}
 function storyView(){
  const prefs=db.settings,all=storyLoad('text');
  if(!all)return topbar()+'<section class="card">'+storyWait(all)+'</section>';
@@ -216,17 +326,19 @@ function storyView(){
  .dn [data-dn]:hover{background:#e2f1e8;color:#184c40}
  .dn .dn-line{display:grid;grid-template-columns:6em 1fr;gap:8px}
  .dn-line b{font:700 .77em/2.25 system-ui;color:#30816e}
+ .dn .dn-opt{background:white;border:1px solid #d5e6db;border-radius:11px;width:100%;text-align:left;color:#19483e;padding:12px 14px;margin:4px 0;font:inherit;cursor:pointer}.dn .dn-opt:hover{background:#deeee6}
  .dn a{text-decoration:none}
  .dn small{font-size:13px;opacity:.83}
  .dn .dn-bar{height:4px;background:#e8efeb;margin:18px 0 28px;border-radius:5px}
  .dn-bar div{background:#32836f;height:100%;border-radius:5px}
  @media(max-width:570px){.dn .dn-line{display:block}.dn-line b{display:block;line-height:1.6}}
  </style><section class="card dn">
- <div class="dn-row">${bkBtn('level','‹ A2')}<details style="margin-left:auto;max-width:72%"><summary style="cursor:pointer">Índice</summary><select id="story-page" aria-label="Elegir escena">${storyChapters.map((a,j)=>'<optgroup label="Avsnitt '+(j+1)+'">'+a.map(n=>'<option value="'+n+'" '+(n===p?'selected':'')+'>'+bkE(all[n][0])+'</option>').join('')+'</optgroup>').join('')}</select></details></div>
+ <div class="dn-row">${bkBtn('level','‹ A2')}<details style="margin-left:auto;max-width:72%"><summary style="cursor:pointer">Índice</summary><select id="story-page" aria-label="Elegir escena">${storyChapters.map((a,j)=>'<optgroup label="Avsnitt '+(j+1)+'">'+a.map(n=>'<option value="'+n+'" '+(n===p?'selected':'')+'>'+bkE(all[n][0])+'</option>').join('')+'</optgroup>').join('')}</select><div style="margin-top:8px">${bkBtn('practice','Lectura con traducción')}</div></details></div>
  <div class="dn-bar"><div style="width:${100*(idx+1)/storyNums.length}%"></div></div>
  <h1 lang="sv">${bkE(title)}</h1>
- <div class="dn-row"><a class="btn btn-sm btn-soft" href="${audio}" rel="noopener" target="_blank">♫ Pista ${track||'del capítulo'} ↗</a>${bkBtn('practice','Practicar')}<span style="flex:1"></span>${bkBtn('smaller','A−')}${bkBtn('larger','A+')}</div>
+ <div class="dn-row"><a class="btn btn-sm btn-soft" href="${audio}" rel="noopener" target="_blank">♫ Pista ${track||'del capítulo'} ↗</a><span style="flex:1"></span>${bkBtn('smaller','A−')}${bkBtn('larger','A+')}</div>
  <article lang="sv" style="--dn-size:${prefs.danielFont||21}px">${lines.map(para).join('')}</article>
+ ${dnExam(p,idx)}
  ${nav}</section>`
 }
 let bookScreen='levels',shelfUser='';
@@ -285,6 +397,7 @@ document.addEventListener('click',ev=>{
  if(dn){if(!window.getSelection()?.toString()){const t=dn.dataset.dn.toLowerCase();window.bkLookup(t,t)}return}
  const b=ev.target.closest('[data-bk],[data-bk-word]');if(!b)return;
  const action=b.dataset.bk,prefs=db.settings;
+ if(action?.startsWith('test-')||action?.startsWith('pick-')){dnAnswer(action,prefs);return}
  if(['levels','level','openbook'].includes(action)){
  bookScreen=action==='levels'?'levels':action==='level'?'a2':'reader';
  if(action==='openbook')prefs.danielPractice=false;
