@@ -36,7 +36,7 @@ function glOrderLesson(x){
    return jump(id,row[1]+' · '+(id==='v2'?'Påstående · V2-regeln':row[3])+(st.star?' ★':'')+(st.archived?' ✓ Me la sé':''));
   });
   return '<h3>¿Qué quieres expresar?</h3>'+glAuditTable([['Tipo','Uso','Ejemplo'],...kinds.map((k,i)=>[k,uses[i],x[6][i]])])+
-   '<h3>Explora Ordföljd</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px">'+links.join('')+'</div>';
+   ['A1 · Huvudsats','A2 · Bisatser'].map((title,i)=>'<h3>'+title+'</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px">'+links.filter((_,k)=>GL.find(t=>t[0]===GL_ORDER_PATH[k+1])[1]===('A'+(i+1))).join('')+'</div>').join('');
  }
  if(key==='questions')return home+gl150Order(key)+'<div class="gl-tip">'+glVisualError(x[8])+'</div>';
  if(key==='uppmaningar')return home+gl150Order(key)+jump('imperative','Cómo formar el imperativo');
@@ -251,7 +251,7 @@ function glPronounPage(head){
  if(x[0]==='poss')return lines('<b>Concordancia</b> · Elige la forma según lo que se posee.','<b>Invariables</b> · Hans, hennes, hens, dess y deras mantienen la misma forma.','<b>Sustantivo</b> · Usa la forma indefinida. Se dice <i>min bok</i>, nunca <s>min boken</s>.')+glAuditTable([['En','Ett','Plural'],['min bil','mitt hus','mina skor']])+examples(x);
  if(x[0]==='reflexive')return gl138Intro('reflexive')+examples(x,[2,5,6]);
  if(x[0]==='reflexverbs')return gl162Reflexive().replace(glButton('personal','open','↗ Subjekt och objekt'),'').replace(glButton('reflexive','open','↗ Sin, sitt, sina'),'');
- if(x[0]==='indef')return gl161Quantity()+'<h3>Con sustantivo o sin él</h3>'+lines('Si ya sabemos de qué hablamos, el pronombre puede ir solo. Conserva el género y el número.')+examples({6:['Har du några pennor? Ja, jag har några.','Kom någon? Nej, ingen kom.','Vill du ha något?'],7:['¿Tienes bolígrafos? Sí, tengo algunos.','¿Vino alguien? No, no vino nadie.','¿Quieres algo?']});
+ if(x[0]==='indef')return gl161Quantity()+a2Style+'<div class="a232"><details class="af"><summary>Ingen o inte någon</summary>'+glAuditTable([['Estructura','Ejemplo','Español'],['Un verbo','Jag har ingen bil.','No tengo coche.'],['Dos verbos','Jag vill inte ha någon bil.','No quiero tener coche.'],['Bisats','Hon säger att hon inte har någon bil.','Dice que no tiene coche.']])+'</details></div>'+'<h3>Con sustantivo o sin él</h3>'+lines('Si ya sabemos de qué hablamos, el pronombre puede ir solo. Conserva el género y el número.')+examples({6:['Har du några pennor? Ja, jag har några.','Kom någon? Nej, ingen kom.','Vill du ha något?'],7:['¿Tienes bolígrafos? Sí, tengo algunos.','¿Vino alguien? No, no vino nadie.','¿Quieres algo?']});
  if(x[0]==='relative'){
   const cards=[
    ['Som · sujeto','Es obligatorio.',x[6][0],x[7][0]],
@@ -266,7 +266,7 @@ function glPronounPage(head){
  }
  return glAuditIntro(x)+'<p>'+glE(x[4])+'</p>'+examples(x);
  };
- const sections=GL_PRONOUN_IDS.map(id=>{const x=GL.find(y=>y[0]===id);if(!x)return '';const st=glStatus(id);return '<details class="gl-pronoun-part" '+(id===glOpen?'open':'')+' style="border:1px solid var(--line,#dce5df);border-radius:10px;padding:12px;margin:10px 0"><summary style="cursor:pointer;font-weight:750">'+glE(names[id])+(st.archived?' · ✓ Me la sé':'')+(st.star?' · ★':'')+'</summary><div style="margin-top:10px">'+body(x)+'<div class="gl-actions">'+glButton(id,'practice-one','Öva ↗','btn btn-dark')+glButton(id,'star',st.star?'★ Favorita':'☆ Favorita')+glButton(id,'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(id,'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12])+(x[0]==='relative'?' · På svenska! 1, Studiebok, p. 59 · Rivstart ÖB, pp. 176–177 · A2.2, cap. 16 · Ampliación: Nationalencyklopedin, Relativa pronomen.':x[0]==='indef'?' · Rivstart ÖB, p. 186.':'')+'</details></div></details>'}).join('');
+ const sections=GL_PRONOUN_IDS.map(id=>{const x=GL.find(y=>y[0]===id);if(!x)return '';const st=glStatus(id);return '<details class="gl-pronoun-part" '+(id===glOpen?'open':'')+' style="border:1px solid var(--line,#dce5df);border-radius:10px;padding:12px;margin:10px 0"><summary style="cursor:pointer;font-weight:750">'+glE(names[id])+(st.archived?' · ✓ Me la sé':'')+(st.star?' · ★':'')+'</summary><div style="margin-top:10px">'+body(x)+'<div class="gl-actions">'+glButton(id,'practice-one','Öva ↗','btn btn-dark')+glButton(id,'star',st.star?'★ Favorita':'☆ Favorita')+glButton(id,'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(id,'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12])+(x[0]==='relative'?' · På svenska! 1, Studiebok, p. 59 · Rivstart ÖB, pp. 176–177 · A2.2, cap. 16 · Ampliación: Nationalencyklopedin, Relativa pronomen.':x[0]==='indef'?' · Rivstart ÖB, p. 186 · TB 280–281 · Gastón A2.1, PDF 119–122.':'')+'</details></div></details>'}).join('');
  return head+'<section class="card gl-lesson"><div class="gl-top">'+glButton('','back','‹ Biblioteca','btn btn-sm btn-plain')+'</div><div class="eyebrow">A1–A2 · PRONOMEN</div><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:6px 0 16px"><h2 style="margin:0">Pronomen</h2>'+glButton('personal','unit','Repasar esta unidad ↗','btn btn-dark')+'</div><h3>Tabla general</h3>'+table+sections+'</section>';
 }
 const GL_GENUS_HINTS=[
@@ -486,7 +486,7 @@ function grammarLibraryPage(){
  if(glRun?.unit)return glUnitPage(head);if(glRun){const r=glRun,x=r.rows[r.i];if(!x)return head+'<section class="card gl-lesson gl-center"><h2>✦ Bra jobbat!</h2><p>'+r.score+' / '+r.rows.length+' correctas</p>'+glButton('','back','Tillbaka')+'</section>';return head+'<section class="card gl-lesson"><div class="gl-top"><span class="eyebrow">'+glE(x[2])+' · '+(r.i+1)+' / '+r.rows.length+'</span>'+glButton('','back','✕','btn btn-sm btn-plain')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+(100*r.i/r.rows.length)+'%"></div></div><h2 lang="sv">'+glE(x[9])+'</h2><div class="gl-options">'+r.options.map((o,i)=>'<button type="button" data-gl-answer="'+i+'" class="gl-choice '+(r.answer!==null?(o===x[10]?'right':i===r.answer?'wrong':''):'')+'" '+(r.answer!==null?'disabled':'')+'>'+glE(o)+'</button>').join('')+'</div>'+(r.answer!==null?'<div class="gl-rule"><strong>'+(r.options[r.answer]===x[10]?'Rätt!':'Inte riktigt!')+'</strong>'+glQuestionFeedback(x)+'</div>'+glRatingButtons(r.options[r.answer]===x[10]):'')+'</section>'}
  if(GL_PRONOUN_IDS.includes(glOpen))return glPronounPage(head);
  const x=GL.find(y=>y[0]===(glOpen==='inte'?'v2':glOpen));
- if(x){const st=glStatus(x[0]);return head+'<section class="card gl-lesson"><div class="gl-top">'+glButton('','back','‹ Biblioteca','btn btn-sm btn-plain')+glButton(x[0],'star',st.star?'★':'☆','sveko-favorite '+(st.star?'selected':''))+'</div><div class="eyebrow">'+glE((x[0]==='satstyper'?'A1–A2':x[1])+' · '+x[2])+'</div><h2>'+glE(x[0]==='cause'?'För / därför att / eftersom / därför':x[3])+'</h2>'+(x[0]==='present'?glPresentLesson():x[0]==='nounforms'?glNounFormsLesson():x[0]==='noun'?glGenusLesson():GL_ORDER_PATH.includes(x[0])&&x[0]!=='v2'?glOrderLesson(x):((x[0]==='adverbadj'?gl179AdverbComparison():x[0]==='adj'?gl174Adjectives():x[0]==='adjdef'?gl156Definiteness():x[0]==='biff'?glBiffBasics():x[0]==='cause'?glCauseIntro():x[0]==='kan-far'?glKanFarIntro():x[0]==='modal'?glModalIntro():x[0]==='imperative'?glImperativeIntro():x[0]==='preploc'?glSpatialPrepositions():x[0]==='place'?glPlaceIntro():glAuditHas(x)?glAuditIntro(x):x[13]?glFoundation(x):'<p class="gl-explain">'+glE(x[4])+'</p>')+(['adverbadj','adj','adjdef','biff','modal','imperative','preploc'].includes(x[0])?'':x[0]==='cause'?glCauseExamples():glAuditHas(x)?'':'<div class="gl-rule"><small>REGLA EN UN VISTAZO</small><div>'+glVisualScheme(x)+'</div></div>')+(['adverbadj','adj','biff','reciprocal'].includes(x[0])?'':glVisualCompare(x))+(x[0]==='modal'?'<div class="gl-actions">'+glButton('kan-far','open','Kan / får ↗')+'</div>':'')+(['coord','v2','adverbadj','adj','cause','adjdef','biff','reciprocal','modal','imperative','preploc'].includes(x[0])?'':'<h3>Exempel</h3><div class="gl-examples">'+x[6].map((e,i)=>'<div><strong lang="sv">'+(x[0]==='goodat'?gl146HighlightAtt(e):glE(e))+'</strong><small>'+glE(x[7][i])+'</small></div>').join('')+'</div>')+(['adverbadj','adj','comparison','adjdef','biff','reciprocal','how','imperative','preploc'].includes(x[0])?'':'<div class="gl-tip"><small>△ OJO</small>'+(x[0]==='goodat'?glVisualError(x[8]).replace(/\batt\b/g,'<mark class="gl146-att">att</mark>'):glVisualError(x[8]))+'</div>')))+'<div class="gl-actions">'+glButton(x[0],'unit','Repasar esta unidad ↗','btn btn-dark')+glButton(x[0],'practice','Öva ↗')+glButton(x[0],'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(x[0],'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12])+(x[0]==='preploc'?' · Rivstart A1/A2, Textbok, p. 283 · Rumsprepositioner y På eller i?':x[0]==='modal'?' · Rivstart A1/A2, Textbok, pp. 271 y 273 · Övningsbok, p. 42.':x[0]==='present'?' · Rivstart A1/A2, Textbok, pp. 270–272 · Gastón, A1.1, pp. 6 y 40 (posición del verbo).':x[0]==='noun'?' · På svenska! 1, Studiebok, p. 49 · Rivstart A1/A2, Textbok, pp. 24, 36, 59 y 273–274 · Övningsbok, pp. 19–20, 48 y 62.':x[0]==='questions'?' · På svenska! 1, Studiebok, p. 44.':'')+'</details></section>'}
+ if(x){const st=glStatus(x[0]),lesson=x[1]==='A2'?a2Lesson(x):'';return head+'<section class="card gl-lesson"><div class="gl-top">'+glButton('','back','‹ Biblioteca','btn btn-sm btn-plain')+glButton(x[0],'star',st.star?'★':'☆','sveko-favorite '+(st.star?'selected':''))+'</div><div class="eyebrow">'+glE((x[0]==='satstyper'?'A1–A2':x[1])+' · '+x[2])+'</div><h2>'+glE(x[0]==='cause'?'För / därför att / eftersom / därför':x[3])+'</h2>'+(lesson||(x[0]==='present'?glPresentLesson():x[0]==='nounforms'?glNounFormsLesson():x[0]==='noun'?glGenusLesson():GL_ORDER_PATH.includes(x[0])&&x[0]!=='v2'?glOrderLesson(x):((x[0]==='adverbadj'?gl179AdverbComparison():x[0]==='adj'?gl174Adjectives():x[0]==='adjdef'?gl156Definiteness():x[0]==='biff'?glBiffBasics():x[0]==='cause'?glCauseIntro():x[0]==='kan-far'?glKanFarIntro():x[0]==='modal'?glModalIntro():x[0]==='imperative'?glImperativeIntro():x[0]==='preploc'?glSpatialPrepositions():x[0]==='place'?glPlaceIntro():glAuditHas(x)?glAuditIntro(x):x[13]?glFoundation(x):'<p class="gl-explain">'+glE(x[4])+'</p>')+(['adverbadj','adj','adjdef','biff','modal','imperative','preploc'].includes(x[0])?'':x[0]==='cause'?glCauseExamples():glAuditHas(x)?'':'<div class="gl-rule"><small>REGLA EN UN VISTAZO</small><div>'+glVisualScheme(x)+'</div></div>')+(['adverbadj','adj','biff','reciprocal'].includes(x[0])?'':glVisualCompare(x))+(x[0]==='modal'?'<div class="gl-actions">'+glButton('kan-far','open','Kan / får ↗')+'</div>':'')+(['coord','v2','adverbadj','adj','cause','adjdef','biff','reciprocal','modal','imperative','preploc'].includes(x[0])?'':'<h3>Exempel</h3><div class="gl-examples">'+x[6].map((e,i)=>'<div><strong lang="sv">'+(x[0]==='goodat'?gl146HighlightAtt(e):glE(e))+'</strong><small>'+glE(x[7][i])+'</small></div>').join('')+'</div>')+(['adverbadj','adj','comparison','adjdef','biff','reciprocal','how','imperative','preploc'].includes(x[0])?'':'<div class="gl-tip"><small>△ OJO</small>'+(x[0]==='goodat'?glVisualError(x[8]).replace(/\batt\b/g,'<mark class="gl146-att">att</mark>'):glVisualError(x[8]))+'</div>'))))+'<div class="gl-actions">'+glButton(x[0],'unit','Repasar esta unidad ↗','btn btn-dark')+glButton(x[0],'practice','Öva ↗')+glButton(x[0],'read',st.read?'✓ Leída':'Marcar como leída')+(st.archived?glButton(x[0],'restore','↻ Recuperar para repasar'):'')+'</div><details class="gl-source"><summary>Referencia y notas</summary>'+glE(x[12].replace('; Rivstart TB A1/A2 p. 183',''))+(a2Refs[x[0]]?' · '+glE(a2Refs[x[0]].replace('TB ','Rivstart A1/A2, Textbok pp. ')):'')+(x[0]==='preploc'?' · Rivstart A1/A2, Textbok, p. 283 · Rumsprepositioner y På eller i?':x[0]==='modal'?' · Rivstart A1/A2, Textbok, pp. 271 y 273 · Övningsbok, p. 42.':x[0]==='present'?' · Rivstart A1/A2, Textbok, pp. 270–272 · Gastón, A1.1, pp. 6 y 40 (posición del verbo).':x[0]==='noun'?' · På svenska! 1, Studiebok, p. 49 · Rivstart A1/A2, Textbok, pp. 24, 36, 59 y 273–274 · Övningsbok, pp. 19–20, 48 y 62.':x[0]==='questions'?' · På svenska! 1, Studiebok, p. 44.':'')+'</details></section>'}
  const rows=glFiltered(),cats=[...new Set(GL.map(x=>x[2]))];
  return head+'<section class="gl-hero"><div><small>MIN GRAMMATIK</small><h2>Lite bättre varje dag.</h2></div>'+glButton('','mixed','✦ Repaso mixto','btn btn-primary')+'</section><div class="gl-controls"><input class="field" id="glSearch" placeholder="Buscar: V2, sin, adverbios…" value="'+glE(glQuery)+'"><select class="field" id="glLevel" aria-label="Nivel">'+[['all','Todos los niveles'],['A1','A1'],['A2','A2'],['B1','B1 · Avanzar']].map(([k,v])=>'<option value="'+k+'" '+(glLevel===k?'selected':'')+'>'+v+'</option>').join('')+'</select><select class="field" id="glCategory" aria-label="Tema">'+['all',...cats].map(c=>'<option value="'+glE(c)+'" '+(glCategory===c?'selected':'')+'>'+glE(c==='all'?'Todos los temas':c)+'</option>').join('')+'</select></div><div id="glResults">'+glResults(rows)+'</div><div class="gl-actions"><button class="btn btn-plain" data-nav="grammar">Banco de ejercicios anterior ↗</button></div>';
 }
@@ -494,13 +494,14 @@ function glResults(rows){
  const nested=GL_ORDER_PATH.slice(1);
  const overview=GL.find(x=>x[0]==='satstyper');
  const search=glQuery.trim();
+ if(!search)rows=rows.filter(x=>!a2Children[x[0]]||!rows.some(p=>p[0]===a2Children[x[0]]));
  const showOverview=rows.includes(overview)||(!search&&rows.some(x=>nested.includes(x[0])))||
   (glLevel==='A2'&&['all','Ordföljd'].includes(glCategory)&&norm(overview[3]).includes(norm(search)));
  if(showOverview){
   rows=rows.filter(x=>x!==overview&&(search||!nested.includes(x[0])));
   rows=[[overview[0],'A1–A2',...overview.slice(2)],...rows];
  }
- const pron=rows.filter(x=>GL_PRONOUN_IDS.includes(x[0]));rows=rows.filter(x=>x[0]!=='inte'&&!GL_PRONOUN_IDS.includes(x[0]));if(pron.length){const base=[...pron[0]];base[0]='personal';base[1]='A1–A2';base[2]='Pronomen';base[3]='Pronomen';rows=[base,...rows]}return rows.length?'<div class="gl-grid">'+rows.map(x=>{const st=x[0]==='personal'?{star:GL_PRONOUN_IDS.some(id=>glStatus(id).star),archived:GL_PRONOUN_IDS.every(id=>glStatus(id).archived)}:glStatus(x[0]);return '<button type="button" class="gl-tile" data-gl-action="open" data-gl-id="'+glE(x[0])+'"><span class="gl-meta">'+glE(x[2])+' <span>'+glE(x[1])+'</span></span><strong>'+glE(x[0]==='v2'?'Påstående · '+x[3]:x[3])+'</strong>'+(st.archived?'<small>✓ Me la sé</small>':'')+(st.star?'<span class="gl-saved" aria-label="Favorita" title="Favorita">★</span>':'')+'</button>'}).join('')+'</div>':'<p class="muted">No hay lecciones con estos filtros.</p>'}
+ const pron=rows.filter(x=>GL_PRONOUN_IDS.includes(x[0]));rows=rows.filter(x=>x[0]!=='inte'&&!GL_PRONOUN_IDS.includes(x[0]));if(pron.length){const base=[...pron[0]];base[0]='personal';base[1]='A1–A2';base[2]='Pronomen';base[3]='Pronomen';rows=[base,...rows]}return rows.length?'<div class="gl-grid">'+rows.map(x=>{const st=x[0]==='personal'?{star:GL_PRONOUN_IDS.some(id=>glStatus(id).star),archived:GL_PRONOUN_IDS.every(id=>glStatus(id).archived)}:glStatus(x[0]);return '<button type="button" class="gl-tile" data-gl-action="open" data-gl-id="'+glE(x[0])+'"><span class="gl-meta">'+glE(x[2])+' <span>'+glE(x[1])+'</span></span><strong>'+glE(x[0]==='v2'?'Påstående · '+x[3]:x[3])+'</strong>'+(x[0]==='definite'?'<small>Incluye Artikellös form</small>':x[0]==='particles'?'<small>Incluye Ta med eller ha med</small>':'')+(st.archived?'<small>✓ Me la sé</small>':'')+(st.star?'<span class="gl-saved" aria-label="Favorita" title="Favorita">★</span>':'')+'</button>'}).join('')+'</div>':'<p class="muted">No hay lecciones con estos filtros.</p>'}
 function glSchedule(st,rating,now=Date.now()){
  const day=86400000,interval=Math.max(0,Number(st.interval)||0);
  const next={...st,lastRated:now,lastRating:rating,archived:rating==='master'};
@@ -571,7 +572,7 @@ function glExtraPractice(id){
   adjdef:['A2','42 43 44 51 53 54 55 56',''],
   comparison:['A2','57 58 59 60 61 62 63 64 141 142 143 144',''],
   place:['A2','100 101 102 103 104 105 106 107 164 165 166 167','hem hemma hit här dit där'],
-  preptime:['A2','108 109 110 118 168 169 170 171 172 173','i om på för'],
+  preptime:['A2','110 118 168 169 170 171 172 173','i om på för'],
   preploc:['A1','76 77 122','i på från till'],
   subj:['A2','70 71 72 73 74','när medan innan om eftersom'],
   coord:['A2','76 115 116 162 163','men utan både varken'],
@@ -581,11 +582,11 @@ function glExtraPractice(id){
   modal:['A1','61 62 63 64 113 114',''],
   present:['A1','1 2 3 4 5 6 7 8 9 10 11 12 87 88 89',''],
   past:['A2','1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26',''],
-  groups:['A2','1 2 3 4 5 6 7 8 9 10 11 12 13 14 121 122 123 124 125 126 127 128 129 130',''],
+  groups:['A2','121 122 123 124 125 126 127 128 129 130',''],
   reciprocal:['A2','93 158 159','varandra sig ses'],
-  future:['A2','27 28 179','ska tänker kommer att'],
-  frequency:['A2','108 109 117 119 174','varje varannan på'],
-  time:['A2','118 168 169 170 175 176 177','i om på för'],
+  future:['A2','27 28','ska tänker kommer att'],
+  frequency:['A2','117 119 174','varje varannan på'],
+  time:['A2','175 176 177','i om på för'],
   take:['A2','181 182','ta har tar'],
   goodat:['A2','183','i på av']
  };
@@ -679,7 +680,7 @@ const GL_UNIT_GAPS={
 };
 function glUnitQuestions(id,all=false){
  const pron=GL_PRONOUN_IDS.includes(id);
- const ids=pron?[...GL_PRONOUN_IDS,'reciprocal']:id==='v2'?['v2','inte']:[id];
+ const ids=pron?GL_PRONOUN_IDS:id==='v2'?['v2','inte']:[id];
  const items=[];
  for(const key of ids){
   const x=GL.find(y=>y[0]===key);
@@ -692,6 +693,9 @@ function glUnitQuestions(id,all=false){
  }
  if(pron){
   items.push(
+   {key:'indef',prompt:'Jag vill inte ha _____ bil.',answer:'någon',wrong:['något','några'],why:'Bil es en-ord.'},
+   {key:'indef',prompt:'Hon säger att hon _____ bil.',answer:'inte har någon',wrong:['har inte någon','inte har något'],why:'En la bisats, inte va antes de har. Bil es en-ord.'},
+   {key:'relative',prompt:'Jag har en granne _____ son bor här.',answer:'vars',wrong:['som','där'],why:'Vars indica posesión.'},
    {key:'personal',prompt:'Var är huset? Jag ser _____.',answer:'det',wrong:['den','de'],why:'Ett hus se retoma con det.'},
    {key:'indef',prompt:'Har du pennor? Ja, jag har _____.',answer:'några',wrong:['någon','något'],why:'Några sustituye a pennor, que está en plural.'},
    {key:'relative',prompt:'Jag har en vän som _____ kött.',answer:'inte äter',wrong:['äter inte','inte äta'],why:'Som introduce una subordinada. Inte precede al verbo conjugado.'},
@@ -713,6 +717,7 @@ function glUnitQuestions(id,all=false){
   for(const q of items)q.wrong=[q.answer==='En'?'Ett':q.answer==='en'?'ett':'en'];
   items.push(...glGenusQuestions());
  }
+ if(typeof a2Review==='function')items.push(...a2Review(id));
  if(id==='preploc')items.push(...glSpatialPractice());
  if(id==='modal')items.push(...glModalPractice());
  if(id==='present')items.push(...glPresentPractice());
@@ -804,4 +809,312 @@ function glUnitEvent(b,a){
  glRun.answer=q?.choice??null;
  glRun.options=q?(q.order??=shuffle([q.answer,...q.wrong])):[];
  render();window.scrollTo(0,0);
+}
+
+// Shared visual language for the A2 lessons. Keep existing progress and review IDs.
+const a2Children={bare:'definite',take:'particles'};
+const a2Refs={
+satstyper:'TB 267–270 · Gastón A2.1, PDF 36–40',biff:'TB 268–269 · Gastón A2.1, PDF 40',indirect:'TB 268–269',
+definite:'TB 275–276 · Gastón A2.1, PDF 23–24',bare:'TB 275',gen:'TB 275 · Gastón A2.2, PDF 65',
+groups:'TB 270 · Gastón A2.1, PDF 69 y esquema de conjugación',past:'TB 272 · Gastón A2.1, PDF 73–74',future:'TB 272 · Gastón A2.2, PDF 22–23',
+att:'TB 268 y 271',particles:'TB 104 · Gastón A2.2, PDF 18',adjdef:'TB 277–278 · Gastón A2.2, PDF 65',comparison:'TB 278–279 · Gastón A2.2, PDF 34',
+adverbadj:'TB 279 · Gastón A2.2, PDF 33 y 109',place:'TB 282',time:'TB 284 · Gastón A2.2, PDF 23',frequency:'TB 235 y 283–284 · Gastón A2.2, PDF 92',before:'TB 268 y 284',preptime:'TB 283',
+coord:'TB 267',cause:'TB 267–268',opinions:'Gastón A2.1, PDF 53',short:'TB 235–236 y 270 · Gastón A2.2, PDF 93–94'
+};
+const a2Style=`<style>
+.a232{line-height:1.55;min-width:0}
+.a232 h3{margin:1.15em 0 .55em}
+.a232 .ag,.a232 .trees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:12px 0}
+.a232 .ac,.a232 .tree,.a232 .at{border:1px solid #dfe7df;border-radius:14px;min-width:0;overflow:hidden}
+.a232 .ac>header{background:#e2f2eb;color:#20564a;padding:10px 12px;font-weight:750}
+.a232 .ac:nth-child(2)>header{background:#e9edfc;color:#345785}
+.a232 .ac:nth-child(3)>header{background:#fdf0dc;color:#805425}
+.a232 .ac:nth-child(4)>header{background:#f1e9fa;color:#674784}
+.a232 .ax{padding:10px 12px;font-size:.95em}
+.a232 .ax+.ax{border-top:1px solid #e6ebe7}
+.a232 .ax small{display:block;color:#546960;line-height:1.45;margin-top:3px}
+.a232 .focus232{color:#155a4e;background:#d6f0e5;border-radius:4px;padding:0 2px;font-weight:750}
+.a232 .ac:nth-child(2) .focus232{color:#304f85;background:#e8ecff}
+.a232 .at{overflow:auto;margin:10px 0 15px}
+.a232 .at table{width:100%;border-collapse:collapse;font-size:.94em}
+.a232 .at th,.a232 .at td{text-align:left;padding:9px 11px;vertical-align:middle;border-bottom:1px solid #e5ebe6}
+.a232 .at thead th{background:#e4efe9;color:#235249;white-space:nowrap}
+.a232 .at tbody th{background:#f5f8f4;color:#235249}
+.a232 .at tbody tr:last-child>*{border-bottom:0}
+.a232 details.af{margin:8px 0;border:1px solid #dfe7df;padding:11px 14px;border-radius:12px}
+.a232 .af>summary{cursor:pointer;color:#24564e;font-weight:750}
+.a232 .af[open]>summary{margin-bottom:10px}
+.a232 .al{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.a232 .an{background:#edf5ef;border-radius:12px;padding:11px 14px;margin:12px 0}
+.a232 .trees{grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr))}
+.a232 .tree{position:relative;text-align:center;padding:13px 6px}
+.a232 .tree>strong{position:absolute;left:8px;top:11px;background:#edf3ee;padding:4px 8px;border-radius:8px;font-size:13px}
+.a232 .tn{display:inline-block;background:var(--pale);color:#1a3531;border-radius:8px;padding:5px 3px;min-width:24%;font-size:clamp(14px,1.7vw,18px)}
+.a232 .tn b,.a232 .tn small{color:var(--ink)}
+.a232 .tn small{display:block;margin:0;font-size:11px;font-weight:bold}
+.a232 .branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.a232 .branches i,.a232 .stem{display:block;font-style:normal;font-size:12px;font-weight:bold;color:#566c63}
+.a232 .tree svg{width:100%;height:24px;display:block}
+.a232 .gl-audit-table,.a232 .gl150-wrap{max-width:100%;overflow:auto}
+</style>`;
+const a2Trees=[
+ ['1','prata|r','−r','prata','prata','prata|de','prata|t','=','+de','+t'],
+ ['2a','ring|er','−er','ring','ring|a','ring|de','ring|t','+a','+de','+t'],
+ ['2b','köp|er','−er','köp','köp|a','köp|te','köp|t','+a','+te','+t'],
+ ['3','bo|r','−r','bo','bo','bo|dde','bo|tt','=','+dde','+tt'],
+ ['4a','drick|er','−er','drick','drick|a','dr|a|ck','dr|u|ck|it','+a','i → a','i → u · +it'],
+ ['4b','gå|r','−r','gå','gå','|gick','|gått','=','irregular','irregular']
+];
+function a2Tree([group,pres,cut,imp,...rest]){
+ const node=(n,word)=>{
+  const [name,ink,pale]=[['Presens','#aa3946','#fbe9ea'],['Imperativ','#963879','#fceaf6'],['Infinitiv','#885418','#fff1d8'],['Preteritum','#354f99','#e9edff'],['Supinum','#14664f','#def5eb']][n];
+  return '<div class="tn" style="--ink:'+ink+';--pale:'+pale+'"><small>'+name+'</small><span lang="sv">'+word.split('|').map((s,i)=>i%2?'<b>'+s+'</b>':s).join('')+'</span></div>';
+ };
+ return '<div class="tree"><strong>Grupp '+group+'</strong>'+node(0,pres)+'<div class="stem">↓ '+cut+'</div>'+node(1,imp)+
+ '<svg aria-hidden="true" viewBox="0 0 300 24" preserveAspectRatio="none" fill="none" stroke-width="2" stroke-dasharray="3 2"><path d="M150 0L50 24" stroke="#cf9733"/><path d="M150 0V24" stroke="#7584d6"/><path d="M150 0L250 24" stroke="#429977"/></svg><div class="branches">'+rest.slice(0,3).map((w,i)=>'<div><i>'+rest[i+3]+'</i>'+node(i+2,w)+'</div>').join('')+'</div></div>';
+}
+function a2Lesson(x){
+ const key=x[0];
+ const hi=t=>t.replace(/\*([^*]+)\*/g,'<span class="focus232">$1</span>');
+ const ex=(sv,es='')=>'<div class="ax"><span lang="sv">'+hi(sv)+'</span>'+(es?'<small>'+es+'</small>':'')+'</div>';
+ const grid=(...rows)=>'<div class="ag">'+rows.map(([t,...pairs])=>'<div class="ac"><header>'+t+'</header>'+pairs.map(r=>ex(...r)).join('')+'</div>').join('')+'</div>';
+ const fold=(title,html)=>'<details class="af"><summary>'+title+'</summary>'+html+'</details>';
+ const links=(...ids)=>'<div class="al">'+ids.map(id=>glButton(id,'open',GL.find(y=>y[0]===id)[3]+' ↗')).join('')+'</div>';
+ const note=s=>'<div class="an">'+hi(s)+'</div>';
+ const table=([headers,...rows])=>'<div class="at" tabindex="0"><table><thead><tr>'+headers.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,...cells])=>'<tr><th scope="row">'+hi(label)+'</th>'+cells.map(c=>'<td>'+hi(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const examples=()=>x[6].map((s,i)=>ex(s,x[7][i])).join('');
+ const views={
+ definite:()=>'<h3>¿Sabe la otra persona de qué hablas?</h3>'+grid(
+ ['Obestämd · primera mención',['Jag såg *en hund*.','Vi un perro.'],['Jag behöver *en penna*.','Necesito un bolígrafo. Cualquiera sirve.']],
+ ['Bestämd · ya se identifica',['*Hunden* var liten.','El perro era pequeño.'],['Kan du stänga *dörren*?','¿Puedes cerrar la puerta? Sabemos cuál.']])+
+ table([['¿Qué lo identifica?','Svenska','Español'],['El contexto','Vi hyr en lägenhet. *Köket* är stort.','Alquilamos un piso. La cocina es grande.'],['Algo único','*Solen* skiner.','Hace sol.'],['Parte del cuerpo','Jag har ont i *huvudet*.','Me duele la cabeza.'],['Demostrativo','Den här *boken* är ny.','Este libro es nuevo.'],['Ordinal','Det är första *gången*.','Es la primera vez.']])+
+ note('Con posesivo o genitivo, el nombre queda en obestämd form.<br>Min *lägenhet* är ljus. · Mi piso es luminoso.<br>Annas *bil* är ny. · El coche de Anna es nuevo.')+
+ '<h3>¿Cuándo se omite en o ett?</h3>'+links('bare','adjdef','nounforms'),
+ bare:()=>links('definite')+grid(
+ ['Categoría',['Hon är *läkare*.','Es médica.'],['Han arbetar som *lärare*.','Trabaja de profesor.']],
+ ['Descripción individual',['Hon är *en skicklig läkare*.','Es una médica competente.'],['Han är *en bra lärare*.','Es un buen profesor.']])+
+ table([['Sin artículo','Svenska','Español'],['Identidad o afiliación','Hon är *buddhist*.','Es budista.'],['Actividad habitual','Vi åker *buss* till jobbet.','Vamos al trabajo en autobús.'],['Materia o concepto general','Jag gillar *musik*.','Me gusta la música.'],['Cantidad','Vi har *tre barn*.','Tenemos tres hijos.'],['Nästa / samma','*Nästa vecka* gör vi *samma sak*.','La semana que viene hacemos lo mismo.']])+
+ note('También puedes individualizar a una persona. *En läkare* ringde mig. · Me llamó un médico.')+links('gen'),
+ gen:()=>grid(['Genitiv · ¿de quién?',['Anna + s → *Annas* bok','El libro de Anna. Dos palabras.'],['Det är *Annas cykel*.','Es la bicicleta de Anna.']],
+ ['Sammansättning · ¿qué tipo?',['sjuk + hus → ett sjuk*hus*','Un hospital. Una sola palabra.'],['Det finns ett *sjukhus* i närheten.','Hay un hospital cerca.']])+
+ '<h3>Genitiv · ¿dónde va la s?</h3>'+table([['Caso','Forma','Español'],['Nombre','Erik → Erik*s* bil','El coche de Erik'],['Grupo completo','min syster → min syster*s* bil','El coche de mi hermana'],['Final en s, x o z','Lars bil · Max bok · Schweiz huvudstad','Sin otra s'],['Con adjetivo','Anna*s* ny*a* cykel','La bicicleta nueva de Anna']])+
+ note('Tras el genitivo, el sustantivo va en obestämd form. Annas *cykel* · <s>Annas cykeln</s>')+
+ '<h3>La última palabra determina el género y el plural</h3>'+table([['Elementos','Singular','Plural','Español'],['barn + bok','*en* barnbok','barn*böcker*','libros infantiles'],['bok + skåp','*ett* bokskåp','bok*skåp*','armarios para libros'],['arbete + dag','*en* arbet*s*dag','arbets*dagar*','jornadas laborales']])+
+ fold('¿Y la s de arbetsdag?',ex('arbete → arbet*s*dag','La e final desaparece y la s enlaza los dos elementos. Aprende cada compuesto como una unidad.'))+links('adjdef'),
+ groups:()=>note('Empieza por *presens* y baja a *imperativ*. Desde ahí sigue cada rama. Los colores marcan lo que cambia.')+
+ '<div class="trees">'+a2Trees.map(a2Tree).join('')+'</div>'+
+ fold('2a o 2b · ¿-de o -te?',note('En el grupo 2, mira la última consonante del imperativo. Con *k, p, s, t, x* suele aparecer *-te*. Con sonido sonoro suele aparecer *-de*.')+
+ table([['Grupp','Imperativ','Presens','Preteritum','Supinum'],['2a','ring','ringer','ring*de*','ringt'],['2b','köp','köper','köp*te*','köpt'],['2b','läs','läser','läs*te*','läst']]))+
+ fold('Kör o bor · ¿por qué son de grupos distintos?',grid(['2a · köra',['*kör* → körde → kört','La r ya está en la raíz. El presente coincide con el imperativo.']],['3 · bo',['bo*r* → bodde → bott','La r se añade a bo para formar el presente.']]))+
+ fold('Más modelos · jobba, skriva, äta y sälja',table([['Grupp','Imperativ','Infinitiv','Presens','Preteritum','Supinum'],['1','jobba','jobba','jobbar','jobbade','jobbat'],['4a','skriv','skriva','skriver','skrev','skrivit'],['4a','ät','äta','äter','åt','ätit'],['4b','sälj','sälja','säljer','sålde','sålt']])+note('En 4a el supinum termina en *-it*. Aprende las formas de 4b juntas.'))+
+ links('present','imperative','past'),
+ past:()=>gl138Intro('past')+grid(
+ ['Período cerrado',['Jag arbetade här *förra året*.','Trabajé aquí el año pasado.'],['Jag vaknade, åt och gick ut.','Me desperté, comí y salí.']],
+ ['Hasta ahora',['Jag har arbetat här *sedan maj*.','Trabajo aquí desde mayo.'],['Jag har jobbat mycket *den här veckan*.','He trabajado mucho esta semana.']])+
+ note('Con un momento pasado concreto usa preteritum. *I går åt jag* frukost klockan sju. · Ayer desayuné a las siete.')+links('groups','future'),
+ future:()=>'<h3>Futuro · ¿plan, horario o predicción?</h3>'+grid(
+ ['Plan · ska',['Vi *ska flytta* nästa år.','Nos mudaremos el año que viene.']],
+ ['Horario · presens',['Kursen *börjar* på måndag.','El curso empieza el lunes.']],
+ ['Predicción · kommer att',['Det *kommer att regna*.','Va a llover.']])+
+ fold('Otros matices del futuro',table([['Uso','Svenska','Español'],['Intención','Jag *tänker resa*.','Tengo pensado viajar.'],['Información de otra fuente','Det *ska bli* kallt.','Dicen que hará frío.'],['Bisats temporal','När jag *kommer* hem ska jag laga mat.','Cuando llegue a casa, cocinaré.']])+note('También puedes oír *kommer bli*. Con ska el infinitivo va sin att.'))+
+ '<h3>Pluskvamperfekt · ¿qué había pasado antes?</h3>'+
+ grid(['1 · Hade + supinum',['Hon *hade gått*.','Ella ya se había ido.']],['2 · Preteritum',['Jag *kom*.','Llegué.']])+
+ note('När jag kom *hade hon gått*. · Cuando llegué, ella ya se había ido.')+links('past','modal'),
+ att:()=>'<h3>¿Qué viene después?</h3>'+table([
+ ['Estructura','Svenska','Español'],['Hjälpverb + infinitiv','Jag vill *läsa*.','Quiero leer.'],['Att + infinitiv','Det är roligt *att läsa*.','Leer es divertido.'],['Preposición + att','Jag är bra på *att läsa*.','Se me da bien leer.'],['För att · finalidad','Jag tränar *för att må* bättre.','Entreno para sentirme mejor.'],['Att + bisats','Jag vet *att du läser*.','Sé que lees.']])+
+ grid(['Infinitiv',['Hon gillar *att promenera*.','Le gusta pasear. No hay un nuevo sujeto.']],['Bisats',['Hon säger *att hon inte går*.','Dice que no va. Hay sujeto y verbo conjugado.']])+
+ fold('¿Siempre es obligatorio att?',ex('Jag gillar (att) läsa.','Con algunos verbos, como gilla, puede omitirse. Aprende cada verbo con su construcción.'))+links('modal','biff','goodat'),
+ reciprocal:()=>gl167Reciprocal(),
+ particles:()=>note('La partícula lleva el acento. Lee juntos el verbo y la parte resaltada para reconocer el significado.')+
+ table([['Infinitiv','Exempel','Español'],['stiga *upp*','Jag stiger *upp* tidigt.','Me levanto temprano.'],['ta *på* sig','Hon tar *på* sig jackan.','Se pone la chaqueta.'],['ta *av* sig','Hon tar *av* sig jackan.','Se quita la chaqueta.'],['äta *upp*','Vi äter *upp* maten.','Nos acabamos la comida.'],['ladda *ner*','Jag laddar *ner* appen.','Descargo la aplicación.'],['komma *in*','Hon kom *in* på universitetet.','La admitieron en la universidad.']])+
+ grid(['Con inte',['Han stiger *inte upp* tidigt.','No se levanta temprano.']],['Con pronombre',['Jag stänger *av* den.','Lo apago. El objeto va después de la partícula.']])+
+ '<h3>¿Lo llevo o ya lo tengo conmigo?</h3>'+links('take','reflexverbs'),
+ take:()=>links('particles')+grid(
+ ['Ta med · preparar o llevar',['Jag *tar med mig* en jacka.','Me llevo una chaqueta.'],['*Ta med dig* nycklarna!','¡Llévate las llaves!']],
+ ['Ha med · tener consigo',['Jag *har med mig* en jacka.','Tengo una chaqueta conmigo.'],['*Har du med dig* nycklarna?','¿Llevas las llaves contigo?']])+
+ table([['Subjekt','Ta med sig','Ha med sig'],...['jag mig','du dig','han/hon sig','vi oss','ni er','de sig'].map(s=>{const [who,obj]=s.split(' ');return [who,'tar med *'+obj+'*','har med *'+obj+'*']})])+
+ note('También se usa sin pronombre. *Ta med legitimation!* · ¡Trae un documento de identidad!'),
+ adjdef:()=>gl156Definiteness(),
+ comparison:()=>gl153Comparison()+fold('Seis ejemplos traducidos',examples()),
+ adverbadj:()=>gl179AdverbComparison(),
+ place:()=>grid(['Var? · posición',['Jag springer *hemma*.','Corro en casa.']],['Vart? · destino',['Jag springer *hem*.','Corro a casa.']],['Varifrån? · origen',['Jag springer *hemifrån*.','Salgo corriendo de casa.']])+
+ note('El verbo puede ser el mismo. Fíjate en si la acción sucede en un lugar, llega a él o parte de él.')+
+ table([['Var?','Vart?','Varifrån?','Referencia'],['här','hit','härifrån','aquí'],['där','dit','därifrån','allí'],['hemma','hem','hemifrån','casa'],['inne','in','inifrån','dentro'],['ute','ut','utifrån','fuera'],['uppe','upp','uppifrån','arriba'],['nere','ner','nerifrån','abajo'],['framme','fram','framifrån','delante / punto de llegada'],['borta','bort','bortifrån','lejos']])+
+ fold('Fram o framme · ¿ya has llegado?',grid(['Destino',['Vi går *fram* till dörren.','Nos acercamos a la puerta.']],['Llegada',['Nu är vi *framme*.','Ya hemos llegado.']])+ex('Bilen kom framifrån.','El coche venía de frente.'))+
+ fold('Preguntas y respuestas',examples())+links('preploc'),
+ time:()=>'<h3>El mismo momento en tres contextos</h3>'+table([
+ ['Momento','Då · pasado','Vana · hábito','Framtid · futuro'],
+ ['Lunes','i måndag*s*','på måndag*ar*','på måndag'],
+ ['Mañana','i morse','på morgonen','i morgon bitti'],
+ ['Noche','i går kväll','på kvällarna','i morgon kväll'],
+ ['Verano','i somras','på sommaren','i sommar'],
+ ['Semana','förra veckan','varje vecka','nästa vecka']])+
+ grid(['Antes',['i förrgår · i går','anteayer · ayer']],['Hoy',['i dag · i kväll','hoy · esta noche']],['Después',['i morgon · i övermorgon','mañana · pasado mañana']])+
+ note('Si empiezas con el tiempo, coloca V1 justo después.<br>I morse *vaknade jag* tidigt. · Esta mañana me desperté temprano.<br>Nästa vecka *börjar kursen*. · La semana que viene empieza el curso.')+
+ fold('Då · en ese momento',ex('Kursen slutar i juni. *Då* åker vi hem.','El curso termina en junio. Entonces volvemos a casa.'))+links('before','frequency','preptime'),
+ frequency:()=>gl172Frequency(),
+ before:()=>grid(['Förr · otra época',['*Förr* bodde vi i stan.','Antes vivíamos en la ciudad.']],['Förra · período anterior',['Jag var där *förra veckan*.','Estuve allí la semana pasada.']])+
+ '<h3>Före o innan</h3>'+table([['Después viene…','Före','Innan'],['Substantiv','före lunch','innan lunch'],['Hora','före kl. 8','innan kl. 8'],['Bisats','—','innan du går']])+
+ note('Ante una bisats usa *innan*. Ring mig *innan du går*. · Llámame antes de irte.')+
+ fold('Förrän · hasta que',ex('Jag går inte *förrän* du kommer.','No me voy hasta que llegues. Suele acompañar a una negación.'))+links('time','biff'),
+ preptime:()=>'<h3>¿Cuándo ocurre?</h3>'+grid(
+ ['För … sedan · hace',['Jag flyttade hit *för två år sedan*.','Me mudé aquí hace dos años.']],
+ ['Om · dentro de',['Vi ses *om två dagar*.','Nos vemos dentro de dos días.']])+
+ '<h3>¿Cuánto dura o cuánto tardas?</h3>'+table([
+ ['Pregunta','Svenska','Español'],['Hur länge?','Jag har bott här *i två år*.','Llevo dos años viviendo aquí.'],['¿Desde cuándo?','Jag har bott här *sedan maj*.','Vivo aquí desde mayo.'],['Duración negativa','Jag har *inte* varit där *på två år*.','Hace dos años que no voy allí.'],['Tiempo para terminar','Jag läste boken *på två dagar*.','Leí el libro en dos días.']])+
+ fold('I, under o sin preposición',ex('Hur länge stannar du i Sverige?','¿Cuánto tiempo te quedas en Suecia?')+table([['Respuesta','Matiz'],['I tre veckor.','Duración de la estancia.'],['Under tre veckor.','Destaca el período durante el que ocurre.'],['Tre veckor.','Respuesta breve. También se puede omitir i en muchas frases de duración.']]))+
+ fold('Meses, décadas y fiestas',ex('i februari · i april · på 1990-talet','en febrero · en abril · en los años noventa')+ex('i julas · till jul','la Navidad pasada · para Navidad'))+
+ '<h3>Días, estaciones y frecuencia</h3>'+links('time','frequency','how'),
+ coord:()=>gl148Order('coord')+note('Tras una negación, *utan* sustituye una opción por otra. *Men* introduce un contraste.')+links('cause','biff'),
+ cause:()=>glCauseIntro()+glCauseExamples()+fold('¿Qué pasa si la causa va primero?',ex('*Eftersom jag är sjuk* stannar jag hemma.','Como estoy enferma, me quedo en casa. La bisats ocupa el fundament y después viene stannar.'))+links('coord','biff'),
+ opinions:()=>'<h3>¿Opinas o intentas adivinar?</h3>'+grid(
+ ['Opinión',['Jag *tycker* att filmen är bra.','Opino que la película es buena.'],['Jag *anser* att kultur är viktigt.','Considero que la cultura es importante. Registro más formal.']],
+ ['Suposición',['Jag *tror* att tåget är sent.','Creo que el tren lleva retraso.'],['Jag *antar* att hon redan vet det.','Supongo que ya lo sabe.']])+
+ note('Los cuatro admiten *att + bisats*. Para expresar un gusto, usa *tycker om*.')+
+ table([['Estructura','Svenska','Español'],['Gusto','Jag *tycker om* kaffe.','Me gusta el café.'],['Pensar en','Jag *tänker på* dig.','Pienso en ti.'],['Intención','Jag *tänker resa*.','Tengo pensado viajar.']])+links('att','future'),
+ short:()=>'<h3>Ja, nej o jo</h3>'+grid(
+ ['Ja · afirmas',['Läser du?','¿Lees?'],['*Ja*, det gör jag.','Sí.']],
+ ['Nej · niegas',['Läser du inte?','¿No lees?'],['*Nej*, det gör jag inte.','No, no leo.']],
+ ['Jo · contradices',['Läser du inte?','¿No lees?'],['*Jo*, det gör jag.','Sí que leo.']])+
+ '<h3>¿Qué verbo se repite?</h3>'+table([['Tipo','Fråga','Kortsvar'],['Vara','Är du trött?','Ja, det *är* jag.'],['Ha','Har du bil?','Nej, det *har* jag inte.'],['Hjälpverb','Kan du simma?','Ja, det *kan* jag.'],['Perfekt','Har du ätit?','Ja, det *har* jag.'],['Otro verbo','Äter du fisk?','Ja, det *gör* jag.'],['Preteritum','Såg du filmen?','Nej, det *gjorde* jag inte.']])+
+ note('Mantén el tiempo de la pregunta. *Det + verbo + sujeto* y, si niegas, *inte* al final.')+links('questions'),
+ similar:()=>grid(['Olika · distintos',['Vi har *olika* åsikter.','Tenemos opiniones distintas.'],['Två *olika* färger.','Dos colores diferentes.']],
+ ['Annorlunda · diferente',['Det ser *annorlunda* ut.','Tiene un aspecto diferente.'],['En *annorlunda* dag.','Un día fuera de lo habitual.']],
+ ['Skillnad · diferencia',['Det är stor *skillnad* mellan dem.','Hay mucha diferencia entre ellos.'],['Vad är *skillnaden*?','¿Cuál es la diferencia?']])+
+ '<h3>¿Parecidos o idénticos?</h3>'+table([['Forma','Svenska','Español'],['Lik','Hon är *lik* sin mamma.','Se parece a su madre.'],['Lika','De är *lika* varandra.','Se parecen.'],['Samma','Vi läser *samma bok*.','Leemos el mismo libro.']])+links('comparison'),
+ goodat:()=>'<h3>¿Un tema o una acción?</h3>'+grid(
+ ['På + substantiv',['Hon är bra *på svenska*.','Se le da bien el sueco.'],['Jag är dålig *på schack*.','Se me da mal el ajedrez.']],
+ ['På + att + infinitiv',['Hon är bra *på att förklara*.','Se le da bien explicar.'],['Jag är dålig *på att simma*.','Se me da mal nadar.']])+
+ note('El adjetivo concuerda. La preposición se mantiene.<br>Hon är *dålig* på schack. · De är *dåliga* på schack.<br>Hon är *bra* på schack. · De är *bra* på schack.')+links('att','adj'),
+ lagom:()=>gl163Lagom()+fold('¿Justo lo que quiero o suficiente para algo?',grid(['Lagom',['Kaffet är *lagom* varmt.','Está a la temperatura que me gusta.']],['Tillräckligt',['Kaffet är *tillräckligt* varmt.','Está lo bastante caliente.']]))
+ };
+ return views[key]?a2Style+'<section class="gl-foundations a232">'+views[key]()+'</section>':'';
+}
+// One blank per item. The Spanish hint disambiguates otherwise valid alternatives.
+function a2Review(id){
+ const data={
+ satstyper:[
+ ['Vet du _?','var hon bor','var bor hon','bor hon var','¿Sabes dónde vive?','En la pregunta indirecta, hon precede a bor.'],
+ ['Jag undrar _ tåget går.','om','att','som','Me pregunto si sale el tren.','Una pregunta de sí o no se introduce con om.'],
+ ['När du kommer hem _ middag.','lagar vi','vi lagar','laga vi','Cuando llegues a casa, prepararemos la cena.','La bisats ocupa el fundament. El verbo conjugado va justo después.']],
+ definite:[
+ ['Vi hyr en lägenhet. _ är stort.','Köket','Kök','Köken','La cocina es grande.','El piso ya identifica su cocina.'],
+ ['Jag har ont i _.','huvudet','huvud','huvudena','Me duele la cabeza.','En este giro se usa la parte del cuerpo en forma determinada.'],
+ ['Det är första _ här.','gången','gång','gånger','Es la primera vez aquí.','Första gången es una combinación habitual.']],
+ bare:[
+ ['Hon är _ läkare.','en skicklig','skickligt','ett skickligt','Es una médica competente.','La descripción individual lleva en y el adjetivo en forma común.'],
+ ['Hon lyssnar på _ varje dag.','musik','en musik','ett musik','Escucha música todos los días.','Musik se usa aquí en sentido general.'],
+ ['Vi gör samma _ igen.','sak','saken','en sak','Hacemos lo mismo otra vez.','Tras samma se usa la forma indefinida sin artículo.'],
+ ['_ ska vi resa.','Nästa vecka','Nästa veckan','Nästa en vecka','La semana que viene viajamos.','Nästa + sustantivo sin artículo.']],
+ gen:[
+ ['Det här är _ bok.','Max','Maxs','Maxes','Es el libro de Max.','Max ya termina en x.'],
+ ['Min _ bil är ny.','systers','syster','systern','El coche de mi hermana es nuevo.','La s se añade al final del grupo min syster.'],
+ ['Jag köpte _ barnbok.','en','ett','den','Compré un libro infantil.','El último elemento es en bok.'],
+ ['Vi köpte två _.','barnböcker','barnboks','barnböckerna','Compramos dos libros infantiles.','Bok cambia a böcker, también en el compuesto.'],
+ ['Det finns _ sjukhus här.','ett','en','det','Aquí hay un hospital.','Hus determina el género neutro de sjukhus.']],
+ past:[
+ ['Jag _ i går.','arbetade','har arbetat','arbetat','Ayer trabajé.','I går sitúa el hecho en un período cerrado.'],
+ ['Jag har redan _ frukost.','ätit','åt','äta','Ya he desayunado.','Har necesita supinum.']],
+ future:[
+ ['När jag kom _ hon redan gått.','hade','ska','är','Cuando llegué, ella ya se había ido.','Hade + supinum indica lo que sucedió antes.'],
+ ['De hade _ innan vi kom.','ätit','åt','äta','Habían comido antes de que llegáramos.','Tras hade se usa supinum.'],
+ ['När jag _ hem ska jag ringa dig.','kommer','kommit','komma','Cuando llegue a casa te llamaré.','El futuro se expresa aquí con presens tras när.'],
+ ['Det kommer att _ i natt.','regna','regnar','regnade','Va a llover esta noche.','Kommer att + infinitivo expresa una predicción.'],
+ ['Tåget _ i morgon klockan åtta.','går','gått','gå','El tren sale mañana a las ocho.','El contexto futuro permite usar presens.']],
+ att:[
+ ['Jag vet _ hon inte kommer.','att','för att','på att','Sé que no viene.','Att introduce una bisats con sujeto y verbo.'],
+ ['Det är roligt _ svenska.','att läsa','att läser','att läst','Es divertido estudiar sueco.','Att delante del infinitivo.'],
+ ['Jag går upp tidigt _ hinna med tåget.','för att','på att','att jag','Madrugo para llegar al tren.','La finalidad se expresa con för att + infinitivo.'],
+ ['De kan _ i kväll.','komma','att komma','kommer','Pueden venir esta noche.','Kan va seguido de infinitivo sin att.']],
+ reciprocal:[
+ ['Vi har _ flera gånger.','träffats','träffades','träffas','Nos hemos visto varias veces.','Har + supinum conserva la s.'],
+ ['Vi _ i går på stationen.','möttes','mötas','mötts','Nos encontramos ayer en la estación.','Mötas pasa a möttes en preteritum.'],
+ ['De _ åt att bära soffan.','hjälptes','hjälpts','hjälpas','Colaboraron para llevar el sofá.','Hjälpas åt se usa para colaborar.'],
+ ['Vi ska _ på fredag.','ses','sågs','setts','Nos veremos el viernes.','Tras ska se usa infinitivo. Ses también es infinitivo.']],
+ particles:[
+ ['Jag laddar _ appen.','ner','av','igen','Descargo la aplicación.','Ladda ner significa descargar.'],
+ ['Hon kom _ på universitetet.','in','av','om','La admitieron en la universidad.','Komma in på expresa admisión.'],
+ ['Kan du stänga _ den?','av','upp','bort','¿Puedes apagarlo?','La partícula va antes del pronombre.'],
+ ['Han _ tidigt.','stiger inte upp','stiger upp inte','inte stiger upp','No se levanta temprano.','Con el sujeto al inicio, inte va entre V1 y la partícula.']],
+ adjdef:[
+ ['Jag gillar Annas nya _.','bil','bilen','en bil','Me gusta el coche nuevo de Anna.','El genitivo pide adjetivo determinado y sustantivo indefinido.'],
+ ['Det _ barnet sover.','lilla','litet','liten','El niño pequeño duerme.','Lilla es la forma determinada singular.']],
+ comparison:[
+ ['Det är den _ bilen. (snabb)','snabbaste','snabbast','snabbare','Es el coche más rápido.','Den + superlativo determinado + sustantivo determinado.'],
+ ['Hon är lika _ som jag.','lång','längre','längst','Es igual de alta que yo.','Lika … som lleva el grado positivo.']],
+ adverbadj:[
+ ['De är _ på morgonen.','trötta','trött','tröttare än','Están cansados por la mañana.','El adjetivo describe a de y va en plural.'],
+ ['Hon talar _ än jag.','tydligare','tydligaret','tydligast','Habla más claro que yo.','El comparativo del adverbio no añade otra t.'],
+ ['Jag tar _ kaffe än te.','hellre','gärna','helst','Prefiero café a té.','Hellre … än compara preferencias.'],
+ ['_ dricker jag vatten.','Helst','Högst','Snabbast','Lo que más me gusta beber es agua.','Helst expresa la primera preferencia.']],
+ place:[
+ ['De går _ i huset.','in','inne','inifrån','Entran en la casa.','In expresa destino.'],
+ ['Ljudet kommer _.','uppifrån','uppe','upp','El sonido viene de arriba.','Uppifrån indica origen.']],
+ time:[
+ ['Jag vaknade tidigt _.','i morse','i morgon bitti','nästa vecka','Me desperté temprano esta mañana.','I morse se refiere a esta mañana ya pasada.'],
+ ['Vi ses _ bitti.','i morgon','i går','i somras','Nos vemos mañana por la mañana.','I morgon bitti es una expresión fija.'],
+ ['_ var det tisdag. (anteayer)','I förrgår','I övermorgon','Nästa vecka','Anteayer fue martes.','I förrgår son dos días antes de hoy.'],
+ ['_ åker vi hem. (pasado mañana)','I övermorgon','I förrgår','I morse','Pasado mañana volvemos a casa.','I övermorgon son dos días después de hoy.'],
+ ['I går _ tidigt.','vaknade jag','jag vaknade','jag vaknar','Ayer me desperté temprano.','I går ya ocupa el fundament.']],
+ frequency:[
+ ['Vi åker dit _ år.','vartannat','varannan','var annat','Vamos allí cada dos años.','Ett år requiere vartannat.'],
+ ['Bussen går _ minut.','var femte','vart femte','var fem','El autobús pasa cada cinco minutos.','En minut → var + ordinal.'],
+ ['Det är val _ år.','vart fjärde','var fjärde','vart fyra','Hay elecciones cada cuatro años.','Ett år → vart + ordinal.'],
+ ['Hon tränar tre gånger _ veckan.','i','om','per','Entrena tres veces por semana.','Se dice i veckan.'],
+ ['Vi ses en gång _ året.','om','i','per','Nos vemos una vez al año.','Se dice om året.'],
+ ['Jag går ut två gånger _ dag.','per','om','i','Salgo dos veces por día.','Per dag lleva el sustantivo sin artículo.']],
+ before:[
+ ['Vi flyttade hit _ året.','förra','förr','innan','Nos mudamos aquí el año pasado.','Förra se combina con året.'],
+ ['Jag går inte _ du kommer.','förrän','förr','före','No me iré hasta que llegues.','Inte … förrän significa no… hasta que.'],
+ ['_ i tiden skrev man brev.','Förr','Förra','Före','Antiguamente se escribían cartas.','Förr i tiden sitúa la frase en otra época.'],
+ ['Hon kom _ klockan åtta.','före','förr','förra','Llegó antes de las ocho.','Före puede preceder a una hora. También se admite innan.']],
+ preptime:[
+ ['Jag har inte sett henne _ två år.','på','om','för','Hace dos años que no la veo.','Inte … på indica cuánto tiempo ha pasado sin esa acción.'],
+ ['Hon läste ut boken _ två dagar.','på','om','för','Terminó el libro en dos días.','På mide el tiempo necesario para terminar.'],
+ ['Jag har bott här _ maj.','sedan','om','för','Vivo aquí desde mayo.','Sedan marca el punto de inicio.']],
+ coord:[
+ ['Vi kan gå _ ta bussen.','eller','utan','för','Podemos caminar o coger el autobús.','Eller ofrece alternativas.'],
+ ['Jag går hem, _ jag är trött.','för','därför','utan','Me voy a casa porque estoy cansada.','För une dos huvudsatser y explica la causa.'],
+ ['Det regnar, _ vi stannar hemma.','så','utan','eller','Llueve, así que nos quedamos en casa.','Så introduce la consecuencia.']],
+ cause:[
+ ['Jag stannar hemma eftersom jag _ bra.','inte mår','mår inte','inte må','Me quedo en casa porque no me encuentro bien.','Eftersom introduce una bisats.'],
+ ['Jag stannar hemma, för jag _ bra.','mår inte','inte mår','må inte','Me quedo en casa porque no me encuentro bien.','Tras för viene otra huvudsats.'],
+ ['Hon går hem _ hon är sjuk.','därför att','därför','så att','Se va a casa porque está enferma.','Därför att introduce la causa.'],
+ ['Eftersom jag är trött _ hemma.','stannar jag','jag stannar','stanna jag','Como estoy cansada, me quedo en casa.','La bisats inicial ocupa el fundament.']],
+ opinions:[
+ ['Vi _ att förslaget är bra. (anse)','anser','anse','ansett','Consideramos buena la propuesta.','Anser expresa una valoración formal.'],
+ ['Hon _ att han redan vet det. (anta)','antar','anta','antagit','Supone que él ya lo sabe.','Antar introduce una suposición.'],
+ ['Jag tycker _ att läsa.','om','på','för','Me gusta leer.','Tycker om + att + infinitivo.'],
+ ['Vad tänker du _?','på','om att','att','¿En qué piensas?','Pensar en algo se expresa con tänka på.']],
+ take:[
+ ['Vi tar med _ mat.','oss','sig','er','Nos llevamos comida.','Vi se combina con oss.'],
+ ['Har ni med _ passen?','er','oss','mig','¿Lleváis los pasaportes?','Ni se combina con er.'],
+ ['Hon har med _ en bok.','sig','dig','oss','Lleva un libro consigo.','Hon se combina con sig.'],
+ ['Jag tänker _ med mig en jacka.','ta','tar','tog','Pienso llevarme una chaqueta.','Tänker de intención lleva infinitivo.']],
+ short:[
+ ['Kommer du inte? _, det gör jag.','Jo','Nej','Inte','¿No vienes? Sí que voy.','Jo contradice una pregunta negativa.'],
+ ['Såg du henne? Ja, det _ jag.','gjorde','gör','såg','¿La viste? Sí.','Con verbo léxico en pasado se usa gjorde.'],
+ ['Ska du jobba? Nej, det _.','ska jag inte','jag ska inte','gör inte jag','¿Trabajarás? No.','Se conserva ska y se coloca inte al final.'],
+ ['Har du bil? Ja, det _ jag.','har','är','kan','¿Tienes coche? Sí.','Ha se conserva incluso cuando expresa posesión.']],
+ similar:[
+ ['Vad är _ mellan orden?','skillnaden','olika','annorlunda','¿Cuál es la diferencia entre las palabras?','Skillnad es un sustantivo.'],
+ ['De har två _ bilar.','olika','skillnad','olikt','Tienen dos coches distintos.','Olika distingue dos elementos.'],
+ ['Det var en _ dag.','annorlunda','skillnaden','olikt','Fue un día diferente.','Annorlunda puede modificar un sustantivo singular.'],
+ ['Barnet är _ sin pappa.','likt','lik','lika','El niño se parece a su padre.','Ett barn requiere likt.']],
+ goodat:[
+ ['De är _ på att simma.','dåliga','dåligt','dålig','Se les da mal nadar.','De requiere plural.'],
+ ['Hon är bra på att _.','sjunga','sjunger','sjöng','Se le da bien cantar.','Después de att se usa infinitivo.'],
+ ['Vad är du bra _?','på','för','med','¿Qué se te da bien?','På queda al final de la pregunta.'],
+ ['Han är dålig på _ komma i tid.','att','för att','om','Se le da mal llegar puntual.','På att introduce la acción.']],
+ lagom:[
+ ['Vi har _ med tid.','tillräckligt','för','tillräcklig','Tenemos suficiente tiempo.','Tillräckligt med + sustantivo.'],
+ ['Det är _ varmt för att springa.','för','tillräcklig','många','Hace demasiado calor para correr.','För expresa exceso.'],
+ ['Jag har _ mycket mat.','lagom','tillräcklig','första','Tengo la cantidad justa de comida.','Lagom indica una cantidad adecuada.'],
+ ['Han är inte _ gammal.','tillräckligt','tillräckliga','tillräcklig','No tiene suficiente edad.','Tillräckligt modifica al adjetivo.']]
+ };
+ if(id==='groups')return a2Trees.flatMap(([group,pres,cut,imp,inf,past,sup])=>{
+  const [present,stem,base,then,done]=[pres,imp,inf,past,sup].map(w=>w.replaceAll('|',''));
+  return [['Imperativ',stem,then,done],['Preteritum',then,present,done],['Supinum',done,then,present]].map(([label,answer,a,b])=>({key:id,prompt:base+' · '+label+' → _____',answer,wrong:[a,b],why:'Grupp '+group+' · '+[present,stem,base,then,done].join(' → ')}));
+ });
+ return (data[id]||[]).map(([s,answer,a,b,hint,why])=>({key:id,prompt:s.replace('_','_____'),answer,wrong:[a,b],hint,why}));
 }
