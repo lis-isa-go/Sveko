@@ -156,7 +156,12 @@ function bkPages(x,n){
  return '<button class="bk-token" data-bk-word="'+bkE(JSON.stringify({t,sense,base,lemma:base,es:sense,n:j}))+'">'+t+'</button>'
  })})
 }
-function bkSave(){save();render()}
+function bkSave(){
+ const old=document.getElementById('dn-track');
+ save();render();
+ const next=document.getElementById('dn-track');
+ if(old&&next&&old.src===next.src){next.replaceWith(old)}
+}
 function bkParse(raw){
  let ix=0;return raw.trim().split(/\n\s*\n/).map((p,n)=>{
  const words=p.match(/[a-zåäö0-9]+/gi)||[],lower=words.map(x=>x.toLowerCase());let j=0;
@@ -172,7 +177,7 @@ function bkParse(raw){
 }
 function bkBtn(a,l,c='btn-soft'){return '<button class="btn btn-sm '+c+'" data-bk="'+a+'">'+l+'</button>'}
 const storyChapters=[[16],[24,26],[28,32],[42],[52,56,57,58],[60,63,65],[70],[85],[90,92,93,96,98],[104,106,108],[114],[124,127,128,129,132]];
-const storyNums=storyChapters.flat(),storyTracks={8:1,9:2,16:10,24:15,26:17,28:19,32:22,42:27,43:27,52:36,56:38,57:38,58:38,60:40,63:43,70:49,85:57,90:60,92:61,93:62,96:65,97:65,98:66,99:66,104:69,106:70,108:72,109:72,114:76,124:82,125:83,127:85,128:86,129:87,132:88};
+const storyNums=storyChapters.flat(),storyTracks={8:1,9:2,16:10,24:15,26:17,28:19,32:22,42:27,43:27,52:36,56:38,57:38,58:38,60:40,63:43,65:45,70:49,85:57,90:60,92:61,93:62,96:65,97:65,98:66,99:66,104:69,106:70,108:72,109:72,114:76,124:82,125:83,127:85,128:86,129:87,132:88};
 let storySession=null;
 function storyLoad(id){
  const user=authUser.id;
@@ -351,17 +356,49 @@ function dnAnswer(action,prefs){
  }
  bkSave();document.getElementById('dn-exam')?.scrollIntoView({block:'nearest'})
 }
+const dnMp={"10":"https://media.pasvenska123.se/2015/10/10-Vem-ar-det-Det-ar-Daniel.mp3","15":"https://media.pasvenska123.se/2015/10/15-Ett-telefonsamtal.mp3","17":"https://media.pasvenska123.se/2015/10/17-Daniels-dag.mp3","19":"https://media.pasvenska123.se/2015/10/19-Hemma-hos-Daniel.mp3","22":"https://media.pasvenska123.se/2015/10/22-Tva-familjer.mp3","27":"https://media.pasvenska123.se/2015/10/27-Daniels-lagenhet.mp3","36":"https://media.pasvenska123.se/2015/10/36-Ett-restaurangbesok.mp3","38":"https://media.pasvenska123.se/2015/10/38-Daniels-fotoalbum.mp3","40":"https://media.pasvenska123.se/2015/10/40-Lund-Goteborg.mp3","43":"https://media.pasvenska123.se/2015/10/43-Hemma-hos-Jonas.mp3","45":"https://media.pasvenska123.se/2015/10/45-Dagens-fraga.mp3","49":"https://media.pasvenska123.se/2015/10/49-En-skon-helg-pa-sjon.mp3","57":"https://media.pasvenska123.se/2015/10/57-Goteborg-Abisko.mp3","60":"https://media.pasvenska123.se/2015/10/60-Ett-vykort-till-mamma.mp3","61":"https://media.pasvenska123.se/2015/10/61-Ett-brev-till-Asa.mp3","62":"https://media.pasvenska123.se/2015/10/62-En-orolig-mamma.mp3","65":"https://media.pasvenska123.se/2015/10/65-I-Stockholm.mp3","66":"https://media.pasvenska123.se/2015/10/66-I-Kungstradgarden.mp3","69":"https://media.pasvenska123.se/2015/10/69-Att-gifta-sig-eller-inte.mp3","70":"https://media.pasvenska123.se/2015/10/70-I-mobelaffaren.mp3","72":"https://media.pasvenska123.se/2015/10/72-Daniel-ar-sjuk.mp3","76":"https://media.pasvenska123.se/2015/10/76-En-sondagsmiddag.mp3","82":"https://media.pasvenska123.se/2015/10/82-Dagen-efter-50-arskalaset.mp3","85":"https://media.pasvenska123.se/2015/10/85-Drommar-och-verklighet.mp3","86":"https://media.pasvenska123.se/2015/10/86-Trasig-fodelsedagspresent.mp3","87":"https://media.pasvenska123.se/2015/10/87-Dagens-fraga.mp3","88":"https://media.pasvenska123.se/2015/10/88-Svenska-traditioner.mp3"};
+const classics={
+ frost:['Barnen från Frostmofjället','Laura Fitinghoff',41,'#e1f1ed'],
+ utv:['I utvecklingstid','Toini Topelius',18,'#f1eafa'],
+ valda:['Valda berättelser','Selma Lagerlöf',9,'#fbeaec']
+};
+function classicTiles(){
+ return Object.entries(classics).map(([id,[title,author,count,color]])=>{
+ const n=db.settings[id+'Page']||1;
+ return '<button class="bstile" style="background:'+color+'" data-bk="'+id+'"><span>A2–B1 · '+author+'<i>→</i></span><strong>'+title+'</strong><span>'+(db.settings[id+'Done']?'Leído ✓':n>1?'Continuar en '+n+'/'+count:'Empezar')+'</span></button>'
+ }).join('')
+}
+function classicExam(qa,vocab){
+ return '<div style="border-top:1px solid #dae6df;padding:16px 0;line-height:1.55">'+(vocab.length?'<details><summary style="cursor:pointer">Vocabulario</summary>'+vocab.map(([a,b])=>'<p><b>'+bkE(a)+'</b> · '+bkE(b)+'</p>').join('')+'</details>':'')+
+ '<details style="margin:12px 0"><summary style="cursor:pointer;font-weight:700;color:#236657">Mini test · '+qa.length+' preguntas</summary>'+qa.map(([q,a],i)=>'<div style="padding:16px 0;border-bottom:1px solid #e8efeb"><b lang="sv">'+(i+1)+'. '+bkE(q)+'</b><textarea lang="sv" aria-label="Respuesta '+(i+1)+'" placeholder="Skriv ditt svar…" rows="2" style="display:block;width:100%;box-sizing:border-box;font:inherit;border:1px solid #dae6df;border-radius:12px;padding:10px;margin:10px 0"></textarea><details><summary style="cursor:pointer">Comparar con el libro</summary><p lang="sv" style="padding:12px;background:#edf5ef;border-radius:10px">'+bkE(a)+'</p></details></div>').join('')+'</details></div>'
+}
+const dnHints={
+ 'mycket liten':'mycket liten · muy pequeño/a. Mycket intensifica el adjetivo liten.',
+ 'till vänster om':'till vänster om · a la izquierda de. Om introduce el punto de referencia.',
+ 'till höger om':'till höger om · a la derecha de. Om introduce el punto de referencia.',
+ 'så synd':'Så synd att jag måste arbeta! · ¡Qué pena que tenga que trabajar!',
+ 'huller om buller':'huller om buller · todo revuelto, sin orden. Aquí se refiere a las fotos.',
+ 'sitter just nu och skriver':'Jag sitter just nu och skriver · Ahora mismo estoy escribiendo, sentado. Sitter och destaca la acción en curso.'
+};
+function dnWords(x){
+ const s=bkE(x),lower=s.toLowerCase();
+ return s.replace(/[a-zåäö]+/gi,(t,i)=>{
+ const hint=Object.keys(dnHints).find(k=>{const j=lower.lastIndexOf(k,i);return j>=0&&i+t.length<=j+k.length&&!/[a-zåäö]/.test(lower[j-1]||'')&&!/[a-zåäö]/.test(lower[j+k.length]||'')});
+ return '<span data-dn="'+t+'" '+(hint?'data-note="'+hint+'"':'')+'>'+t+'</span>'
+ })
+}
+
 function storyView(){
- const prefs=db.settings,emma=bookScreen==='emma',all=storyLoad(emma?'emma':'text');
- const pages=emma?emmaPages:storyNums;
- const bookmark=emma?'emmaPage':'danielPage';
+ const prefs=db.settings,emma=bookScreen==='emma',classic=classics[bookScreen],all=storyLoad(classic?bookScreen:emma?'emma':'text');
+ const pages=classic?Array.from({length:classic[2]},(_,i)=>i+1):emma?emmaPages:storyNums;
+ const bookmark=classic?bookScreen+'Page':emma?'emmaPage':'danielPage';
  if(!pages.includes(prefs[bookmark]))prefs[bookmark]=pages[0];
  if(!all)return topbar()+'<section class="card">'+storyWait(all)+'</section>';
- const p=prefs[bookmark],idx=pages.indexOf(p),ch=emma?idx+1:1+storyChapters.findIndex(a=>a.includes(p)),track=storyTracks[p],[title,lines]=all[emma?idx:p];
+ const p=prefs[bookmark],idx=pages.indexOf(p),ch=classic||emma?idx+1:1+storyChapters.findIndex(a=>a.includes(p)),track=storyTracks[p],[title,lines,qa,vocab]=all[emma||classic?idx:p];
  const part=ch===1&&p>=14||ch===9&&p>=96||ch===12&&p>=129?'-del-2':[1,6,9,12].includes(ch)?'-del-1':'';
  const audio=emma?'https://www.aderalingua.com/learn-swedish/story-a2-'+ch:'https://pasvenska123.se/pa-svenska-1/ljud/larobokens-texter/avsnitt-'+ch+part+'/';
- const nav='<div class="dn-row">'+(idx?bkBtn('previous','← Anterior'):'')+'<small style="margin:auto">'+(idx+1)+' / '+pages.length+'</small>'+(idx<pages.length-1?bkBtn('forward','Siguiente →','btn-primary'):bkBtn('finish',(emma?prefs.emmaDone:prefs.danielDone)?'✓ Leído':'Terminar','btn-primary'))+'</div>';
- const words=x=>bkE(x).replace(/[a-zåäö]+/gi,t=>'<span data-dn="'+t+'">'+t+'</span>');
+ const nav='<div class="dn-row">'+(idx?bkBtn('previous','← Anterior'):'')+'<small style="margin:auto">'+(idx+1)+' / '+pages.length+'</small>'+(idx<pages.length-1?bkBtn('forward','Siguiente →','btn-primary'):bkBtn('finish',(classic?prefs[bookScreen+'Done']:emma?prefs.emmaDone:prefs.danielDone)?'✓ Leído':'Terminar','btn-primary'))+'</div>';
+ const words=dnWords;
  const para=x=>{
  const m=x.match(/^([A-ZÅÄÖ][a-zåäö-]+(?:, \d+(?: år)?)?): (.+)$/);
  if(m)return '<p class="dn-line"><b>'+bkE(m[1])+'</b><span>'+words(m[2])+'</span></p>';
@@ -385,12 +422,12 @@ function storyView(){
  .dn-bar div{background:#32836f;height:100%;border-radius:5px}
  @media(max-width:570px){.dn .dn-line{display:block}.dn-line b{display:block;line-height:1.6}}
  </style><section class="card dn">
- <div class="dn-row">${bkBtn('level','‹ A2')}<details style="margin-left:auto;max-width:72%"><summary style="cursor:pointer">Índice</summary><select id="story-page" aria-label="Elegir escena">${emma?emmaPages.map((k,j)=>'<option value="'+k+'" '+(k===p?'selected':'')+'>'+(j+1)+' · '+bkE(all[j][0])+'</option>').join(''):storyChapters.map((a,j)=>'<optgroup label="Avsnitt '+(j+1)+'">'+a.map(n=>'<option value="'+n+'" '+(n===p?'selected':'')+'>'+bkE(all[n][0])+'</option>').join('')+'</optgroup>').join('')}</select>${emma?'':bkBtn('practice','Lectura con traducción')}</details></div>
+ <div class="dn-row">${bkBtn('level','‹ A2')}<details style="margin-left:auto;max-width:72%"><summary style="cursor:pointer">Índice</summary><select id="story-page" aria-label="Elegir escena">${classic||emma?pages.map((k,j)=>'<option value="'+k+'" '+(k===p?'selected':'')+'>'+(j+1)+' · '+bkE(all[j][0])+'</option>').join(''):storyChapters.map((a,j)=>'<optgroup label="Avsnitt '+(j+1)+'">'+a.map(n=>'<option value="'+n+'" '+(n===p?'selected':'')+'>'+bkE(all[n][0])+'</option>').join('')+'</optgroup>').join('')}</select>${classic||emma?'':bkBtn('practice','Lectura con traducción')}</details></div>
  <div class="dn-bar"><div style="width:${100*(idx+1)/pages.length}%"></div></div>
  <h1 lang="sv">${bkE(title)}</h1>
- <div class="dn-row"><a class="btn btn-sm btn-soft" href="${audio}" rel="noopener" target="_blank">${emma?(ch<=13?'♫ Audio':'Aderalingua'):'♫ Pista '+(track||'del capítulo')} ↗</a><span style="flex:1"></span>${bkBtn('smaller','A−')}${bkBtn('larger','A+')}</div>
+ <div class="dn-row">${classic?'':(!emma&&dnMp[track]?'<audio id="dn-track" controls preload="none" style="width:min(100%,320px);height:40px" aria-label="Pista '+track+'" src="'+dnMp[track]+'"></audio>':'')+'<a class="btn btn-sm btn-soft" href="'+audio+'" rel="noopener" target="_blank">'+(emma?(ch<=13?'♫ Audio':'Aderalingua'):'Pista '+track)+' ↗</a>'}<span style="flex:1"></span>${bkBtn('smaller','A−')}${bkBtn('larger','A+')}</div>
  <article lang="sv" style="--dn-size:${prefs.danielFont||21}px">${lines.map(para).join('')}</article>
- ${dnExam(p,idx)}
+ ${classic?classicExam(qa,vocab):dnExam(p,idx)}
  ${nav}</section>`
 }
 let bookScreen='levels',shelfUser='';
@@ -409,11 +446,11 @@ function bookShelf(){
  <span><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 5Q8 1 1 3V18Q8 16 13 20Q18 16 25 18V3Q18 1 13 5V20"/></svg><i>→</i></span>
  <strong>${level?'A2':'Folkuniversitetet'}</strong>
  ${level?'':'<span>Daniels historia · '+(done?'Leído ✓':pos>0?'Continuar en '+(pos+1)+'/'+storyNums.length:'Empezar')+'</span>'}
- </button>${level?'':`<button class="bstile" style="background:#fff0d9;color:#634829" data-bk="emma"><span>ADERALINGUA<i>→</i></span><strong>Nya livet i Stockholm</strong><span>Emma · ${db.settings.emmaDone?'Leído ✓':db.settings.emmaPage?'Continuar en '+(emmaPages.indexOf(db.settings.emmaPage)+1)+'/15':'Empezar'}</span></button>`}</div>${level?'':'<details style="margin-top:22px"><summary class="muted small">Referencias</summary><p>På svenska! 1 · Lärobok<br>Ulla Göransson y Mai Parada · Folkuniversitetets förlag</p><p>Nya livet i Stockholm · Aderalingua · A2</p></details>'}</main>`
+ </button>${level?'':`<button class="bstile" style="background:#fff0d9;color:#634829" data-bk="emma"><span>ADERALINGUA<i>→</i></span><strong>Nya livet i Stockholm</strong><span>Emma · ${db.settings.emmaDone?'Leído ✓':db.settings.emmaPage?'Continuar en '+(emmaPages.indexOf(db.settings.emmaPage)+1)+'/15':'Empezar'}</span></button>`}${level?'':classicTiles()}</div>${level?'':'<details style="margin-top:22px"><summary class="muted small">Referencias</summary><p>På svenska! 1 · Lärobok<br>Ulla Göransson y Mai Parada · Folkuniversitetets förlag</p><p>Nya livet i Stockholm · Aderalingua · A2</p><p>Las tres lecturas A2–B1 son adaptaciones abreviadas en sueco moderno. Las preguntas y soluciones proceden de esas ediciones.</p></details>'}</main>`
 }
 function booksPage(){
  if(shelfUser!==activeProfile){shelfUser=activeProfile;openBookShelf()}
- if(bookScreen==='emma')return storyView();
+ if(classics[bookScreen]||bookScreen==='emma')return storyView();
  if(bookScreen!=='reader')return bookShelf();
  const settings=db.settings;
  if(!settings.danielTextV1){
@@ -442,14 +479,20 @@ function booksPage(){
 }
 document.addEventListener('change',async ev=>{
 
- if(ev.target.id==='story-page'){if(bookScreen==='emma')db.settings.emmaPage=ev.target.value;else db.settings.danielPage=Number(ev.target.value);bkSave();window.scrollTo(0,0)}
+ if(ev.target.id==='story-page'){if(classics[bookScreen])db.settings[bookScreen+'Page']=Number(ev.target.value);else if(bookScreen==='emma')db.settings.emmaPage=ev.target.value;else db.settings.danielPage=Number(ev.target.value);bkSave();window.scrollTo(0,0)}
 });
 document.addEventListener('click',ev=>{
  if(page!=='books')return;
  const dn=ev.target.closest('[data-dn]');
- if(dn){if(!window.getSelection()?.toString()){const t=dn.dataset.dn.toLowerCase();window.bkLookup(t,t)}return}
+ if(dn){if(!window.getSelection()?.toString()){const t=dn.dataset.dn.toLowerCase();window.bkLookup(t,t,dnHints[dn.dataset.note])}return}
  const b=ev.target.closest('[data-bk],[data-bk-word]');if(!b)return;
  const action=b.dataset.bk,prefs=db.settings;
+ if(Object.prototype.hasOwnProperty.call(classics,action)){bookScreen=action;render();window.scrollTo(0,0);return}
+ if(classics[bookScreen]&&['forward','previous','finish'].includes(action)){
+ if(action==='finish')prefs[bookScreen+'Done']=true;
+ else prefs[bookScreen+'Page']+=action==='forward'?1:-1;
+ bkSave();window.scrollTo(0,0);return
+ }
  if(action==='emma'){bookScreen='emma';render();window.scrollTo(0,0);return}
  if(bookScreen==='emma'&&['forward','previous','finish'].includes(action)){
  if(action==='finish')prefs.emmaDone=true;
