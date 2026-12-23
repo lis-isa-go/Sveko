@@ -280,19 +280,68 @@ Vad äter familjen på våffeldagen?|Våfflor|Ägg|Kräftor
 Vad får Erik på fars dag?|En slips|En bok|En skjorta
 ¿Qué sirve la familia en la cama en los cumpleaños?|Café|Champán|Helado
 `.trim().split('\n').map(l=>l.split('|'));
+const emmaTests=`Var landar Emma?|På Arlanda|I Göteborg|I Kanada
+Vilken månad är det?|Mars|Juni|December
+Vem hjälper henne på tåget?|En man bredvid henne|En kollega|En polis
+Vem visar Emma runt på kontoret?|Sofia|Karin|Maja
+Hur långt är det till jobbet?|Tio minuter|En timme|En halvtimme
+¿Qué hacen durante la fika?|Descansan y charlan|Revisan contratos|Estudian gramática
+Varifrån kommer Rami?|Syrien|Kanada|Sverige
+Vad övar de på först?|Att presentera sig|Att handla mat|Att fråga om vägen
+¿Cómo se siente Emma al salir?|Cansada pero contenta|Enfadada con Sofia|Decepcionada con Rami
+Var träffar Emma Maja?|I Gamla stan|På jobbet|På tåget
+Vad visar Maja på Stortorget?|Ett café|En skola|Ett hotell
+¿Con qué compara Maja aprender un idioma?|Subir escaleras|Leer un mapa|Hacer un viaje
+Vilken dag handlar Emma?|Lördag|Fredag|Måndag
+Vad skannar hon när maskinen piper?|Bröd|Mjölk|Tomater
+Vem hjälper henne?|En anställd|En granne|En kund
+Vad har Emma med sig till Maja?|Tulpaner|En flaska vin|Choklad
+Vilka är Johan och Sara?|Majas grannar|Emmas syskon|Majas arbetskamrater
+¿Qué compara Sara con el kétchup sueco?|Lingonsylt|Potatismos|Filmjölk
+Vad är klockan när Emma vaknar?|08.27|09.12|07.08
+Var ligger busskortet?|I en sko|I jackan|På nattduksbordet
+Hinner Emma till mötet?|Ja, hon kommer i tid|Nej, det är redan slut|Mötet ställs in
+Hur reser de till Göteborg?|Med tåg|Med bil|Med båt
+Vad köper Emma i Haga?|En anteckningsbok|En pensel|En kamera
+Vad vill Emma börja göra?|Måla|Dansa|Spela gitarr
+Vad köper Emma i konstbutiken?|Ett akvarellset|En tavla|Ett skrivbord
+Vad arbetade Lars som?|Arkitekt|Lärare|Fotograf
+När träffas målargruppen?|På torsdagar|På tisdagar|På söndagar
+Vad målar Tove?|En katt med krona|En bro|Ett torn
+Varifrån känner Emma Rami?|Svenskkursen|Kontoret|Konstbutiken
+Hur länge målar gruppen?|Nästan två timmar|Tio minuter|Hela natten
+Var ligger galleriet?|I en källare|På ett tak|I en park
+Vem möter Emma i förrådet?|Agnes|Maja|Karin
+¿Qué le aconseja Agnes?|Pintar lo que siente|Copiar lo que ve|Usar menos colores
+Hur kommer gruppen till ön?|Med båt|Med buss|Till fots
+Var hamnar penseln?|I havet|I väskan|På båten
+Vad använder Emma sedan?|Fingrarna|En penna|En ny pensel
+Varför går alla ut?|Det är brandövning|Det är lunch|Det är strömavbrott
+Vad tappar Emma?|Skissblocket|Mobilen|Busskortet
+¿Cómo reaccionan sus compañeros?|Elogian sus dibujos|Los critican|No los miran
+Var är julmarknaden?|På Stortorget|Vid kontoret|I Göteborg
+Vad köper Maja till sin mamma?|En tomte|En halsduk|En trästjärna
+Vad dricker de när de fryser?|Varm glögg|Kaffe|Te
+Vad erbjuder chefen Emma?|Ett längre kontrakt|En resa|En ny lägenhet
+Vem ringer Emma på kvällen?|Sin syster|Sin mamma|Maja
+¿En qué punto termina la historia?|Aún tiene que decidir|Ya ha firmado|Ya está en Canadá
+`.trim().split('\n').map(l=>l.split('|'));
+const emmaPages=Array.from({length:15},(_,i)=>'emma'+(i+1));
 function dnExam(p,idx){
+ const questions=bookScreen==='emma'?emmaTests:dnTests;
+
  const result=db.settings.dnTests?.[p],answers=result?.answers||[],i=answers.length;
  let body='';
  if(result&&i===3){
- body='<div class="dn-row"><strong>'+answers.filter(x=>x===0).length+' / 3 correctas</strong>'+bkBtn('test-reset','Repetir')+'</div>'+answers.map((a,j)=>{const q=dnTests[idx*3+j];return '<p style="font-size:15px">'+(a?'✗ ':'✓ ')+bkE(q[0])+'<br><b>'+bkE(q[1])+'</b></p>'}).join('')
+ body='<div class="dn-row"><strong>'+answers.filter(x=>x===0).length+' / 3 correctas</strong>'+bkBtn('test-reset','Repetir')+'</div>'+answers.map((a,j)=>{const q=questions[idx*3+j];return '<p style="font-size:15px">'+(a?'✗ ':'✓ ')+bkE(q[0])+'<br><b>'+bkE(q[1])+'</b></p>'}).join('')
  }else if(result){
- const q=dnTests[idx*3+i];
+ const q=questions[idx*3+i];
  body='<small>Mini test · '+(i+1)+' / 3</small><h3 style="margin:10px 0">'+bkE(q[0])+'</h3>'+result.order[i].map(a=>'<button class="dn-opt" data-bk="pick-'+i+'-'+a+'">'+bkE(q[a+1])+'</button>').join('');
  }
  return '<div id="dn-exam" style="border-top:1px solid var(--line);margin:18px 0;padding-top:16px"><div class="dn-row">'+bkBtn('test-toggle',result?.open?'Cerrar test':i===3?'Mini test · '+answers.filter(x=>x===0).length+'/3':i?'Continuar test':'Mini test · 3 preguntas')+'</div>'+(result?.open?'<div style="padding:16px;margin-top:12px;background:#edf5ef;color:#19483e;border-radius:16px">'+body+'</div>':'')+'</div>'
 }
 function dnAnswer(action,prefs){
- const p=prefs.danielPage,bag=prefs.dnTests??={};
+ const p=bookScreen==='emma'?prefs.emmaPage:prefs.danielPage,bag=prefs.dnTests??={};
  if(!bag[p]||action==='test-reset')bag[p]={answers:[],order:Array.from({length:3},()=>shuffle([0,1,2])),open:true};
  else if(action==='test-toggle')bag[p].open=!bag[p].open;
  else{
@@ -303,12 +352,15 @@ function dnAnswer(action,prefs){
  bkSave();document.getElementById('dn-exam')?.scrollIntoView({block:'nearest'})
 }
 function storyView(){
- const prefs=db.settings,all=storyLoad('text');
+ const prefs=db.settings,emma=bookScreen==='emma',all=storyLoad(emma?'emma':'text');
+ const pages=emma?emmaPages:storyNums;
+ const bookmark=emma?'emmaPage':'danielPage';
+ if(!pages.includes(prefs[bookmark]))prefs[bookmark]=pages[0];
  if(!all)return topbar()+'<section class="card">'+storyWait(all)+'</section>';
- const p=storyNums.includes(prefs.danielPage)?prefs.danielPage:9,idx=storyNums.indexOf(p),ch=1+storyChapters.findIndex(a=>a.includes(p)),track=storyTracks[p],[title,lines]=all[p];
+ const p=prefs[bookmark],idx=pages.indexOf(p),ch=emma?idx+1:1+storyChapters.findIndex(a=>a.includes(p)),track=storyTracks[p],[title,lines]=all[emma?idx:p];
  const part=ch===1&&p>=14||ch===9&&p>=96||ch===12&&p>=129?'-del-2':[1,6,9,12].includes(ch)?'-del-1':'';
- const audio='https://pasvenska123.se/pa-svenska-1/ljud/larobokens-texter/avsnitt-'+ch+part+'/';
- const nav='<div class="dn-row">'+(idx?bkBtn('previous','← Anterior'):'')+'<small style="margin:auto">'+(idx+1)+' / '+storyNums.length+'</small>'+(idx<storyNums.length-1?bkBtn('forward','Siguiente →','btn-primary'):bkBtn('finish',prefs.danielDone?'✓ Leído':'Terminar','btn-primary'))+'</div>';
+ const audio=emma?'https://www.aderalingua.com/learn-swedish/story-a2-'+ch:'https://pasvenska123.se/pa-svenska-1/ljud/larobokens-texter/avsnitt-'+ch+part+'/';
+ const nav='<div class="dn-row">'+(idx?bkBtn('previous','← Anterior'):'')+'<small style="margin:auto">'+(idx+1)+' / '+pages.length+'</small>'+(idx<pages.length-1?bkBtn('forward','Siguiente →','btn-primary'):bkBtn('finish',(emma?prefs.emmaDone:prefs.danielDone)?'✓ Leído':'Terminar','btn-primary'))+'</div>';
  const words=x=>bkE(x).replace(/[a-zåäö]+/gi,t=>'<span data-dn="'+t+'">'+t+'</span>');
  const para=x=>{
  const m=x.match(/^([A-ZÅÄÖ][a-zåäö-]+(?:, \d+(?: år)?)?): (.+)$/);
@@ -333,10 +385,10 @@ function storyView(){
  .dn-bar div{background:#32836f;height:100%;border-radius:5px}
  @media(max-width:570px){.dn .dn-line{display:block}.dn-line b{display:block;line-height:1.6}}
  </style><section class="card dn">
- <div class="dn-row">${bkBtn('level','‹ A2')}<details style="margin-left:auto;max-width:72%"><summary style="cursor:pointer">Índice</summary><select id="story-page" aria-label="Elegir escena">${storyChapters.map((a,j)=>'<optgroup label="Avsnitt '+(j+1)+'">'+a.map(n=>'<option value="'+n+'" '+(n===p?'selected':'')+'>'+bkE(all[n][0])+'</option>').join('')+'</optgroup>').join('')}</select><div style="margin-top:8px">${bkBtn('practice','Lectura con traducción')}</div></details></div>
- <div class="dn-bar"><div style="width:${100*(idx+1)/storyNums.length}%"></div></div>
+ <div class="dn-row">${bkBtn('level','‹ A2')}<details style="margin-left:auto;max-width:72%"><summary style="cursor:pointer">Índice</summary><select id="story-page" aria-label="Elegir escena">${emma?emmaPages.map((k,j)=>'<option value="'+k+'" '+(k===p?'selected':'')+'>'+(j+1)+' · '+bkE(all[j][0])+'</option>').join(''):storyChapters.map((a,j)=>'<optgroup label="Avsnitt '+(j+1)+'">'+a.map(n=>'<option value="'+n+'" '+(n===p?'selected':'')+'>'+bkE(all[n][0])+'</option>').join('')+'</optgroup>').join('')}</select>${emma?'':bkBtn('practice','Lectura con traducción')}</details></div>
+ <div class="dn-bar"><div style="width:${100*(idx+1)/pages.length}%"></div></div>
  <h1 lang="sv">${bkE(title)}</h1>
- <div class="dn-row"><a class="btn btn-sm btn-soft" href="${audio}" rel="noopener" target="_blank">♫ Pista ${track||'del capítulo'} ↗</a><span style="flex:1"></span>${bkBtn('smaller','A−')}${bkBtn('larger','A+')}</div>
+ <div class="dn-row"><a class="btn btn-sm btn-soft" href="${audio}" rel="noopener" target="_blank">${emma?(ch<=13?'♫ Audio':'Aderalingua'):'♫ Pista '+(track||'del capítulo')} ↗</a><span style="flex:1"></span>${bkBtn('smaller','A−')}${bkBtn('larger','A+')}</div>
  <article lang="sv" style="--dn-size:${prefs.danielFont||21}px">${lines.map(para).join('')}</article>
  ${dnExam(p,idx)}
  ${nav}</section>`
@@ -353,14 +405,15 @@ function bookShelf(){
  .bshelf .bstile span{display:flex;justify-content:space-between;align-items:center;font-size:14px}
  .bshelf .bstile i{font:22px system-ui}.bshelf .bstile.bbook{background:#e9eefb;color:#294a63}
  </style><main class="bshelf">${level?'':bkBtn('levels','‹ Libros')}<h1>${level?'Libros':'A2'}</h1>
- <button class="bstile ${level?'':'bbook'}" data-bk="${level?'level':'openbook'}">
+ <div style="display:flex;flex-wrap:wrap;gap:14px"><button class="bstile ${level?'':'bbook'}" data-bk="${level?'level':'openbook'}">
  <span><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 5Q8 1 1 3V18Q8 16 13 20Q18 16 25 18V3Q18 1 13 5V20"/></svg><i>→</i></span>
  <strong>${level?'A2':'Folkuniversitetet'}</strong>
  ${level?'':'<span>Daniels historia · '+(done?'Leído ✓':pos>0?'Continuar en '+(pos+1)+'/'+storyNums.length:'Empezar')+'</span>'}
- </button>${level?'':'<details style="margin-top:22px"><summary class="muted small">Referencia del libro</summary><p>På svenska! 1 · Lärobok<br>Ulla Göransson y Mai Parada · Folkuniversitetets förlag</p></details>'}</main>`
+ </button>${level?'':`<button class="bstile" style="background:#fff0d9;color:#634829" data-bk="emma"><span>ADERALINGUA<i>→</i></span><strong>Nya livet i Stockholm</strong><span>Emma · ${db.settings.emmaDone?'Leído ✓':db.settings.emmaPage?'Continuar en '+(emmaPages.indexOf(db.settings.emmaPage)+1)+'/15':'Empezar'}</span></button>`}</div>${level?'':'<details style="margin-top:22px"><summary class="muted small">Referencias</summary><p>På svenska! 1 · Lärobok<br>Ulla Göransson y Mai Parada · Folkuniversitetets förlag</p><p>Nya livet i Stockholm · Aderalingua · A2</p></details>'}</main>`
 }
 function booksPage(){
  if(shelfUser!==activeProfile){shelfUser=activeProfile;openBookShelf()}
+ if(bookScreen==='emma')return storyView();
  if(bookScreen!=='reader')return bookShelf();
  const settings=db.settings;
  if(!settings.danielTextV1){
@@ -389,7 +442,7 @@ function booksPage(){
 }
 document.addEventListener('change',async ev=>{
 
- if(ev.target.id==='story-page'){db.settings.danielPage=Number(ev.target.value);bkSave();window.scrollTo(0,0)}
+ if(ev.target.id==='story-page'){if(bookScreen==='emma')db.settings.emmaPage=ev.target.value;else db.settings.danielPage=Number(ev.target.value);bkSave();window.scrollTo(0,0)}
 });
 document.addEventListener('click',ev=>{
  if(page!=='books')return;
@@ -397,6 +450,12 @@ document.addEventListener('click',ev=>{
  if(dn){if(!window.getSelection()?.toString()){const t=dn.dataset.dn.toLowerCase();window.bkLookup(t,t)}return}
  const b=ev.target.closest('[data-bk],[data-bk-word]');if(!b)return;
  const action=b.dataset.bk,prefs=db.settings;
+ if(action==='emma'){bookScreen='emma';render();window.scrollTo(0,0);return}
+ if(bookScreen==='emma'&&['forward','previous','finish'].includes(action)){
+ if(action==='finish')prefs.emmaDone=true;
+ else prefs.emmaPage=emmaPages[emmaPages.indexOf(prefs.emmaPage)+(action==='forward'?1:-1)];
+ bkSave();window.scrollTo(0,0);return
+ }
  if(action?.startsWith('test-')||action?.startsWith('pick-')){dnAnswer(action,prefs);return}
  if(['levels','level','openbook'].includes(action)){
  bookScreen=action==='levels'?'levels':action==='level'?'a2':'reader';
