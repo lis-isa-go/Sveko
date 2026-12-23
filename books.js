@@ -171,7 +171,7 @@ function bkParse(raw){
  })
 }
 function bkBtn(a,l,c='btn-soft'){return '<button class="btn btn-sm '+c+'" data-bk="'+a+'">'+l+'</button>'}
-const storyChapters=[[7,8,9,16],[24,26],[28,32,33],[42,43],[52,56,57,58],[60,63,65],[70],[85,88],[90,92,93,96,97,98,99,102],[104,106,108,109],[114],[124,125,127,128,129,132]];
+const storyChapters=[[9,16],[24,26],[28,32],[42],[52,56,57,58],[60,63,65],[70],[85],[90,92,93,96,98],[104,106,108],[114],[124,127,128,129,132]];
 const storyNums=storyChapters.flat(),storyTracks={8:1,9:2,16:10,24:15,26:17,28:19,32:22,42:27,43:27,52:36,56:38,57:38,58:38,60:40,63:43,70:49,85:57,90:60,92:61,93:62,96:65,97:65,98:66,99:66,104:69,106:70,108:72,109:72,114:76,124:82,125:83,127:85,128:86,129:87,132:88};
 let storySession=null;
 function storyLoad(id){
@@ -184,7 +184,7 @@ function storyLoad(id){
  try{
  const {data,error}=await cloud.from('sveko_readings').select('body').eq('id','ps1-'+id).single();
  if(error||!data?.body)throw Error();
- cache.set(id,id==='practice'?JSON.parse(data.body):data.body)
+ cache.set(id,JSON.parse(data.body))
  }catch{cache.set(id,false)}
  if(page==='books'&&authUser?.id===user&&storySession?.items===cache)render()
  })
@@ -193,20 +193,48 @@ function storyLoad(id){
 }
 function storyWait(x){return x===false?'<p>No se pudo abrir la lectura. Comprueba tu conexión y tu cuenta de Sveko.</p>'+bkBtn('reload','Reintentar'):'<p role="status">Abriendo la lectura…</p>'}
 function storyView(){
- const prefs=db.settings,idx=storyNums.includes(prefs.danielPage)?storyNums.indexOf(prefs.danielPage):0,p=storyNums[idx],ch=1+storyChapters.findIndex(a=>a.includes(p)),track=storyTracks[p],body=storyLoad(p);
+ const prefs=db.settings,all=storyLoad('text');
+ if(!all)return topbar()+'<section class="card">'+storyWait(all)+'</section>';
+ const p=storyNums.includes(prefs.danielPage)?prefs.danielPage:9,idx=storyNums.indexOf(p),ch=1+storyChapters.findIndex(a=>a.includes(p)),track=storyTracks[p],[title,lines]=all[p];
  const part=ch===1&&p>=14||ch===9&&p>=96||ch===12&&p>=129?'-del-2':[1,6,9,12].includes(ch)?'-del-1':'';
- const audio='https://pasvenska123.se/pa-svenska-1/ljud/larobokens-texter/'+(track?'avsnitt-'+ch+part+'/':'');
- const controls='<div class="bk-tools">'+(idx?bkBtn('previous','← Anterior'):'')+'<span style="flex:1;text-align:center">'+(idx+1)+' / '+storyNums.length+'</span>'+(idx<storyNums.length-1?bkBtn('forward','Siguiente →','btn-primary'):bkBtn('finish',prefs.danielDone?'✓ Leído':'Terminar','btn-primary'))+'</div>';
- return topbar()+`<style>.daniel{max-width:880px;margin:auto;padding:clamp(12px,3vw,30px)}.daniel .bk-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:15px 0}.daniel select{background:#edf5ef;border:0;border-radius:12px;padding:12px;color:#194c40;max-width:100%;flex:1;min-width:170px}.daniel img{display:block;width:100%;border-radius:8px}.daniel progress{width:100%;accent-color:#287966;height:6px}.daniel a{text-decoration:none}</style>
- <section class="card daniel"><div class="eyebrow">LIBROS · PÅ SVENSKA! 1 · LÄROBOK</div><h1>Daniels historia</h1>
- <small>Ulla Göransson y Mai Parada · Folkuniversitetets förlag</small>
- <div class="bk-tools"><select id="story-page" aria-label="Ir a una página">${storyChapters.map((a,j)=>'<optgroup label="Avsnitt '+(j+1)+'">'+a.map(n=>'<option value="'+n+'" '+(n===p?'selected':'')+'>'+(j+1)+' · pág. '+n+' · '+({7:'Personer',8:'Hej och välkommen!',16:'Vem är det?',24:'Ett telefonsamtal',32:'Två familjer',52:'Ett restaurangbesök',63:'Hemma hos Jonas',92:'Ett brev till Åsa',93:'En orolig mamma',96:'I Stockholm',98:'I Kungsträdgården',102:'Jonas mejl till Pelle',106:'I möbelaffären',108:'Daniel är sjuk',127:'Drömmar och verklighet',128:'Trasig födelsedagspresent',129:'Dagens fråga',132:'Svenska traditioner'}[n]||(n==+chapters[j][1]?chapters[j][0]:'Avsnitt '+(j+1)))+'</option>').join('')+'</optgroup>').join('')}</select>
- <a class="btn btn-sm btn-soft" href="${audio}" rel="noopener" target="_blank">♫ ${track?'Pista '+track:'Audios'} ↗</a>${bkBtn('practice','Lectura interactiva · '+ch)}</div>
- <progress max="${storyNums.length}" value="${idx+1}"></progress>${controls}
- ${body?'<div style="overflow:auto"><img id="bk-sheet" alt="På svenska! 1 · página '+p+'" src="data:image/webp;base64,'+body+'"></div>':storyWait(body)}
- ${body?controls:''}<small>Las páginas siguen a Daniel y su entorno. Se omiten actividades y temas independientes. Toca la página para ampliarla.</small></section>`
+ const audio='https://pasvenska123.se/pa-svenska-1/ljud/larobokens-texter/avsnitt-'+ch+part+'/';
+ const nav='<div class="dn-row">'+(idx?bkBtn('previous','← Anterior'):'')+'<small style="margin:auto">'+(idx+1)+' / '+storyNums.length+'</small>'+(idx<storyNums.length-1?bkBtn('forward','Siguiente →','btn-primary'):bkBtn('finish',prefs.danielDone?'✓ Leído':'Terminar','btn-primary'))+'</div>';
+ const words=x=>bkE(x).replace(/[a-zåäö]+/gi,t=>'<span data-dn="'+t+'">'+t+'</span>');
+ const para=x=>{
+ const m=x.match(/^([A-ZÅÄÖ][a-zåäö-]+(?:, \d+(?: år)?)?): (.+)$/);
+ if(m)return '<p class="dn-line"><b>'+bkE(m[1])+'</b><span>'+words(m[2])+'</span></p>';
+ return '<p>'+words(x)+'</p>'
+ };
+ return topbar()+`<style>
+ .dn.card{max-width:814px;margin:12px auto;padding:clamp(16px,5vw,60px);border-radius:24px}
+ .dn .dn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .dn select{flex:1;min-width:120px;max-width:100%;border:0;border-radius:12px;background:#edf5ef;color:#194c40;padding:12px;font:inherit;font-size:15px}
+ .dn h1{font-size:clamp(29px,4vw,40px);margin:7px 0 16px;line-height:1.15}
+ .dn article{font:var(--dn-size)/1.76 Georgia,serif;color:inherit;overflow-wrap:anywhere;user-select:text;margin:30px auto;max-width:61ch}
+ .dn article p{margin:0 0 .95em}
+ .dn [data-dn]{cursor:pointer;border-radius:4px}
+ .dn [data-dn]:hover{background:#e2f1e8;color:#184c40}
+ .dn .dn-line{display:grid;grid-template-columns:6em 1fr;gap:8px}
+ .dn-line b{font:700 .77em/2.25 system-ui;color:#30816e}
+ .dn a{text-decoration:none}
+ .dn small{font-size:13px;opacity:.83}
+ .dn .dn-bar{height:4px;background:#e8efeb;margin:18px 0 28px;border-radius:5px}
+ .dn-bar div{background:#32836f;height:100%;border-radius:5px}
+ @media(max-width:570px){.dn .dn-line{display:block}.dn-line b{display:block;line-height:1.6}}
+ </style><section class="card dn">
+ <div class="dn-row"><span class="eyebrow">DANIELS HISTORIA</span><select id="story-page" aria-label="Elegir escena">${storyChapters.map((a,j)=>'<optgroup label="Avsnitt '+(j+1)+'">'+a.map(n=>'<option value="'+n+'" '+(n===p?'selected':'')+'>'+bkE(all[n][0])+'</option>').join('')+'</optgroup>').join('')}</select></div>
+ <div class="dn-bar"><div style="width:${100*(idx+1)/storyNums.length}%"></div></div>
+ <div class="eyebrow">AVSNITT ${ch} · PÁG. ${p}</div><h1 lang="sv">${bkE(title)}</h1>
+ <div class="dn-row"><a class="btn btn-sm btn-soft" href="${audio}" rel="noopener" target="_blank">♫ Pista ${track||'del capítulo'} ↗</a>${bkBtn('practice','Practicar · '+ch)}<span style="flex:1"></span>${bkBtn('smaller','A−')}${bkBtn('larger','A+')}</div>
+ <article lang="sv" style="--dn-size:${prefs.danielFont||21}px">${lines.map(para).join('')}</article>
+ ${nav}<hr style="border:0;border-top:1px solid var(--line);margin:20px 0 12px"><small>På svenska! 1 · Lärobok · Ulla Göransson y Mai Parada · Folkuniversitetets förlag</small></section>`
 }
 function booksPage(){
+ const settings=db.settings;
+ if(!settings.danielTextV1){
+ settings.danielPage=({7:9,8:9,33:32,43:42,88:85,97:96,99:98,102:98,109:108,125:124})[settings.danielPage]||settings.danielPage||9;
+ settings.danielPractice=false;settings.danielTextV1=true
+ }
  if(!db.settings.danielPractice)return storyView();
  if(!bkData())return topbar()+'<section class="card">'+bkBtn('story','← Historia de Daniel')+storyWait(bkData())+'</section>';
 
@@ -232,12 +260,14 @@ document.addEventListener('change',async ev=>{
 });
 document.addEventListener('click',ev=>{
  if(page!=='books')return;
- if(ev.target.id==='bk-sheet'){ev.target.style.width=ev.target.style.width?'':'175%';ev.target.style.maxWidth='none';return}
+ const dn=ev.target.closest('[data-dn]');
+ if(dn){if(!window.getSelection()?.toString()){const t=dn.dataset.dn.toLowerCase();window.bkLookup(t,t)}return}
  const b=ev.target.closest('[data-bk],[data-bk-word]');if(!b)return;
  const action=b.dataset.bk,prefs=db.settings;
+ if(['larger','smaller'].includes(action)){prefs.danielFont=Math.min(31,Math.max(17,(prefs.danielFont||21)+(action==='larger'?2:-2)));bkSave();return}
  if(action==='reload'){storySession=null;render();return}
  if(['forward','previous','finish','practice','story'].includes(action)){
- const p=prefs.danielPage||7;
+ const p=prefs.danielPage||9;
  if(action==='practice'){bkNum=1+storyChapters.findIndex(a=>a.includes(p));prefs.readLast=bkNum;prefs.danielPractice=true;bkState().mode='read'}
  else if(action==='story')prefs.danielPractice=false;
  else if(action==='finish')prefs.danielDone=true;
