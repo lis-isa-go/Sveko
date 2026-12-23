@@ -373,6 +373,9 @@ function classicExam(qa,vocab){
  '<details style="margin:12px 0"><summary style="cursor:pointer;font-weight:700;color:#236657">Mini test · '+qa.length+' preguntas</summary>'+qa.map(([q,a],i)=>'<div style="padding:16px 0;border-bottom:1px solid #e8efeb"><b lang="sv">'+(i+1)+'. '+bkE(q)+'</b><textarea lang="sv" aria-label="Respuesta '+(i+1)+'" placeholder="Skriv ditt svar…" rows="2" style="display:block;width:100%;box-sizing:border-box;font:inherit;border:1px solid #dae6df;border-radius:12px;padding:10px;margin:10px 0"></textarea><details><summary style="cursor:pointer">Comparar con el libro</summary><p lang="sv" style="padding:12px;background:#edf5ef;border-radius:10px">'+bkE(a)+'</p></details></div>').join('')+'</details></div>'
 }
 const dnHints={
+ 'en mycket liten lägenhet':['en |mycket| liten lägenhet','un apartamento |muy| pequeño','Mycket intensifica el adjetivo liten. En es el artículo «un» de lägenhet.'],
+ 'till vänster om fönstren':['till vänster |om| fönstren','a la izquierda |de| las ventanas','Om introduce el punto de referencia. Till vänster por sí solo significa «a la izquierda».'],
+ 'till höger om fönstren':['till höger |om| fönstren','a la derecha |de| las ventanas','Om introduce el punto de referencia. Till höger por sí solo significa «a la derecha».'],
  'mycket liten':'mycket liten · muy pequeño/a. Mycket intensifica el adjetivo liten.',
  'till vänster om':'till vänster om · a la izquierda de. Om introduce el punto de referencia.',
  'till höger om':'till höger om · a la derecha de. Om introduce el punto de referencia.',
