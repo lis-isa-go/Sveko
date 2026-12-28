@@ -18,3 +18,6 @@
 
 ## Protección de A2
 El generador antiguo solo se ejecuta manualmente y entrega un artefacto candidato; jamás sustituye automáticamente a2.js ni las traducciones revisadas.
+
+## Contraste privado automático
+La segunda tarea `sveko-open-dictionary-review` consulta UniMorph cada vez que cambia la revisión del banco o el conjunto de solicitudes (y refresca como máximo a diario si no cambia nada). Descarga el archivo público; compara términos de los perfiles dentro de la base de datos, sin transmitírselos a la fuente externa. Los candidatos se conservan en `sveko_maintenance.request_source_matches`; los resultados y errores en `source_checks`. No certifica traducciones ni resuelve solicitudes por sí sola. Primera ejecución real: 44 solicitudes examinadas, 18 con al menos un candidato. Las dos tareas tienen RLS sin acceso de los perfiles y no modifican el progreso.
