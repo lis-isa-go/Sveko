@@ -1,0 +1,9 @@
+# v254 — Reorganización del lector y revisión editorial inicial
+
+- Índice desplegable por capítulos; no se muestran como lecturas la portada, índices impresos, páginas sin contenido útil ni solucionarios. Los registros originales se conservan.
+- Unidades de lectura cortas, separadas por bloques; 213 en Yrkessvenska, 167 en Läkarsvenska y 156 en Medicinsk svenska. Las respuestas solo aparecen en unidades con preguntas detectadas. El reconocimiento automático de preguntas puede fallar.
+- Progreso compatible con el número de página original y subunidades; no se migran ni reinician los perfiles. Las notas guardadas mantienen su referencia a la página fuente.
+- Corrección contextual de i stället / istället e i stället för / istället för con prioridad de la expresión larga y consulta individual. Se conservan las fichas y los IDs originales.
+- Navegación de Folkuniversitetet y SFI agrupada en una barra coherente.
+- Revisión privada: 9 páginas de contenido de Yrkessvenska cotejadas visualmente; 225 otras páginas escaneadas comparadas con una segunda extracción OCR; 115 páginas digitales de Medicinsk procesadas. 28 correcciones conservadoras por concordancia de OCR, 18 uniones entre páginas. 126 páginas escaneadas señaladas para cotejo visual adicional. La revisión frase a frase de todos los libros NO está terminada. 30 páginas ocultas de navegación; 5 páginas del solucionario separado permanecen archivadas. Los campos originales de texto, página y método de extracción se conservan. Los libros y PDF no se incluyen en el repositorio público.
+- Pruebas locales de SFI, contexto (87 casos y 6 controles negativos), lector, racha y morfología (469 registros) superadas. No se declaran nuevas verificaciones externas de diccionario. La auditoría editorial permanente sigue siendo necesaria.

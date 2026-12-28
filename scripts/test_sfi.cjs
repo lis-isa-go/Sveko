@@ -87,7 +87,7 @@ assert.ok(bc.medAction('med-open-yrke'));
 const reader=bc.medReader();
 assert.match(reader,/data-dn="brukare"/);
 assert.ok(!reader.includes('<script>'));
-assert.match(reader,/med-note/);
+assert.doesNotMatch(reader,/<textarea id="med-note"/);
 bc.activeProfile='Lis';
 const lisKey=bc.medNoteKey('yrke',1);
 bc.activeProfile='Carla';
@@ -95,7 +95,7 @@ assert.notEqual(lisKey,bc.medNoteKey('yrke',1));
 assert.ok(bc.medAction('med-larger'));
 assert.equal(bc.db.settings['medical-reading-yrke'].font,23);
 assert.match(bc.medReader(),/--dn-size:23px/);
-assert.match(bc.medReader(),/Elegir página/);
+assert.match(bc.medReader(),/Elegir sección de lectura/);
 assert.match(bc.medReader(),/Georgia,serif/);
 assert.match(bc.medReader(),/dn-bar/);
 delete memory['sveko-private-reading-v1'];
@@ -154,3 +154,26 @@ assert.match(renderedLayout,/data-dn="brukare"/);
 assert.doesNotMatch(bc.medStructured({blocks:[{type:'paragraph',text:'<script>alert(1)</script>'}]}),/<script>/);
 assert.throws(()=>bc.medValidate({...structuredFixture,books:[{...structuredFixture.books[0],pages:structuredFixture.books[0].pages.map((p,i)=>i===0?{...p,blocks:[{type:'html',text:'x'}]}:p)}]}),/Bloque de lectura/);
 console.log('OK: structured private page, headings, questions, glossary, contents, four-column table, escaping and old-schema compatibility.');
+
+// Reader units: skip front matter/answer keys, keep source-page progress and expose answers only with actual prompts.
+const unitFixture=[
+ {n:1,text:'Portada',method:'ocr',skip:'front',blocks:[{type:'heading',text:'Portada'}]},
+ {n:2,text:'Index',method:'ocr',skip:'front',blocks:[{type:'toc',text:'Kapitel'}]},
+ {n:3,text:'Prose',method:'ocr',chapter:'Kapitel ett',blocks:[{type:'paragraph',text:'En brukare läser. '.repeat(80)},{type:'paragraph',text:'Det är en ny mening.'}]},
+ {n:4,text:'Questions',method:'ocr',chapter:'Kapitel ett',blocks:[{type:'question',text:'1. Vad gör du?'}]},
+ {n:5,text:'Answers',method:'text',skip:'solutions',blocks:[{type:'paragraph',text:'Svar'}]}
+];
+const uu=bc.medUnits(unitFixture);
+assert.ok(uu.length>=3);
+assert.ok(uu.every(u=>[3,4].includes(u.n)));
+assert.equal(uu[0].n,3);
+assert.equal(bc.medUnitPosition(uu,{page:1}),0);
+assert.ok(uu.filter(u=>u.n===3).every(u=>!u.hasQuestions));
+assert.equal(uu.at(-1).hasQuestions,true);
+assert.match(bc.medAnswerBox({id:'yrke'},uu.at(-1)),/<textarea/);
+assert.equal(bc.medAnswerBox({id:'yrke'},uu[0]),'');
+assert.ok(bc.medUnitRead({read:[3]},uu[1]));
+assert.ok(bc.medUnitRead({readParts:[uu[0].unitKey]},uu[0]));
+assert.doesNotMatch(bc.medIndex(uu,0),/Portada|Svar/);
+assert.match(bc.medIndex(uu,0),/optgroup label="Kapitel ett"/);
+console.log('OK: virtual reading units, hidden front matter/solutions, source-page state, conditional questions and chapter selector.');

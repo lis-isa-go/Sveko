@@ -6,6 +6,7 @@ vm.createContext(sandbox);vm.runInContext(src,sandbox);
 const {readingMatches,readingLexemes,readingSense,readingTokens,readingLookupCandidates,dnWords,bkPages}=sandbox;
 const context=(s,word)=>{const t=readingLexemes(s),i=t.findIndex(x=>x.word===word);return readingMatches(s).find(x=>x.start<=t[i].start&&x.end>=t[i].end)||readingSense(s,t,i)};
 const cases=[
+ ['Vi går hem i stället.','stället','istället'],['Hon läser i stället för att vänta.','stället','istället för'],['Jag väljer te istället.','istället','istället'],
  ['Jag undrar vad han åt.','åt','äta'],['Hon åt middag.','åt','äta'],['Han vinkade åt mig.','åt','åt'],
  ['De skiljs åt.','åt','skiljas åt'],['Gå åt höger.','åt','åt höger'],['Det finns mycket mygg.','mygg','mygg'],
  ['Tänk om tåget är sent!','tänk','tänk om'],['Kom nu så lägger vi oss.','lägger','lägga sig'],
