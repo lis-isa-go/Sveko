@@ -1,0 +1,2002 @@
+{
+  "source": "https://svn.spraakbanken.gu.se/sb-arkiv/pub/lmf/saldom/saldom.xml",
+  "license": "CC BY 4.0",
+  "doi": "10.23695/agcm-ny22",
+  "sha256": "8e484c61722e6ac1b40812aa09d9bea56852c178a95754d7406e752943ea05b2",
+  "entries": [
+    {
+      "id": 30001,
+      "lemma": "adjektiv",
+      "source_pages": [
+        "journal-12",
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "adjektiv..nn.1"
+    },
+    {
+      "id": 30002,
+      "lemma": "akut",
+      "source_pages": [
+        "journal-02"
+      ],
+      "source": "saldo_full",
+      "lemgram": "akut..nn.1"
+    },
+    {
+      "id": 30003,
+      "lemma": "allergisk",
+      "source_pages": [
+        "journal-12",
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "allergisk..av.1"
+    },
+    {
+      "id": 30004,
+      "lemma": "anatomi",
+      "source_pages": [
+        "lektion-01"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "anatomi..nn.1"
+    },
+    {
+      "id": 30005,
+      "lemma": "andas",
+      "source_pages": [
+        "journal-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "andas..vb.1"
+    },
+    {
+      "id": 30006,
+      "lemma": "aptit",
+      "source_pages": [
+        "journal-12"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "aptit..nn.1"
+    },
+    {
+      "id": 30007,
+      "lemma": "arkitekt",
+      "source_pages": [
+        "lektion-45",
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "arkitekt..nn.1"
+    },
+    {
+      "id": 30008,
+      "lemma": "avgörande",
+      "source_pages": [
+        "lektion-50",
+        "lektion-51"
+      ],
+      "source": "saldo_full",
+      "lemgram": "avgörande..av.1"
+    },
+    {
+      "id": 30009,
+      "lemma": "bankett",
+      "source_pages": [
+        "lektion-45"
+      ],
+      "source": "saldo_full",
+      "lemgram": "bankett..nn.1"
+    },
+    {
+      "id": 30010,
+      "lemma": "befriare",
+      "source_pages": [
+        "lektion-51"
+      ],
+      "source": "saldo_full",
+      "lemgram": "befriare..nn.1"
+    },
+    {
+      "id": 30011,
+      "lemma": "behag",
+      "source_pages": [
+        "lektion-20"
+      ],
+      "source": "saldo_full",
+      "lemgram": "behag..nn.1"
+    },
+    {
+      "id": 30012,
+      "lemma": "belöning",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "belöning..nn.1"
+    },
+    {
+      "id": 30013,
+      "lemma": "bergssluttning",
+      "source_pages": [
+        "lektion-53"
+      ],
+      "source": "saldo_full",
+      "lemgram": "bergssluttning..nn.1"
+    },
+    {
+      "id": 30014,
+      "lemma": "bipolär",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "bipolär..av.1"
+    },
+    {
+      "id": 30015,
+      "lemma": "bjällra",
+      "source_pages": [
+        "lektion-48"
+      ],
+      "source": "saldo_full",
+      "lemgram": "bjällra..nn.1"
+    },
+    {
+      "id": 30016,
+      "lemma": "blek",
+      "source_pages": [
+        "lektion-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "blek..av.1"
+    },
+    {
+      "id": 30017,
+      "lemma": "blinka",
+      "source_pages": [
+        "lektion-48"
+      ],
+      "source": "saldo_full",
+      "lemgram": "blinka..vb.1"
+    },
+    {
+      "id": 30018,
+      "lemma": "blodig",
+      "source_pages": [
+        "lektion-51"
+      ],
+      "source": "saldo_full",
+      "lemgram": "blodig..av.1"
+    },
+    {
+      "id": 30019,
+      "lemma": "bofink",
+      "source_pages": [
+        "lektion-48"
+      ],
+      "source": "saldo_full",
+      "lemgram": "bofink..nn.1"
+    },
+    {
+      "id": 30020,
+      "lemma": "bostadsområde",
+      "source_pages": [
+        "lektion-53"
+      ],
+      "source": "saldo_full",
+      "lemgram": "bostadsområde..nn.1"
+    },
+    {
+      "id": 30021,
+      "lemma": "brudpar",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "brudpar..nn.1"
+    },
+    {
+      "id": 30022,
+      "lemma": "bröllop",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "bröllop..nn.1"
+    },
+    {
+      "id": 30023,
+      "lemma": "bröst",
+      "source_pages": [
+        "journal-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "bröst..nn.1"
+    },
+    {
+      "id": 30024,
+      "lemma": "ceremoni",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "ceremoni..nn.1"
+    },
+    {
+      "id": 30025,
+      "lemma": "dal",
+      "source_pages": [
+        "lektion-49"
+      ],
+      "source": "saldo_full",
+      "lemgram": "dal..nn.1"
+    },
+    {
+      "id": 30026,
+      "lemma": "depression",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "depression..nn.1"
+    },
+    {
+      "id": 30027,
+      "lemma": "deprimerad",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "deprimerad..av.1"
+    },
+    {
+      "id": 30028,
+      "lemma": "diabetes",
+      "source_pages": [
+        "journal-12",
+        "journal-13"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "diabetes..nn.1"
+    },
+    {
+      "id": 30029,
+      "lemma": "duns",
+      "source_pages": [
+        "lektion-24"
+      ],
+      "source": "saldo_full",
+      "lemgram": "duns..nn.1"
+    },
+    {
+      "id": 30030,
+      "lemma": "dynamit",
+      "source_pages": [
+        "lektion-39"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "dynamit..nn.1"
+    },
+    {
+      "id": 30031,
+      "lemma": "dämpa",
+      "source_pages": [
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "dämpa..vb.1"
+    },
+    {
+      "id": 30032,
+      "lemma": "ekvator",
+      "source_pages": [
+        "lektion-49"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "ekvator..nn.1"
+    },
+    {
+      "id": 30033,
+      "lemma": "epilepsi",
+      "source_pages": [
+        "journal-13"
+      ],
+      "source": "saldo_full",
+      "lemgram": "epilepsi..nn.1"
+    },
+    {
+      "id": 30034,
+      "lemma": "erövrare",
+      "source_pages": [
+        "lektion-49"
+      ],
+      "source": "saldo_full",
+      "lemgram": "erövrare..nn.1"
+    },
+    {
+      "id": 30035,
+      "lemma": "europé",
+      "source_pages": [
+        "lektion-50"
+      ],
+      "source": "saldo_full",
+      "lemgram": "europé..nn.1"
+    },
+    {
+      "id": 30036,
+      "lemma": "feber",
+      "source_pages": [
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "feber..nn.1"
+    },
+    {
+      "id": 30037,
+      "lemma": "festdeltagare",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "festdeltagare..nn.1"
+    },
+    {
+      "id": 30038,
+      "lemma": "festlig",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "festlig..av.1"
+    },
+    {
+      "id": 30039,
+      "lemma": "festsal",
+      "source_pages": [
+        "lektion-45"
+      ],
+      "source": "saldo_full",
+      "lemgram": "festsal..nn.1"
+    },
+    {
+      "id": 30040,
+      "lemma": "flott",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "flott..av.1"
+    },
+    {
+      "id": 30041,
+      "lemma": "fresk",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "fresk..nn.1"
+    },
+    {
+      "id": 30042,
+      "lemma": "frost",
+      "source_pages": [
+        "lektion-48"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "frost..nn.1"
+    },
+    {
+      "id": 30043,
+      "lemma": "färgglad",
+      "source_pages": [
+        "lektion-53"
+      ],
+      "source": "saldo_full",
+      "lemgram": "färgglad..av.1"
+    },
+    {
+      "id": 30044,
+      "lemma": "förkyld",
+      "source_pages": [
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "förkyld..av.1"
+    },
+    {
+      "id": 30045,
+      "lemma": "förlåta",
+      "source_pages": [
+        "lektion-48"
+      ],
+      "source": "saldo_full",
+      "lemgram": "förlåta..vb.1"
+    },
+    {
+      "id": 30046,
+      "lemma": "förmögenhet",
+      "source_pages": [
+        "lektion-39"
+      ],
+      "source": "saldo_full",
+      "lemgram": "förmögenhet..nn.1"
+    },
+    {
+      "id": 30047,
+      "lemma": "förstoppning",
+      "source_pages": [
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "förstoppning..nn.1"
+    },
+    {
+      "id": 30048,
+      "lemma": "försvåra",
+      "source_pages": [
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "försvåra..vb.1"
+    },
+    {
+      "id": 30049,
+      "lemma": "glida",
+      "source_pages": [
+        "journal-02"
+      ],
+      "source": "saldo_full",
+      "lemgram": "glida..vb.1"
+    },
+    {
+      "id": 30050,
+      "lemma": "glimma",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "glimma..vb.1"
+    },
+    {
+      "id": 30051,
+      "lemma": "gran",
+      "source_pages": [
+        "lektion-45",
+        "lektion-46",
+        "lektion-47",
+        "lektion-48",
+        "lektion-52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "gran..nn.1"
+    },
+    {
+      "id": 30052,
+      "lemma": "gravid",
+      "source_pages": [
+        "journal-13"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "gravid..av.1"
+    },
+    {
+      "id": 30053,
+      "lemma": "grönska",
+      "source_pages": [
+        "lektion-52"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "grönska..nn.1"
+    },
+    {
+      "id": 30054,
+      "lemma": "gyllene",
+      "source_pages": [
+        "lektion-45",
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "gyllene..av.1"
+    },
+    {
+      "id": 30055,
+      "lemma": "hicka",
+      "source_pages": [
+        "journal-14"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "hicka..nn.1"
+    },
+    {
+      "id": 30056,
+      "lemma": "hud",
+      "source_pages": [
+        "journal-13"
+      ],
+      "source": "saldo_full",
+      "lemgram": "hud..nn.1"
+    },
+    {
+      "id": 30057,
+      "lemma": "häftad",
+      "source_pages": [
+        "lektion-01"
+      ],
+      "source": "saldo_full",
+      "lemgram": "häftad..av.1"
+    },
+    {
+      "id": 30058,
+      "lemma": "härifrån",
+      "source_pages": [
+        "lektion-46",
+        "lektion-50"
+      ],
+      "source": "saldo_lemma",
+      "lemgram": "härifrån..ab.1"
+    },
+    {
+      "id": 30059,
+      "lemma": "högtidlig",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "högtidlig..av.1"
+    },
+    {
+      "id": 30060,
+      "lemma": "icke-religiös",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "icke-religiös..av.1"
+    },
+    {
+      "id": 30061,
+      "lemma": "illustrera",
+      "source_pages": [
+        "lektion-01"
+      ],
+      "source": "saldo_full",
+      "lemgram": "illustrera..vb.1"
+    },
+    {
+      "id": 30062,
+      "lemma": "imperium",
+      "source_pages": [
+        "lektion-50"
+      ],
+      "source": "saldo_full",
+      "lemgram": "imperium..nn.1"
+    },
+    {
+      "id": 30063,
+      "lemma": "inspirationskälla",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "inspirationskälla..nn.1"
+    },
+    {
+      "id": 30064,
+      "lemma": "inspirera",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "inspirera..vb.1"
+    },
+    {
+      "id": 30065,
+      "lemma": "irriterad",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "irriterad..av.1"
+    },
+    {
+      "id": 30066,
+      "lemma": "journal",
+      "source_pages": [
+        "journal-12",
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "journal..nn.1"
+    },
+    {
+      "id": 30067,
+      "lemma": "jämlikhet",
+      "source_pages": [
+        "lektion-51"
+      ],
+      "source": "saldo_full",
+      "lemgram": "jämlikhet..nn.1"
+    },
+    {
+      "id": 30068,
+      "lemma": "karibisk",
+      "source_pages": [
+        "lektion-49"
+      ],
+      "source": "saldo_full",
+      "lemgram": "karibisk..av.1"
+    },
+    {
+      "id": 30069,
+      "lemma": "kind",
+      "source_pages": [
+        "lektion-19",
+        "lektion-48"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kind..nn.1"
+    },
+    {
+      "id": 30070,
+      "lemma": "klang",
+      "source_pages": [
+        "lektion-48"
+      ],
+      "source": "saldo_full",
+      "lemgram": "klang..nn.1"
+    },
+    {
+      "id": 30071,
+      "lemma": "klyfta",
+      "source_pages": [
+        "lektion-53"
+      ],
+      "source": "saldo_full",
+      "lemgram": "klyfta..nn.1"
+    },
+    {
+      "id": 30072,
+      "lemma": "klä",
+      "source_pages": [
+        "lektion-45"
+      ],
+      "source": "saldo_full",
+      "lemgram": "klä..vb.1"
+    },
+    {
+      "id": 30073,
+      "lemma": "kolonialmakt",
+      "source_pages": [
+        "lektion-50"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kolonialmakt..nn.1"
+    },
+    {
+      "id": 30074,
+      "lemma": "kolonialtid",
+      "source_pages": [
+        "lektion-50"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "kolonialtid..nn.1"
+    },
+    {
+      "id": 30075,
+      "lemma": "kolumn",
+      "source_pages": [
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kolumn..nn.1"
+    },
+    {
+      "id": 30076,
+      "lemma": "kommunfullmäktige",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kommunfullmäktige..nn.1"
+    },
+    {
+      "id": 30077,
+      "lemma": "konstverk",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "konstverk..nn.1"
+    },
+    {
+      "id": 30078,
+      "lemma": "kontorsbyggnad",
+      "source_pages": [
+        "lektion-52",
+        "lektion-53"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kontorsbyggnad..nn.1"
+    },
+    {
+      "id": 30079,
+      "lemma": "kopiering",
+      "source_pages": [
+        "journal-13"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kopiering..nn.1"
+    },
+    {
+      "id": 30080,
+      "lemma": "kräkning",
+      "source_pages": [
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kräkning..nn.1"
+    },
+    {
+      "id": 30081,
+      "lemma": "kröna",
+      "source_pages": [
+        "lektion-45"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kröna..vb.1"
+    },
+    {
+      "id": 30082,
+      "lemma": "kunglighet",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kunglighet..nn.1"
+    },
+    {
+      "id": 30083,
+      "lemma": "kust",
+      "source_pages": [
+        "lektion-50"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kust..nn.1"
+    },
+    {
+      "id": 30084,
+      "lemma": "kvarter",
+      "source_pages": [
+        "lektion-50"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kvarter..nn.1"
+    },
+    {
+      "id": 30085,
+      "lemma": "kylig",
+      "source_pages": [
+        "lektion-48"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kylig..av.1"
+    },
+    {
+      "id": 30086,
+      "lemma": "legitimera",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "legitimera..vb.1"
+    },
+    {
+      "id": 30087,
+      "lemma": "lindrig",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "lindrig..av.1"
+    },
+    {
+      "id": 30088,
+      "lemma": "livlig",
+      "source_pages": [
+        "lektion-53"
+      ],
+      "source": "saldo_full",
+      "lemgram": "livlig..av.1"
+    },
+    {
+      "id": 30089,
+      "lemma": "lärobok",
+      "source_pages": [
+        "lektion-01"
+      ],
+      "source": "saldo_full",
+      "lemgram": "lärobok..nn.1"
+    },
+    {
+      "id": 30090,
+      "lemma": "mani",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "mani..nn.1"
+    },
+    {
+      "id": 30091,
+      "lemma": "medeltida",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "medeltida..av.1"
+    },
+    {
+      "id": 30092,
+      "lemma": "meny",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "meny..nn.1"
+    },
+    {
+      "id": 30093,
+      "lemma": "midsommarafton",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "midsommarafton..nn.1"
+    },
+    {
+      "id": 30094,
+      "lemma": "misstänksam",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "misstänksam..av.1"
+    },
+    {
+      "id": 30095,
+      "lemma": "modernitet",
+      "source_pages": [
+        "lektion-52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "modernitet..nn.1"
+    },
+    {
+      "id": 30096,
+      "lemma": "mosaik",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "mosaik..nn.1"
+    },
+    {
+      "id": 30097,
+      "lemma": "målning",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "målning..nn.1"
+    },
+    {
+      "id": 30098,
+      "lemma": "måne",
+      "source_pages": [
+        "lektion-01",
+        "lektion-48"
+      ],
+      "source": "saldo_full",
+      "lemgram": "måne..nn.1"
+    },
+    {
+      "id": 30099,
+      "lemma": "nedsatt",
+      "source_pages": [
+        "journal-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "nedsatt..av.1"
+    },
+    {
+      "id": 30100,
+      "lemma": "nedstämd",
+      "source_pages": [
+        "journal-13",
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "nedstämd..av.1"
+    },
+    {
+      "id": 30101,
+      "lemma": "nerför",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_lemma",
+      "lemgram": "nerför..pp.1"
+    },
+    {
+      "id": 30102,
+      "lemma": "nitroglycerin",
+      "source_pages": [
+        "lektion-39"
+      ],
+      "source": "saldo_full",
+      "lemgram": "nitroglycerin..nn.1"
+    },
+    {
+      "id": 30103,
+      "lemma": "nobelpristagare",
+      "source_pages": [
+        "lektion-45",
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "nobelpristagare..nn.1"
+    },
+    {
+      "id": 30104,
+      "lemma": "obehag",
+      "source_pages": [
+        "lektion-22"
+      ],
+      "source": "saldo_full",
+      "lemgram": "obehag..nn.1"
+    },
+    {
+      "id": 30105,
+      "lemma": "omge",
+      "source_pages": [
+        "lektion-45",
+        "lektion-49"
+      ],
+      "source": "saldo_full",
+      "lemgram": "omge..vb.1"
+    },
+    {
+      "id": 30106,
+      "lemma": "operera",
+      "source_pages": [
+        "journal-04",
+        "journal-06"
+      ],
+      "source": "saldo_full",
+      "lemgram": "operera..vb.1"
+    },
+    {
+      "id": 30107,
+      "lemma": "ordbildning",
+      "source_pages": [
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "ordbildning..nn.1"
+    },
+    {
+      "id": 30108,
+      "lemma": "palats",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "palats..nn.1"
+    },
+    {
+      "id": 30109,
+      "lemma": "pampig",
+      "source_pages": [
+        "lektion-45"
+      ],
+      "source": "saldo_full",
+      "lemgram": "pampig..av.1"
+    },
+    {
+      "id": 30110,
+      "lemma": "particip",
+      "source_pages": [
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "particip..nn.1"
+    },
+    {
+      "id": 30111,
+      "lemma": "porträtt",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "porträtt..nn.1"
+    },
+    {
+      "id": 30112,
+      "lemma": "prenumerera",
+      "source_pages": [
+        "lektion-01"
+      ],
+      "source": "saldo_full",
+      "lemgram": "prenumerera..vb.1"
+    },
+    {
+      "id": 30113,
+      "lemma": "prins",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "prins..nn.1"
+    },
+    {
+      "id": 30114,
+      "lemma": "procession",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "procession..nn.1"
+    },
+    {
+      "id": 30115,
+      "lemma": "pryda",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "pryda..vb.1"
+    },
+    {
+      "id": 30116,
+      "lemma": "pulsera",
+      "source_pages": [
+        "lektion-52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "pulsera..vb.1"
+    },
+    {
+      "id": 30117,
+      "lemma": "pälsdjur",
+      "source_pages": [
+        "journal-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "pälsdjur..nn.1"
+    },
+    {
+      "id": 30118,
+      "lemma": "påle",
+      "source_pages": [
+        "lektion-50"
+      ],
+      "source": "saldo_full",
+      "lemgram": "påle..nn.1"
+    },
+    {
+      "id": 30119,
+      "lemma": "revolutionera",
+      "source_pages": [
+        "lektion-39"
+      ],
+      "source": "saldo_full",
+      "lemgram": "revolutionera..vb.1"
+    },
+    {
+      "id": 30120,
+      "lemma": "riksvapen",
+      "source_pages": [
+        "lektion-45"
+      ],
+      "source": "saldo_full",
+      "lemgram": "riksvapen..nn.1"
+    },
+    {
+      "id": 30121,
+      "lemma": "rita",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "rita..vb.1"
+    },
+    {
+      "id": 30122,
+      "lemma": "rundvandring",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "rundvandring..nn.1"
+    },
+    {
+      "id": 30123,
+      "lemma": "rådhus",
+      "source_pages": [
+        "lektion-50"
+      ],
+      "source": "saldo_full",
+      "lemgram": "rådhus..nn.1"
+    },
+    {
+      "id": 30124,
+      "lemma": "röka",
+      "source_pages": [
+        "journal-13"
+      ],
+      "source": "saldo_full",
+      "lemgram": "röka..vb.1"
+    },
+    {
+      "id": 30125,
+      "lemma": "sal",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "sal..nn.1"
+    },
+    {
+      "id": 30126,
+      "lemma": "samtalsterapi",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "samtalsterapi..nn.1"
+    },
+    {
+      "id": 30127,
+      "lemma": "schizofreni",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "schizofreni..nn.1"
+    },
+    {
+      "id": 30128,
+      "lemma": "självsäker",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "självsäker..av.1"
+    },
+    {
+      "id": 30129,
+      "lemma": "skildra",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "skildra..vb.1"
+    },
+    {
+      "id": 30130,
+      "lemma": "skjutvapen",
+      "source_pages": [
+        "lektion-50"
+      ],
+      "source": "saldo_full",
+      "lemgram": "skjutvapen..nn.1"
+    },
+    {
+      "id": 30131,
+      "lemma": "skov",
+      "source_pages": [
+        "lektion-38"
+      ],
+      "source": "saldo_full",
+      "lemgram": "skov..nn.1"
+    },
+    {
+      "id": 30132,
+      "lemma": "skriftspråk",
+      "source_pages": [
+        "journal-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "skriftspråk..nn.1"
+    },
+    {
+      "id": 30133,
+      "lemma": "skulptur",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "skulptur..nn.1"
+    },
+    {
+      "id": 30134,
+      "lemma": "skyskrapa",
+      "source_pages": [
+        "lektion-52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "skyskrapa..nn.1"
+    },
+    {
+      "id": 30135,
+      "lemma": "sluttning",
+      "source_pages": [
+        "lektion-53"
+      ],
+      "source": "saldo_full",
+      "lemgram": "sluttning..nn.1"
+    },
+    {
+      "id": 30136,
+      "lemma": "smeknamn",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "smeknamn..nn.1"
+    },
+    {
+      "id": 30137,
+      "lemma": "spanjor",
+      "source_pages": [
+        "lektion-49",
+        "lektion-50"
+      ],
+      "source": "saldo_full",
+      "lemgram": "spanjor..nn.1"
+    },
+    {
+      "id": 30138,
+      "lemma": "stadsdel",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "stadsdel..nn.1"
+    },
+    {
+      "id": 30139,
+      "lemma": "stadshus",
+      "source_pages": [
+        "lektion-45",
+        "lektion-46",
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "stadshus..nn.1"
+    },
+    {
+      "id": 30140,
+      "lemma": "statsbesök",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_full",
+      "lemgram": "statsbesök..nn.1"
+    },
+    {
+      "id": 30141,
+      "lemma": "stel",
+      "source_pages": [
+        "journal-13"
+      ],
+      "source": "saldo_full",
+      "lemgram": "stel..av.1"
+    },
+    {
+      "id": 30142,
+      "lemma": "storslagen",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "storslagen..av.1"
+    },
+    {
+      "id": 30143,
+      "lemma": "storstad",
+      "source_pages": [
+        "lektion-52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "storstad..nn.1"
+    },
+    {
+      "id": 30144,
+      "lemma": "stuga",
+      "source_pages": [
+        "lektion-48"
+      ],
+      "source": "saldo_full",
+      "lemgram": "stuga..nn.1"
+    },
+    {
+      "id": 30145,
+      "lemma": "substantiv",
+      "source_pages": [
+        "journal-12",
+        "journal-14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "substantiv..nn.1"
+    },
+    {
+      "id": 30146,
+      "lemma": "substantivera",
+      "source_pages": [
+        "journal-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "substantivera..vb.1"
+    },
+    {
+      "id": 30147,
+      "lemma": "symtom",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "symtom..nn.1"
+    },
+    {
+      "id": 30148,
+      "lemma": "synlig",
+      "source_pages": [
+        "lektion-45"
+      ],
+      "source": "saldo_full",
+      "lemgram": "synlig..av.1"
+    },
+    {
+      "id": 30149,
+      "lemma": "söva",
+      "source_pages": [
+        "lektion-22"
+      ],
+      "source": "saldo_full",
+      "lemgram": "söva..vb.1"
+    },
+    {
+      "id": 30150,
+      "lemma": "takstol",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "takstol..nn.1"
+    },
+    {
+      "id": 30151,
+      "lemma": "talspråk",
+      "source_pages": [
+        "journal-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "talspråk..nn.1"
+    },
+    {
+      "id": 30152,
+      "lemma": "tavla",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "tavla..nn.1"
+    },
+    {
+      "id": 30153,
+      "lemma": "teater",
+      "source_pages": [
+        "lektion-52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "teater..nn.1"
+    },
+    {
+      "id": 30154,
+      "lemma": "tegel",
+      "source_pages": [
+        "lektion-45"
+      ],
+      "source": "saldo_full",
+      "lemgram": "tegel..nn.1"
+    },
+    {
+      "id": 30155,
+      "lemma": "titt",
+      "source_pages": [
+        "lektion-45"
+      ],
+      "source": "saldo_full",
+      "lemgram": "titt..nn.1"
+    },
+    {
+      "id": 30156,
+      "lemma": "torn",
+      "source_pages": [
+        "lektion-45",
+        "lektion-52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "torn..nn.1"
+    },
+    {
+      "id": 30157,
+      "lemma": "trappa",
+      "source_pages": [
+        "lektion-46",
+        "lektion-47",
+        "lektion-53"
+      ],
+      "source": "saldo_full",
+      "lemgram": "trappa..nn.1"
+    },
+    {
+      "id": 30158,
+      "lemma": "tvillingtorn",
+      "source_pages": [
+        "lektion-52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "tvillingtorn..nn.1"
+    },
+    {
+      "id": 30159,
+      "lemma": "tät",
+      "source_pages": [
+        "lektion-53"
+      ],
+      "source": "saldo_full",
+      "lemgram": "tät..av.1"
+    },
+    {
+      "id": 30160,
+      "lemma": "uppfinning",
+      "source_pages": [
+        "lektion-39"
+      ],
+      "source": "saldo_full",
+      "lemgram": "uppfinning..nn.1"
+    },
+    {
+      "id": 30161,
+      "lemma": "uppför",
+      "source_pages": [
+        "lektion-46"
+      ],
+      "source": "saldo_lemma",
+      "lemgram": "uppför..pp.1"
+    },
+    {
+      "id": 30162,
+      "lemma": "upphov",
+      "source_pages": [
+        "lektion-38"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "upphov..nn.1"
+    },
+    {
+      "id": 30163,
+      "lemma": "uppmärksammad",
+      "source_pages": [
+        "lektion-52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "uppmärksammad..av.1"
+    },
+    {
+      "id": 30164,
+      "lemma": "ursprungsbefolkning",
+      "source_pages": [
+        "lektion-49",
+        "lektion-50"
+      ],
+      "source": "saldo_full",
+      "lemgram": "ursprungsbefolkning..nn.1"
+    },
+    {
+      "id": 30165,
+      "lemma": "uttal",
+      "source_pages": [
+        "lektion-01"
+      ],
+      "source": "saldo_full",
+      "lemgram": "uttal..nn.1"
+    },
+    {
+      "id": 30166,
+      "lemma": "valv",
+      "source_pages": [
+        "lektion-45",
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "valv..nn.1"
+    },
+    {
+      "id": 30167,
+      "lemma": "verb",
+      "source_pages": [
+        "journal-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "verb..nn.1"
+    },
+    {
+      "id": 30168,
+      "lemma": "verbfras",
+      "source_pages": [
+        "journal-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "verbfras..nn.1"
+    },
+    {
+      "id": 30169,
+      "lemma": "vikingatida",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "vikingatida..av.1"
+    },
+    {
+      "id": 30170,
+      "lemma": "väggmålning",
+      "source_pages": [
+        "lektion-47"
+      ],
+      "source": "saldo_full",
+      "lemgram": "väggmålning..nn.1"
+    },
+    {
+      "id": 30171,
+      "lemma": "väldig",
+      "source_pages": [
+        "journal-13",
+        "lektion-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "väldig..av.1"
+    },
+    {
+      "id": 30172,
+      "lemma": "värk",
+      "source_pages": [
+        "journal-12"
+      ],
+      "source": "saldo_full",
+      "lemgram": "värk..nn.1"
+    },
+    {
+      "id": 30173,
+      "lemma": "växla",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "växla..vb.1"
+    },
+    {
+      "id": 30174,
+      "lemma": "vårdpersonal",
+      "source_pages": [
+        "lektion-01",
+        "lektion-37"
+      ],
+      "source": "saldo_partial",
+      "lemgram": "vårdpersonal..nn.1",
+      "note": "SALDO registra plurales; aquí se enseña su uso colectivo habitual."
+    },
+    {
+      "id": 30175,
+      "lemma": "årstid",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "årstid..nn.1"
+    },
+    {
+      "id": 30176,
+      "lemma": "överdriva",
+      "source_pages": [
+        "lektion-37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "överdriva..vb.1"
+    },
+    {
+      "id": 30177,
+      "lemma": "kortfattad",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kortfattad..av.1"
+    },
+    {
+      "id": 30178,
+      "lemma": "sammansatt",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "sammansatt..av.1"
+    },
+    {
+      "id": 30179,
+      "lemma": "andningssvårighet",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "andningssvårighet..nn.1"
+    },
+    {
+      "id": 30180,
+      "lemma": "bröstsmärta",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30181,
+      "lemma": "huvudvärk",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "huvudvärk..nn.1"
+    },
+    {
+      "id": 30182,
+      "lemma": "ryggont",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "ryggont..nn.1"
+    },
+    {
+      "id": 30183,
+      "lemma": "ryggsmärta",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30184,
+      "lemma": "halsont",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30185,
+      "lemma": "ledvärk",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "ledvärk..nn.1"
+    },
+    {
+      "id": 30186,
+      "lemma": "magont",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30187,
+      "lemma": "magsmärta",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "magsmärta..nn.1"
+    },
+    {
+      "id": 30188,
+      "lemma": "gångsvårighet",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30189,
+      "lemma": "synsvårighet",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30190,
+      "lemma": "talsvårighet",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "talsvårighet..nn.1"
+    },
+    {
+      "id": 30191,
+      "lemma": "aptitlöshet",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "aptitlöshet..nn.1"
+    },
+    {
+      "id": 30192,
+      "lemma": "sömnsvårighet",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "sömnsvårighet..nn.1"
+    },
+    {
+      "id": 30193,
+      "lemma": "insomningssvårighet",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30194,
+      "lemma": "pälsdjursallergi",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30195,
+      "lemma": "diabetiker",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "diabetiker..nn.1"
+    },
+    {
+      "id": 30196,
+      "lemma": "synnedsättning",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "synnedsättning..nn.1"
+    },
+    {
+      "id": 30197,
+      "lemma": "viktnedgång",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "viktnedgång..nn.1"
+    },
+    {
+      "id": 30198,
+      "lemma": "hörselnedsättning",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30199,
+      "lemma": "hudklåda",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30200,
+      "lemma": "alkoholmissbruk",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "alkoholmissbruk..nn.1"
+    },
+    {
+      "id": 30201,
+      "lemma": "alkoholmissbrukare",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "alkoholmissbrukare..nn.1"
+    },
+    {
+      "id": 30202,
+      "lemma": "feströkare",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30203,
+      "lemma": "ångestkänsla",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "ångestkänsla..nn.1"
+    },
+    {
+      "id": 30204,
+      "lemma": "nedstämdhet",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "nedstämdhet..nn.1"
+    },
+    {
+      "id": 30205,
+      "lemma": "epileptiker",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "epileptiker..nn.1"
+    },
+    {
+      "id": 30206,
+      "lemma": "oroskänsla",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30207,
+      "lemma": "graviditetsdiabetes",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30208,
+      "lemma": "morgonstelhet",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30209,
+      "lemma": "missbruka",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "missbruka..vb.1"
+    },
+    {
+      "id": 30210,
+      "lemma": "magsjuka",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "magsjuka..nn.1"
+    },
+    {
+      "id": 30211,
+      "lemma": "darrig",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "darrig..av.1"
+    },
+    {
+      "id": 30212,
+      "lemma": "andfådd",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "saldo_full",
+      "lemgram": "andfådd..av.1"
+    },
+    {
+      "id": 30213,
+      "lemma": "må illa",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "unimorph_full",
+      "reference": "https://raw.githubusercontent.com/unimorph/swe/master/swe",
+      "license": "CC BY-SA 3.0",
+      "sha256": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
+      "matched_slots": {
+        "V;IMP;ACT": [
+          "må illa"
+        ],
+        "V;IND;SG;ACT;PRS": [
+          "mår illa"
+        ],
+        "V;IND;SG;ACT;PST": [
+          "mådde illa"
+        ],
+        "V;NFIN;ACT": [
+          "må illa"
+        ],
+        "V;V.CVB;ACT": [
+          "mått illa"
+        ]
+      }
+    },
+    {
+      "id": 30214,
+      "lemma": "gå ner i vikt",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    },
+    {
+      "id": 30215,
+      "lemma": "göra om",
+      "source_pages": [
+        "journal-12–14"
+      ],
+      "source": "editorial_unverified"
+    }
+  ],
+  "skipped_existing": [
+    "led",
+    "pensionär",
+    "ensamstående",
+    "klia",
+    "hörsel",
+    "smärta"
+  ],
+  "unresolved": [
+    "ensamboende"
+  ],
+  "ocr": {
+    "tokens": 2181,
+    "direct_existing": 439,
+    "mapped_existing": 162,
+    "saldo_candidate_lemmas": 421,
+    "unmatched": 1247
+  },
+  "pages_reviewed": {
+    "Journalsvenska": 14,
+    "Avsnitt 3. Dialogen": 11,
+    "07 Lektion (01_10_26)": 53,
+    "substantive": 15,
+    "missing_or_partial_background": 63
+  }
+}

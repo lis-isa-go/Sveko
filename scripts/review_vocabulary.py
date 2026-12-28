@@ -12,7 +12,7 @@ def main():
     pos=extract(html,"A1_KELLY_POS")
     inf=extract(html,"SVEKO_INFLECTIONS")
     editorial=json.loads((ROOT/"vocabulary-editorial.json").read_text())
-    banks={"A1":extract(html,"WORDS_A1"),"A2":extract(a2,"SVEKO_A2_WORDS"),"Folk":extract(html,"FOLK_WORDS")}
+    banks={"A1":extract(html,"WORDS_A1"),"A2":extract(a2,"SVEKO_A2_WORDS"),"Folk":extract(html,"FOLK_WORDS"),"SFI":extract(html,"SFI_WORDS")}
     terms=defaultdict(set); pending=[]; totals={}; ids={}; duplicates=[]
     for level,bank in banks.items():
         seen=set(); typed=set(); expected=complete=0

@@ -17,6 +17,12 @@
       "expected": 271,
       "complete": 271,
       "pending": 0
+    },
+    "SFI": {
+      "entries": 215,
+      "expected": 183,
+      "complete": 183,
+      "pending": 0
     }
   },
   "pending": [],

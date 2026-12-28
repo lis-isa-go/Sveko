@@ -656,6 +656,31 @@ function storyView(){
  ${classic?classicExam(qa,vocab):dnExam(p,idx)}
  ${nav}</section>`
 }
+const SFI_READINGS=[{"id":"journal","title":"Ett besök på vårdcentralen","lines":[["Mira har haft ont i knät i några veckor. På vårdcentralen berättar hon om sina besvär.","A Mira le duele la rodilla desde hace unas semanas. En el centro de salud cuenta sus molestias."],["Läkaren frågar när smärtan började och om hon känner sig stel på morgonen.","La médica pregunta cuándo comenzó el dolor y si se siente rígida por las mañanas."],["Efter samtalet skriver läkaren en kort anteckning i journalen. Mira får sedan information om nästa besök.","Después de la conversación, la médica escribe una breve nota en la historia clínica. Luego Mira recibe información sobre la próxima visita."]],"questions":[["Var har Mira ont?",["I knät","I örat","I magen"],0],["Var skriver läkaren en anteckning?",["I tidningen","I journalen","På en karta"],1]]},{"id":"stad","title":"En förmiddag i Stockholm","lines":[["En lördag går Alex längs vattnet i Stockholm. Där ser Alex stadshuset och dess höga torn.","Un sábado, Alex camina junto al agua en Estocolmo. Allí ve el ayuntamiento y su alta torre."],["En guide berättar om arkitekten och om byggnadens olika salar. Några besökare fotograferar utsikten.","Una guía habla del arquitecto y de las diferentes salas del edificio. Algunos visitantes fotografían las vistas."],["Efter besöket sätter sig Alex på ett kafé och skriver ett meddelande till en vän.","Después de la visita, Alex se sienta en una cafetería y escribe un mensaje a un amigo."]],"questions":[["Vad ser Alex vid vattnet?",["En vårdcentral","Ett sjukhus","Stadshuset"],2],["Vad gör Alex efter besöket?",["Skriver ett meddelande","Tar tåget hem","Köper en karta"],0]]},{"id":"caracas","title":"En hälsning från Caracas","lines":[["Nora bor i Caracas och skriver till en vän i Sverige. Hon berättar om bergen runt staden och om den varma dagen.","Nora vive en Caracas y escribe a una amiga en Suecia. Le habla de las montañas alrededor de la ciudad y del día caluroso."],["På morgonen besöker hon en marknad med sin syster. De köper frukt och pratar med en försäljare.","Por la mañana visita un mercado con su hermana. Compran fruta y hablan con un vendedor."],["På kvällen tittar Nora på bilder från Sverige. Hon vill gärna besöka sin vän någon gång.","Por la noche, Nora mira fotos de Suecia. Le gustaría visitar a su amiga algún día."]],"questions":[["Vem följer med Nora till marknaden?",["Hennes syster","En läkare","Hennes lärare"],0],["Vad vill Nora göra någon gång?",["Flytta till ett berg","Besöka sin vän","Köpa en bil"],1]]}];
+
+let sfiReadingId='';
+function sfiReadingState(id){return db.settings['sfi-reading-'+id]||{answers:{},done:false}}
+function sfiReadingShelf(){return topbar()+'<section class="card"><div class="page-head"><h1>Lecturas · SFI</h1>'+bkBtn('level','‹ Libros · A2')+'</div><p class="muted">Lecturas originales de práctica, con traducción y comprensión.</p>'+SFI_READINGS.map(r=>'<div class="card"><h2>'+bkE(r.title)+'</h2>'+bkBtn('sfi-read-'+r.id,sfiReadingState(r.id).done?'✓ Leído · Abrir':'Leer','btn-primary')+'</div>').join('')+'</section>'}
+function sfiReadingView(){
+ const r=SFI_READINGS.find(x=>x.id===sfiReadingId);if(!r)return sfiReadingShelf();
+ const st=sfiReadingState(r.id),answers=st.answers||{};
+ return topbar()+'<style>.sfi-reader [data-dn]{cursor:pointer}.sfi-reader [data-dn]:hover{text-decoration:underline}.sfi-reader p[lang=sv]{font-size:21px;line-height:1.75}.sfi-reader .sfi-option{display:block;margin:8px 0}</style><section class="card sfi-reader">'+bkBtn('sfi-shelf','‹ Lecturas · SFI')+'<h1 lang="sv">'+bkE(r.title)+'</h1>'+r.lines.map(([sv,es])=>'<p lang="sv">'+dnWords(sv)+'</p><details><summary>Traducción</summary><p>'+bkE(es)+'</p></details>').join('')+'<h2>Comprensión</h2>'+r.questions.map(([q,opts,right],i)=>'<h3>'+bkE(q)+'</h3>'+opts.map((a,j)=>'<button class="btn btn-soft sfi-option" data-bk="sfi-answer-'+r.id+'-'+i+'-'+j+'">'+bkE(a)+'</button>').join('')+(Number.isInteger(answers[i])?'<p role="status">'+(answers[i]===right?'✓ Correcto':'Inténtalo de nuevo')+'</p>':'')).join('')+bkBtn('sfi-done-'+r.id,st.done?'✓ Leído':'Marcar como leído','btn-primary')+'</section>';
+}
+function sfiReadingAction(action){
+ if(action==='sfi-shelf'){bookScreen='sfi-shelf';render();window.scrollTo(0,0);return true}
+ const open=action?.match(/^sfi-read-([a-z]+)$/);
+ if(open&&SFI_READINGS.some(r=>r.id===open[1])){sfiReadingId=open[1];bookScreen='sfi-reader';render();window.scrollTo(0,0);return true}
+ const answer=action?.match(/^sfi-answer-([a-z]+)-(\d+)-(\d+)$/),done=action?.match(/^sfi-done-([a-z]+)$/);
+ if(!answer&&!done)return false;
+ const id=(answer||done)[1],r=SFI_READINGS.find(x=>x.id===id);if(!r)return false;
+ const prev=sfiReadingState(id),st={...prev,answers:{...prev.answers}};
+ if(answer){const q=Number(answer[2]),a=Number(answer[3]);if(!r.questions[q]||a>=r.questions[q][1].length)return false;st.answers[q]=a}
+ else st.done=true;
+ db.settings['sfi-reading-'+id]=st;
+ if(typeof markLearningDay==='function')markLearningDay();
+ bkSave();return true;
+}
+
 let bookScreen='levels',shelfUser='';
 function openBookShelf(){bookScreen='levels'}
 function bookShelf(){
@@ -672,10 +697,12 @@ function bookShelf(){
  <span><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 5Q8 1 1 3V18Q8 16 13 20Q18 16 25 18V3Q18 1 13 5V20"/></svg><i>→</i></span>
  <strong>${level?'A2':'Folkuniversitetet'}</strong>
  ${level?'':'<span>Daniels historia · '+(done?'Leído ✓':pos>0?'Continuar en '+(pos+1)+'/'+storyNums.length:'Empezar')+'</span>'}
- </button>${level?'':`<button class="bstile" style="background:#fff0d9;color:#634829" data-bk="emma"><span>ADERALINGUA<i>→</i></span><strong>Nya livet i Stockholm</strong><span>Emma · ${db.settings.emmaDone?'Leído ✓':db.settings.emmaPage?'Continuar en '+(emmaPages.indexOf(db.settings.emmaPage)+1)+'/15':'Empezar'}</span></button>`}${level?'':classicTiles()}</div>${level?'':'<details style="margin-top:22px"><summary class="muted small">Referencias</summary><p>På svenska! 1 · Lärobok<br>Ulla Göransson y Mai Parada · Folkuniversitetets förlag</p><p>Nya livet i Stockholm · Aderalingua · A2</p><p>Las tres lecturas A2–B1 son adaptaciones abreviadas en sueco moderno. Las preguntas y soluciones proceden de esas ediciones.</p></details>'}</main>`
+ </button>${level?'':`<button class="bstile" style="background:#fff0d9;color:#634829" data-bk="emma"><span>ADERALINGUA<i>→</i></span><strong>Nya livet i Stockholm</strong><span>Emma · ${db.settings.emmaDone?'Leído ✓':db.settings.emmaPage?'Continuar en '+(emmaPages.indexOf(db.settings.emmaPage)+1)+'/15':'Empezar'}</span></button>`}${level?'':classicTiles()}${level?'':'<button class="bstile" style="background:#e8f1eb" data-bk="sfi-shelf"><span>SFI · Ylva<i>→</i></span><strong>Lecturas de práctica</strong><span>'+SFI_READINGS.filter(r=>sfiReadingState(r.id).done).length+' / '+SFI_READINGS.length+' leídas</span></button>'}</div>${level?'':'<details style="margin-top:22px"><summary class="muted small">Referencias</summary><p>På svenska! 1 · Lärobok<br>Ulla Göransson y Mai Parada · Folkuniversitetets förlag</p><p>Nya livet i Stockholm · Aderalingua · A2</p><p>Las tres lecturas A2–B1 son adaptaciones abreviadas en sueco moderno. Las preguntas y soluciones proceden de esas ediciones.</p></details>'}</main>`
 }
 function booksPage(){
  if(shelfUser!==activeProfile){shelfUser=activeProfile;openBookShelf()}
+ if(bookScreen==='sfi-shelf')return sfiReadingShelf();
+ if(bookScreen==='sfi-reader')return sfiReadingView();
  if(classics[bookScreen]||bookScreen==='emma')return storyView();
  if(bookScreen!=='reader')return bookShelf();
  const settings=db.settings;
@@ -713,6 +740,7 @@ document.addEventListener('click',ev=>{
  if(dn){if(!window.getSelection()?.toString()){const t=dn.dataset.dn.toLowerCase();window.bkLookup(t,t,dnHints[dn.dataset.note],dn.dataset.phrase?JSON.parse(dn.dataset.phrase):null)}return}
  const b=ev.target.closest('[data-bk],[data-bk-word]');if(!b)return;
  const action=b.dataset.bk,prefs=db.settings;
+ if(sfiReadingAction(action))return;
  if(Object.prototype.hasOwnProperty.call(classics,action)){bookScreen=action;render();window.scrollTo(0,0);return}
  if(classics[bookScreen]&&['forward','previous','finish'].includes(action)){
  if(action==='finish')prefs[bookScreen+'Done']=true;

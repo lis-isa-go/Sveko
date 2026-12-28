@@ -11,6 +11,9 @@ def main():
     pending=json.loads((ROOT/"vocab-morphology-pending.json").read_text())["pending"]
     editorial=json.loads((ROOT/"vocabulary-editorial.json").read_text())
     targets={norm(x["lemma"]) for x in pending}|{norm(x["target"]) for x in editorial.values()}
+    sfi=ROOT/"vocab-sfi-editorial-audit.json"
+    if sfi.exists():
+        targets|={norm(x["lemma"]) for x in json.loads(sfi.read_text())["entries"] if x["source"] in ("editorial_unverified","saldo_partial","saldo_lemma","unimorph_full")}
     report={"source":URL,"attribution":"UniMorph / English Wiktionary contributors","license":"CC BY-SA 3.0","license_url":"https://creativecommons.org/licenses/by-sa/3.0/","status":"not_checked","targets":len(targets)}
     try:
         with urllib.request.urlopen(URL,timeout=45) as r:
@@ -31,3 +34,4 @@ def main():
     (ROOT/"vocab-open-source-candidates.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(report["status"],report.get("matched",0),"of",len(targets))
 if __name__=="__main__":main()
+

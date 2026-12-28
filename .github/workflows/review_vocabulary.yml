@@ -21,6 +21,7 @@ jobs:
       - run: python scripts/review_vocabulary.py
       - run: python scripts/test_morphology_audit.py
       - run: node scripts/test_reading_context.cjs
+      - run: node scripts/test_sfi.cjs
       - run: TZ=Europe/Madrid node scripts/test_learning_streak.cjs
       - run: python scripts/review_open_dictionary.py
       - name: Verificar y actualizar índice público

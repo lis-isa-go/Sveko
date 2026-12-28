@@ -4,9 +4,9 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "status": "compared_not_editorially_verified",
-  "targets": 40,
+  "targets": 61,
   "dataset_sha256": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
-  "matched": 15,
+  "matched": 16,
   "candidates": {
     "arbetskamrat": {
       "N;NOM;PL;DEF": [
@@ -142,6 +142,23 @@
         "mattat"
       ]
     },
+    "må illa": {
+      "V;IMP;ACT": [
+        "må illa"
+      ],
+      "V;IND;SG;ACT;PRS": [
+        "mår illa"
+      ],
+      "V;IND;SG;ACT;PST": [
+        "mådde illa"
+      ],
+      "V;NFIN;ACT": [
+        "må illa"
+      ],
+      "V;V.CVB;ACT": [
+        "mått illa"
+      ]
+    },
     "ryggsäck": {
       "N;NOM;PL;DEF": [
         "ryggsäckarna"
@@ -244,28 +261,48 @@
   "not_found": [
     "bakifrån",
     "bitti",
+    "bröstsmärta",
     "buller",
     "estland",
     "examen",
     "examensdag",
     "extrapris",
+    "feströkare",
     "färsk",
+    "graviditetsdiabetes",
+    "gå ner i vikt",
+    "gångsvårighet",
+    "göra om",
+    "halsont",
     "holland",
+    "hudklåda",
     "huller om buller",
+    "härifrån",
+    "hörselnedsättning",
     "i övermorgon",
+    "insomningssvårighet",
     "jättedeppig",
     "långsamt",
+    "magont",
+    "morgonstelhet",
     "mygg",
     "möbelaffär",
+    "nerför",
+    "oroskänsla",
     "paddlingssemester",
     "ps",
+    "pälsdjursallergi",
     "reskompis",
     "ros",
+    "ryggsmärta",
     "soffbord",
     "stad",
     "stekt",
     "svärson",
+    "synsvårighet",
     "sängbord",
-    "tidtabell"
+    "tidtabell",
+    "uppför",
+    "vårdpersonal"
   ]
 }
