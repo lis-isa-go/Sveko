@@ -188,5 +188,15 @@
     "target": "väninna",
     "source": "Redacción editorial propia; entrada de svenska.se no verificada",
     "status": "incorporated"
+  },
+  "lösenord": {
+    "target": "lösenord",
+    "source": "SALDO morphology 2017, lösenord..nn.1, 4/4 formas; glosa propia; 28-12-2026",
+    "status": "incorporated"
+  },
+  "möbelaffär": {
+    "target": "möbelaffär",
+    "source": "SALDO affär..nn.1 (cabeza del compuesto); Synonymer.se singular en möbelaffär; flexión editorial parcialmente contrastada; 28-12-2026",
+    "status": "incorporated"
   }
 }

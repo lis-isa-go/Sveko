@@ -18,12 +18,30 @@ const cases=[
  ['Hon talar högt.','högt','högt'],['Ett högt torn.','högt','hög'],['Vi vaknar tidigt.','tidigt','tidigt'],
  ['Det är helt normalt.','helt','helt'],['Ett helt år.','helt','hel'],['Han läser svenska.','svenska','svenska'],
  ['Svenska studenter läser.','svenska','svensk'],['En del av gruppen.','del','del'],['Hon gick snabbt.','snabbt','snabbt'],
- ['På gott humör.','gott','god'],['Vi har rest.','rest','resa'],['Kort därefter kom de.','kort','kort'],['Några kort från resan.','kort','kort'], ['Jag vill vara hemma.','vara','vara'],['En vara kostar pengar.','vara','vara'],['Jag ska få hjälp.','få','få'],['Vi ska resa.','resa','resa'],['En lång resa.','resa','resa'],['Bara tre dagar.','bara','bara'],['Bara ben.','bara','bar'],['Hon har svårt att sova.','svårt','svår'],['Klockan 10 går jag.','klockan','klocka'],['Hon går långsamt.','långsamt','långsamt']
+ ['På gott humör.','gott','god'],['Vi har rest.','rest','resa'],['Kort därefter kom de.','kort','kort'],['Några kort från resan.','kort','kort'], ['Jag vill vara hemma.','vara','vara'],['En vara kostar pengar.','vara','vara'],['Jag ska få hjälp.','få','få'],['Vi ska resa.','resa','resa'],['En lång resa.','resa','resa'],['Bara tre dagar.','bara','bara'],['Bara ben.','bara','bar'],['Hon har svårt att sova.','svårt','svår'],['Klockan 10 går jag.','klockan','klocka'],['Hon går långsamt.','långsamt','långsamt'],
+ ['Jag vill inte vara ensam.','vara','vara'],['Jag ska inte tro på det.','tro','tro'],
+ ['Vi kunde inte resa.','resa','resa'],['Jag vill inte få problem.','få','få'],['Hon bara målar.','bara','bara'],
+ ['Bussen går hem till mamma.','hem','hem'],['Jag följde henne hem.','hem','hem'],['Vår nya lärare är snäll.','vår','vår'],
+ ['Du har rätt i det.','rätt','rätt'],['Jag vill ha rätt skor.','rätt','rätt'],
+ ['Något fel hände.','fel','fel'],['Åt fel håll.','fel','fel'],['Det är för sent.','sent','sent'],
+ ['Ett sent svar.','sent','sen'],['Hennes död var oväntad.','död','död'],['Han är död.','död','död'],
+ ['Vi kan lika mycket.','lika','lika'],['Hon är svensk.','svensk','svensk'],['Den kalla luften.','kalla','kall'],
+ ['Ett öppet hus.','öppet','öppen'],['Det är fullt av vatten.','fullt','full'],['De är rädda för hunden.','rädda','rädd'],
+ ['Som vanligt.','vanligt','vanlig'],['Gå rakt fram.','rakt','rakt'],['Ett djupt andetag.','djupt','djup'],
+ ['Hon sover djupt.','djupt','djupt'],['Tio kronor.','kronor','krona'],['Den döda fågeln.','döda','död'],
+ ['Han har redan gått.','redan','redan'],['Jag talar engelska.','engelska','engelska'],['Ett speciellt ljus.','speciellt','speciell']
 ];
 for(const [line,word,base] of cases)assert.equal(context(line,word)?.base,base,line);
 for(const line of ['tänk, om','även. Om','lägger vi dig','han lägger mig','lägger, vi oss','myggorna'])assert.equal(readingMatches(line).length,0,line);
 assert.equal(context('åt','åt'),null);
 assert.equal(context('kort','kort'),null);
+assert.equal(context('Jag vill inte vara ensam.','vara').pos,'verb');
+assert.equal(context('Jag vill ha rätt skor.','rätt').pos,'adjective');
+assert.equal(context('Något fel hände.','fel').pos,'noun-ett');
+assert.equal(context('Han är död.','död').pos,'adjective');
+assert.equal(context('Hennes död var oväntad.','död').pos,'noun-en');
+assert.equal(context('redan','redan'),null);
+assert.equal(context('Vår nya lärare är snäll.','vår').pos,'pronoun');
 assert.equal(context('Hon talar högt.','högt').pos,'adverb');
 assert.equal(context('Ett högt torn.','högt').pos,'adjective');
 assert.equal(context('Några kort från resan.','kort').pos,'noun-ett');
