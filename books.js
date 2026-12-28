@@ -681,6 +681,82 @@ function sfiReadingAction(action){
  bkSave();return true;
 }
 
+// Medical books: original practice material is public; supplied book text is imported on device only.
+// Never pass private pages to save(), Supabase, public assets or remote translation services.
+const MEDICAL_BOOKS=[
+ {id:'yrke',title:'Yrkessvenska i vård och omsorg',level:'B1–B2',pages:127,author:'Natur & Kultur',note:'Nivel estimado: sueco profesional de atención y cuidados.',practice:[
+  {title:'En arbetsdag i hemtjänsten',lines:[['Nina arbetar inom hemtjänsten. Hon läser sin planering innan hon cyklar till den första vårdtagaren.','Nina trabaja en el servicio de ayuda a domicilio. Lee su planificación antes de ir en bicicleta a visitar al primer usuario.'],['När hon kommer fram frågar hon hur personen mår och lyssnar på svaret. Efter besöket dokumenterar hon vad de har gjort.','Cuando llega, pregunta cómo se encuentra la persona y escucha la respuesta. Después de la visita registra lo que han hecho.']],questions:[['Var arbetar Nina?',['På en skola','Inom hemtjänsten','På ett apotek'],1],['Vad gör hon efter besöket?',['Dokumenterar','Sover','Stänger vårdcentralen'],0]]},
+  {title:'Ett samtal med en kollega',lines:[['En kollega ber Amir att berätta hur morgonen har varit. Amir beskriver vad som hände och frågar vad som behöver följas upp.','Un compañero pide a Amir que cuente cómo ha ido la mañana. Amir describe lo sucedido y pregunta qué hay que revisar.'],['De kommer överens om vem som ska skriva en anteckning.','Acuerdan quién debe escribir una nota.']],questions:[['Vad kommer de överens om?',['Vem som ska skriva','Vilken buss de tar','Vad de ska äta'],0]]}]},
+ {id:'lakare',title:'Läkarsvenska',level:'B2–C1',pages:116,author:'Emil Molander och Sofi Tegsveden Deveaux · LYS',note:'Nivel estimado: comunicación médica, entrevistas y terminología especializada.',practice:[
+  {title:'En kollegial diskussion',lines:[['Under ett fiktivt morgonmöte går två läkare igenom en patients tidigare journalanteckningar. De vill skilja mellan patientens egen beskrivning och de observationer som finns dokumenterade.','En una reunión ficticia de la mañana, dos médicos repasan las notas anteriores de la historia de un paciente. Quieren distinguir entre su descripción y las observaciones registradas.'],['Den ena läkaren ber kollegan att förtydliga ett uttryck innan de sammanfattar uppgifterna.','Una médica pide a su compañero que aclare una expresión antes de resumir los datos.']],questions:[['Vad vill läkarna skilja mellan?',['Patientens beskrivning och dokumenterade observationer','Två sjukhus','Två arbetspass'],0],['Vad betyder förtydliga?',['Göra något tydligare','Glömma något','Byta ämne'],0]]},
+  {title:'Att återge en tidslinje',lines:[['Vid ett språkövningstillfälle beskriver en deltagare när ett fiktivt besvär först uppstod och hur det förändrades.','En una práctica lingüística, una participante describe cuándo apareció por primera vez una molestia ficticia y cómo cambió.'],['Hon använder tidsuttryck för att göra händelseförloppet lättare att följa.','Utiliza expresiones temporales para facilitar el seguimiento de la secuencia de acontecimientos.']],questions:[['Vad gör tidsuttrycken?',['De förtydligar händelseförloppet','De anger patientens yrke','De ersätter alla verb'],0]]}]},
+ {id:'medicinsk',title:'Medicinsk svenska',level:'B2–C1',pages:136,author:'Thérèse Werner · Folkuniversitetets förlag',note:'El prólogo indica uso previo del material en cursos B2–C1 para médicos extranjeros.',practice:[
+  {title:'Från samtal till anteckning',lines:[['Under en språklektion övar två studenter på att ställa öppna frågor. En spelar patient och berättar fritt om sina upplevelser; den andra sammanfattar med egna ord.','En una clase de idioma, dos estudiantes practican preguntas abiertas. Una hace de paciente y cuenta libremente sus experiencias; la otra las resume con sus propias palabras.'],['Efteråt jämför de det vardagliga språket med den mer formella formuleringen i en fiktiv journal.','Después comparan el lenguaje cotidiano con la formulación más formal de una historia clínica ficticia.']],questions:[['Vilken typ av frågor övar de?',['Öppna frågor','Frågor om grammatikprov','Frågor om resor'],0],['Vad jämför de efteråt?',['Vardagligt och formellt språk','Två läkemedel','Två priser'],0]]},
+  {title:'Ett tydligt språk',lines:[['En läkare märker att ett fackord inte är bekant för samtalspartnern. Hon väljer därför en enklare formulering och ber personen att beskriva hur hon har förstått informationen.','Una médica nota que su interlocutora no conoce un tecnicismo. Por eso elige una formulación más sencilla y pide a la persona que explique cómo ha entendido la información.']],questions:[['Varför väljer läkaren en enklare formulering?',['För att ett fackord är obekant','För att texten ska bli längre','För att byta språk'],0]]}]},
+ {id:'facit',title:'Journalsvenska · facit',level:'B2–C1',pages:5,author:'Emil Molander och Johanna Solheim Lindeberg · LYS',note:'Solucionario de Journalsvenska, identificado por la portada. No corresponde al manual Läkarsvenska.',practice:[]}
+];
+const MED_KEY='sveko-private-reading-v1';
+let medId='',medMode='text',medPracticeIndex=0,medLevel='B2–C1',medError='';
+function medLocal(){try{return JSON.parse(localStorage.getItem(MED_KEY)||'{}')}catch(e){return {}}}
+function medBook(id=medId){return MEDICAL_BOOKS.find(b=>b.id===id)}
+function medPages(id){return medLocal()[id]||[]}
+function medState(id){return db.settings['medical-reading-'+id]||{page:1,read:[],answers:{}}}
+function medValidate(data){
+ if(data?.schema!==MED_KEY||!Array.isArray(data.books)||data.books.length>MEDICAL_BOOKS.length)throw Error('Archivo de lectura no reconocido.');
+ const out={};
+ for(const item of data.books){
+  const def=medBook(item.id);
+  if(!def||out[item.id]||!Array.isArray(item.pages)||item.pages.length!==def.pages)throw Error('Libro o número de páginas incorrecto.');
+  out[item.id]=item.pages.map((p,i)=>{
+   if(p.n!==i+1||typeof p.text!=='string'||p.text.length>50000||!['ocr','text'].includes(p.method))throw Error('Página no válida.');
+   return {n:p.n,text:p.text,method:p.method};
+  });
+ }
+ if(!Object.keys(out).length)throw Error('No contiene libros.');
+ return out;
+}
+function medNoteKey(id,n){return MED_KEY+':note:'+encodeURIComponent(String(typeof activeProfile==='undefined'?'':activeProfile))+':'+id+':'+n}
+function medNote(id,n){try{return localStorage.getItem(medNoteKey(id,n))||''}catch(e){return ''}}
+function medImportButton(){return '<label class="btn btn-sm btn-soft" for="med-import" style="cursor:pointer">Importar archivo privado</label><input id="med-import" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0" aria-label="Importar archivo privado">'}
+function medTile(level){return '<button class="bstile" style="background:#e8eefb;color:#294a63" data-bk="'+(level==='B1–B2'?'med-level-b1':'med-level-b2')+'"><span>Sueco sanitario<i>→</i></span><strong>'+level+'</strong><span>'+MEDICAL_BOOKS.filter(b=>b.level===level&&b.id!=='facit').length+' libros</span></button>'}
+function medShelf(){return topbar()+'<section class="card"><div class="page-head"><h1>'+medLevel+' · Sueco sanitario</h1>'+bkBtn('levels','‹ Libros')+'</div><p class="muted small">Importa el archivo de lectura una vez por dispositivo. El texto se guarda únicamente en este navegador; se sincroniza solo tu avance.</p>'+medImportButton()+(medError?'<p role="status">'+bkE(medError)+'</p>':'')+MEDICAL_BOOKS.filter(b=>b.level===medLevel).map(b=>{const pages=medPages(b.id),s=medState(b.id);return '<article class="card"><h2>'+bkE(b.title)+'</h2><details><summary aria-label="Información del libro">ⓘ</summary><p>'+bkE(b.author)+'</p><p>'+bkE(b.note)+'</p></details><p class="muted small">'+(pages.length?((s.read||[]).length+' / '+b.pages+' páginas marcadas'):'Texto privado aún no importado')+'</p>'+bkBtn('med-open-'+b.id,pages.length?'Continuar lectura':'Abrir','btn-primary')+'</article>'}).join('')+'</section>'}
+function medReader(){
+ const b=medBook();if(!b)return medShelf();const s=medState(b.id),pages=medPages(b.id),n=Math.max(1,Math.min(b.pages,s.page||1)),p=pages[n-1],r=b.practice[medPracticeIndex],answers=s.answers||{};
+ const nav='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+(n>1?bkBtn('med-prev','‹ Anterior'):'')+'<label>PDF <select id="med-page" aria-label="Página">'+Array.from({length:b.pages},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===n?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select> / '+b.pages+'</label>'+ (n<b.pages?bkBtn('med-next','Siguiente →','btn-primary'):'')+'</div>';
+ let body='';
+ if(medMode==='practice'&&r){body='<h2 lang="sv">'+bkE(r.title)+'</h2>'+r.lines.map(([sv,es])=>'<p lang="sv">'+dnWords(sv)+'</p><details><summary>Traducción</summary><p>'+bkE(es)+'</p></details>').join('')+r.questions.map(([q,opts,correct],i)=>{const a=answers[medPracticeIndex+':'+i];return '<div class="card"><h3 lang="sv">'+bkE(q)+'</h3>'+opts.map((op,j)=>bkBtn('med-answer-'+i+'-'+j,op,a===j?'btn-primary':'btn-soft')).join(' ')+(a!==undefined?'<p role="status">'+(a===correct?'✓ Correcto':'Inténtalo de nuevo')+'</p>':'')+'</div>'}).join('')+'<p>'+b.practice.map((x,i)=>bkBtn('med-practice-'+i,x.title,i===medPracticeIndex?'btn-primary':'btn-soft')).join(' ')+'</p>';
+ }else if(p){body=nav+'<p class="muted small">'+(p.method==='ocr'?'Texto recuperado por OCR: puede haber errores. ':'')+'Toca una palabra o expresión para consultar el diccionario.</p><div lang="sv" class="med-text">'+p.text.split(/\n\s*\n/).map(x=>'<p>'+dnWords(x)+'</p>').join('')+'</div><details><summary>Responder a los ejercicios de esta página</summary><label class="muted small" for="med-note">Tus respuestas (solo en este dispositivo)</label><textarea id="med-note" maxlength="10000" rows="5" style="width:100%;box-sizing:border-box;font:inherit">'+bkE(medNote(b.id,n))+'</textarea>'+bkBtn('med-note-save','Guardar respuestas')+'<p id="med-note-status" role="status"></p></details>'+bkBtn('med-mark',(s.read||[]).includes(n)?'✓ Página leída':'Marcar página como leída','btn-primary')+nav;
+ }else{body='<p>Importa el archivo privado para leer tu ejemplar aquí. Las prácticas originales ya están disponibles.</p>'+medImportButton()+(medError?'<p role="status">'+bkE(medError)+'</p>':'')}
+ return topbar()+'<style>.med-text p{white-space:pre-wrap;font-size:20px;line-height:1.75;overflow-wrap:anywhere}.med-reader [data-dn]{cursor:pointer}.med-reader [data-dn]:hover{text-decoration:underline}</style><section class="card med-reader">'+bkBtn(b.level==='B1–B2'?'med-level-b1':'med-level-b2','‹ '+b.level)+'<h1>'+bkE(b.title)+'</h1><details><summary aria-label="Información del libro">ⓘ</summary><p>'+bkE(b.author)+' · '+bkE(b.note)+'</p></details><progress max="'+b.pages+'" value="'+(s.read||[]).length+'"></progress><p>'+bkBtn('med-text','Leer',medMode==='text'?'btn-primary':'btn-soft')+(b.practice.length?bkBtn('med-practice-0','Practicar',medMode==='practice'?'btn-primary':'btn-soft'):'')+'</p>'+body+'</section>'
+}
+function medAction(action){
+ if(action==='med-level-b1'||action==='med-level-b2'){medLevel=action==='med-level-b1'?'B1–B2':'B2–C1';bookScreen='med-shelf';render();window.scrollTo(0,0);return true}
+ const open=action?.match(/^med-open-([a-z]+)$/);
+ if(open&&medBook(open[1])){medId=open[1];medMode='text';bookScreen='med-reader';render();window.scrollTo(0,0);return true}
+ if(bookScreen!=='med-reader'||!action?.startsWith('med-'))return false;
+ const b=medBook();if(!b)return false;const prev=medState(b.id),st={...prev,read:[...(prev.read||[])],answers:{...(prev.answers||{})}};
+ if(action==='med-note-save'){const el=document.getElementById('med-note'),status=document.getElementById('med-note-status');if(!el)return false;try{localStorage.setItem(medNoteKey(b.id,st.page||1),el.value.slice(0,10000));if(typeof markLearningDay==='function')markLearningDay();save();if(status)status.textContent='Guardado en este dispositivo.'}catch(e){if(status)status.textContent='No se ha podido guardar.'}return true}
+ if(action==='med-text'){medMode='text';render();return true}
+ const practice=action.match(/^med-practice-(\d+)$/);if(practice&&b.practice[+practice[1]]){medPracticeIndex=+practice[1];medMode='practice';render();return true}
+ const a=action.match(/^med-answer-(\d+)-(\d+)$/);
+ if(a){if(medMode!=='practice'||!b.practice[medPracticeIndex]?.questions[+a[1]]?.[1]?.[+a[2]])return false;st.answers[medPracticeIndex+':'+a[1]]=+a[2]}
+ else if(action==='med-mark'){if(!medPages(b.id)[(st.page||1)-1])return false;if(!st.read.includes(st.page||1))st.read.push(st.page||1)}
+ else if(action==='med-prev'||action==='med-next')st.page=Math.max(1,Math.min(b.pages,(st.page||1)+(action==='med-next'?1:-1)));
+ else return false;
+ db.settings['medical-reading-'+b.id]=st;if(typeof markLearningDay==='function')markLearningDay();bkSave();if(!a)window.scrollTo(0,0);return true;
+}
+document.addEventListener('change',async ev=>{
+ if(ev.target.id==='med-import'){
+  const f=ev.target.files?.[0];if(!f)return;
+  try{if(f.size>4000000)throw Error('Archivo demasiado grande.');const data=medValidate(JSON.parse(await f.text()));localStorage.setItem(MED_KEY,JSON.stringify({...medLocal(),...data}));medError='Lectura privada importada correctamente.'}
+  catch(e){medError='No se ha importado: '+e.message}render();
+ }
+ if(ev.target.id==='med-page'&&bookScreen==='med-reader'){
+  const b=medBook(),n=Number(ev.target.value);if(!b||!Number.isInteger(n)||n<1||n>b.pages)return;
+  db.settings['medical-reading-'+b.id]={...medState(b.id),page:n};if(typeof markLearningDay==='function')markLearningDay();bkSave();window.scrollTo(0,0)
+ }
+});
+
 let bookScreen='levels',shelfUser='';
 function openBookShelf(){bookScreen='levels'}
 function bookShelf(){
@@ -697,10 +773,12 @@ function bookShelf(){
  <span><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 5Q8 1 1 3V18Q8 16 13 20Q18 16 25 18V3Q18 1 13 5V20"/></svg><i>→</i></span>
  <strong>${level?'A2':'Folkuniversitetet'}</strong>
  ${level?'':'<span>Daniels historia · '+(done?'Leído ✓':pos>0?'Continuar en '+(pos+1)+'/'+storyNums.length:'Empezar')+'</span>'}
- </button>${level?'':`<button class="bstile" style="background:#fff0d9;color:#634829" data-bk="emma"><span>ADERALINGUA<i>→</i></span><strong>Nya livet i Stockholm</strong><span>Emma · ${db.settings.emmaDone?'Leído ✓':db.settings.emmaPage?'Continuar en '+(emmaPages.indexOf(db.settings.emmaPage)+1)+'/15':'Empezar'}</span></button>`}${level?'':classicTiles()}${level?'':'<button class="bstile" style="background:#e8f1eb" data-bk="sfi-shelf"><span>SFI · Ylva<i>→</i></span><strong>Lecturas de práctica</strong><span>'+SFI_READINGS.filter(r=>sfiReadingState(r.id).done).length+' / '+SFI_READINGS.length+' leídas</span></button>'}</div>${level?'':'<details style="margin-top:22px"><summary class="muted small">Referencias</summary><p>På svenska! 1 · Lärobok<br>Ulla Göransson y Mai Parada · Folkuniversitetets förlag</p><p>Nya livet i Stockholm · Aderalingua · A2</p><p>Las tres lecturas A2–B1 son adaptaciones abreviadas en sueco moderno. Las preguntas y soluciones proceden de esas ediciones.</p></details>'}</main>`
+ </button>${level?'':`<button class="bstile" style="background:#fff0d9;color:#634829" data-bk="emma"><span>ADERALINGUA<i>→</i></span><strong>Nya livet i Stockholm</strong><span>Emma · ${db.settings.emmaDone?'Leído ✓':db.settings.emmaPage?'Continuar en '+(emmaPages.indexOf(db.settings.emmaPage)+1)+'/15':'Empezar'}</span></button>`}${level?'':classicTiles()}${level?'':'<button class="bstile" style="background:#e8f1eb" data-bk="sfi-shelf"><span>SFI · Ylva<i>→</i></span><strong>Lecturas de práctica</strong><span>'+SFI_READINGS.filter(r=>sfiReadingState(r.id).done).length+' / '+SFI_READINGS.length+' leídas</span></button>'}${level?medTile('B1–B2')+medTile('B2–C1'):''}</div>${level?'':'<details style="margin-top:22px"><summary class="muted small">Referencias</summary><p>På svenska! 1 · Lärobok<br>Ulla Göransson y Mai Parada · Folkuniversitetets förlag</p><p>Nya livet i Stockholm · Aderalingua · A2</p><p>Las tres lecturas A2–B1 son adaptaciones abreviadas en sueco moderno. Las preguntas y soluciones proceden de esas ediciones.</p></details>'}</main>`
 }
 function booksPage(){
  if(shelfUser!==activeProfile){shelfUser=activeProfile;openBookShelf()}
+ if(bookScreen==='med-shelf')return medShelf();
+ if(bookScreen==='med-reader')return medReader();
  if(bookScreen==='sfi-shelf')return sfiReadingShelf();
  if(bookScreen==='sfi-reader')return sfiReadingView();
  if(classics[bookScreen]||bookScreen==='emma')return storyView();
@@ -740,6 +818,7 @@ document.addEventListener('click',ev=>{
  if(dn){if(!window.getSelection()?.toString()){const t=dn.dataset.dn.toLowerCase();window.bkLookup(t,t,dnHints[dn.dataset.note],dn.dataset.phrase?JSON.parse(dn.dataset.phrase):null)}return}
  const b=ev.target.closest('[data-bk],[data-bk-word]');if(!b)return;
  const action=b.dataset.bk,prefs=db.settings;
+ if(medAction(action))return;
  if(sfiReadingAction(action))return;
  if(Object.prototype.hasOwnProperty.call(classics,action)){bookScreen=action;render();window.scrollTo(0,0);return}
  if(classics[bookScreen]&&['forward','previous','finish'].includes(action)){

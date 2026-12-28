@@ -4,7 +4,7 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "status": "compared_not_editorially_verified",
-  "targets": 94,
+  "targets": 95,
   "dataset_sha256": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
   "matched": 17,
   "candidates": {
@@ -336,6 +336,7 @@
     "soffbord",
     "stad",
     "stekt",
+    "stroke",
     "strömimpuls",
     "svärson",
     "synsvårighet",

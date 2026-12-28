@@ -4613,6 +4613,2455 @@
       ],
       "source": "editorial_unverified",
       "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30473,
+      "lemma": "stroke",
+      "source_pages": [
+        "facit:2",
+        "lakare:10",
+        "lakare:109",
+        "lakare:11",
+        "lakare:110",
+        "lakare:12",
+        "lakare:14",
+        "lakare:15",
+        "lakare:16",
+        "lakare:17",
+        "lakare:18",
+        "lakare:20",
+        "lakare:21",
+        "lakare:22",
+        "lakare:23",
+        "lakare:24",
+        "lakare:26",
+        "lakare:27",
+        "lakare:4",
+        "lakare:5",
+        "lakare:7",
+        "lakare:8",
+        "lakare:9",
+        "lakare:93",
+        "lakare:94",
+        "lakare:95",
+        "lakare:96",
+        "medicinsk:124",
+        "medicinsk:34",
+        "yrke:112",
+        "yrke:113",
+        "yrke:114",
+        "yrke:127",
+        "yrke:2",
+        "yrke:35",
+        "yrke:36",
+        "yrke:37",
+        "yrke:38",
+        "yrke:40",
+        "yrke:41",
+        "yrke:42",
+        "yrke:43"
+      ],
+      "source": "saldo_partial",
+      "lemgram": "stroke..nn.2",
+      "batch": "medical-books-2026-12-28",
+      "note": "Género común seleccionado por sentido médico; plural no publicado por incertidumbre de uso."
+    },
+    {
+      "id": 30474,
+      "lemma": "brukare",
+      "source_pages": [
+        "lakare:100",
+        "lakare:102",
+        "lakare:104",
+        "lakare:31",
+        "lakare:37",
+        "lakare:52",
+        "lakare:58",
+        "lakare:59",
+        "lakare:72",
+        "lakare:73",
+        "lakare:77",
+        "lakare:97",
+        "lakare:98",
+        "lakare:99",
+        "medicinsk:100",
+        "medicinsk:108",
+        "medicinsk:111",
+        "medicinsk:16",
+        "medicinsk:18",
+        "medicinsk:20",
+        "medicinsk:25",
+        "medicinsk:28",
+        "medicinsk:33",
+        "medicinsk:45",
+        "medicinsk:7",
+        "medicinsk:70",
+        "medicinsk:74",
+        "medicinsk:8",
+        "medicinsk:83",
+        "medicinsk:85",
+        "medicinsk:89",
+        "medicinsk:95",
+        "yrke:109",
+        "yrke:112",
+        "yrke:119",
+        "yrke:120",
+        "yrke:121",
+        "yrke:125",
+        "yrke:126",
+        "yrke:17",
+        "yrke:18",
+        "yrke:19",
+        "yrke:20",
+        "yrke:21",
+        "yrke:22",
+        "yrke:23",
+        "yrke:24",
+        "yrke:28",
+        "yrke:29",
+        "yrke:30",
+        "yrke:31",
+        "yrke:32",
+        "yrke:34",
+        "yrke:46",
+        "yrke:55",
+        "yrke:58",
+        "yrke:62",
+        "yrke:63",
+        "yrke:64",
+        "yrke:97",
+        "yrke:98"
+      ],
+      "source": "saldo_full",
+      "lemgram": "brukare..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30475,
+      "lemma": "hemtjänst",
+      "source_pages": [
+        "lakare:109",
+        "lakare:24",
+        "yrke:111",
+        "yrke:17",
+        "yrke:2",
+        "yrke:20",
+        "yrke:22",
+        "yrke:23",
+        "yrke:24",
+        "yrke:25",
+        "yrke:26",
+        "yrke:27",
+        "yrke:28",
+        "yrke:29",
+        "yrke:30",
+        "yrke:34",
+        "yrke:38",
+        "yrke:62",
+        "yrke:63",
+        "yrke:80",
+        "yrke:82",
+        "yrke:83",
+        "yrke:85",
+        "yrke:86",
+        "yrke:87",
+        "yrke:9",
+        "yrke:90"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "hemtjänst..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30476,
+      "lemma": "tuberkulos",
+      "source_pages": [
+        "lakare:111",
+        "lakare:28",
+        "lakare:29",
+        "lakare:30",
+        "lakare:31",
+        "lakare:32",
+        "lakare:34",
+        "lakare:35",
+        "lakare:36",
+        "lakare:37",
+        "lakare:38",
+        "lakare:4",
+        "lakare:40",
+        "lakare:41",
+        "lakare:42",
+        "lakare:43",
+        "lakare:44",
+        "lakare:45",
+        "lakare:46",
+        "lakare:48",
+        "lakare:5",
+        "lakare:97",
+        "lakare:98",
+        "lakare:99"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "tuberkulos..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30477,
+      "lemma": "funktionsnedsättning",
+      "source_pages": [
+        "lakare:104",
+        "lakare:74",
+        "lakare:75",
+        "yrke:126",
+        "yrke:127",
+        "yrke:2",
+        "yrke:21",
+        "yrke:53",
+        "yrke:54",
+        "yrke:57",
+        "yrke:58",
+        "yrke:59",
+        "yrke:60",
+        "yrke:61",
+        "yrke:71",
+        "yrke:74",
+        "yrke:76",
+        "yrke:77",
+        "yrke:78",
+        "yrke:79",
+        "yrke:8",
+        "yrke:84",
+        "yrke:9",
+        "yrke:90"
+      ],
+      "source": "saldo_full",
+      "lemgram": "funktionsnedsättning..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30478,
+      "lemma": "autism",
+      "source_pages": [
+        "yrke:126",
+        "yrke:2",
+        "yrke:57",
+        "yrke:71",
+        "yrke:72",
+        "yrke:76",
+        "yrke:77",
+        "yrke:78",
+        "yrke:79"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "autism..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30479,
+      "lemma": "demens",
+      "source_pages": [
+        "yrke:104",
+        "yrke:105",
+        "yrke:111",
+        "yrke:112",
+        "yrke:113",
+        "yrke:114",
+        "yrke:126",
+        "yrke:3"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "demens..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30480,
+      "lemma": "blodtryck",
+      "source_pages": [
+        "facit:4",
+        "lakare:102",
+        "lakare:11",
+        "lakare:110",
+        "lakare:115",
+        "lakare:23",
+        "lakare:60",
+        "lakare:87",
+        "lakare:9",
+        "lakare:93",
+        "medicinsk:124",
+        "medicinsk:36",
+        "medicinsk:56",
+        "medicinsk:63",
+        "medicinsk:79",
+        "medicinsk:80",
+        "medicinsk:81",
+        "medicinsk:82",
+        "medicinsk:94",
+        "medicinsk:95",
+        "medicinsk:96",
+        "yrke:18",
+        "yrke:40",
+        "yrke:6"
+      ],
+      "source": "saldo_full",
+      "lemgram": "blodtryck..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30481,
+      "lemma": "anamnes",
+      "source_pages": [
+        "facit:3",
+        "lakare:102",
+        "lakare:106",
+        "lakare:109",
+        "lakare:115",
+        "lakare:22",
+        "lakare:58",
+        "lakare:60",
+        "lakare:80",
+        "lakare:87",
+        "medicinsk:103",
+        "medicinsk:14",
+        "medicinsk:3",
+        "medicinsk:39",
+        "medicinsk:41",
+        "medicinsk:45",
+        "medicinsk:46",
+        "medicinsk:52",
+        "medicinsk:53",
+        "medicinsk:54",
+        "medicinsk:78",
+        "medicinsk:83",
+        "medicinsk:90",
+        "medicinsk:96"
+      ],
+      "source": "saldo_full",
+      "lemgram": "anamnes..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30482,
+      "lemma": "insulin",
+      "source_pages": [
+        "yrke:126",
+        "yrke:62",
+        "yrke:63",
+        "yrke:64",
+        "yrke:65",
+        "yrke:66",
+        "yrke:67",
+        "yrke:68",
+        "yrke:70",
+        "yrke:9"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "insulin..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30483,
+      "lemma": "rehabilitering",
+      "source_pages": [
+        "lakare:16",
+        "lakare:18",
+        "lakare:19",
+        "lakare:95",
+        "yrke:127",
+        "yrke:2",
+        "yrke:35",
+        "yrke:36",
+        "yrke:38",
+        "yrke:43",
+        "yrke:60"
+      ],
+      "source": "saldo_full",
+      "lemgram": "rehabilitering..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30484,
+      "lemma": "benskörhet",
+      "source_pages": [
+        "medicinsk:106",
+        "medicinsk:126",
+        "yrke:126",
+        "yrke:3",
+        "yrke:80",
+        "yrke:82",
+        "yrke:88",
+        "yrke:89",
+        "yrke:90"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "benskörhet..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30485,
+      "lemma": "bemötande",
+      "source_pages": [
+        "lakare:106",
+        "lakare:38",
+        "lakare:39",
+        "lakare:41",
+        "lakare:42",
+        "lakare:77",
+        "lakare:81",
+        "lakare:85",
+        "lakare:99",
+        "yrke:126",
+        "yrke:13",
+        "yrke:18",
+        "yrke:19",
+        "yrke:2",
+        "yrke:23"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "bemötande..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30486,
+      "lemma": "blodsocker",
+      "source_pages": [
+        "lakare:31",
+        "lakare:98",
+        "medicinsk:106",
+        "medicinsk:121",
+        "yrke:126",
+        "yrke:32",
+        "yrke:63",
+        "yrke:64",
+        "yrke:65",
+        "yrke:66",
+        "yrke:67",
+        "yrke:68"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "blodsocker..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30487,
+      "lemma": "afasi",
+      "source_pages": [
+        "lakare:10",
+        "lakare:109",
+        "lakare:22",
+        "lakare:24",
+        "lakare:27",
+        "lakare:93",
+        "yrke:112",
+        "yrke:113",
+        "yrke:114",
+        "yrke:126",
+        "yrke:3"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "afasi..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30488,
+      "lemma": "delegering",
+      "source_pages": [
+        "yrke:10",
+        "yrke:12",
+        "yrke:126",
+        "yrke:2",
+        "yrke:62",
+        "yrke:64",
+        "yrke:65",
+        "yrke:69",
+        "yrke:70",
+        "yrke:9"
+      ],
+      "source": "saldo_full",
+      "lemgram": "delegering..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30489,
+      "lemma": "snuva",
+      "source_pages": [
+        "medicinsk:100",
+        "medicinsk:103",
+        "medicinsk:104",
+        "medicinsk:106",
+        "medicinsk:109",
+        "medicinsk:124",
+        "medicinsk:21",
+        "medicinsk:22",
+        "medicinsk:51",
+        "medicinsk:72",
+        "medicinsk:85",
+        "medicinsk:90",
+        "medicinsk:98"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "snuva..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30490,
+      "lemma": "muskel",
+      "source_pages": [
+        "medicinsk:107",
+        "medicinsk:126",
+        "medicinsk:31",
+        "medicinsk:62",
+        "medicinsk:68",
+        "yrke:116",
+        "yrke:118",
+        "yrke:125",
+        "yrke:44",
+        "yrke:46",
+        "yrke:49",
+        "yrke:50",
+        "yrke:52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "muskel..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30491,
+      "lemma": "plötslig",
+      "source_pages": [
+        "lakare:110",
+        "lakare:23",
+        "medicinsk:106",
+        "medicinsk:16",
+        "medicinsk:25",
+        "medicinsk:67",
+        "medicinsk:77",
+        "medicinsk:78",
+        "medicinsk:79",
+        "yrke:106",
+        "yrke:112",
+        "yrke:36",
+        "yrke:37",
+        "yrke:55",
+        "yrke:67",
+        "yrke:73",
+        "yrke:74",
+        "yrke:82"
+      ],
+      "source": "saldo_full",
+      "lemgram": "plötslig..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30492,
+      "lemma": "äldreboende",
+      "source_pages": [
+        "lakare:17",
+        "lakare:18",
+        "lakare:95",
+        "medicinsk:94",
+        "medicinsk:96",
+        "yrke:108",
+        "yrke:111",
+        "yrke:115",
+        "yrke:116",
+        "yrke:13",
+        "yrke:14",
+        "yrke:17",
+        "yrke:21",
+        "yrke:22",
+        "yrke:23",
+        "yrke:85",
+        "yrke:9"
+      ],
+      "source": "saldo_full",
+      "lemgram": "äldreboende..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30493,
+      "lemma": "palliativ",
+      "source_pages": [
+        "yrke:123",
+        "yrke:124",
+        "yrke:125",
+        "yrke:127",
+        "yrke:3"
+      ],
+      "source": "saldo_full",
+      "lemgram": "palliativ..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30494,
+      "lemma": "spruta",
+      "source_pages": [
+        "medicinsk:37",
+        "yrke:127",
+        "yrke:18",
+        "yrke:6",
+        "yrke:62",
+        "yrke:63",
+        "yrke:64",
+        "yrke:66",
+        "yrke:67",
+        "yrke:70"
+      ],
+      "source": "saldo_full",
+      "lemgram": "spruta..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30495,
+      "lemma": "demenssjukdom",
+      "source_pages": [
+        "yrke:104",
+        "yrke:111",
+        "yrke:112",
+        "yrke:113",
+        "yrke:114",
+        "yrke:3"
+      ],
+      "source": "saldo_full",
+      "lemgram": "demenssjukdom..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30496,
+      "lemma": "blodpropp",
+      "source_pages": [
+        "lakare:11",
+        "lakare:16",
+        "lakare:17",
+        "lakare:19",
+        "lakare:9",
+        "lakare:93",
+        "lakare:95",
+        "medicinsk:124",
+        "yrke:40"
+      ],
+      "source": "saldo_full",
+      "lemgram": "blodpropp..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30497,
+      "lemma": "lungtuberkulos",
+      "source_pages": [
+        "lakare:30",
+        "lakare:36",
+        "lakare:37",
+        "lakare:38",
+        "lakare:97",
+        "lakare:99"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "lungtuberkulos..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30498,
+      "lemma": "bakterie",
+      "source_pages": [
+        "lakare:29",
+        "lakare:30",
+        "lakare:32",
+        "lakare:37",
+        "lakare:97",
+        "lakare:99",
+        "yrke:5",
+        "yrke:6",
+        "yrke:7"
+      ],
+      "source": "saldo_full",
+      "lemgram": "bakterie..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30499,
+      "lemma": "hjärnblödning",
+      "source_pages": [
+        "lakare:17",
+        "lakare:18",
+        "lakare:21",
+        "lakare:27",
+        "lakare:95",
+        "medicinsk:124",
+        "medicinsk:88",
+        "medicinsk:90",
+        "yrke:126",
+        "yrke:40",
+        "yrke:42",
+        "yrke:43"
+      ],
+      "source": "saldo_full",
+      "lemgram": "hjärnblödning..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30500,
+      "lemma": "måttlig",
+      "source_pages": [
+        "facit:2",
+        "medicinsk:104",
+        "medicinsk:50",
+        "medicinsk:90",
+        "yrke:126",
+        "yrke:2",
+        "yrke:55",
+        "yrke:58",
+        "yrke:59",
+        "yrke:61"
+      ],
+      "source": "saldo_full",
+      "lemgram": "måttlig..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30501,
+      "lemma": "muntlig",
+      "source_pages": [
+        "lakare:106",
+        "lakare:14",
+        "lakare:26",
+        "lakare:34",
+        "lakare:41",
+        "lakare:5",
+        "lakare:6",
+        "lakare:77",
+        "lakare:80",
+        "lakare:91",
+        "medicinsk:4",
+        "yrke:73",
+        "yrke:75"
+      ],
+      "source": "saldo_full",
+      "lemgram": "muntlig..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30502,
+      "lemma": "hjälpmedel",
+      "source_pages": [
+        "lakare:102",
+        "lakare:59",
+        "lakare:61",
+        "lakare:64",
+        "lakare:65",
+        "medicinsk:4",
+        "yrke:110",
+        "yrke:126",
+        "yrke:17",
+        "yrke:38",
+        "yrke:43",
+        "yrke:60",
+        "yrke:78",
+        "yrke:82"
+      ],
+      "source": "saldo_full",
+      "lemgram": "hjälpmedel..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30503,
+      "lemma": "fraktur",
+      "source_pages": [
+        "lakare:100",
+        "lakare:52",
+        "medicinsk:127",
+        "medicinsk:43",
+        "medicinsk:51",
+        "medicinsk:83",
+        "yrke:126",
+        "yrke:81",
+        "yrke:82",
+        "yrke:83",
+        "yrke:88",
+        "yrke:90"
+      ],
+      "source": "saldo_full",
+      "lemgram": "fraktur..nn.2",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30504,
+      "lemma": "förebygga",
+      "source_pages": [
+        "lakare:111",
+        "lakare:31",
+        "lakare:34",
+        "lakare:46",
+        "lakare:98",
+        "yrke:126",
+        "yrke:88",
+        "yrke:89",
+        "yrke:90"
+      ],
+      "source": "saldo_full",
+      "lemgram": "förebygga..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30505,
+      "lemma": "insjukna",
+      "source_pages": [
+        "lakare:110",
+        "lakare:18",
+        "lakare:23",
+        "lakare:31",
+        "lakare:32",
+        "lakare:34",
+        "lakare:97",
+        "lakare:98",
+        "yrke:66",
+        "yrke:67",
+        "yrke:68"
+      ],
+      "source": "saldo_full",
+      "lemgram": "insjukna..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30506,
+      "lemma": "infektera",
+      "source_pages": [
+        "lakare:30",
+        "lakare:31",
+        "lakare:32",
+        "lakare:34",
+        "lakare:97",
+        "medicinsk:107",
+        "medicinsk:67"
+      ],
+      "source": "saldo_full",
+      "lemgram": "infektera..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30507,
+      "lemma": "skelett",
+      "source_pages": [
+        "medicinsk:129",
+        "yrke:127",
+        "yrke:88",
+        "yrke:89",
+        "yrke:90"
+      ],
+      "source": "saldo_full",
+      "lemgram": "skelett..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30508,
+      "lemma": "hörapparat",
+      "source_pages": [
+        "yrke:25",
+        "yrke:27",
+        "yrke:31",
+        "yrke:34"
+      ],
+      "source": "saldo_full",
+      "lemgram": "hörapparat..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30509,
+      "lemma": "hjärtinfarkt",
+      "source_pages": [
+        "medicinsk:123",
+        "medicinsk:34",
+        "medicinsk:50",
+        "medicinsk:58",
+        "medicinsk:80",
+        "medicinsk:83",
+        "medicinsk:86",
+        "medicinsk:88",
+        "medicinsk:90",
+        "yrke:42"
+      ],
+      "source": "saldo_full",
+      "lemgram": "hjärtinfarkt..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30510,
+      "lemma": "blödning",
+      "source_pages": [
+        "lakare:10",
+        "lakare:11",
+        "lakare:110",
+        "lakare:13",
+        "lakare:17",
+        "lakare:23",
+        "lakare:9",
+        "lakare:93",
+        "lakare:94",
+        "lakare:95",
+        "medicinsk:30"
+      ],
+      "source": "saldo_full",
+      "lemgram": "blödning..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30511,
+      "lemma": "hygien",
+      "source_pages": [
+        "medicinsk:55",
+        "yrke:11",
+        "yrke:13",
+        "yrke:17",
+        "yrke:23",
+        "yrke:29",
+        "yrke:34",
+        "yrke:44",
+        "yrke:46",
+        "yrke:50",
+        "yrke:51"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "hygien..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30512,
+      "lemma": "yrkesspråk",
+      "source_pages": [
+        "yrke:103",
+        "yrke:114",
+        "yrke:12",
+        "yrke:125",
+        "yrke:126",
+        "yrke:23",
+        "yrke:3",
+        "yrke:34",
+        "yrke:43",
+        "yrke:52",
+        "yrke:61",
+        "yrke:79"
+      ],
+      "source": "saldo_full",
+      "lemgram": "yrkesspråk..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30513,
+      "lemma": "gruppboende",
+      "source_pages": [
+        "yrke:17",
+        "yrke:2",
+        "yrke:53",
+        "yrke:54",
+        "yrke:59",
+        "yrke:61"
+      ],
+      "source": "saldo_full",
+      "lemgram": "gruppboende..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30514,
+      "lemma": "höftled",
+      "source_pages": [
+        "lakare:100",
+        "lakare:52",
+        "lakare:54",
+        "medicinsk:83",
+        "yrke:3",
+        "yrke:81",
+        "yrke:83"
+      ],
+      "source": "saldo_full",
+      "lemgram": "höftled..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30515,
+      "lemma": "avliden",
+      "source_pages": [
+        "facit:2",
+        "yrke:119",
+        "yrke:120",
+        "yrke:121",
+        "yrke:125"
+      ],
+      "source": "saldo_full",
+      "lemgram": "avliden..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30516,
+      "lemma": "ansöka",
+      "source_pages": [
+        "yrke:121",
+        "yrke:28",
+        "yrke:30",
+        "yrke:82",
+        "yrke:83",
+        "yrke:84",
+        "yrke:86",
+        "yrke:87",
+        "yrke:90"
+      ],
+      "source": "saldo_full",
+      "lemgram": "ansöka..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30517,
+      "lemma": "åtgärda",
+      "source_pages": [
+        "lakare:102",
+        "lakare:113",
+        "lakare:114",
+        "lakare:61",
+        "lakare:62",
+        "lakare:68",
+        "medicinsk:45",
+        "medicinsk:53",
+        "medicinsk:54",
+        "medicinsk:58"
+      ],
+      "source": "saldo_full",
+      "lemgram": "åtgärda..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30518,
+      "lemma": "svullna",
+      "source_pages": [
+        "medicinsk:105",
+        "medicinsk:108",
+        "medicinsk:22",
+        "medicinsk:23",
+        "medicinsk:25",
+        "medicinsk:30",
+        "medicinsk:64",
+        "medicinsk:71",
+        "yrke:63",
+        "yrke:65"
+      ],
+      "source": "saldo_full",
+      "lemgram": "svullna..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30519,
+      "lemma": "överkänslighet",
+      "source_pages": [
+        "lakare:111",
+        "lakare:45",
+        "medicinsk:104",
+        "medicinsk:44",
+        "medicinsk:48",
+        "medicinsk:52",
+        "medicinsk:84",
+        "medicinsk:91",
+        "medicinsk:97"
+      ],
+      "source": "saldo_full",
+      "lemgram": "överkänslighet..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30520,
+      "lemma": "omvårdnad",
+      "source_pages": [
+        "medicinsk:59",
+        "yrke:11",
+        "yrke:123",
+        "yrke:2",
+        "yrke:21",
+        "yrke:22",
+        "yrke:23",
+        "yrke:28",
+        "yrke:50"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "omvårdnad..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30521,
+      "lemma": "allergi",
+      "source_pages": [
+        "facit:1",
+        "lakare:113",
+        "lakare:43",
+        "lakare:68",
+        "medicinsk:104",
+        "medicinsk:110",
+        "medicinsk:84",
+        "medicinsk:97",
+        "yrke:109",
+        "yrke:113"
+      ],
+      "source": "saldo_full",
+      "lemgram": "allergi..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30522,
+      "lemma": "medicinering",
+      "source_pages": [
+        "lakare:101",
+        "lakare:102",
+        "lakare:106",
+        "lakare:53",
+        "lakare:59",
+        "lakare:79",
+        "lakare:81",
+        "lakare:83",
+        "lakare:85",
+        "lakare:86",
+        "lakare:90"
+      ],
+      "source": "saldo_full",
+      "lemgram": "medicinering..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30523,
+      "lemma": "urin",
+      "source_pages": [
+        "medicinsk:120",
+        "medicinsk:29",
+        "yrke:117",
+        "yrke:125"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "urin..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30524,
+      "lemma": "tobak",
+      "source_pages": [
+        "lakare:109",
+        "lakare:111",
+        "lakare:22",
+        "lakare:45",
+        "medicinsk:101",
+        "medicinsk:42",
+        "medicinsk:46",
+        "medicinsk:47",
+        "medicinsk:81",
+        "medicinsk:83",
+        "medicinsk:90"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "tobak..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30525,
+      "lemma": "kalcium",
+      "source_pages": [
+        "yrke:88",
+        "yrke:89",
+        "yrke:90"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "kalcium..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30526,
+      "lemma": "smärtstillande",
+      "source_pages": [
+        "lakare:100",
+        "lakare:102",
+        "lakare:113",
+        "lakare:53",
+        "lakare:59",
+        "lakare:65",
+        "lakare:67",
+        "medicinsk:109",
+        "medicinsk:36"
+      ],
+      "source": "saldo_full",
+      "lemgram": "smärtstillande..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30527,
+      "lemma": "böja",
+      "source_pages": [
+        "medicinsk:107",
+        "medicinsk:20",
+        "medicinsk:26",
+        "medicinsk:27",
+        "medicinsk:31",
+        "medicinsk:32",
+        "medicinsk:69"
+      ],
+      "source": "saldo_full",
+      "lemgram": "böja..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30528,
+      "lemma": "kissa",
+      "source_pages": [
+        "medicinsk:120",
+        "medicinsk:26",
+        "medicinsk:29",
+        "medicinsk:35",
+        "yrke:66",
+        "yrke:67"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kissa..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30529,
+      "lemma": "remiss",
+      "source_pages": [
+        "lakare:105",
+        "lakare:113",
+        "lakare:44",
+        "lakare:67",
+        "lakare:69",
+        "lakare:74",
+        "medicinsk:17",
+        "medicinsk:42",
+        "medicinsk:82",
+        "yrke:127"
+      ],
+      "source": "saldo_full",
+      "lemgram": "remiss..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30530,
+      "lemma": "lymfkörtel",
+      "source_pages": [
+        "lakare:111",
+        "lakare:30",
+        "lakare:32",
+        "lakare:35",
+        "lakare:44",
+        "lakare:45",
+        "lakare:97",
+        "medicinsk:22",
+        "medicinsk:57",
+        "medicinsk:60"
+      ],
+      "source": "saldo_full",
+      "lemgram": "lymfkörtel..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30531,
+      "lemma": "mottagning",
+      "source_pages": [
+        "lakare:100",
+        "lakare:102",
+        "lakare:111",
+        "lakare:45",
+        "lakare:53",
+        "lakare:59",
+        "yrke:101",
+        "yrke:102",
+        "yrke:8"
+      ],
+      "source": "saldo_full",
+      "lemgram": "mottagning..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30532,
+      "lemma": "avföring",
+      "source_pages": [
+        "medicinsk:28",
+        "medicinsk:29",
+        "medicinsk:34",
+        "medicinsk:49",
+        "yrke:117",
+        "yrke:125"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "avföring..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30533,
+      "lemma": "sekretess",
+      "source_pages": [
+        "yrke:127",
+        "yrke:13",
+        "yrke:19",
+        "yrke:2",
+        "yrke:20",
+        "yrke:23"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "sekretess..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30534,
+      "lemma": "sjukvårdspersonal",
+      "source_pages": [
+        "medicinsk:33",
+        "medicinsk:39",
+        "medicinsk:7",
+        "yrke:123",
+        "yrke:124",
+        "yrke:85",
+        "yrke:87",
+        "yrke:90"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "sjukvårdspersonal..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30535,
+      "lemma": "tystnadsplikt",
+      "source_pages": [
+        "yrke:127",
+        "yrke:13",
+        "yrke:19",
+        "yrke:2",
+        "yrke:20",
+        "yrke:23"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "tystnadsplikt..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30536,
+      "lemma": "hypertoni",
+      "source_pages": [
+        "facit:2",
+        "lakare:102",
+        "lakare:109",
+        "lakare:22",
+        "lakare:60",
+        "medicinsk:124",
+        "medicinsk:84",
+        "medicinsk:97"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "hypertoni..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30537,
+      "lemma": "latent",
+      "source_pages": [
+        "lakare:111",
+        "lakare:31",
+        "lakare:32",
+        "lakare:46",
+        "lakare:47",
+        "lakare:49",
+        "lakare:98"
+      ],
+      "source": "saldo_full",
+      "lemgram": "latent..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30538,
+      "lemma": "uttalad",
+      "source_pages": [
+        "lakare:10",
+        "lakare:109",
+        "lakare:110",
+        "lakare:12",
+        "lakare:14",
+        "lakare:26",
+        "lakare:93",
+        "medicinsk:90"
+      ],
+      "source": "saldo_full",
+      "lemgram": "uttalad..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30539,
+      "lemma": "vätska",
+      "source_pages": [
+        "facit:3",
+        "medicinsk:30",
+        "yrke:117",
+        "yrke:118",
+        "yrke:127",
+        "yrke:32",
+        "yrke:46",
+        "yrke:47",
+        "yrke:52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "vätska..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30540,
+      "lemma": "förlama",
+      "source_pages": [
+        "medicinsk:100",
+        "yrke:35",
+        "yrke:36",
+        "yrke:37",
+        "yrke:40",
+        "yrke:43"
+      ],
+      "source": "saldo_full",
+      "lemgram": "förlama..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30541,
+      "lemma": "delegera",
+      "source_pages": [
+        "yrke:126",
+        "yrke:62",
+        "yrke:64",
+        "yrke:69",
+        "yrke:70",
+        "yrke:9"
+      ],
+      "source": "saldo_full",
+      "lemgram": "delegera..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30542,
+      "lemma": "teckenspråk",
+      "source_pages": [
+        "yrke:127",
+        "yrke:71",
+        "yrke:73",
+        "yrke:74",
+        "yrke:75",
+        "yrke:79"
+      ],
+      "source": "saldo_full",
+      "lemgram": "teckenspråk..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30543,
+      "lemma": "blodkärl",
+      "source_pages": [
+        "lakare:10",
+        "lakare:11",
+        "lakare:16",
+        "lakare:9",
+        "lakare:93",
+        "lakare:95",
+        "yrke:40"
+      ],
+      "source": "saldo_full",
+      "lemgram": "blodkärl..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30544,
+      "lemma": "arbetsterapeut",
+      "source_pages": [
+        "yrke:126",
+        "yrke:38",
+        "yrke:43",
+        "yrke:78",
+        "yrke:82",
+        "yrke:9"
+      ],
+      "source": "saldo_full",
+      "lemgram": "arbetsterapeut..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30545,
+      "lemma": "svaghet",
+      "source_pages": [
+        "facit:2",
+        "lakare:10",
+        "lakare:109",
+        "lakare:110",
+        "lakare:22",
+        "lakare:23",
+        "lakare:25",
+        "lakare:26",
+        "lakare:93"
+      ],
+      "source": "saldo_full",
+      "lemgram": "svaghet..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30546,
+      "lemma": "riskgrupp",
+      "source_pages": [
+        "lakare:29",
+        "lakare:31",
+        "lakare:32",
+        "lakare:34",
+        "lakare:97",
+        "lakare:98"
+      ],
+      "source": "saldo_full",
+      "lemgram": "riskgrupp..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30547,
+      "lemma": "impulsivitet",
+      "source_pages": [
+        "lakare:104",
+        "lakare:106",
+        "lakare:107",
+        "lakare:73",
+        "lakare:75",
+        "lakare:80",
+        "lakare:81"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "impulsivitet..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30548,
+      "lemma": "diarré",
+      "source_pages": [
+        "medicinsk:117",
+        "medicinsk:28",
+        "medicinsk:49",
+        "medicinsk:95",
+        "medicinsk:97"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "diarré..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30549,
+      "lemma": "förekomst",
+      "source_pages": [
+        "lakare:100",
+        "lakare:28",
+        "lakare:34",
+        "lakare:5",
+        "lakare:50",
+        "lakare:54",
+        "lakare:57",
+        "lakare:7",
+        "lakare:71"
+      ],
+      "source": "saldo_full",
+      "lemgram": "förekomst..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30550,
+      "lemma": "tarm",
+      "source_pages": [
+        "medicinsk:104",
+        "medicinsk:131",
+        "medicinsk:28",
+        "medicinsk:34",
+        "medicinsk:37",
+        "medicinsk:41",
+        "medicinsk:43",
+        "medicinsk:97"
+      ],
+      "source": "saldo_full",
+      "lemgram": "tarm..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30551,
+      "lemma": "öm",
+      "source_pages": [
+        "lakare:44",
+        "medicinsk:105",
+        "medicinsk:28",
+        "medicinsk:29",
+        "medicinsk:30",
+        "medicinsk:65"
+      ],
+      "source": "saldo_full",
+      "lemgram": "öm..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30552,
+      "lemma": "noggrann",
+      "source_pages": [
+        "lakare:111",
+        "lakare:114",
+        "lakare:46",
+        "lakare:68",
+        "lakare:69",
+        "medicinsk:13",
+        "yrke:49",
+        "yrke:51"
+      ],
+      "source": "saldo_full",
+      "lemgram": "noggrann..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30553,
+      "lemma": "inkomma",
+      "source_pages": [
+        "lakare:109",
+        "lakare:24",
+        "medicinsk:112",
+        "medicinsk:41",
+        "medicinsk:42"
+      ],
+      "source": "saldo_full",
+      "lemgram": "inkomma..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30554,
+      "lemma": "dokumentera",
+      "source_pages": [
+        "yrke:108",
+        "yrke:126",
+        "yrke:13",
+        "yrke:19",
+        "yrke:23",
+        "yrke:29",
+        "yrke:62",
+        "yrke:9"
+      ],
+      "source": "saldo_full",
+      "lemgram": "dokumentera..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30555,
+      "lemma": "skulderblad",
+      "source_pages": [
+        "medicinsk:129",
+        "medicinsk:16",
+        "medicinsk:25",
+        "medicinsk:28",
+        "medicinsk:86",
+        "medicinsk:90",
+        "yrke:39"
+      ],
+      "source": "saldo_full",
+      "lemgram": "skulderblad..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30556,
+      "lemma": "magsår",
+      "source_pages": [
+        "medicinsk:121",
+        "medicinsk:41",
+        "medicinsk:63"
+      ],
+      "source": "saldo_full",
+      "lemgram": "magsår..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30557,
+      "lemma": "luftrör",
+      "source_pages": [
+        "medicinsk:131",
+        "medicinsk:85",
+        "medicinsk:86",
+        "medicinsk:89",
+        "medicinsk:90",
+        "medicinsk:98",
+        "medicinsk:99"
+      ],
+      "source": "saldo_full",
+      "lemgram": "luftrör..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30558,
+      "lemma": "biljud",
+      "source_pages": [
+        "facit:3",
+        "facit:4",
+        "lakare:111",
+        "lakare:115",
+        "lakare:47",
+        "medicinsk:26",
+        "medicinsk:53"
+      ],
+      "source": "saldo_full",
+      "lemgram": "biljud..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30559,
+      "lemma": "jour",
+      "source_pages": [
+        "medicinsk:8",
+        "yrke:126",
+        "yrke:26",
+        "yrke:54",
+        "yrke:56",
+        "yrke:61"
+      ],
+      "source": "saldo_full",
+      "lemgram": "jour..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30560,
+      "lemma": "buk",
+      "source_pages": [
+        "facit:1",
+        "medicinsk:28",
+        "medicinsk:52",
+        "medicinsk:54"
+      ],
+      "source": "saldo_full",
+      "lemgram": "buk..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30561,
+      "lemma": "salva",
+      "source_pages": [
+        "medicinsk:37",
+        "medicinsk:95",
+        "medicinsk:97",
+        "yrke:117",
+        "yrke:118",
+        "yrke:29"
+      ],
+      "source": "saldo_full",
+      "lemgram": "salva..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30562,
+      "lemma": "öppenvård",
+      "source_pages": [
+        "yrke:10",
+        "yrke:101",
+        "yrke:103",
+        "yrke:127",
+        "yrke:8"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "öppenvård..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30563,
+      "lemma": "smittsam",
+      "source_pages": [
+        "lakare:37",
+        "lakare:42",
+        "lakare:99",
+        "medicinsk:105",
+        "yrke:9"
+      ],
+      "source": "saldo_full",
+      "lemgram": "smittsam..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30564,
+      "lemma": "blöda",
+      "source_pages": [
+        "medicinsk:105",
+        "medicinsk:121",
+        "medicinsk:21",
+        "medicinsk:22",
+        "medicinsk:24",
+        "medicinsk:41"
+      ],
+      "source": "saldo_full",
+      "lemgram": "blöda..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30565,
+      "lemma": "svettas",
+      "source_pages": [
+        "lakare:35",
+        "medicinsk:105",
+        "medicinsk:78",
+        "medicinsk:85",
+        "medicinsk:90",
+        "yrke:49",
+        "yrke:51"
+      ],
+      "source": "saldo_full",
+      "lemgram": "svettas..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30566,
+      "lemma": "lunginflammation",
+      "source_pages": [
+        "facit:2",
+        "facit:3",
+        "medicinsk:100",
+        "medicinsk:124",
+        "medicinsk:94",
+        "medicinsk:96"
+      ],
+      "source": "saldo_full",
+      "lemgram": "lunginflammation..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30567,
+      "lemma": "blodcirkulation",
+      "source_pages": [
+        "lakare:9",
+        "lakare:93",
+        "medicinsk:24",
+        "yrke:123",
+        "yrke:63",
+        "yrke:64"
+      ],
+      "source": "saldo_full",
+      "lemgram": "blodcirkulation..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30568,
+      "lemma": "artrit",
+      "source_pages": [
+        "lakare:100",
+        "lakare:52",
+        "medicinsk:126",
+        "medicinsk:58"
+      ],
+      "source": "saldo_full",
+      "lemgram": "artrit..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30569,
+      "lemma": "korsrygg",
+      "source_pages": [
+        "medicinsk:107",
+        "medicinsk:109",
+        "medicinsk:25",
+        "medicinsk:26",
+        "medicinsk:69",
+        "medicinsk:71"
+      ],
+      "source": "saldo_full",
+      "lemgram": "korsrygg..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30570,
+      "lemma": "körtel",
+      "source_pages": [
+        "lakare:35",
+        "medicinsk:106",
+        "medicinsk:108",
+        "medicinsk:124",
+        "medicinsk:22",
+        "medicinsk:66",
+        "medicinsk:71"
+      ],
+      "source": "saldo_full",
+      "lemgram": "körtel..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30571,
+      "lemma": "klåda",
+      "source_pages": [
+        "facit:1",
+        "lakare:43",
+        "medicinsk:105",
+        "medicinsk:21",
+        "medicinsk:23",
+        "medicinsk:30",
+        "medicinsk:49"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "klåda..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30572,
+      "lemma": "astma",
+      "source_pages": [
+        "medicinsk:104",
+        "medicinsk:112",
+        "medicinsk:124",
+        "medicinsk:76"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "astma..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30573,
+      "lemma": "idiopatisk",
+      "source_pages": [
+        "lakare:100",
+        "lakare:51",
+        "lakare:52",
+        "lakare:54",
+        "lakare:56",
+        "lakare:63"
+      ],
+      "source": "saldo_full",
+      "lemgram": "idiopatisk..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30574,
+      "lemma": "utlösa",
+      "source_pages": [
+        "medicinsk:16",
+        "medicinsk:21",
+        "medicinsk:48",
+        "medicinsk:79",
+        "yrke:100",
+        "yrke:96"
+      ],
+      "source": "saldo_full",
+      "lemgram": "utlösa..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30575,
+      "lemma": "samverka",
+      "source_pages": [
+        "lakare:37",
+        "lakare:39",
+        "lakare:41",
+        "lakare:42",
+        "lakare:99"
+      ],
+      "source": "saldo_full",
+      "lemgram": "samverka..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30576,
+      "lemma": "distriktsläkare",
+      "source_pages": [
+        "lakare:100",
+        "lakare:113",
+        "lakare:53",
+        "lakare:67"
+      ],
+      "source": "saldo_full",
+      "lemgram": "distriktsläkare..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30577,
+      "lemma": "brosk",
+      "source_pages": [
+        "lakare:100",
+        "lakare:113",
+        "lakare:52",
+        "lakare:54",
+        "lakare:63",
+        "lakare:67"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "brosk..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30578,
+      "lemma": "insjuknande",
+      "source_pages": [
+        "lakare:110",
+        "lakare:16",
+        "lakare:18",
+        "lakare:19",
+        "lakare:23",
+        "lakare:95"
+      ],
+      "source": "saldo_full",
+      "lemgram": "insjuknande..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30579,
+      "lemma": "patientjournal",
+      "source_pages": [
+        "medicinsk:132",
+        "medicinsk:3",
+        "medicinsk:39",
+        "medicinsk:55"
+      ],
+      "source": "saldo_full",
+      "lemgram": "patientjournal..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30580,
+      "lemma": "kramp",
+      "source_pages": [
+        "medicinsk:107",
+        "medicinsk:24",
+        "medicinsk:25",
+        "medicinsk:68",
+        "yrke:50"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kramp..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30581,
+      "lemma": "uppföljning",
+      "source_pages": [
+        "lakare:6",
+        "lakare:89",
+        "lakare:90",
+        "lakare:96",
+        "medicinsk:53",
+        "medicinsk:96"
+      ],
+      "source": "saldo_full",
+      "lemgram": "uppföljning..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30582,
+      "lemma": "förflyttning",
+      "source_pages": [
+        "yrke:126",
+        "yrke:17",
+        "yrke:19",
+        "yrke:23"
+      ],
+      "source": "saldo_full",
+      "lemgram": "förflyttning..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30583,
+      "lemma": "hjärnskada",
+      "source_pages": [
+        "yrke:104",
+        "yrke:111",
+        "yrke:113",
+        "yrke:114",
+        "yrke:58",
+        "yrke:78"
+      ],
+      "source": "saldo_full",
+      "lemgram": "hjärnskada..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30584,
+      "lemma": "mungipa",
+      "source_pages": [
+        "facit:2",
+        "lakare:109",
+        "lakare:22",
+        "lakare:24",
+        "yrke:41"
+      ],
+      "source": "saldo_full",
+      "lemgram": "mungipa..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30585,
+      "lemma": "krycka",
+      "source_pages": [
+        "facit:3",
+        "lakare:102",
+        "lakare:113",
+        "lakare:59",
+        "lakare:61",
+        "lakare:67"
+      ],
+      "source": "saldo_full",
+      "lemgram": "krycka..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30586,
+      "lemma": "cysta",
+      "source_pages": [
+        "lakare:113",
+        "lakare:67",
+        "lakare:69",
+        "medicinsk:118"
+      ],
+      "source": "saldo_full",
+      "lemgram": "cysta..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30587,
+      "lemma": "saliv",
+      "source_pages": [
+        "medicinsk:36",
+        "yrke:127",
+        "yrke:49",
+        "yrke:50",
+        "yrke:52"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "saliv..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30588,
+      "lemma": "sjukgymnastik",
+      "source_pages": [
+        "lakare:102",
+        "lakare:59",
+        "lakare:61",
+        "lakare:64",
+        "yrke:46",
+        "yrke:50"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "sjukgymnastik..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30589,
+      "lemma": "gulsot",
+      "source_pages": [
+        "medicinsk:106",
+        "medicinsk:117",
+        "medicinsk:34",
+        "medicinsk:49",
+        "medicinsk:63",
+        "medicinsk:65"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "gulsot..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30590,
+      "lemma": "påverkad",
+      "source_pages": [
+        "lakare:113",
+        "lakare:17",
+        "lakare:67",
+        "lakare:95",
+        "yrke:96",
+        "yrke:97"
+      ],
+      "source": "saldo_full",
+      "lemgram": "påverkad..av.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30591,
+      "lemma": "avlida",
+      "source_pages": [
+        "yrke:115",
+        "yrke:116",
+        "yrke:125",
+        "yrke:126",
+        "yrke:3"
+      ],
+      "source": "saldo_full",
+      "lemgram": "avlida..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30592,
+      "lemma": "handlägga",
+      "source_pages": [
+        "yrke:17",
+        "yrke:27",
+        "yrke:34",
+        "yrke:54",
+        "yrke:98"
+      ],
+      "source": "saldo_full",
+      "lemgram": "handlägga..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30593,
+      "lemma": "sveda",
+      "source_pages": [
+        "medicinsk:23",
+        "medicinsk:29",
+        "medicinsk:84"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "sveda..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30594,
+      "lemma": "tåla",
+      "source_pages": [
+        "medicinsk:100",
+        "medicinsk:52",
+        "medicinsk:89"
+      ],
+      "source": "saldo_full",
+      "lemgram": "tåla..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30595,
+      "lemma": "röntga",
+      "source_pages": [
+        "lakare:65",
+        "yrke:127",
+        "yrke:81",
+        "yrke:83",
+        "yrke:90"
+      ],
+      "source": "saldo_full",
+      "lemgram": "röntga..vb.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30596,
+      "lemma": "utslag",
+      "source_pages": [
+        "medicinsk:107",
+        "medicinsk:44",
+        "medicinsk:52",
+        "medicinsk:69"
+      ],
+      "source": "saldo_full",
+      "lemgram": "utslag..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30597,
+      "lemma": "synfält",
+      "source_pages": [
+        "lakare:109",
+        "lakare:23",
+        "lakare:25",
+        "medicinsk:23",
+        "yrke:32"
+      ],
+      "source": "saldo_full",
+      "lemgram": "synfält..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30598,
+      "lemma": "syndrom",
+      "source_pages": [
+        "medicinsk:34",
+        "yrke:55",
+        "yrke:58",
+        "yrke:59",
+        "yrke:76"
+      ],
+      "source": "saldo_full",
+      "lemgram": "syndrom..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30599,
+      "lemma": "stelhet",
+      "source_pages": [
+        "lakare:63",
+        "medicinsk:105",
+        "yrke:50",
+        "yrke:52"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "stelhet..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30600,
+      "lemma": "menstruation",
+      "source_pages": [
+        "medicinsk:118",
+        "medicinsk:21",
+        "medicinsk:30",
+        "medicinsk:59"
+      ],
+      "source": "saldo_full",
+      "lemgram": "menstruation..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30601,
+      "lemma": "livskvalitet",
+      "source_pages": [
+        "lakare:16",
+        "lakare:18",
+        "lakare:19",
+        "lakare:95"
+      ],
+      "source": "saldo_full",
+      "lemgram": "livskvalitet..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30602,
+      "lemma": "graviditet",
+      "source_pages": [
+        "medicinsk:106",
+        "medicinsk:36",
+        "medicinsk:66",
+        "yrke:76",
+        "yrke:79"
+      ],
+      "source": "saldo_full",
+      "lemgram": "graviditet..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30603,
+      "lemma": "viktförlust",
+      "source_pages": [
+        "lakare:111",
+        "lakare:31",
+        "lakare:33",
+        "lakare:45",
+        "lakare:97"
+      ],
+      "source": "saldo_full",
+      "lemgram": "viktförlust..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30604,
+      "lemma": "protes",
+      "source_pages": [
+        "facit:2",
+        "lakare:102",
+        "lakare:58",
+        "lakare:59",
+        "yrke:105"
+      ],
+      "source": "saldo_full",
+      "lemgram": "protes..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30605,
+      "lemma": "appendicit",
+      "source_pages": [
+        "medicinsk:121",
+        "medicinsk:33",
+        "medicinsk:43",
+        "medicinsk:51",
+        "medicinsk:55"
+      ],
+      "source": "saldo_full",
+      "lemgram": "appendicit..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30606,
+      "lemma": "anemi",
+      "source_pages": [
+        "medicinsk:106",
+        "medicinsk:122",
+        "medicinsk:67"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "anemi..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30607,
+      "lemma": "kateter",
+      "source_pages": [
+        "lakare:16",
+        "lakare:19",
+        "lakare:95",
+        "medicinsk:57"
+      ],
+      "source": "saldo_full",
+      "lemgram": "kateter..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30608,
+      "lemma": "skakning",
+      "source_pages": [
+        "yrke:49",
+        "yrke:50",
+        "yrke:51",
+        "yrke:52"
+      ],
+      "source": "saldo_full",
+      "lemgram": "skakning..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30609,
+      "lemma": "rullstol",
+      "source_pages": [
+        "yrke:36",
+        "yrke:37"
+      ],
+      "source": "saldo_full",
+      "lemgram": "rullstol..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30610,
+      "lemma": "nedsättning",
+      "source_pages": [
+        "facit:1",
+        "yrke:57",
+        "yrke:59",
+        "yrke:61",
+        "yrke:78"
+      ],
+      "source": "saldo_full",
+      "lemgram": "nedsättning..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30611,
+      "lemma": "magsäck",
+      "source_pages": [
+        "medicinsk:108",
+        "medicinsk:28",
+        "medicinsk:70",
+        "yrke:73"
+      ],
+      "source": "saldo_full",
+      "lemgram": "magsäck..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30612,
+      "lemma": "flytning",
+      "source_pages": [
+        "medicinsk:118",
+        "medicinsk:21",
+        "medicinsk:30"
+      ],
+      "source": "saldo_full",
+      "lemgram": "flytning..nn.1",
+      "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30613,
+      "lemma": "väntelista",
+      "source_pages": [
+        "lakare:114",
+        "lakare:68",
+        "lakare:69",
+        "lakare:70",
+        "medicinsk:59"
+      ],
+      "source": "saldo_full",
+      "lemgram": "väntelista..nn.1",
+      "batch": "medical-books-2026-12-28"
     }
   ],
   "skipped_existing": [
@@ -4661,6 +7110,14 @@
       "lemma": "skriva ut",
       "note": "Se añaden las acepciones dar el alta e imprimir al sentido previo recetar; ejemplo original de alta. Sin modificar flexión ni ID.",
       "source": "editorial_semantics_unverified"
+    },
+    {
+      "level": "SFI",
+      "id": 30147,
+      "lemma": "symtom",
+      "source": "saldo_full",
+      "lemgram": "symptom..nn.1",
+      "note": "Variante ortográfica indexada: symptom, symptomet, symptomen. Mantiene el ID y paradigma anterior."
     }
   ],
   "second_review": {
@@ -4704,5 +7161,34 @@
         "note": "Same page sequence; older export lacks much printed background."
       }
     ]
+  },
+  "medical_books_review": {
+    "date": "2026-12-28",
+    "pages": {
+      "yrke": 127,
+      "lakare": 116,
+      "medicinsk": 136,
+      "facit": 5
+    },
+    "ocr_pages": 243,
+    "new_cards": 141,
+    "stats": {
+      "tokens": 7760,
+      "direct_existing": 2394,
+      "mapped_existing": 965,
+      "saldo_candidate_lemmas": 2347,
+      "unmatched": 2060
+    },
+    "deferred": [
+      {
+        "lemma": "analgetika",
+        "reason": "Paradigma o registro requiere contraste adicional; no publicar todavía."
+      },
+      {
+        "lemma": "dement",
+        "reason": "Paradigma o registro requiere contraste adicional; no publicar todavía."
+      }
+    ],
+    "publication": "Solo metadatos, vocabulario y ejercicios originales; texto de PDF en archivo privado local, no en GitHub ni Supabase."
   }
 }
