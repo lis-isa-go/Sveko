@@ -719,24 +719,67 @@ function medNoteKey(id,n){return MED_KEY+':note:'+encodeURIComponent(String(type
 function medNote(id,n){try{return localStorage.getItem(medNoteKey(id,n))||''}catch(e){return ''}}
 function medImportButton(){return '<label class="btn btn-sm btn-soft" for="med-import" style="cursor:pointer">Importar archivo privado</label><input id="med-import" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0" aria-label="Importar archivo privado">'}
 function medTile(level){return '<button class="bstile" style="background:#e8eefb;color:#294a63" data-bk="'+(level==='B1–B2'?'med-level-b1':'med-level-b2')+'"><span>Sueco sanitario<i>→</i></span><strong>'+level+'</strong><span>'+MEDICAL_BOOKS.filter(b=>b.level===level&&b.id!=='facit').length+' libros</span></button>'}
-function medShelf(){return topbar()+'<section class="card"><div class="page-head"><h1>'+medLevel+' · Sueco sanitario</h1>'+bkBtn('levels','‹ Libros')+'</div><p class="muted small">Importa el archivo de lectura una vez por dispositivo. El texto se guarda únicamente en este navegador; se sincroniza solo tu avance.</p>'+medImportButton()+(medError?'<p role="status">'+bkE(medError)+'</p>':'')+MEDICAL_BOOKS.filter(b=>b.level===medLevel).map(b=>{const pages=medPages(b.id),s=medState(b.id);return '<article class="card"><h2>'+bkE(b.title)+'</h2><details><summary aria-label="Información del libro">ⓘ</summary><p>'+bkE(b.author)+'</p><p>'+bkE(b.note)+'</p></details><p class="muted small">'+(pages.length?((s.read||[]).length+' / '+b.pages+' páginas marcadas'):'Texto privado aún no importado')+'</p>'+bkBtn('med-open-'+b.id,pages.length?'Continuar lectura':'Abrir','btn-primary')+'</article>'}).join('')+'</section>'}
+function medShelf(){return topbar()+'<section class="card"><div class="page-head"><h1>'+medLevel+' · Sueco sanitario</h1>'+bkBtn('levels','‹ Libros')+'</div><p class="muted small">Lee las prácticas originales o abre el texto de tu ejemplar privado. El archivo se activa una vez por navegador; solo se sincroniza tu avance.</p>'+medImportButton()+(medError?'<p role="status">'+bkE(medError)+'</p>':'')+MEDICAL_BOOKS.filter(b=>b.level===medLevel).map(b=>{const pages=medPages(b.id),s=medState(b.id);return '<article class="card"><h2>'+bkE(b.title)+'</h2><details><summary aria-label="Información del libro">ⓘ</summary><p>'+bkE(b.author)+'</p><p>'+bkE(b.note)+'</p></details><p class="muted small">'+(pages.length?((s.read||[]).length+' / '+b.pages+' páginas marcadas'):b.practice.length?'Lecturas originales disponibles · ejemplar opcional':'Ejemplar privado pendiente de activar')+'</p>'+bkBtn('med-open-'+b.id,pages.length?'Continuar lectura':'Abrir','btn-primary')+'</article>'}).join('')+'</section>'}
+function medParagraphs(raw){
+ return String(raw).trim().split(/\n\s*\n/).flatMap(block=>{
+  const lines=block.split('\n').map(l=>l.trim()).filter(Boolean);
+  if(!lines.length)return [];
+  // Preserve exercises, lists, and short table rows; unwrap OCR line breaks in prose.
+  if(lines.some(l=>/^(?:\d+[.)]|[-–•]|[A-ZÅÄÖÄ][a-zåäö-]{1,25}:)\s|_{2,}|\t|\s{3,}/.test(l)))return lines;
+  return [lines.join(' ')];
+ });
+}
+function medPara(raw){
+ const m=String(raw).match(/^([A-ZÅÄÖ][a-zåäö-]+(?:, \d+(?: år)?)?):\s+(.+)$/);
+ return m?'<p class="dn-line"><b>'+bkE(m[1])+'</b><span>'+dnWords(m[2])+'</span></p>':'<p>'+dnWords(raw)+'</p>'
+}
 function medReader(){
- const b=medBook();if(!b)return medShelf();const s=medState(b.id),pages=medPages(b.id),n=Math.max(1,Math.min(b.pages,s.page||1)),p=pages[n-1],r=b.practice[medPracticeIndex],answers=s.answers||{};
- const nav='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+(n>1?bkBtn('med-prev','‹ Anterior'):'')+'<label>PDF <select id="med-page" aria-label="Página">'+Array.from({length:b.pages},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===n?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select> / '+b.pages+'</label>'+ (n<b.pages?bkBtn('med-next','Siguiente →','btn-primary'):'')+'</div>';
+ const b=medBook();if(!b)return medShelf();const s=medState(b.id),pages=medPages(b.id),n=Math.max(1,Math.min(b.pages,s.page||1)),p=pages[n-1],r=b.practice[medPracticeIndex],answers=s.answers||{},practice=medMode==='practice'&&r;
+ const pdfIndex='<details class="med-index"><summary>Índice</summary><select id="med-page" aria-label="Elegir página">'+Array.from({length:b.pages},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===n?'selected':'')+'>Página '+(i+1)+'</option>').join('')+'</select></details>';
+ const practiceIndex='<details class="med-index"><summary>Índice</summary>'+b.practice.map((x,i)=>'<div>'+bkBtn('med-practice-'+i,(i+1)+' · '+x.title,i===medPracticeIndex?'btn-primary':'btn-soft')+'</div>').join('')+'</details>';
+ const nav=practice?'<div class="dn-row med-nav">'+(medPracticeIndex>0?bkBtn('med-practice-'+(medPracticeIndex-1),'‹ Anterior'):'')+'<small>'+ (medPracticeIndex+1)+' / '+b.practice.length+'</small>'+ (medPracticeIndex+1<b.practice.length?bkBtn('med-practice-'+(medPracticeIndex+1),'Siguiente →','btn-primary'):'')+'</div>':'<div class="dn-row med-nav">'+(n>1?bkBtn('med-prev','‹ Anterior'):'')+'<small>'+n+' / '+b.pages+'</small>'+(n<b.pages?bkBtn('med-next','Siguiente →','btn-primary'):'')+'</div>';
+ const title=practice?r.title:b.title,progress=practice?(medPracticeIndex+1)*100/b.practice.length:((s.read||[]).length/b.pages)*100;
  let body='';
- if(medMode==='practice'&&r){body='<h2 lang="sv">'+bkE(r.title)+'</h2>'+r.lines.map(([sv,es])=>'<p lang="sv">'+dnWords(sv)+'</p><details><summary>Traducción</summary><p>'+bkE(es)+'</p></details>').join('')+r.questions.map(([q,opts,correct],i)=>{const a=answers[medPracticeIndex+':'+i];return '<div class="card"><h3 lang="sv">'+bkE(q)+'</h3>'+opts.map((op,j)=>bkBtn('med-answer-'+i+'-'+j,op,a===j?'btn-primary':'btn-soft')).join(' ')+(a!==undefined?'<p role="status">'+(a===correct?'✓ Correcto':'Inténtalo de nuevo')+'</p>':'')+'</div>'}).join('')+'<p>'+b.practice.map((x,i)=>bkBtn('med-practice-'+i,x.title,i===medPracticeIndex?'btn-primary':'btn-soft')).join(' ')+'</p>';
- }else if(p){body=nav+'<p class="muted small">'+(p.method==='ocr'?'Texto recuperado por OCR: puede haber errores. ':'')+'Toca una palabra o expresión para consultar el diccionario.</p><div lang="sv" class="med-text">'+p.text.split(/\n\s*\n/).map(x=>'<p>'+dnWords(x)+'</p>').join('')+'</div><details><summary>Responder a los ejercicios de esta página</summary><label class="muted small" for="med-note">Tus respuestas (solo en este dispositivo)</label><textarea id="med-note" maxlength="10000" rows="5" style="width:100%;box-sizing:border-box;font:inherit">'+bkE(medNote(b.id,n))+'</textarea>'+bkBtn('med-note-save','Guardar respuestas')+'<p id="med-note-status" role="status"></p></details>'+bkBtn('med-mark',(s.read||[]).includes(n)?'✓ Página leída':'Marcar página como leída','btn-primary')+nav;
- }else{body='<p>Importa el archivo privado para leer tu ejemplar aquí. Las prácticas originales ya están disponibles.</p>'+medImportButton()+(medError?'<p role="status">'+bkE(medError)+'</p>':'')}
- return topbar()+'<style>.med-text p{white-space:pre-wrap;font-size:20px;line-height:1.75;overflow-wrap:anywhere}.med-reader [data-dn]{cursor:pointer}.med-reader [data-dn]:hover{text-decoration:underline}</style><section class="card med-reader">'+bkBtn(b.level==='B1–B2'?'med-level-b1':'med-level-b2','‹ '+b.level)+'<h1>'+bkE(b.title)+'</h1><details><summary aria-label="Información del libro">ⓘ</summary><p>'+bkE(b.author)+' · '+bkE(b.note)+'</p></details><progress max="'+b.pages+'" value="'+(s.read||[]).length+'"></progress><p>'+bkBtn('med-text','Leer',medMode==='text'?'btn-primary':'btn-soft')+(b.practice.length?bkBtn('med-practice-0','Practicar',medMode==='practice'?'btn-primary':'btn-soft'):'')+'</p>'+body+'</section>'
+ if(practice){
+  body='<article lang="sv" style="--dn-size:'+Number(s.font||21)+'px">'+r.lines.map(([sv,es])=>medPara(sv)+'<details class="med-translation"><summary>Traducción</summary><p lang="es">'+bkE(es)+'</p></details>').join('')+'</article><details class="med-questions"><summary>Ejercicios de comprensión · '+r.questions.length+'</summary>'+r.questions.map(([q,opts,correct],i)=>{const a=answers[medPracticeIndex+':'+i];return '<div class="med-question"><h3 lang="sv">'+bkE(q)+'</h3>'+opts.map((op,j)=>bkBtn('med-answer-'+i+'-'+j,op,a===j?'btn-primary':'btn-soft')).join(' ')+(a!==undefined?'<p role="status">'+(a===correct?'✓ Correcto':'Inténtalo de nuevo')+'</p>':'')+'</div>'}).join('')+'</details>'+nav;
+ }else if(p){
+  body='<article lang="sv" style="--dn-size:'+Number(s.font||21)+'px">'+medParagraphs(p.text).map(medPara).join('')+'</article><details class="med-questions"><summary>Responder a los ejercicios de esta página</summary><label class="muted small" for="med-note">Tus respuestas (solo en este dispositivo)</label><textarea id="med-note" maxlength="10000" rows="5" style="width:100%;box-sizing:border-box;font:inherit">'+bkE(medNote(b.id,n))+'</textarea>'+bkBtn('med-note-save','Guardar respuestas')+'<p id="med-note-status" role="status"></p></details><div class="dn-row">'+bkBtn('med-mark',(s.read||[]).includes(n)?'✓ Página leída':'Marcar página como leída','btn-primary')+'</div>'+nav;
+ }else{
+  body='<p>El texto limpio de tu ejemplar se activa importando el archivo privado una vez en este navegador.</p>'+medImportButton()+(medError?'<p role="status">'+bkE(medError)+'</p>':'')+(b.practice.length?'<p>'+bkBtn('med-practice-0','Leer práctica original','btn-primary')+'</p>':'');
+ }
+ return topbar()+`<style>
+ .med-reader.card{max-width:814px;margin:12px auto;padding:clamp(16px,5vw,60px);border-radius:24px}
+ .med-reader .dn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .med-reader .med-index{margin-left:auto;max-width:75%}.med-index summary,.med-info summary,.med-questions summary,.med-translation summary{cursor:pointer}
+ .med-reader select{width:100%;border:0;border-radius:12px;background:#edf5ef;color:#194c40;padding:12px;font:inherit}
+ .med-reader h1{font-size:clamp(29px,4vw,40px);margin:7px 0 16px;line-height:1.15}
+ .med-reader article{font:var(--dn-size)/1.76 Georgia,serif;color:inherit;overflow-wrap:anywhere;user-select:text;margin:30px auto;max-width:61ch}
+ .med-reader article p{margin:0 0 .95em}
+ .med-reader [data-dn]{cursor:pointer;border-radius:4px}.med-reader [data-dn]:hover{background:#e2f1e8;color:#184c40}
+ .med-reader .dn-line{display:grid;grid-template-columns:6em 1fr;gap:8px}.med-reader .dn-line b{font:700 .77em/2.25 system-ui;color:#30816e}
+ .med-reader .dn-bar{height:4px;background:#e8efeb;margin:18px 0 28px;border-radius:5px}.med-reader .dn-bar div{background:#32836f;height:100%;border-radius:5px}
+ .med-reader .med-info{margin:0;font:14px system-ui}.med-reader .med-nav{justify-content:space-between;margin-top:24px}.med-reader .med-nav small{margin:auto}
+ .med-reader .med-questions{margin:24px 0;padding-top:16px;border-top:1px solid #dae6df}.med-reader .med-question{margin:12px 0}.med-reader .med-translation{font:14px/1.6 system-ui;margin:-8px 0 20px;color:#51665e}
+ @media(max-width:570px){.med-reader .dn-line{display:block}.med-reader .dn-line b{display:block;line-height:1.6}}
+ </style><section class="card dn med-reader">
+ <div class="dn-row">${bkBtn(b.level==='B1–B2'?'med-level-b1':'med-level-b2','‹ '+b.level)}${practice?practiceIndex:p?pdfIndex:''}</div>
+ <div class="dn-bar"><div style="width:${progress}%"></div></div>
+ <h1 lang="sv">${bkE(title)}</h1>
+ <div class="dn-row"><details class="med-info"><summary aria-label="Información del libro">ⓘ</summary><p>${bkE(b.author)} · ${bkE(b.note)}</p><p>${practice?'Lectura de práctica original de Sveko (no transcripción del manual).':p?.method==='ocr'?'Texto de tu ejemplar, recuperado por OCR; puede contener errores.':'Texto de tu ejemplar privado.'}</p></details>
+ ${p&&practice?bkBtn('med-text','Mi ejemplar'):''}${!p&&practice?medImportButton():''}${!practice&&b.practice.length?bkBtn('med-practice-0','Practicar'):''}
+ <span style="flex:1"></span>${bkBtn('med-smaller','A−')}${bkBtn('med-larger','A+')}</div>
+ ${practice?'<small>Lectura original de Sveko</small>':''}
+ ${body}</section>`
 }
 function medAction(action){
  if(action==='med-level-b1'||action==='med-level-b2'){medLevel=action==='med-level-b1'?'B1–B2':'B2–C1';bookScreen='med-shelf';render();window.scrollTo(0,0);return true}
  const open=action?.match(/^med-open-([a-z]+)$/);
- if(open&&medBook(open[1])){medId=open[1];medMode='text';bookScreen='med-reader';render();window.scrollTo(0,0);return true}
+ if(open&&medBook(open[1])){medId=open[1];medPracticeIndex=0;medMode=medPages(medId).length||!medBook(medId).practice.length?'text':'practice';bookScreen='med-reader';render();window.scrollTo(0,0);return true}
  if(bookScreen!=='med-reader'||!action?.startsWith('med-'))return false;
  const b=medBook();if(!b)return false;const prev=medState(b.id),st={...prev,read:[...(prev.read||[])],answers:{...(prev.answers||{})}};
  if(action==='med-note-save'){const el=document.getElementById('med-note'),status=document.getElementById('med-note-status');if(!el)return false;try{localStorage.setItem(medNoteKey(b.id,st.page||1),el.value.slice(0,10000));if(typeof markLearningDay==='function')markLearningDay();save();if(status)status.textContent='Guardado en este dispositivo.'}catch(e){if(status)status.textContent='No se ha podido guardar.'}return true}
  if(action==='med-text'){medMode='text';render();return true}
+ if(action==='med-smaller'||action==='med-larger'){st.font=Math.max(16,Math.min(32,(Number(st.font)||21)+(action==='med-larger'?2:-2)));db.settings['medical-reading-'+b.id]=st;bkSave();return true}
  const practice=action.match(/^med-practice-(\d+)$/);if(practice&&b.practice[+practice[1]]){medPracticeIndex=+practice[1];medMode='practice';render();return true}
  const a=action.match(/^med-answer-(\d+)-(\d+)$/);
  if(a){if(medMode!=='practice'||!b.practice[medPracticeIndex]?.questions[+a[1]]?.[1]?.[+a[2]])return false;st.answers[medPracticeIndex+':'+a[1]]=+a[2]}
@@ -748,7 +791,7 @@ function medAction(action){
 document.addEventListener('change',async ev=>{
  if(ev.target.id==='med-import'){
   const f=ev.target.files?.[0];if(!f)return;
-  try{if(f.size>4000000)throw Error('Archivo demasiado grande.');const data=medValidate(JSON.parse(await f.text()));localStorage.setItem(MED_KEY,JSON.stringify({...medLocal(),...data}));medError='Lectura privada importada correctamente.'}
+  try{if(f.size>4000000)throw Error('Archivo demasiado grande.');const data=medValidate(JSON.parse(await f.text()));localStorage.setItem(MED_KEY,JSON.stringify({...medLocal(),...data}));medError='Lectura privada importada correctamente.';if(bookScreen==='med-reader'&&medPages(medId).length)medMode='text'}
   catch(e){medError='No se ha importado: '+e.message}render();
  }
  if(ev.target.id==='med-page'&&bookScreen==='med-reader'){
