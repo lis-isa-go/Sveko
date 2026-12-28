@@ -699,7 +699,26 @@ const MED_KEY='sveko-private-reading-v1';
 let medId='',medMode='text',medPracticeIndex=0,medLevel='B2–C1',medError='';
 function medLocal(){try{return JSON.parse(localStorage.getItem(MED_KEY)||'{}')}catch(e){return {}}}
 function medBook(id=medId){return MEDICAL_BOOKS.find(b=>b.id===id)}
-function medPages(id){return medLocal()[id]||[]}
+let medCloudOwner='',medCloudData={},medCloudState='idle',medCloudGeneration=0;
+function medAccount(){return typeof authUser!=='undefined'&&authUser?.id?authUser.id:''}
+function medCloudAvailable(){return !!(medAccount()&&typeof cloud!=='undefined'&&cloud)}
+function medPages(id){return (medCloudOwner===medAccount()&&medAccount()?medCloudData[id]:null)||medLocal()[id]||[]}
+function medCloudStatus(){return medCloudOwner===medAccount()?medCloudState:'idle'}
+async function medLoadPrivate(retry=false){
+ const account=medAccount();if(!medCloudAvailable())return false;
+ if(medCloudOwner!==account){medCloudOwner=account;medCloudData={};medCloudState='idle';medCloudGeneration++}
+ if(medCloudState==='loading'||medCloudState==='ready'||(medCloudState==='error'&&!retry))return false;
+ const generation=++medCloudGeneration;medCloudState='loading';
+ try{
+  const {data,error}=await cloud.from('sveko_private_books').select('book_id,pages').eq('user_id',account);
+  if(error)throw error;
+  if(generation!==medCloudGeneration||medAccount()!==account)return false;
+  medCloudData=data?.length?medValidate({schema:MED_KEY,books:data.map(row=>({id:row.book_id,pages:row.pages}))}):{};
+  medCloudState=Object.keys(medCloudData).length?'ready':'error';
+ }catch(e){if(generation!==medCloudGeneration||medAccount()!==account)return false;medCloudData={};medCloudState='error'}
+ if(typeof page!=='undefined'&&page==='books'&&['med-shelf','med-reader'].includes(bookScreen))render();
+ return medCloudState==='ready'
+}
 function medState(id){return db.settings['medical-reading-'+id]||{page:1,read:[],answers:{}}}
 function medValidate(data){
  if(data?.schema!==MED_KEY||!Array.isArray(data.books)||data.books.length>MEDICAL_BOOKS.length)throw Error('Archivo de lectura no reconocido.');
@@ -719,7 +738,7 @@ function medNoteKey(id,n){return MED_KEY+':note:'+encodeURIComponent(String(type
 function medNote(id,n){try{return localStorage.getItem(medNoteKey(id,n))||''}catch(e){return ''}}
 function medImportButton(){return '<label class="btn btn-sm btn-soft" for="med-import" style="cursor:pointer">Importar archivo privado</label><input id="med-import" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0" aria-label="Importar archivo privado">'}
 function medTile(level){return '<button class="bstile" style="background:#e8eefb;color:#294a63" data-bk="'+(level==='B1–B2'?'med-level-b1':'med-level-b2')+'"><span>Sueco sanitario<i>→</i></span><strong>'+level+'</strong><span>'+MEDICAL_BOOKS.filter(b=>b.level===level&&b.id!=='facit').length+' libros</span></button>'}
-function medShelf(){return topbar()+'<section class="card"><div class="page-head"><h1>'+medLevel+' · Sueco sanitario</h1>'+bkBtn('levels','‹ Libros')+'</div><p class="muted small">Lee las prácticas originales o abre el texto de tu ejemplar privado. El archivo se activa una vez por navegador; solo se sincroniza tu avance.</p>'+medImportButton()+(medError?'<p role="status">'+bkE(medError)+'</p>':'')+MEDICAL_BOOKS.filter(b=>b.level===medLevel).map(b=>{const pages=medPages(b.id),s=medState(b.id);return '<article class="card"><h2>'+bkE(b.title)+'</h2><details><summary aria-label="Información del libro">ⓘ</summary><p>'+bkE(b.author)+'</p><p>'+bkE(b.note)+'</p></details><p class="muted small">'+(pages.length?((s.read||[]).length+' / '+b.pages+' páginas marcadas'):b.practice.length?'Lecturas originales disponibles · ejemplar opcional':'Ejemplar privado pendiente de activar')+'</p>'+bkBtn('med-open-'+b.id,pages.length?'Continuar lectura':'Abrir','btn-primary')+'</article>'}).join('')+'</section>'}
+function medShelf(){return topbar()+'<section class="card"><div class="page-head"><h1>'+medLevel+' · Sueco sanitario</h1>'+bkBtn('levels','‹ Libros')+'</div><p class="muted small">Los ejemplares se abren como texto en tu cuenta privada.</p>'+(medCloudStatus()==='loading'?'<p class="muted small" role="status">Cargando tus libros…</p>':'')+(medCloudStatus()==='error'?bkBtn('med-retry','Reintentar conexión'):'')+MEDICAL_BOOKS.filter(b=>b.level===medLevel).map(b=>{const pages=medPages(b.id),s=medState(b.id);return '<article class="card"><h2>'+bkE(b.title)+'</h2><details><summary aria-label="Información del libro">ⓘ</summary><p>'+bkE(b.author)+'</p><p>'+bkE(b.note)+'</p></details><p class="muted small">'+(pages.length?((s.read||[]).length+' / '+b.pages+' páginas marcadas'):medCloudStatus()==='loading'?'Cargando ejemplar privado…':b.practice.length?'Lecturas originales disponibles':'Ejemplar privado pendiente de conexión')+'</p>'+bkBtn('med-open-'+b.id,pages.length?'Continuar lectura':'Abrir','btn-primary')+'</article>'}).join('')+'</section>'}
 function medParagraphs(raw){
  return String(raw).trim().split(/\n\s*\n/).flatMap(block=>{
   const lines=block.split('\n').map(l=>l.trim()).filter(Boolean);
@@ -745,7 +764,7 @@ function medReader(){
  }else if(p){
   body='<article lang="sv" style="--dn-size:'+Number(s.font||21)+'px">'+medParagraphs(p.text).map(medPara).join('')+'</article><details class="med-questions"><summary>Responder a los ejercicios de esta página</summary><label class="muted small" for="med-note">Tus respuestas (solo en este dispositivo)</label><textarea id="med-note" maxlength="10000" rows="5" style="width:100%;box-sizing:border-box;font:inherit">'+bkE(medNote(b.id,n))+'</textarea>'+bkBtn('med-note-save','Guardar respuestas')+'<p id="med-note-status" role="status"></p></details><div class="dn-row">'+bkBtn('med-mark',(s.read||[]).includes(n)?'✓ Página leída':'Marcar página como leída','btn-primary')+'</div>'+nav;
  }else{
-  body='<p>El texto limpio de tu ejemplar se activa importando el archivo privado una vez en este navegador.</p>'+medImportButton()+(medError?'<p role="status">'+bkE(medError)+'</p>':'')+(b.practice.length?'<p>'+bkBtn('med-practice-0','Leer práctica original','btn-primary')+'</p>':'');
+  body=medCloudStatus()==='loading'?'<p role="status">Cargando el texto de tu ejemplar privado…</p>':'<p>El texto privado no está disponible en este momento.</p>'+(medCloudAvailable()?bkBtn('med-retry','Reintentar conexión'):'')+'<details><summary>Alternativa sin conexión</summary>'+medImportButton()+'</details>'+(medError?'<p role="status">'+bkE(medError)+'</p>':'')+(b.practice.length?'<p>'+bkBtn('med-practice-0','Leer práctica original','btn-primary')+'</p>':'');
  }
  return topbar()+`<style>
  .med-reader.card{max-width:814px;margin:12px auto;padding:clamp(16px,5vw,60px);border-radius:24px}
@@ -766,15 +785,16 @@ function medReader(){
  <div class="dn-bar"><div style="width:${progress}%"></div></div>
  <h1 lang="sv">${bkE(title)}</h1>
  <div class="dn-row"><details class="med-info"><summary aria-label="Información del libro">ⓘ</summary><p>${bkE(b.author)} · ${bkE(b.note)}</p><p>${practice?'Lectura de práctica original de Sveko (no transcripción del manual).':p?.method==='ocr'?'Texto de tu ejemplar, recuperado por OCR; puede contener errores.':'Texto de tu ejemplar privado.'}</p></details>
- ${p&&practice?bkBtn('med-text','Mi ejemplar'):''}${!p&&practice?medImportButton():''}${!practice&&b.practice.length?bkBtn('med-practice-0','Practicar'):''}
+ ${p&&practice?bkBtn('med-text','Mi ejemplar'):''}${!practice&&b.practice.length?bkBtn('med-practice-0','Practicar'):''}
  <span style="flex:1"></span>${bkBtn('med-smaller','A−')}${bkBtn('med-larger','A+')}</div>
  ${practice?'<small>Lectura original de Sveko</small>':''}
  ${body}</section>`
 }
 function medAction(action){
- if(action==='med-level-b1'||action==='med-level-b2'){medLevel=action==='med-level-b1'?'B1–B2':'B2–C1';bookScreen='med-shelf';render();window.scrollTo(0,0);return true}
+ if(action==='med-level-b1'||action==='med-level-b2'){medLevel=action==='med-level-b1'?'B1–B2':'B2–C1';bookScreen='med-shelf';void medLoadPrivate();render();window.scrollTo(0,0);return true}
  const open=action?.match(/^med-open-([a-z]+)$/);
- if(open&&medBook(open[1])){medId=open[1];medPracticeIndex=0;medMode=medPages(medId).length||!medBook(medId).practice.length?'text':'practice';bookScreen='med-reader';render();window.scrollTo(0,0);return true}
+ if(open&&medBook(open[1])){medId=open[1];medPracticeIndex=0;medMode=medPages(medId).length||medCloudAvailable()||!medBook(medId).practice.length?'text':'practice';bookScreen='med-reader';void medLoadPrivate();render();window.scrollTo(0,0);return true}
+ if(action==='med-retry'&&['med-shelf','med-reader'].includes(bookScreen)){void medLoadPrivate(true);render();return true}
  if(bookScreen!=='med-reader'||!action?.startsWith('med-'))return false;
  const b=medBook();if(!b)return false;const prev=medState(b.id),st={...prev,read:[...(prev.read||[])],answers:{...(prev.answers||{})}};
  if(action==='med-note-save'){const el=document.getElementById('med-note'),status=document.getElementById('med-note-status');if(!el)return false;try{localStorage.setItem(medNoteKey(b.id,st.page||1),el.value.slice(0,10000));if(typeof markLearningDay==='function')markLearningDay();save();if(status)status.textContent='Guardado en este dispositivo.'}catch(e){if(status)status.textContent='No se ha podido guardar.'}return true}
