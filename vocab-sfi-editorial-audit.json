@@ -1998,5 +1998,21 @@
     "07 Lektion (01_10_26)": 53,
     "substantive": 15,
     "missing_or_partial_background": 63
-  }
+  },
+  "complemented_existing": [
+    {
+      "level": "A2",
+      "id": 762,
+      "lemma": "led",
+      "lemgram": "led..nn.1",
+      "source": "saldo_full",
+      "forms": [
+        "en led",
+        "leden",
+        "leder",
+        "lederna"
+      ],
+      "note": "Anatomía; otra acepción y género existentes conservados."
+    }
+  ]
 }

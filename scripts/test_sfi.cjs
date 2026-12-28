@@ -8,6 +8,7 @@ const old=new Set([...a1,...a2,...folk].map(w=>norm(w.sv)));
 for(const m of verbs.matchAll(/"infinitive":"([^"]+)"/g))old.add(norm(m[1]));
 assert.ok(sfi.length>=215);assert.equal(new Set(sfi.map(w=>norm(w.sv))).size,sfi.length);
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'vocab-review-catalog.json'),'utf8'));
+const led=read('SVEKO_INFLECTIONS').A2['762'];assert.deepEqual(led.variants[0].forms,['en led','leden','leder','lederna']);assert.ok(catalog.terms.lederna.includes('A2:762:led'));
 const seen=new Set(folk.map(w=>w.id));
 const audit=JSON.parse(fs.readFileSync(path.join(root,'vocab-sfi-editorial-audit.json'),'utf8'));
 for(const w of sfi){
