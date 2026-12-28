@@ -694,12 +694,15 @@ const MEDICAL_BOOKS=[
  {id:'medicinsk',title:'Medicinsk svenska',level:'B2–C1',pages:136,author:'Thérèse Werner · Folkuniversitetets förlag',note:'El prólogo indica uso previo del material en cursos B2–C1 para médicos extranjeros.',practice:[
   {title:'Från samtal till anteckning',lines:[['Under en språklektion övar två studenter på att ställa öppna frågor. En spelar patient och berättar fritt om sina upplevelser; den andra sammanfattar med egna ord.','En una clase de idioma, dos estudiantes practican preguntas abiertas. Una hace de paciente y cuenta libremente sus experiencias; la otra las resume con sus propias palabras.'],['Efteråt jämför de det vardagliga språket med den mer formella formuleringen i en fiktiv journal.','Después comparan el lenguaje cotidiano con la formulación más formal de una historia clínica ficticia.']],questions:[['Vilken typ av frågor övar de?',['Öppna frågor','Frågor om grammatikprov','Frågor om resor'],0],['Vad jämför de efteråt?',['Vardagligt och formellt språk','Två läkemedel','Två priser'],0]]},
   {title:'Ett tydligt språk',lines:[['En läkare märker att ett fackord inte är bekant för samtalspartnern. Hon väljer därför en enklare formulering och ber personen att beskriva hur hon har förstått informationen.','Una médica nota que su interlocutora no conoce un tecnicismo. Por eso elige una formulación más sencilla y pide a la persona que explique cómo ha entendido la información.']],questions:[['Varför väljer läkaren en enklare formulering?',['För att ett fackord är obekant','För att texten ska bli längre','För att byta språk'],0]]}]},
- {id:'facit',title:'Journalsvenska · facit',level:'B2–C1',pages:5,author:'Emil Molander och Johanna Solheim Lindeberg · LYS',note:'Solucionario de Journalsvenska, identificado por la portada. No corresponde al manual Läkarsvenska.',practice:[]}
+ {id:'facit',kind:'solutions',title:'Journalsvenska · facit',level:'B2–C1',pages:5,author:'Emil Molander och Johanna Solheim Lindeberg · LYS',note:'Solucionario de Journalsvenska, identificado por la portada. No corresponde al manual Läkarsvenska.',practice:[]}
 ];
 const MED_KEY='sveko-private-reading-v1';
 let medId='',medMode='text',medPracticeIndex=0,medLevel='B2–C1',medError='';
 function medLocal(){try{return JSON.parse(localStorage.getItem(MED_KEY)||'{}')}catch(e){return {}}}
 function medBook(id=medId){return MEDICAL_BOOKS.find(b=>b.id===id)}
+// Answer keys are retained privately, but never offered as reading books.
+function medReadable(b){return !!b&&b.kind!=='solutions'}
+function medReadingBooks(level){return MEDICAL_BOOKS.filter(b=>medReadable(b)&&b.level===level)}
 let medCloudOwner='',medCloudData={},medCloudState='idle',medCloudGeneration=0;
 function medAccount(){return typeof authUser!=='undefined'&&authUser?.id?authUser.id:''}
 function medCloudAvailable(){return !!(medAccount()&&typeof cloud!=='undefined'&&cloud)}
@@ -750,8 +753,8 @@ function medValidate(data){
 function medNoteKey(id,n){return MED_KEY+':note:'+encodeURIComponent(String(typeof activeProfile==='undefined'?'':activeProfile))+':'+id+':'+n}
 function medNote(id,n){try{return localStorage.getItem(medNoteKey(id,n))||''}catch(e){return ''}}
 function medImportButton(){return '<label class="btn btn-sm btn-soft" for="med-import" style="cursor:pointer">Importar archivo privado</label><input id="med-import" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0" aria-label="Importar archivo privado">'}
-function medTile(level){return '<button class="bstile" style="background:#e8eefb;color:#294a63" data-bk="'+(level==='B1–B2'?'med-level-b1':'med-level-b2')+'"><span>Sueco sanitario<i>→</i></span><strong>'+level+'</strong><span>'+MEDICAL_BOOKS.filter(b=>b.level===level&&b.id!=='facit').length+' libros</span></button>'}
-function medShelf(){return topbar()+'<section class="card"><div class="page-head"><h1>'+medLevel+' · Sueco sanitario</h1>'+bkBtn('levels','‹ Libros')+'</div><p class="muted small">Los ejemplares se abren como texto en tu cuenta privada.</p>'+(medCloudStatus()==='loading'?'<p class="muted small" role="status">Cargando tus libros…</p>':'')+(medCloudStatus()==='error'?bkBtn('med-retry','Reintentar conexión'):'')+MEDICAL_BOOKS.filter(b=>b.level===medLevel).map(b=>{const pages=medPages(b.id),s=medState(b.id);return '<article class="card"><h2>'+bkE(b.title)+'</h2><details><summary aria-label="Información del libro">ⓘ</summary><p>'+bkE(b.author)+'</p><p>'+bkE(b.note)+'</p></details><p class="muted small">'+(pages.length?((s.read||[]).length+' / '+b.pages+' páginas marcadas'):medCloudStatus()==='loading'?'Cargando ejemplar privado…':b.practice.length?'Lecturas originales disponibles':'Ejemplar privado pendiente de conexión')+'</p>'+bkBtn('med-open-'+b.id,pages.length?'Continuar lectura':'Abrir','btn-primary')+'</article>'}).join('')+'</section>'}
+function medTile(level){return '<button class="bstile" style="background:#e8eefb;color:#294a63" data-bk="'+(level==='B1–B2'?'med-level-b1':'med-level-b2')+'"><span>Sueco sanitario<i>→</i></span><strong>'+level+'</strong><span>'+medReadingBooks(level).length+' libros</span></button>'}
+function medShelf(){return topbar()+'<section class="card"><div class="page-head"><h1>'+medLevel+' · Sueco sanitario</h1>'+bkBtn('levels','‹ Libros')+'</div><p class="muted small">Los ejemplares se abren como texto en tu cuenta privada.</p>'+(medCloudStatus()==='loading'?'<p class="muted small" role="status">Cargando tus libros…</p>':'')+(medCloudStatus()==='error'?bkBtn('med-retry','Reintentar conexión'):'')+medReadingBooks(medLevel).map(b=>{const pages=medPages(b.id),s=medState(b.id);return '<article class="card"><h2>'+bkE(b.title)+'</h2><details><summary aria-label="Información del libro">ⓘ</summary><p>'+bkE(b.author)+'</p><p>'+bkE(b.note)+'</p></details><p class="muted small">'+(pages.length?((s.read||[]).length+' / '+b.pages+' páginas marcadas'):medCloudStatus()==='loading'?'Cargando ejemplar privado…':b.practice.length?'Lecturas originales disponibles':'Ejemplar privado pendiente de conexión')+'</p>'+bkBtn('med-open-'+b.id,pages.length?'Continuar lectura':'Abrir','btn-primary')+'</article>'}).join('')+'</section>'}
 function medParagraphs(raw){
  return String(raw).trim().split(/\n\s*\n/).flatMap(block=>{
   const lines=block.split('\n').map(l=>l.trim()).filter(Boolean);
@@ -790,7 +793,7 @@ function medStructured(p){
  return html+(inGlossary?'</dl>':'');
 }
 function medReader(){
- const b=medBook();if(!b)return medShelf();const s=medState(b.id),pages=medPages(b.id),n=Math.max(1,Math.min(b.pages,s.page||1)),p=pages[n-1],r=b.practice[medPracticeIndex],answers=s.answers||{},practice=medMode==='practice'&&r;
+ const b=medBook();if(!medReadable(b)){bookScreen='med-shelf';return medShelf()}const s=medState(b.id),pages=medPages(b.id),n=Math.max(1,Math.min(b.pages,s.page||1)),p=pages[n-1],r=b.practice[medPracticeIndex],answers=s.answers||{},practice=medMode==='practice'&&r;
  const pdfIndex='<details class="med-index"><summary>Índice</summary><select id="med-page" aria-label="Elegir página">'+Array.from({length:b.pages},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===n?'selected':'')+'>Página '+(i+1)+(pages[i]?.title?' · '+bkE(pages[i].title):'')+'</option>').join('')+'</select></details>';
  const practiceIndex='<details class="med-index"><summary>Índice</summary>'+b.practice.map((x,i)=>'<div>'+bkBtn('med-practice-'+i,(i+1)+' · '+x.title,i===medPracticeIndex?'btn-primary':'btn-soft')+'</div>').join('')+'</details>';
  const nav=practice?'<div class="dn-row med-nav">'+(medPracticeIndex>0?bkBtn('med-practice-'+(medPracticeIndex-1),'‹ Anterior'):'')+'<small>'+ (medPracticeIndex+1)+' / '+b.practice.length+'</small>'+ (medPracticeIndex+1<b.practice.length?bkBtn('med-practice-'+(medPracticeIndex+1),'Siguiente →','btn-primary'):'')+'</div>':'<div class="dn-row med-nav">'+(n>1?bkBtn('med-prev','‹ Anterior'):'')+'<small>'+n+' / '+b.pages+'</small>'+(n<b.pages?bkBtn('med-next','Siguiente →','btn-primary'):'')+'</div>';
@@ -844,10 +847,10 @@ function medReader(){
 function medAction(action){
  if(action==='med-level-b1'||action==='med-level-b2'){medLevel=action==='med-level-b1'?'B1–B2':'B2–C1';bookScreen='med-shelf';void medLoadPrivate();render();window.scrollTo(0,0);return true}
  const open=action?.match(/^med-open-([a-z]+)$/);
- if(open&&medBook(open[1])){medId=open[1];medPracticeIndex=0;medMode=medPages(medId).length||medCloudAvailable()||!medBook(medId).practice.length?'text':'practice';bookScreen='med-reader';void medLoadPrivate();render();window.scrollTo(0,0);return true}
+ if(open&&medReadable(medBook(open[1]))){medId=open[1];medPracticeIndex=0;medMode=medPages(medId).length||medCloudAvailable()||!medBook(medId).practice.length?'text':'practice';bookScreen='med-reader';void medLoadPrivate();render();window.scrollTo(0,0);return true}
  if(action==='med-retry'&&['med-shelf','med-reader'].includes(bookScreen)){void medLoadPrivate(true);render();return true}
  if(bookScreen!=='med-reader'||!action?.startsWith('med-'))return false;
- const b=medBook();if(!b)return false;const prev=medState(b.id),st={...prev,read:[...(prev.read||[])],answers:{...(prev.answers||{})}};
+ const b=medBook();if(!medReadable(b))return false;const prev=medState(b.id),st={...prev,read:[...(prev.read||[])],answers:{...(prev.answers||{})}};
  if(action==='med-note-save'){const el=document.getElementById('med-note'),status=document.getElementById('med-note-status');if(!el)return false;try{localStorage.setItem(medNoteKey(b.id,st.page||1),el.value.slice(0,10000));if(typeof markLearningDay==='function')markLearningDay();save();if(status)status.textContent='Guardado en este dispositivo.'}catch(e){if(status)status.textContent='No se ha podido guardar.'}return true}
  if(action==='med-text'){medMode='text';render();return true}
  if(action==='med-smaller'||action==='med-larger'){st.font=Math.max(16,Math.min(32,(Number(st.font)||21)+(action==='med-larger'?2:-2)));db.settings['medical-reading-'+b.id]=st;bkSave();return true}
@@ -866,7 +869,7 @@ document.addEventListener('change',async ev=>{
   catch(e){medError='No se ha importado: '+e.message}render();
  }
  if(ev.target.id==='med-page'&&bookScreen==='med-reader'){
-  const b=medBook(),n=Number(ev.target.value);if(!b||!Number.isInteger(n)||n<1||n>b.pages)return;
+  const b=medBook(),n=Number(ev.target.value);if(!medReadable(b)||!Number.isInteger(n)||n<1||n>b.pages)return;
   db.settings['medical-reading-'+b.id]={...medState(b.id),page:n};if(typeof markLearningDay==='function')markLearningDay();bkSave();window.scrollTo(0,0)
  }
 });

@@ -107,6 +107,17 @@ assert.match(fallback,/data-dn=/);
 assert.match(fallback,/Índice/);
 assert.equal(bc.medPages('yrke').length,0);
 console.log('OK: Folkuniversitetet-style reader, font sizing, index and available original fallback without import.');
+// Solution keys remain valid private imports but cannot appear in the reading shelf or open as a reader.
+assert.ok(bc.medAction('med-level-b2'));
+assert.match(bc.medShelf(),/Läkarsvenska/);
+assert.match(bc.medShelf(),/Medicinsk svenska/);
+assert.doesNotMatch(bc.medShelf(),/Journalsvenska|facit/);
+assert.match(bc.medTile('B2–C1'),/2 libros/);
+assert.equal(bc.medAction('med-open-facit'),false);
+const answerKey=bc.medValidate({schema:'sveko-private-reading-v1',books:[{id:'facit',pages:Array.from({length:5},(_,i)=>({n:i+1,text:'Synthetic answer.',method:'text'}))}]});
+assert.equal(answerKey.facit.length,5);
+assert.equal(bc.medBook('facit').kind,'solutions');
+console.log('OK: answer key excluded from reading, preserved in private validation.');
 (async()=>{
  bc.authUser={id:'lis-fixture'};
  let requestedAccount;
