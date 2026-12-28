@@ -4,9 +4,9 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "status": "compared_not_editorially_verified",
-  "targets": 38,
+  "targets": 40,
   "dataset_sha256": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
-  "matched": 14,
+  "matched": 15,
   "candidates": {
     "arbetskamrat": {
       "N;NOM;PL;DEF": [
@@ -97,6 +97,20 @@
       ],
       "N;NOM;SG;INDF": [
         "kanot"
+      ]
+    },
+    "lösenord": {
+      "N;NOM;PL;DEF": [
+        "lösenorden"
+      ],
+      "N;NOM;PL;INDF": [
+        "lösenord"
+      ],
+      "N;NOM;SG;DEF": [
+        "lösenordet"
+      ],
+      "N;NOM;SG;INDF": [
+        "lösenord"
       ]
     },
     "matta": {
@@ -242,6 +256,7 @@
     "jättedeppig",
     "långsamt",
     "mygg",
+    "möbelaffär",
     "paddlingssemester",
     "ps",
     "reskompis",
