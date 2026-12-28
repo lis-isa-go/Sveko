@@ -4,9 +4,9 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "status": "compared_not_editorially_verified",
-  "targets": 500,
+  "targets": 503,
   "dataset_sha256": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
-  "matched": 50,
+  "matched": 51,
   "candidates": {
     "agerande": {
       "ADJ;POS;MASC+FEM;SG;INDF": [
@@ -662,6 +662,20 @@
         "regel"
       ]
     },
+    "ryggsäck": {
+      "N;NOM;PL;DEF": [
+        "ryggsäckarna"
+      ],
+      "N;NOM;PL;INDF": [
+        "ryggsäckar"
+      ],
+      "N;NOM;SG;DEF": [
+        "ryggsäcken"
+      ],
+      "N;NOM;SG;INDF": [
+        "ryggsäck"
+      ]
+    },
     "räka": {
       "N;NOM;PL;DEF": [
         "räkorna"
@@ -1085,6 +1099,7 @@
     "musik",
     "muslimsk",
     "mycket (adjetivo)",
+    "mygg",
     "mänsklighet",
     "mål",
     "månadsskifte",
@@ -1128,6 +1143,7 @@
     "pris",
     "procent",
     "process",
+    "ps",
     "psykisk",
     "påverkan",
     "rang",
