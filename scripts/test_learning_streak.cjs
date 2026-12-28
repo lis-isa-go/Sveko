@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
+const sandbox={Date,Set};vm.createContext(sandbox);
+vm.runInContext(html.match(/function localDate\(.*?\}\n/)[0]+html.slice(html.indexOf('function learningDays('),html.indexOf('function streak()')),sandbox);
+const now=new Date(2026,11,28,12),D=(d)=>new Date(2026,11,d,12).getTime();
+const a={activity:{'2026-12-27':{reviews:4},'a2:2026-12-27':{reviews:2},'2026-12-26':{restoredStudyDay:true},'2026-12-25':{learning:true}},records:{foo:{last:D(24)}},grammarProgress:{A2:{bar:{skills:{x:{last:D(23)}}}}}};
+assert.equal(sandbox.countLearningStreak(a,now),5);
+a.activity['2026-12-28']={learning:true};assert.equal(sandbox.countLearningStreak(a,now),6);
+a.activity['a2:2026-12-28']={learning:true};assert.equal(sandbox.countLearningStreak(a,now),6);
+const b={activity:{'2026-12-28':{reviews:8,correct:7}}};assert.equal(sandbox.mergeLearningDays(b,a,now),true);assert.equal(sandbox.countLearningStreak(b,now),6);assert.equal(b.activity['2026-12-28'].reviews,8);assert.equal(sandbox.mergeLearningDays(b,a,now),false);
+assert.equal(b.activity['2026-12-27'].reviews,0);assert.equal(sandbox.countLearningStreak({activity:{}},now),0);
+assert.equal(sandbox.countLearningStreak({activity:{'2026-12-26':{learning:true}}},now),0);
+assert.equal(sandbox.countLearningStreak({activity:{'2026-12-31':{learning:true},'2027-01-01':{learning:true}}},new Date(2027,0,1,12)),2);
+assert.equal(sandbox.countLearningStreak({activity:{'2026-03-28':{learning:true},'2026-03-29':{learning:true},'2026-03-30':{learning:true}}},new Date(2026,2,30,12)),3);
+console.log('OK: learning days, deduplication A1/A2, legacy/restored days, merge, no altered counters, gap, month and DST.');

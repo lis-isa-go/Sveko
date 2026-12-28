@@ -1,0 +1,3293 @@
+{
+  "method": "Editorial original; UniMorph compared only where exact part-of-speech slot matched. svenska.se links are references, not verified lookups. Dash signifies inapplicable usual forms, not unknown.",
+  "entries": [
+    {
+      "level": "A1",
+      "id": 211,
+      "lemma": "lik",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 285,
+      "lemma": "sen (adjetivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 686,
+      "lemma": "övrig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 865,
+      "lemma": "ren",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1006,
+      "lemma": "central",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1022,
+      "lemma": "rysk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1036,
+      "lemma": "borgerlig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1049,
+      "lemma": "verklig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1059,
+      "lemma": "halv",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1093,
+      "lemma": "skön",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1157,
+      "lemma": "samtlig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1206,
+      "lemma": "speciell",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1278,
+      "lemma": "enorm",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1338,
+      "lemma": "muslimsk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1385,
+      "lemma": "fysisk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1388,
+      "lemma": "djup",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 3,
+      "lemma": "bakre",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 15,
+      "lemma": "främre",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 553,
+      "lemma": "rätt (adjetivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 791,
+      "lemma": "nuvarande",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 815,
+      "lemma": "kul",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 844,
+      "lemma": "äldre",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 930,
+      "lemma": "fel (adjetivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 998,
+      "lemma": "ytterligare (adjetivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1341,
+      "lemma": "framtida",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1349,
+      "lemma": "extra",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 376,
+      "lemma": "enda",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 437,
+      "lemma": "sista",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 454,
+      "lemma": "nästa",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 599,
+      "lemma": "förra",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 989,
+      "lemma": "värd",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1025,
+      "lemma": "intresserad",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1117,
+      "lemma": "död (adjetivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1284,
+      "lemma": "tung",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1330,
+      "lemma": "nöjd",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1401,
+      "lemma": "trött",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 659,
+      "lemma": "eget",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 227,
+      "lemma": "fler",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 424,
+      "lemma": "flest",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 682,
+      "lemma": "få (adjetivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 175,
+      "lemma": "mycket (adjetivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 465,
+      "lemma": "form",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A1",
+      "id": 1281,
+      "lemma": "aktion",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 4,
+      "lemma": "brunch",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 778,
+      "lemma": "kamp",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A1",
+      "id": 937,
+      "lemma": "stund",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1139,
+      "lemma": "vändning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1193,
+      "lemma": "strid",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1323,
+      "lemma": "ed",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 737,
+      "lemma": "medborgare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 746,
+      "lemma": "författare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 756,
+      "lemma": "ledare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 781,
+      "lemma": "spelare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 846,
+      "lemma": "borgare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 927,
+      "lemma": "lärare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1068,
+      "lemma": "läsare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1069,
+      "lemma": "forskare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1143,
+      "lemma": "arbetare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1159,
+      "lemma": "läkare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1285,
+      "lemma": "arbetsgivare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1292,
+      "lemma": "givare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1306,
+      "lemma": "invandrare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 360,
+      "lemma": "skola (sustantivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 39,
+      "lemma": "nia",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 808,
+      "lemma": "resa (sustantivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1072,
+      "lemma": "vilja (sustantivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1275,
+      "lemma": "vara (sustantivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 349,
+      "lemma": "vecka",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1106,
+      "lemma": "kille",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 27,
+      "lemma": "inrikespolitik",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 773,
+      "lemma": "kritik",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1107,
+      "lemma": "vård",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 661,
+      "lemma": "mat",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 198,
+      "lemma": "el",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 562,
+      "lemma": "musik",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 705,
+      "lemma": "hjälp",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 677,
+      "lemma": "död",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1226,
+      "lemma": "islam",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1384,
+      "lemma": "arbetslöshet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 5,
+      "lemma": "decimeter",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 22,
+      "lemma": "hela",
+      "source": "svenska_se_partial",
+      "matched_slots": 0,
+      "reference": "https://svenska.se/?activeTab=so&exactMatch=true&homografNr=2&id=180634&q=hela",
+      "verified_forms": [
+        "helan",
+        "helor"
+      ]
+    },
+    {
+      "level": "A1",
+      "id": 25,
+      "lemma": "hörsel",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 26,
+      "lemma": "inrikesminister",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 31,
+      "lemma": "känsel",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 36,
+      "lemma": "millimeter",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 37,
+      "lemma": "morbror",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 46,
+      "lemma": "pingst",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 60,
+      "lemma": "storasyster",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 79,
+      "lemma": "veckodag",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 84,
+      "lemma": "änkeman",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 218,
+      "lemma": "gång",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A1",
+      "id": 255,
+      "lemma": "son",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 333,
+      "lemma": "lag (ley)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 384,
+      "lemma": "miljon (sustantivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 417,
+      "lemma": "historia",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A1",
+      "id": 435,
+      "lemma": "procent",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 441,
+      "lemma": "rätt (sustantivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 493,
+      "lemma": "mun",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 496,
+      "lemma": "regel",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A1",
+      "id": 514,
+      "lemma": "vän",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 518,
+      "lemma": "grund",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A1",
+      "id": 542,
+      "lemma": "ekonomi",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 579,
+      "lemma": "början",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 609,
+      "lemma": "politiker",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 636,
+      "lemma": "demokrati",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 739,
+      "lemma": "far",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 740,
+      "lemma": "miljard (sustantivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 765,
+      "lemma": "tro (sustantivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 770,
+      "lemma": "demokrat",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 801,
+      "lemma": "ro (sustantivo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 807,
+      "lemma": "plan",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A1",
+      "id": 816,
+      "lemma": "natt",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 841,
+      "lemma": "ö",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 877,
+      "lemma": "sommar",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 933,
+      "lemma": "television",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 941,
+      "lemma": "pelare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 957,
+      "lemma": "by",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 976,
+      "lemma": "sekvens",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1014,
+      "lemma": "ålder",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1015,
+      "lemma": "process",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1067,
+      "lemma": "tillväxt",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1111,
+      "lemma": "poäng",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A1",
+      "id": 1113,
+      "lemma": "moderat",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1129,
+      "lemma": "unge",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1209,
+      "lemma": "vår (estación)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1230,
+      "lemma": "meter",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1242,
+      "lemma": "strategi",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1351,
+      "lemma": "sektor",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1371,
+      "lemma": "ost",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1379,
+      "lemma": "ledamot",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 30,
+      "lemma": "kvällsmål",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 32,
+      "lemma": "mellanmål",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 362,
+      "lemma": "mål",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 408,
+      "lemma": "krig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 413,
+      "lemma": "val",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 444,
+      "lemma": "stöd",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 654,
+      "lemma": "spel",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 655,
+      "lemma": "språk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 674,
+      "lemma": "hov",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1040,
+      "lemma": "ryck",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1127,
+      "lemma": "ljus",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1148,
+      "lemma": "hav",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1391,
+      "lemma": "parlament",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 35,
+      "lemma": "milligram",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 598,
+      "lemma": "gram",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 215,
+      "lemma": "sätt",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 591,
+      "lemma": "pris",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 855,
+      "lemma": "ris",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 869,
+      "lemma": "våld",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 898,
+      "lemma": "innehåll",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1240,
+      "lemma": "ting",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 38,
+      "lemma": "månadsskifte",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 271,
+      "lemma": "lag (equipo)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 319,
+      "lemma": "te",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 490,
+      "lemma": "medium",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 727,
+      "lemma": "värde",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 889,
+      "lemma": "sök",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1192,
+      "lemma": "vis",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1207,
+      "lemma": "allvar",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1354,
+      "lemma": "inflytande",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 44,
+      "lemma": "nordost",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 62,
+      "lemma": "syd",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 63,
+      "lemma": "sydväst",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 64,
+      "lemma": "sydöst",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 402,
+      "lemma": "december",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 422,
+      "lemma": "januari",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 468,
+      "lemma": "november",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 497,
+      "lemma": "oktober",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 516,
+      "lemma": "februari",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 526,
+      "lemma": "september",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 556,
+      "lemma": "juni",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 575,
+      "lemma": "maj",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 618,
+      "lemma": "april",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 623,
+      "lemma": "mars",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 683,
+      "lemma": "augusti",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 706,
+      "lemma": "juli",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 673,
+      "lemma": "internet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 914,
+      "lemma": "styck",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 975,
+      "lemma": "herr",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1331,
+      "lemma": "kläder",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 35,
+      "lemma": "anonym",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 56,
+      "lemma": "ansvarig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 146,
+      "lemma": "palestinsk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 192,
+      "lemma": "konkret",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 196,
+      "lemma": "socialdemokratisk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 248,
+      "lemma": "grov",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 337,
+      "lemma": "hemlig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 379,
+      "lemma": "seriös",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 397,
+      "lemma": "perfekt",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 575,
+      "lemma": "äcklig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 585,
+      "lemma": "socialistisk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 600,
+      "lemma": "individuell",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 614,
+      "lemma": "tuff",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 630,
+      "lemma": "jobbig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 661,
+      "lemma": "konservativ",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 679,
+      "lemma": "ologisk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 747,
+      "lemma": "befintlig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 779,
+      "lemma": "rättslig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 817,
+      "lemma": "medicinsk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 847,
+      "lemma": "etisk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 878,
+      "lemma": "vettig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 885,
+      "lemma": "homosexuell",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 919,
+      "lemma": "typisk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 959,
+      "lemma": "psykisk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 971,
+      "lemma": "kommersiell",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1072,
+      "lemma": "frivillig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1118,
+      "lemma": "kapitalistisk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1160,
+      "lemma": "intensiv",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1178,
+      "lemma": "saklig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1203,
+      "lemma": "moderat",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1216,
+      "lemma": "ljus",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1295,
+      "lemma": "västerländsk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1311,
+      "lemma": "jämn",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1399,
+      "lemma": "anhörig",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 93,
+      "lemma": "inre",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 167,
+      "lemma": "betydande",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 213,
+      "lemma": "södra",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 229,
+      "lemma": "norra",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 261,
+      "lemma": "främsta",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 479,
+      "lemma": "annorlunda",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 512,
+      "lemma": "oberoende",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 603,
+      "lemma": "yttre",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 645,
+      "lemma": "diverse",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 658,
+      "lemma": "främmande",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 790,
+      "lemma": "växande",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1001,
+      "lemma": "jävla",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1074,
+      "lemma": "västra",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1153,
+      "lemma": "östra",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1202,
+      "lemma": "övre",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1309,
+      "lemma": "redo",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1318,
+      "lemma": "föregående",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1334,
+      "lemma": "enstaka",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1391,
+      "lemma": "vidare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 37,
+      "lemma": "bar",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 255,
+      "lemma": "tom",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 311,
+      "lemma": "övertygad",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 332,
+      "lemma": "utsatt",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 350,
+      "lemma": "berörd",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 880,
+      "lemma": "sund",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 906,
+      "lemma": "planerad",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 956,
+      "lemma": "organiserad",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1003,
+      "lemma": "skild",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1190,
+      "lemma": "lyckad",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1195,
+      "lemma": "motsatt",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1261,
+      "lemma": "misstänkt",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 14,
+      "lemma": "sträckning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 128,
+      "lemma": "investering",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 547,
+      "lemma": "fildelning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 592,
+      "lemma": "diskriminering",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 770,
+      "lemma": "begränsning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 818,
+      "lemma": "läggning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 904,
+      "lemma": "stämning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 979,
+      "lemma": "övervakning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 989,
+      "lemma": "uppdatering",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1041,
+      "lemma": "förväntning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1102,
+      "lemma": "utformning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1113,
+      "lemma": "förhoppning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1189,
+      "lemma": "spridning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1236,
+      "lemma": "motsättning",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1260,
+      "lemma": "reglering",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 84,
+      "lemma": "väljare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 92,
+      "lemma": "användare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 147,
+      "lemma": "ägare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 240,
+      "lemma": "motståndare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 256,
+      "lemma": "invånare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 421,
+      "lemma": "företrädare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 472,
+      "lemma": "deltagare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 618,
+      "lemma": "arbetstagare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 768,
+      "lemma": "talare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 785,
+      "lemma": "besökare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 838,
+      "lemma": "åklagare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 881,
+      "lemma": "domare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1038,
+      "lemma": "vinnare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1094,
+      "lemma": "kejsare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1245,
+      "lemma": "företagare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 268,
+      "lemma": "aspekt",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 353,
+      "lemma": "opposition",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 359,
+      "lemma": "representant",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 400,
+      "lemma": "grej",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 419,
+      "lemma": "skyldighet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 467,
+      "lemma": "tidpunkt",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 650,
+      "lemma": "demonstration",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 682,
+      "lemma": "arbetarklass",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 696,
+      "lemma": "bas",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 736,
+      "lemma": "balans",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 766,
+      "lemma": "kristdemokrat",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 942,
+      "lemma": "operation",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1078,
+      "lemma": "kongress",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1085,
+      "lemma": "reservation",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1233,
+      "lemma": "graf",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 1308,
+      "lemma": "pensionär",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1385,
+      "lemma": "opinion",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 3,
+      "lemma": "kurs",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 120,
+      "lemma": "bostad",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 520,
+      "lemma": "replik",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 571,
+      "lemma": "arbetsplats",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 697,
+      "lemma": "fil",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 754,
+      "lemma": "test",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 1320,
+      "lemma": "inspiration",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1364,
+      "lemma": "kapacitet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 356,
+      "lemma": "visa",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 488,
+      "lemma": "fara",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 587,
+      "lemma": "ända",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 598,
+      "lemma": "rättvisa",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 677,
+      "lemma": "lära",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 921,
+      "lemma": "smärta",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1013,
+      "lemma": "era",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1317,
+      "lemma": "förskola",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1323,
+      "lemma": "kärna",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 23,
+      "lemma": "respekt",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 43,
+      "lemma": "luft",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 71,
+      "lemma": "hälsa",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 82,
+      "lemma": "reda",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 100,
+      "lemma": "konkurrens",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 105,
+      "lemma": "litteratur",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 170,
+      "lemma": "inflation",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 173,
+      "lemma": "uppmärksamhet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 279,
+      "lemma": "statistik",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 288,
+      "lemma": "sjukvård",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 325,
+      "lemma": "reklam",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 326,
+      "lemma": "trafik",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 388,
+      "lemma": "integritet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 503,
+      "lemma": "kristendom",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 543,
+      "lemma": "mänsklighet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 610,
+      "lemma": "välfärd",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 621,
+      "lemma": "terrorism",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 634,
+      "lemma": "rasism",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 643,
+      "lemma": "yttrandefrihet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 848,
+      "lemma": "fattigdom",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 856,
+      "lemma": "närhet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 886,
+      "lemma": "brottslighet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 900,
+      "lemma": "kommunism",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 928,
+      "lemma": "arbetskraft",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 934,
+      "lemma": "jämställdhet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 991,
+      "lemma": "närvaro",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1005,
+      "lemma": "penningpolitik",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1055,
+      "lemma": "kost",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1061,
+      "lemma": "omsorg",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1129,
+      "lemma": "marknadsföring",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1142,
+      "lemma": "solidaritet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1149,
+      "lemma": "samverkan",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1248,
+      "lemma": "landsbygd",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1313,
+      "lemma": "öppenhet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1329,
+      "lemma": "trovärdighet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1377,
+      "lemma": "självständighet",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1400,
+      "lemma": "ångest",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 13,
+      "lemma": "handel",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 29,
+      "lemma": "hänsyn",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 152,
+      "lemma": "glädje",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 222,
+      "lemma": "lycka",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 272,
+      "lemma": "oro",
+      "source": "unimorph_partial",
+      "matched_slots": 2
+    },
+    {
+      "level": "A2",
+      "id": 295,
+      "lemma": "förståelse",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 312,
+      "lemma": "skit",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 515,
+      "lemma": "snö",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 771,
+      "lemma": "värme",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 863,
+      "lemma": "tillvaro",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 944,
+      "lemma": "service",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1075,
+      "lemma": "påverkan",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1076,
+      "lemma": "verkan",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1346,
+      "lemma": "tvekan",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 6,
+      "lemma": "öst",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 44,
+      "lemma": "industri",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 62,
+      "lemma": "lever",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 108,
+      "lemma": "armé",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 134,
+      "lemma": "palestinier",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 153,
+      "lemma": "titel",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 175,
+      "lemma": "jul",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 189,
+      "lemma": "kilometer",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 283,
+      "lemma": "dollar",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 314,
+      "lemma": "arm",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 383,
+      "lemma": "kommitté",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 402,
+      "lemma": "budget",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 417,
+      "lemma": "vinter",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 542,
+      "lemma": "euro",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 589,
+      "lemma": "strand",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 637,
+      "lemma": "rang",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 652,
+      "lemma": "efterfrågan",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 674,
+      "lemma": "mil",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 752,
+      "lemma": "ansökan",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 761,
+      "lemma": "tjänsteman",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 857,
+      "lemma": "semester",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 859,
+      "lemma": "ras",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 890,
+      "lemma": "kammare",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 916,
+      "lemma": "filosofi",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 926,
+      "lemma": "VD",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 930,
+      "lemma": "rot",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1019,
+      "lemma": "ryss",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1022,
+      "lemma": "order",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1070,
+      "lemma": "cykel",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1083,
+      "lemma": "våg",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1145,
+      "lemma": "riksdagsledamot",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1207,
+      "lemma": "öl",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 1293,
+      "lemma": "premiärminister",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1294,
+      "lemma": "botten",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1321,
+      "lemma": "anhängare",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1341,
+      "lemma": "nyckel",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1362,
+      "lemma": "partner",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 125,
+      "lemma": "anställd",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 316,
+      "lemma": "radio",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 165,
+      "lemma": "avstånd",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 233,
+      "lemma": "plan",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 302,
+      "lemma": "kön",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 360,
+      "lemma": "tack",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 394,
+      "lemma": "träd",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 396,
+      "lemma": "straff",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 477,
+      "lemma": "kort",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 557,
+      "lemma": "tyg",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 594,
+      "lemma": "utsläpp",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 616,
+      "lemma": "sällskap",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 656,
+      "lemma": "instrument",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 762,
+      "lemma": "led",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 786,
+      "lemma": "hushåll",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 948,
+      "lemma": "förtryck",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 960,
+      "lemma": "fåtal",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 963,
+      "lemma": "stopp",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 986,
+      "lemma": "övergrepp",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 987,
+      "lemma": "pass",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1151,
+      "lemma": "blogginlägg",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1194,
+      "lemma": "lov",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1213,
+      "lemma": "regelverk",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1234,
+      "lemma": "slott",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1246,
+      "lemma": "medlemskap",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1326,
+      "lemma": "blad",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 171,
+      "lemma": "ben",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 487,
+      "lemma": "papper",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 819,
+      "lemma": "kilogram",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1057,
+      "lemma": "datum",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 1338,
+      "lemma": "anfall",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1396,
+      "lemma": "skadestånd",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 72,
+      "lemma": "piratparti",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 200,
+      "lemma": "centerparti",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 207,
+      "lemma": "folkparti",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 373,
+      "lemma": "miljöparti",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 148,
+      "lemma": "kapital",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 293,
+      "lemma": "näringsliv",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 385,
+      "lemma": "blod",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 518,
+      "lemma": "kött",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 730,
+      "lemma": "vete",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 793,
+      "lemma": "hat",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1035,
+      "lemma": "mod",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 320,
+      "lemma": "väder",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 769,
+      "lemma": "mörker",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 540,
+      "lemma": "kaffe",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 313,
+      "lemma": "tänkande",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 660,
+      "lemma": "genomförande",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 725,
+      "lemma": "boende",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 772,
+      "lemma": "agerande",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 840,
+      "lemma": "lidande",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1024,
+      "lemma": "deltagande",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1277,
+      "lemma": "införande",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 73,
+      "lemma": "centrum",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 161,
+      "lemma": "sikte",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 476,
+      "lemma": "forum",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 496,
+      "lemma": "decennium",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 632,
+      "lemma": "vin",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 875,
+      "lemma": "finger",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 984,
+      "lemma": "seminarium",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1088,
+      "lemma": "århundrade",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1237,
+      "lemma": "byte",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1353,
+      "lemma": "hemland",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1369,
+      "lemma": "knä",
+      "source": "unimorph_full",
+      "matched_slots": 4
+    },
+    {
+      "level": "A2",
+      "id": 143,
+      "lemma": "fokus",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 340,
+      "lemma": "vänster",
+      "source": "unimorph_partial",
+      "matched_slots": 2
+    },
+    {
+      "level": "A2",
+      "id": 624,
+      "lemma": "väst",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1204,
+      "lemma": "data",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 366,
+      "lemma": "kl. (klockan)",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A1",
+      "id": 1383,
+      "lemma": "skull",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 461,
+      "lemma": "mitt",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    },
+    {
+      "level": "A2",
+      "id": 1027,
+      "lemma": "israel",
+      "source": "editorial_unverified",
+      "matched_slots": 0
+    }
+  ]
+}

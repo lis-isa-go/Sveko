@@ -234,11 +234,52 @@ function readingSense(raw,tokens,i){
  const prev=adjacent(tokens[i-1],t)?tokens[i-1].word:'',next=adjacent(t,tokens[i+1])?tokens[i+1].word:'';
  const subject=Object.prototype.hasOwnProperty.call(readingReflexiveSubjects,prev);
  const make=(base,meaning,pos)=>({kind:'sense',start:t.start,end:t.end,surface:raw.slice(t.start,t.end),base,meaning,pos});
+ // Context rules require overt syntactic cues. Otherwise keep alternative cards.
+ const copula=/^(är|var|vara|blir|blev|bli|verkar|verkade|låter|låta|känns|kändes|ser)$/;
+ const neuter=/^(ett|detta|något|inget|mitt|ditt|sitt|vårt|ert)$/;
+ const degree=/^(så|ganska|väldigt|mycket|ovanligt|särskilt|riktigt|helt|för|alldeles)$/;
+ const advVerbs=/^(går|gick|springer|sprang|springa|rusar|rusade|landar|landade|föll|faller|sitter|satt|sitta|sover|sov|somnar|somnade|vaknar|vaknade|vakna|skriver|skrev|pratar|pratade|talar|talade|skrattar|skrattade|ropar|ropade|skäller|arbetar|arbetade|arbeta|arbetat|håller|höll|blåser|blåste|tar|tog|slog|slår|kör|körde|hittade|hittar|lagar|laga|låt|lyssnar)$/;
+ const manner={hårt:['hård','duro/intenso','con fuerza; intensamente'],högt:['hög','alto','en voz alta; a gran altura'],tidigt:['tidig','temprano','temprano'],snabbt:['snabb','rápido','rápidamente'],lugnt:['lugn','tranquilo','tranquilamente'],rakt:['rak','recto','directamente; en línea recta'],kort:['kort','corto','brevemente'],ovanligt:['ovanlig','inusual','inusualmente'],enkelt:['enkel','sencillo','fácilmente'],dåligt:['dålig','malo','mal'],normalt:['normal','normal','normalmente'],gott:['god','bueno','bien'],svårt:['svår','difícil','con dificultad'],roligt:['rolig','divertido','de manera divertida'],helt:['hel','entero','completamente'],riktigt:['riktig','verdadero','realmente'],särskilt:['särskild','especial','especialmente'],faktiskt:['faktisk','real','de hecho']};
+ const nextAdj=/^(bra|dåligt|normalt|naturligt|omöjligt|möjligt|tyst|lugn|lugnt|klok|fin|fint|hårt|snabbt|vackert|stressad|glad|trötta|mycket|traditionell|annat|ensamma|stor|stort|länge)$/;
+ const modal=/^(att|ska|skulle|kan|kunde|kunna|vill|ville|velat|vilja|måste|får|fick|brukar|brukade|försöker|försökte|försöka|försökt|lyckats|slippa|vågade)$/;
+ if(w==='vara'&&modal.test(prev))return make('vara','infinitivo: ser/estar','verb');
+ if(w==='vara'&&/^(en|den|varje|någon|vilken)$/.test(prev))return make('vara','sustantivo: mercancía','noun-en');
+ if(w==='få'&&modal.test(prev))return make('få','infinitivo: recibir; poder; conseguir','verb');
+ if(w==='få'&&/^(så|väldigt|ganska|mycket|endast)$/.test(prev))return make('få','cuantificador: pocos/as','adjective');
+ if(w==='resa'&&modal.test(prev))return make('resa','infinitivo: viajar','verb');
+ if(w==='resa'&&/^(en|sin|min|din|vår|lång|svår|på)$/.test(prev))return make('resa','sustantivo: viaje','noun-en');
+ if(w==='bara'&&/^(tio|fem|fyra|två|tre|ett|en|tills|att|kvar|vad|för|i|vertikalt|vilja|våga|försökt)$/.test(next))return make('bara','adverbio: solamente','adverb');
+ if(w==='bara'&&/^(ben|fötter|armar|händer|axlar)$/.test(next))return make('bar','adjetivo plural: desnudo/sin cubrir','adjective');
+ if(w==='egen'&&/^(en|min|din|sin|hans|hennes|vår|er|deras)$/.test(prev))return make('egen','adjetivo: propio/a','adjective');
+ if(w==='egna'&&/^(mina|dina|sina|hans|hennes|våra|era|deras)$/.test(prev))return make('egen','adjetivo plural: propios/as','adjective');
+ if(w==='svårt'&&/^(har|hade|ha)$/.test(prev)&&next==='att')return make('svår','expresión ha svårt att: tener dificultad para','adjective');
+ if(w==='klockan'&&(/^\s+\d/.test(raw.slice(t.end))||/^(ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio|elva|tolv)$/.test(next)))return make('klocka','hora: a las…','noun-en');
+ if(w==='långsamt'&&/^(svarar|förändras|nickar|vandrar|gick|gled|talar|går|springer)$/.test(prev))return make('långsamt','adverbio: lentamente','adverb');
  if(w==='hem'){
-  if(/^(gå|går|gick|gått|komma|kommer|kom|kommit|åka|åker|åkte|åkt|resa|reser|reste|cyklar|cyklade|springer|sprang|vända|vänder|vände|tillbaka)$/.test(prev))return make('hem','adverbio de dirección: a casa','adverb');
-  if(/^(ett|mitt|ditt|sitt|vårt|ert|deras)$/.test(prev))return make('hem','sustantivo: hogar','noun-ett');
+  if(/^(gå|går|gick|gått|komma|kommer|kom|kommit|åka|åker|åkte|åkt|resa|reser|reste|cyklar|cyklade|springa|springer|sprang|vända|vänder|vände|tillbaka|väg|vägen|skicka|skickade|flytta|flyttade|bjuda|bjöd|kördes)$/.test(prev))return make('hem','adverbio de dirección: a casa','adverb');
+  if(neuter.test(prev)||/^(litet|lilla|tryggt|trygga|nytt|fint)$/.test(prev))return make('hem','sustantivo: hogar','noun-ett');
  }
- if(w==='hela'&&/^(dagen|natten|veckan|månaden|året|tiden|vägen|livet|världen|familjen|huset|staden|landet|stunden|kvällen|morgonen|sommaren|vintern|gruppen|klassen|resan)$/.test(next))return make('hel','adjetivo: entero/a; todo/a','adjective');
+ if(w==='hela'&&/^(dagen|natten|veckan|månaden|året|tiden|vägen|livet|världen|familjen|huset|staden|landet|stunden|kvällen|morgonen|sommaren|vintern|gruppen|klassen|resan|kontoret|himlen|naturen|kroppen|semestern|augusti|sanningen|släkten|trakten|byn|bröllopssällskapet|tre|sitt|sin|mitt|min|ditt|hennes|den)$/.test(next))return make('hel','adjetivo: entero/a; todo/a','adjective');
+ if(w==='del'&&/^(en|egen|sin|enda|stor|liten)$/.test(prev))return make('del','sustantivo: parte','noun-en');
+ if(w==='svenska'&&/^(på|tala|talar|prata|pratar|läsa|läst|läser|lära|lär)$/.test(prev))return make('svenska','sustantivo: el idioma sueco','noun-en');
+ if(w==='svenska'&&/^(ord|traditioner|studenter|vänner|böcker)$/.test(next))return make('svensk','adjetivo plural/definido: sueco/a','adjective');
+ if(w==='nära'&&/^(mig|dig|honom|henne|oss|er|dem|vattnet|stadsporten)$/.test(next))return make('nära','cerca de (proximidad)','prep');
+ if(w==='nära'&&next==='att')return make('nära','cerca de; a punto de','adverb');
+ if(w==='kort'&&/^(några|flera|fler|många)$/.test(prev))return make('kort','sustantivo: tarjeta; foto','noun-ett');
+ if(w==='kort'&&next==='därefter')return make('kort','adverbio: poco después','adverb');
+ if(w==='fast'&&/^(bundit|sy|sytt|håller|höll|sitter|satt)$/.test(prev))return make('fast','adverbio/partícula: fijo, sujeto','adverb');
+ if(w==='rest'&&/^(har|hade)$/.test(prev))return make('resa','supino de resa: viajado','verb');
+ if(w==='eget'&&/^(ett|sitt|mitt|ditt|något|deras|familjens)$/.test(prev))return make('egen','adjetivo: propio/a','adjective');
+ if(w==='ont'&&/^(har|hade|gör|gjorde)$/.test(prev))return make('ont','dolor; hacer daño','adverb');
+ if(manner[w]){
+  const [base,adj,adv]=manner[w];
+  if(w==='faktiskt')return make(w,'adverbio: '+adv,'adverb');
+  if(neuter.test(prev)&&next&&!nextAdj.test(next)||copula.test(prev)&&['svårt','roligt','gott','lugnt','normalt','dåligt'].includes(w))return make(base,'adjetivo neutro: '+adj,'adjective');
+  if(w==='gott'&&next==='humör')return make('god','adjetivo neutro: bueno','adjective');
+  if(w==='helt'&&/^(år|berg|område|hus|liv|dygn)$/.test(next))return make('hel','adjetivo neutro: entero','adjective');
+  if(w==='riktigt'&&next==='hem')return make('riktig','adjetivo neutro: verdadero','adjective');
+  if(advVerbs.test(prev)||nextAdj.test(next)&&['helt','riktigt','särskilt','ovanligt','tillräckligt'].includes(w)||w==='tidigt'&&prev==='upp'||w==='riktigt'&&prev==='inte')return make(w,'adverbio: '+adv,'adverb');
+ }
  if(w==='rädda'){
   if(/^(ska|skulle|kan|kunde|vill|ville|måste|behöver|försöker|att)$/.test(prev))return make('rädda','verbo: salvar; rescatar','verb');
   if(/^(är|var|blir|blev|verkade|känner)$/.test(prev))return make('rädd','adjetivo plural/definido: asustados/as','adjective');

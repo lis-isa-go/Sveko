@@ -12,11 +12,21 @@ const cases=[
  ['Lägger ni er tidigt?','ni','lägga sig'],['Vi lägger oss tidigt.','oss','lägga sig'],['Lägg dig nu!','lägg','lägga sig'],
  ['Sätter han sig?','sätter','sätta sig'],['Kände hon sig sjuk?','kände','känna sig'],['Tar du av dig jackan?','tar','ta av sig'],
  ['Även om det regnar.','även','även om'],['Jag vet att han var här.','var','vara'],
- ['Var bor du?','var','var'],['Hon såg en bil.','såg','se'],['Jag får hjälp.','får','få'],['Vi går hem.','hem','hem'],['Det är mitt hem.','hem','hem'],['Hela dagen regnar det.','hela','hel'],['De vill rädda hunden.','rädda','rädda'],['Barnen är rädda.','rädda','rädd']
+ ['Var bor du?','var','var'],['Hon såg en bil.','såg','se'],['Jag får hjälp.','får','få'],['Vi går hem.','hem','hem'],['Det är mitt hem.','hem','hem'],['Hela dagen regnar det.','hela','hel'],['De vill rädda hunden.','rädda','rädda'],['Barnen är rädda.','rädda','rädd'],
+ ['På vägen hem såg jag en katt.','hem','hem'],['Ett tryggt hem.','hem','hem'],['Hela semestern regnade det.','hela','hel'],
+ ['Det är svårt.','svårt','svår'],['De fattade ett svårt beslut.','svårt','svår'],['De arbetar hårt.','hårt','hårt'],
+ ['Hon talar högt.','högt','högt'],['Ett högt torn.','högt','hög'],['Vi vaknar tidigt.','tidigt','tidigt'],
+ ['Det är helt normalt.','helt','helt'],['Ett helt år.','helt','hel'],['Han läser svenska.','svenska','svenska'],
+ ['Svenska studenter läser.','svenska','svensk'],['En del av gruppen.','del','del'],['Hon gick snabbt.','snabbt','snabbt'],
+ ['På gott humör.','gott','god'],['Vi har rest.','rest','resa'],['Kort därefter kom de.','kort','kort'],['Några kort från resan.','kort','kort'], ['Jag vill vara hemma.','vara','vara'],['En vara kostar pengar.','vara','vara'],['Jag ska få hjälp.','få','få'],['Vi ska resa.','resa','resa'],['En lång resa.','resa','resa'],['Bara tre dagar.','bara','bara'],['Bara ben.','bara','bar'],['Hon har svårt att sova.','svårt','svår'],['Klockan 10 går jag.','klockan','klocka'],['Hon går långsamt.','långsamt','långsamt']
 ];
 for(const [line,word,base] of cases)assert.equal(context(line,word)?.base,base,line);
 for(const line of ['tänk, om','även. Om','lägger vi dig','han lägger mig','lägger, vi oss','myggorna'])assert.equal(readingMatches(line).length,0,line);
 assert.equal(context('åt','åt'),null);
+assert.equal(context('kort','kort'),null);
+assert.equal(context('Hon talar högt.','högt').pos,'adverb');
+assert.equal(context('Ett högt torn.','högt').pos,'adjective');
+assert.equal(context('Några kort från resan.','kort').pos,'noun-ett');
 assert.equal(readingTokens('Tänk om!',t=>t),'Tänk om!');
 assert.match(dnWords('Tänk om!'),/data-phrase/);
 assert.match(bkPages([['Jag åt.', ['yo','comí']]],1)[0],/äta/);

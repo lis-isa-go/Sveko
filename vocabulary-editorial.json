@@ -163,5 +163,30 @@
     "target": "mygg",
     "source": "Svenska Akademiens grammatik vol. 2 §60 y Svensk-Dansk Ordbog, uso colectivo; 28-12-2026; redacción propia; svenska.se entrada lexicográfica no verificada",
     "status": "incorporated"
+  },
+  "forskar": {
+    "target": "forska",
+    "source": "Redacción editorial propia; entrada de svenska.se no verificada",
+    "status": "incorporated"
+  },
+  "jättedeppig": {
+    "target": "jättedeppig",
+    "source": "Redacción editorial propia; entrada de svenska.se no verificada",
+    "status": "incorporated"
+  },
+  "långsamt": {
+    "target": "långsamt",
+    "source": "Redacción editorial propia; entrada de svenska.se no verificada",
+    "status": "incorporated"
+  },
+  "övermorgon": {
+    "target": "i övermorgon",
+    "source": "Redacción editorial propia; entrada de svenska.se no verificada",
+    "status": "incorporated"
+  },
+  "väninnor": {
+    "target": "väninna",
+    "source": "Redacción editorial propia; entrada de svenska.se no verificada",
+    "status": "incorporated"
   }
 }
