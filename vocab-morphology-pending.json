@@ -13,10 +13,10 @@
       "pending": 287
     },
     "Folk": {
-      "entries": 586,
-      "expected": 263,
-      "complete": 254,
-      "pending": 9
+      "entries": 589,
+      "expected": 265,
+      "complete": 258,
+      "pending": 7
     }
   },
   "pending": [
@@ -3824,22 +3824,6 @@
       "level": "Folk",
       "id": 20561,
       "lemma": "moms",
-      "pos": "noun-en",
-      "dictionary": "https://svenska.se/",
-      "source_status": "pending"
-    },
-    {
-      "level": "Folk",
-      "id": 20573,
-      "lemma": "buller",
-      "pos": "noun-ett",
-      "dictionary": "https://svenska.se/",
-      "source_status": "pending"
-    },
-    {
-      "level": "Folk",
-      "id": 20579,
-      "lemma": "examen",
       "pos": "noun-en",
       "dictionary": "https://svenska.se/",
       "source_status": "pending"

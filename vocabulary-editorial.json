@@ -61,8 +61,8 @@
   },
   "buller": {
     "target": "buller",
-    "source": "redacción propia; svenska.se no verificado",
-    "status": "incomplete"
+    "source": "Cambridge Swedish–English, flexión; 28-12-2026; redacción propia; svenska.se entrada lexicográfica no verificada",
+    "status": "incorporated"
   },
   "examensdag": {
     "target": "examensdag",
@@ -91,8 +91,8 @@
   },
   "examen": {
     "target": "examen",
-    "source": "redacción propia; svenska.se no verificado",
-    "status": "incomplete"
+    "source": "Wiktionary sueco, flexión; 28-12-2026; redacción propia; svenska.se entrada lexicográfica no verificada",
+    "status": "incorporated"
   },
   "bakifrån": {
     "target": "bakifrån",
@@ -148,5 +148,20 @@
     "target": "torr",
     "status": "incorporated",
     "source": "redacción propia; referencia externa pendiente"
+  },
+  "ryggsäck": {
+    "target": "ryggsäck",
+    "source": "Wiktionary, flexión; 28-12-2026; redacción propia; svenska.se entrada lexicográfica no verificada",
+    "status": "incorporated"
+  },
+  "ps": {
+    "target": "PS",
+    "source": "Språkrådet Frågelådan 21606; 28-12-2026; redacción propia; svenska.se entrada lexicográfica no verificada",
+    "status": "incorporated"
+  },
+  "mygg": {
+    "target": "mygg",
+    "source": "Svenska Akademiens grammatik vol. 2 §60 y Svensk-Dansk Ordbog, uso colectivo; 28-12-2026; redacción propia; svenska.se entrada lexicográfica no verificada",
+    "status": "incorporated"
   }
 }

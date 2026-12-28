@@ -153,6 +153,12 @@ function bkData(){return storyLoad('practice')}
  // within a phrase only (never across punctuation or paragraph boundaries).
 const readingExpressions={
  'även om':['även om','aunque; incluso si'],
+ 'tänk om':['tänk om','¿y si…?; imagínate si…'],
+ 'skiljs åt':['skiljas åt','separarse; despedirse'], 'skildes åt':['skiljas åt','separarse'],
+ 'hjälps åt':['hjälpas åt','ayudarse mutuamente'], 'hjälptes åt':['hjälpas åt','ayudarse mutuamente'],
+ 'åt sidan':['åt sidan','a un lado'], 'åt höger':['åt höger','hacia la derecha'], 'åt vänster':['åt vänster','hacia la izquierda'],
+ 'så synd':['så synd','qué pena'], 'ta examen':['ta examen','graduarse; obtener un título'],
+ 'tar examen':['ta examen','graduarse; obtener un título'], 'tog examen':['ta examen','graduarse; obtener un título'],
  'trots att':['trots att','a pesar de que'],
  'för att':['för att','para; para que (según contexto)'],
  'tycker om':['tycka om','gustar'], 'tyckte om':['tycka om','gustar'], 'tycka om':['tycka om','gustar'],
@@ -167,20 +173,101 @@ const readingExpressions={
  'går ner':['gå ner','bajar; ponerse (el sol)'], 'gå ner':['gå ner','bajar'],
  'sätter upp':['sätta upp','montar; colocar'], 'sätta upp':['sätta upp','montar; colocar']
 };
+// Explicit paradigms for common reflexive verbs. The subject can intervene in
+// V2 clauses/questions; only matching subject/object pairs are accepted.
+const readingReflexives=[
+ ['lägga sig','acostarse',['lägga','lägg','lägger','lade','la','lagt']],
+ ['sätta sig','sentarse',['sätta','sätt','sätter','satte','satt']],
+ ['känna sig','sentirse',['känna','känn','känner','kände','känt']],
+ ['klara sig','arreglárselas',['klara','klarar','klarade','klarat']],
+ ['bry sig','preocuparse; importarle',['bry','bryr','brydde','brytt']],
+ ['gifta sig','casarse',['gifta','gifter','gifte','gift']],
+ ['bestämma sig','decidirse',['bestämma','bestäm','bestämmer','bestämde','bestämt']],
+ ['resa sig','levantarse',['resa','res','reser','reste','rest']],
+ ['vända sig','volverse; dirigirse',['vända','vänd','vänder','vände','vänt']],
+ ['skynda sig','darse prisa',['skynda','skyndar','skyndade','skyndat']],
+ ['tvätta sig','lavarse',['tvätta','tvättar','tvättade','tvättat']],
+ ['lära sig','aprender',['lära','lär','lärde','lärt']],
+ ['ta av sig','quitarse (ropa)',['ta','tar','tog','tagit'],'av'],
+ ['ta på sig','ponerse (ropa); asumir',['ta','tar','tog','tagit'],'på'],
+ ['klä på sig','vestirse',['klä','klär','klädde','klätt'],'på']
+];
+const readingReflexiveSubjects={jag:'mig',du:'dig',han:'sig',hon:'sig',den:'sig',det:'sig',man:'sig',vi:'oss',ni:'er',de:'sig'};
+function readingLexemes(raw){return [...raw.matchAll(/[\p{L}\p{N}]+/gu)].map(m=>({word:m[0].toLowerCase(),start:m.index,end:m.index+m[0].length}))}
 function readingMatches(raw){
- const entries=Object.entries(readingExpressions).sort((a,b)=>b[0].length-a[0].length);
- const hits=[];const lower=raw.toLowerCase();
- for(const [surface,[base,meaning]] of entries){
-  const pattern=surface.split(' ').join('[ \\t]+');
-  const re=new RegExp('(^|[^\\p{L}\\p{N}])('+pattern+')(?=$|[^\\p{L}\\p{N}])','gu');
-  for(const match of lower.matchAll(re)){const start=match.index+match[1].length,end=start+match[2].length;if(!hits.some(x=>start<x.end&&end>x.start))hits.push({start,end,surface:raw.slice(start,end),base,meaning})}
+ const candidates=[],tokens=readingLexemes(raw);
+ const adjacent=(a,b)=>a&&b&&/^[ \t]+$/.test(raw.slice(a.end,b.start));
+ const add=(start,end,base,meaning,pos)=>candidates.push({start,end,surface:raw.slice(start,end),base,meaning,pos,kind:'expression'});
+ for(const [surface,[base,meaning]] of Object.entries(readingExpressions)){
+  const parts=surface.split(' ');
+  for(let i=0;i+parts.length<=tokens.length;i++){
+   if(parts.every((w,j)=>tokens[i+j].word===w&&(!j||adjacent(tokens[i+j-1],tokens[i+j]))))add(tokens[i].start,tokens[i+parts.length-1].end,base,meaning);
+  }
  }
- return hits;
+ for(const [base,meaning,forms,particle] of readingReflexives){
+  for(let i=0;i<tokens.length;i++){
+   if(!forms.includes(tokens[i].word))continue;
+   let j=i+1,subject=null;
+   const next=()=>adjacent(tokens[j-1],tokens[j]);
+   if(next()&&readingReflexiveSubjects[tokens[j].word])subject=tokens[j++].word;
+   if(next()&&['inte','aldrig','också','alltid','nog'].includes(tokens[j].word))j++;
+   if(particle&&next()&&tokens[j].word===particle)j++;else if(particle)continue;
+   if(!next())continue;
+   const object=tokens[j].word;
+   if(!Object.values(readingReflexiveSubjects).includes(object)||subject&&readingReflexiveSubjects[subject]!==object)continue;
+   // If a pronoun immediately precedes the verb, reject a mismatch too.
+   const before=tokens[i-1];if(!subject&&adjacent(before,tokens[i])&&readingReflexiveSubjects[before.word]&&readingReflexiveSubjects[before.word]!==object)continue;
+   add(tokens[i].start,tokens[j].end,base,meaning,'verb');
+  }
+ }
+ // Longest match first, with stable left-to-right tie breaking.
+ const hits=[];
+ for(const x of candidates.sort((a,b)=>(b.end-b.start)-(a.end-a.start)||a.start-b.start))if(!hits.some(y=>x.start<y.end&&x.end>y.start))hits.push(x);
+ return hits.sort((a,b)=>a.start-b.start);
 }
 function readingPhraseAt(hits,start,end){return hits.find(x=>start>=x.start&&end<=x.end)||null}
+// Conservative local disambiguation: when syntax is insufficient, expose all
+// exact lemma/form candidates instead of silently choosing a false meaning.
+function readingSense(raw,tokens,i){
+ const t=tokens[i],w=t.word;
+ const adjacent=(a,b)=>a&&b&&/^[ \t]+$/.test(raw.slice(a.end,b.start));
+ const prev=adjacent(tokens[i-1],t)?tokens[i-1].word:'',next=adjacent(t,tokens[i+1])?tokens[i+1].word:'';
+ const subject=Object.prototype.hasOwnProperty.call(readingReflexiveSubjects,prev);
+ const make=(base,meaning,pos)=>({kind:'sense',start:t.start,end:t.end,surface:raw.slice(t.start,t.end),base,meaning,pos});
+ if(w==='hem'){
+  if(/^(gå|går|gick|gått|komma|kommer|kom|kommit|åka|åker|åkte|åkt|resa|reser|reste|cyklar|cyklade|springer|sprang|vända|vänder|vände|tillbaka)$/.test(prev))return make('hem','adverbio de dirección: a casa','adverb');
+  if(/^(ett|mitt|ditt|sitt|vårt|ert|deras)$/.test(prev))return make('hem','sustantivo: hogar','noun-ett');
+ }
+ if(w==='hela'&&/^(dagen|natten|veckan|månaden|året|tiden|vägen|livet|världen|familjen|huset|staden|landet|stunden|kvällen|morgonen|sommaren|vintern|gruppen|klassen|resan)$/.test(next))return make('hel','adjetivo: entero/a; todo/a','adjective');
+ if(w==='rädda'){
+  if(/^(ska|skulle|kan|kunde|vill|ville|måste|behöver|försöker|att)$/.test(prev))return make('rädda','verbo: salvar; rescatar','verb');
+  if(/^(är|var|blir|blev|verkade|känner)$/.test(prev))return make('rädd','adjetivo plural/definido: asustados/as','adjective');
+ }
+ if(w==='mygg'||w==='myggen')return make('mygg','mosquitos, en sentido colectivo','noun-ett');
+ if(w==='åt'){
+  if(subject&&(!next||/^(mat|middag|frukost|lunch|bröd|fisk|kött|gröt|glass|en|ett|mycket|lite|upp|i|på)$/.test(next))||prev==='och'&&/^(i|på|upp)$/.test(next))return make('äta','pretérito de äta: comió/comieron','verb');
+  if(/^(åt|skrattar|skrattade|skratta|vinkar|vinkade|vinka|säger|säga|sa|sade|skälla|skällde|sparkar|lutar|skriver|skrev|ger|gav|gick)$/.test(prev))return make('åt','preposición: a, para, hacia (según la frase)','prep');
+ }
+ if(w==='var'){
+  if(subject&&next&&!['och','sin','sitt','sina'].includes(next))return make('vara','pretérito de vara: era/estaba','verb');
+  if(!prev&&/^(är|finns|bor|ligger|ska|kan|kommer|går|var|har|hade|jobbar)$/.test(next))return make('var','adverbio interrogativo: dónde','adverb');
+ }
+ if(w==='såg'&&subject)return make('se','pretérito de se: vio/veía','verb');
+ if(w==='får'&&subject&&next)return make('få','presente de få: recibe/puede','verb');
+ return null;
+}
+function readingLookupCandidates(entries,base,lemma,context,clean){
+ const surface=clean(context?.surface||lemma),lookup=clean(context?.base||base);
+ const pos=e=>['verb','aux verb'].includes(e.pos)?'verb':e.pos;
+ const literal=entries.filter(e=>e.lemma===lookup);
+ const alternatives=entries.filter(e=>e.lemma===surface||e.forms.includes(surface));
+ const contextual=context?literal.filter(e=>!context.pos||pos(e)===context.pos):[];
+ const exact=context?contextual:entries.filter(e=>literal.includes(e)||alternatives.includes(e));
+ return {exact,alternatives,contextual};
+}
 function readingTokens(raw,renderToken){
- const hits=readingMatches(raw);let out='',at=0;
- for(const m of raw.matchAll(/[\p{L}\p{N}]+/gu)){out+=bkE(raw.slice(at,m.index));out+=renderToken(m[0],m.index,readingPhraseAt(hits,m.index,m.index+m[0].length));at=m.index+m[0].length}
+ const hits=readingMatches(raw),tokens=readingLexemes(raw);let out='',at=0;
+ tokens.forEach((t,i)=>{out+=bkE(raw.slice(at,t.start));out+=renderToken(raw.slice(t.start,t.end),t.start,readingPhraseAt(hits,t.start,t.end)||readingSense(raw,tokens,i));at=t.end});
  return out+bkE(raw.slice(at));
 }
 
@@ -199,9 +286,9 @@ function bkSave(){
 }
 function bkParse(raw){
  let ix=0;return raw.trim().split(/\n\s*\n/).map((p,n)=>{
- const words=p.match(/[a-zåäö0-9]+/gi)||[],lower=words.map(x=>x.toLowerCase());let j=0;
+ const tokens=readingLexemes(p),lower=tokens.map(x=>x.word);let j=0;
  return readingTokens(p,(t,i,phrase)=>{
- const k=lower[j],key=Object.keys(bookPhrases).find(f=>{let a=f.split(' ');return a.some((v,i)=>v===k&&j>=i&&lower.slice(j-i,j-i+a.length).join(' ')===f)});
+ const k=lower[j],key=Object.keys(bookPhrases).find(f=>{const parts=f.split(' ');return parts.some((v,offset)=>{const start=j-offset;return v===k&&start>=0&&parts.every((word,k)=>tokens[start+k]?.word===word&&(!k||/^[ \t]+$/.test(p.slice(tokens[start+k-1].end,tokens[start+k].start))))})});
  const override={ 'en fin':'un','en liten':'una','en ö':'una','en underbar':'una','en klippa':'una','för lite':'para','på en':'sobre','vill ha':'quiero','säger de':'dicen','så hungrig':'tan','har en':'pasan','ha tio':'tomar','den så':'él (el velero)','är perfekt':'es','spelar gitarr':'toca'};
  const [es,lemma=k]=(bookGloss[k]||'nombre propio').split('|');
  const gloss=override[k+' '+lower[j+1]]||es;
