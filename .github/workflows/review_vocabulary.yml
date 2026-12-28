@@ -19,9 +19,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: python scripts/review_vocabulary.py
+      - name: Contrastar formas con UniMorph (fuente abierta)
+        run: python scripts/review_open_dictionary.py
       - name: Verificar y actualizar índice público
         run: |
-          git add vocab-review-catalog.json vocab-morphology-pending.json
+          git add vocab-review-catalog.json vocab-morphology-pending.json vocab-open-source-candidates.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

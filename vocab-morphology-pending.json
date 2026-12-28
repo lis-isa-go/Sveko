@@ -1791,7 +1791,7 @@
     {
       "level": "A2",
       "id": 189,
-      "lemma": "kilometer (förk. km)",
+      "lemma": "kilometer",
       "pos": "noun-en",
       "dictionary": "https://svenska.se/",
       "source_status": "pending"
@@ -2375,7 +2375,7 @@
     {
       "level": "A2",
       "id": 587,
-      "lemma": "ända (el. ände)",
+      "lemma": "ända",
       "pos": "noun-en",
       "dictionary": "https://svenska.se/",
       "source_status": "pending"
@@ -2791,7 +2791,7 @@
     {
       "level": "A2",
       "id": 819,
-      "lemma": "kilogram (el. kilo; förk. kg)",
+      "lemma": "kilogram",
       "pos": "noun-ett",
       "dictionary": "https://svenska.se/",
       "source_status": "pending"
@@ -2967,7 +2967,7 @@
     {
       "level": "A2",
       "id": 926,
-      "lemma": "VD (verkställande direktör)",
+      "lemma": "VD",
       "pos": "noun-en",
       "dictionary": "https://svenska.se/",
       "source_status": "pending"
@@ -3111,7 +3111,7 @@
     {
       "level": "A2",
       "id": 1001,
-      "lemma": "jävla (el. djävla)",
+      "lemma": "jävla",
       "pos": "adjective",
       "dictionary": "https://svenska.se/",
       "source_status": "pending"
