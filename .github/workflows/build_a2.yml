@@ -29,7 +29,8 @@ jobs:
       - name: Comprobar y publicar datos A2
         run: |
           test -s a2.js
-          git add a2.js
+          python scripts/review_vocabulary.py
+          git add a2.js vocab-review-catalog.json vocab-morphology-pending.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

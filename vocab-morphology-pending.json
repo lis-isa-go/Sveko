@@ -1,0 +1,3849 @@
+{
+  "totals": {
+    "A1": {
+      "entries": 1404,
+      "expected": 717,
+      "complete": 535,
+      "pending": 182
+    },
+    "A2": {
+      "entries": 1404,
+      "expected": 924,
+      "complete": 637,
+      "pending": 287
+    },
+    "Folk": {
+      "entries": 586,
+      "expected": 262,
+      "complete": 253,
+      "pending": 9
+    }
+  },
+  "pending": [
+    {
+      "level": "A1",
+      "id": 3,
+      "lemma": "bakre",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 4,
+      "lemma": "brunch",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 5,
+      "lemma": "decimeter",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 15,
+      "lemma": "främre",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 22,
+      "lemma": "hela",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 25,
+      "lemma": "hörsel",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 26,
+      "lemma": "inrikesminister",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 27,
+      "lemma": "inrikespolitik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 30,
+      "lemma": "kvällsmål",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 31,
+      "lemma": "känsel",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 32,
+      "lemma": "mellanmål",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 35,
+      "lemma": "milligram",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 36,
+      "lemma": "millimeter",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 37,
+      "lemma": "morbror",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 38,
+      "lemma": "månadsskifte",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 39,
+      "lemma": "nia",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 44,
+      "lemma": "nordost",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 46,
+      "lemma": "pingst",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 60,
+      "lemma": "storasyster",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 62,
+      "lemma": "syd",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 63,
+      "lemma": "sydväst",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 64,
+      "lemma": "sydöst",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 79,
+      "lemma": "veckodag",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 84,
+      "lemma": "änkeman",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 175,
+      "lemma": "mycket (adjetivo)",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 198,
+      "lemma": "el",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 211,
+      "lemma": "lik",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 215,
+      "lemma": "sätt",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 218,
+      "lemma": "gång",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 227,
+      "lemma": "fler",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 255,
+      "lemma": "son",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 271,
+      "lemma": "lag (equipo)",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 285,
+      "lemma": "sen (adjetivo)",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 319,
+      "lemma": "te",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 333,
+      "lemma": "lag (ley)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 349,
+      "lemma": "vecka",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 360,
+      "lemma": "skola (sustantivo)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 362,
+      "lemma": "mål",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 366,
+      "lemma": "kl. (klockan)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 376,
+      "lemma": "enda",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 384,
+      "lemma": "miljon (sustantivo)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 402,
+      "lemma": "december",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 408,
+      "lemma": "krig",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 413,
+      "lemma": "val",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 417,
+      "lemma": "historia",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 422,
+      "lemma": "januari",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 424,
+      "lemma": "flest",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 435,
+      "lemma": "procent",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 437,
+      "lemma": "sista",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 441,
+      "lemma": "rätt (sustantivo)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 444,
+      "lemma": "stöd",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 454,
+      "lemma": "nästa",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 465,
+      "lemma": "form",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 468,
+      "lemma": "november",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 490,
+      "lemma": "medium",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 493,
+      "lemma": "mun",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 496,
+      "lemma": "regel",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 497,
+      "lemma": "oktober",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 514,
+      "lemma": "vän",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 516,
+      "lemma": "februari",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 518,
+      "lemma": "grund",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 526,
+      "lemma": "september",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 542,
+      "lemma": "ekonomi",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 553,
+      "lemma": "rätt (adjetivo)",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 556,
+      "lemma": "juni",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 562,
+      "lemma": "musik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 575,
+      "lemma": "maj",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 579,
+      "lemma": "början",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 591,
+      "lemma": "pris",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 598,
+      "lemma": "gram",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 599,
+      "lemma": "förra",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 609,
+      "lemma": "politiker",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 618,
+      "lemma": "april",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 623,
+      "lemma": "mars",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 636,
+      "lemma": "demokrati",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 654,
+      "lemma": "spel",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 655,
+      "lemma": "språk",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 659,
+      "lemma": "eget",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 661,
+      "lemma": "mat",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 673,
+      "lemma": "internet",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 674,
+      "lemma": "hov",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 677,
+      "lemma": "död",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 682,
+      "lemma": "få (adjetivo)",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 683,
+      "lemma": "augusti",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 686,
+      "lemma": "övrig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 705,
+      "lemma": "hjälp",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 706,
+      "lemma": "juli",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 727,
+      "lemma": "värde",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 737,
+      "lemma": "medborgare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 739,
+      "lemma": "far",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 740,
+      "lemma": "miljard (sustantivo)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 746,
+      "lemma": "författare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 756,
+      "lemma": "ledare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 765,
+      "lemma": "tro (sustantivo)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 770,
+      "lemma": "demokrat",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 773,
+      "lemma": "kritik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 778,
+      "lemma": "kamp",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 781,
+      "lemma": "spelare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 791,
+      "lemma": "nuvarande",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 801,
+      "lemma": "ro (sustantivo)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 807,
+      "lemma": "plan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 808,
+      "lemma": "resa (sustantivo)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 815,
+      "lemma": "kul",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 816,
+      "lemma": "natt",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 841,
+      "lemma": "ö",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 844,
+      "lemma": "äldre",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 846,
+      "lemma": "borgare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 855,
+      "lemma": "ris",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 865,
+      "lemma": "ren",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 869,
+      "lemma": "våld",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 877,
+      "lemma": "sommar",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 889,
+      "lemma": "sök",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 898,
+      "lemma": "innehåll",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 914,
+      "lemma": "styck",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 927,
+      "lemma": "lärare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 930,
+      "lemma": "fel (adjetivo)",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 933,
+      "lemma": "television",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 937,
+      "lemma": "stund",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 941,
+      "lemma": "pelare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 957,
+      "lemma": "by",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 975,
+      "lemma": "herr",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 976,
+      "lemma": "sekvens",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 989,
+      "lemma": "värd",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 998,
+      "lemma": "ytterligare (adjetivo)",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1006,
+      "lemma": "central",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1014,
+      "lemma": "ålder",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1015,
+      "lemma": "process",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1022,
+      "lemma": "rysk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1025,
+      "lemma": "intresserad",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1036,
+      "lemma": "borgerlig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1040,
+      "lemma": "ryck",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1049,
+      "lemma": "verklig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1059,
+      "lemma": "halv",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1067,
+      "lemma": "tillväxt",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1068,
+      "lemma": "läsare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1069,
+      "lemma": "forskare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1072,
+      "lemma": "vilja (sustantivo)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1093,
+      "lemma": "skön",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1106,
+      "lemma": "kille",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1107,
+      "lemma": "vård",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1111,
+      "lemma": "poäng",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1113,
+      "lemma": "moderat",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1117,
+      "lemma": "död (adjetivo)",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1127,
+      "lemma": "ljus",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1129,
+      "lemma": "unge",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1139,
+      "lemma": "vändning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1143,
+      "lemma": "arbetare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1148,
+      "lemma": "hav",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1157,
+      "lemma": "samtlig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1159,
+      "lemma": "läkare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1192,
+      "lemma": "vis",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1193,
+      "lemma": "strid",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1206,
+      "lemma": "speciell",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1207,
+      "lemma": "allvar",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1209,
+      "lemma": "vår (estación)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1226,
+      "lemma": "islam",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1230,
+      "lemma": "meter",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1240,
+      "lemma": "ting",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1242,
+      "lemma": "strategi",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1275,
+      "lemma": "vara (sustantivo)",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1278,
+      "lemma": "enorm",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1281,
+      "lemma": "aktion",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1284,
+      "lemma": "tung",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1285,
+      "lemma": "arbetsgivare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1292,
+      "lemma": "givare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1306,
+      "lemma": "invandrare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1323,
+      "lemma": "ed",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1330,
+      "lemma": "nöjd",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1331,
+      "lemma": "kläder",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1338,
+      "lemma": "muslimsk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1341,
+      "lemma": "framtida",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1349,
+      "lemma": "extra",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1351,
+      "lemma": "sektor",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1354,
+      "lemma": "inflytande",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1371,
+      "lemma": "ost",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1379,
+      "lemma": "ledamot",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1383,
+      "lemma": "skull",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1384,
+      "lemma": "arbetslöshet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1385,
+      "lemma": "fysisk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1388,
+      "lemma": "djup",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1391,
+      "lemma": "parlament",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A1",
+      "id": 1401,
+      "lemma": "trött",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 3,
+      "lemma": "kurs",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 6,
+      "lemma": "öst",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 13,
+      "lemma": "handel",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 14,
+      "lemma": "sträckning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 23,
+      "lemma": "respekt",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 29,
+      "lemma": "hänsyn",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 35,
+      "lemma": "anonym",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 37,
+      "lemma": "bar",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 43,
+      "lemma": "luft",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 44,
+      "lemma": "industri",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 56,
+      "lemma": "ansvarig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 62,
+      "lemma": "lever",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 71,
+      "lemma": "hälsa",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 72,
+      "lemma": "piratparti",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 73,
+      "lemma": "centrum",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 82,
+      "lemma": "reda",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 84,
+      "lemma": "väljare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 92,
+      "lemma": "användare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 93,
+      "lemma": "inre",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 100,
+      "lemma": "konkurrens",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 105,
+      "lemma": "litteratur",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 108,
+      "lemma": "armé",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 120,
+      "lemma": "bostad",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 125,
+      "lemma": "anställd",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 128,
+      "lemma": "investering",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 134,
+      "lemma": "palestinier",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 143,
+      "lemma": "fokus",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 146,
+      "lemma": "palestinsk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 147,
+      "lemma": "ägare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 148,
+      "lemma": "kapital",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 152,
+      "lemma": "glädje",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 153,
+      "lemma": "titel",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 161,
+      "lemma": "sikte",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 165,
+      "lemma": "avstånd",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 167,
+      "lemma": "betydande",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 170,
+      "lemma": "inflation",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 171,
+      "lemma": "ben",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 173,
+      "lemma": "uppmärksamhet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 175,
+      "lemma": "jul",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 189,
+      "lemma": "kilometer",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 192,
+      "lemma": "konkret",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 196,
+      "lemma": "socialdemokratisk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 200,
+      "lemma": "centerparti",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 207,
+      "lemma": "folkparti",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 213,
+      "lemma": "södra",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 222,
+      "lemma": "lycka",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 229,
+      "lemma": "norra",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 233,
+      "lemma": "plan",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 240,
+      "lemma": "motståndare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 248,
+      "lemma": "grov",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 255,
+      "lemma": "tom",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 256,
+      "lemma": "invånare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 261,
+      "lemma": "främsta",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 268,
+      "lemma": "aspekt",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 272,
+      "lemma": "oro",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 279,
+      "lemma": "statistik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 283,
+      "lemma": "dollar",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 288,
+      "lemma": "sjukvård",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 293,
+      "lemma": "näringsliv",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 295,
+      "lemma": "förståelse",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 302,
+      "lemma": "kön",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 311,
+      "lemma": "övertygad",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 312,
+      "lemma": "skit",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 313,
+      "lemma": "tänkande",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 314,
+      "lemma": "arm",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 316,
+      "lemma": "radio",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 320,
+      "lemma": "väder",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 325,
+      "lemma": "reklam",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 326,
+      "lemma": "trafik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 332,
+      "lemma": "utsatt",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 337,
+      "lemma": "hemlig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 340,
+      "lemma": "vänster",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 350,
+      "lemma": "berörd",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 353,
+      "lemma": "opposition",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 356,
+      "lemma": "visa",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 359,
+      "lemma": "representant",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 360,
+      "lemma": "tack",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 373,
+      "lemma": "miljöparti",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 379,
+      "lemma": "seriös",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 383,
+      "lemma": "kommitté",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 385,
+      "lemma": "blod",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 388,
+      "lemma": "integritet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 394,
+      "lemma": "träd",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 396,
+      "lemma": "straff",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 397,
+      "lemma": "perfekt",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 400,
+      "lemma": "grej",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 402,
+      "lemma": "budget",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 417,
+      "lemma": "vinter",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 419,
+      "lemma": "skyldighet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 421,
+      "lemma": "företrädare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 461,
+      "lemma": "mitt",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 467,
+      "lemma": "tidpunkt",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 472,
+      "lemma": "deltagare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 476,
+      "lemma": "forum",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 477,
+      "lemma": "kort",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 479,
+      "lemma": "annorlunda",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 487,
+      "lemma": "papper",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 488,
+      "lemma": "fara",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 496,
+      "lemma": "decennium",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 503,
+      "lemma": "kristendom",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 512,
+      "lemma": "oberoende",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 515,
+      "lemma": "snö",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 518,
+      "lemma": "kött",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 520,
+      "lemma": "replik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 540,
+      "lemma": "kaffe",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 542,
+      "lemma": "euro",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 543,
+      "lemma": "mänsklighet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 547,
+      "lemma": "fildelning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 557,
+      "lemma": "tyg",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 571,
+      "lemma": "arbetsplats",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 575,
+      "lemma": "äcklig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 585,
+      "lemma": "socialistisk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 587,
+      "lemma": "ända",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 589,
+      "lemma": "strand",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 592,
+      "lemma": "diskriminering",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 594,
+      "lemma": "utsläpp",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 598,
+      "lemma": "rättvisa",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 600,
+      "lemma": "individuell",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 603,
+      "lemma": "yttre",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 610,
+      "lemma": "välfärd",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 614,
+      "lemma": "tuff",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 616,
+      "lemma": "sällskap",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 618,
+      "lemma": "arbetstagare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 621,
+      "lemma": "terrorism",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 624,
+      "lemma": "väst",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 630,
+      "lemma": "jobbig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 632,
+      "lemma": "vin",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 634,
+      "lemma": "rasism",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 637,
+      "lemma": "rang",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 643,
+      "lemma": "yttrandefrihet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 645,
+      "lemma": "diverse",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 650,
+      "lemma": "demonstration",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 652,
+      "lemma": "efterfrågan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 656,
+      "lemma": "instrument",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 658,
+      "lemma": "främmande",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 660,
+      "lemma": "genomförande",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 661,
+      "lemma": "konservativ",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 674,
+      "lemma": "mil",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 677,
+      "lemma": "lära",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 679,
+      "lemma": "ologisk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 682,
+      "lemma": "arbetarklass",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 696,
+      "lemma": "bas",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 697,
+      "lemma": "fil",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 725,
+      "lemma": "boende",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 730,
+      "lemma": "vete",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 736,
+      "lemma": "balans",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 747,
+      "lemma": "befintlig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 752,
+      "lemma": "ansökan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 754,
+      "lemma": "test",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 761,
+      "lemma": "tjänsteman",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 762,
+      "lemma": "led",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 766,
+      "lemma": "kristdemokrat",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 768,
+      "lemma": "talare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 769,
+      "lemma": "mörker",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 770,
+      "lemma": "begränsning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 771,
+      "lemma": "värme",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 772,
+      "lemma": "agerande",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 779,
+      "lemma": "rättslig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 785,
+      "lemma": "besökare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 786,
+      "lemma": "hushåll",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 790,
+      "lemma": "växande",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 793,
+      "lemma": "hat",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 817,
+      "lemma": "medicinsk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 818,
+      "lemma": "läggning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 819,
+      "lemma": "kilogram",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 838,
+      "lemma": "åklagare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 840,
+      "lemma": "lidande",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 847,
+      "lemma": "etisk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 848,
+      "lemma": "fattigdom",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 856,
+      "lemma": "närhet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 857,
+      "lemma": "semester",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 859,
+      "lemma": "ras",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 863,
+      "lemma": "tillvaro",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 875,
+      "lemma": "finger",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 878,
+      "lemma": "vettig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 880,
+      "lemma": "sund",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 881,
+      "lemma": "domare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 885,
+      "lemma": "homosexuell",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 886,
+      "lemma": "brottslighet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 890,
+      "lemma": "kammare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 900,
+      "lemma": "kommunism",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 904,
+      "lemma": "stämning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 906,
+      "lemma": "planerad",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 916,
+      "lemma": "filosofi",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 919,
+      "lemma": "typisk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 921,
+      "lemma": "smärta",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 926,
+      "lemma": "VD",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 928,
+      "lemma": "arbetskraft",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 930,
+      "lemma": "rot",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 934,
+      "lemma": "jämställdhet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 942,
+      "lemma": "operation",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 944,
+      "lemma": "service",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 948,
+      "lemma": "förtryck",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 956,
+      "lemma": "organiserad",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 959,
+      "lemma": "psykisk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 960,
+      "lemma": "fåtal",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 963,
+      "lemma": "stopp",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 971,
+      "lemma": "kommersiell",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 979,
+      "lemma": "övervakning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 984,
+      "lemma": "seminarium",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 986,
+      "lemma": "övergrepp",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 987,
+      "lemma": "pass",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 989,
+      "lemma": "uppdatering",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 991,
+      "lemma": "närvaro",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1001,
+      "lemma": "jävla",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1003,
+      "lemma": "skild",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1005,
+      "lemma": "penningpolitik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1013,
+      "lemma": "era",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1019,
+      "lemma": "ryss",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1022,
+      "lemma": "order",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1024,
+      "lemma": "deltagande",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1027,
+      "lemma": "israel",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1035,
+      "lemma": "mod",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1038,
+      "lemma": "vinnare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1041,
+      "lemma": "förväntning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1055,
+      "lemma": "kost",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1057,
+      "lemma": "datum",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1061,
+      "lemma": "omsorg",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1070,
+      "lemma": "cykel",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1072,
+      "lemma": "frivillig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1074,
+      "lemma": "västra",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1075,
+      "lemma": "påverkan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1076,
+      "lemma": "verkan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1078,
+      "lemma": "kongress",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1083,
+      "lemma": "våg",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1085,
+      "lemma": "reservation",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1088,
+      "lemma": "århundrade",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1094,
+      "lemma": "kejsare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1102,
+      "lemma": "utformning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1113,
+      "lemma": "förhoppning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1118,
+      "lemma": "kapitalistisk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1129,
+      "lemma": "marknadsföring",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1142,
+      "lemma": "solidaritet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1145,
+      "lemma": "riksdagsledamot",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1149,
+      "lemma": "samverkan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1151,
+      "lemma": "blogginlägg",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1153,
+      "lemma": "östra",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1160,
+      "lemma": "intensiv",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1178,
+      "lemma": "saklig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1189,
+      "lemma": "spridning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1190,
+      "lemma": "lyckad",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1194,
+      "lemma": "lov",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1195,
+      "lemma": "motsatt",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1202,
+      "lemma": "övre",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1203,
+      "lemma": "moderat",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1204,
+      "lemma": "data",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1207,
+      "lemma": "öl",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1213,
+      "lemma": "regelverk",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1216,
+      "lemma": "ljus",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1233,
+      "lemma": "graf",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1234,
+      "lemma": "slott",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1236,
+      "lemma": "motsättning",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1237,
+      "lemma": "byte",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1245,
+      "lemma": "företagare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1246,
+      "lemma": "medlemskap",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1248,
+      "lemma": "landsbygd",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1260,
+      "lemma": "reglering",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1261,
+      "lemma": "misstänkt",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1277,
+      "lemma": "införande",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1293,
+      "lemma": "premiärminister",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1294,
+      "lemma": "botten",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1295,
+      "lemma": "västerländsk",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1308,
+      "lemma": "pensionär",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1309,
+      "lemma": "redo",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1311,
+      "lemma": "jämn",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1313,
+      "lemma": "öppenhet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1317,
+      "lemma": "förskola",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1318,
+      "lemma": "föregående",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1320,
+      "lemma": "inspiration",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1321,
+      "lemma": "anhängare",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1323,
+      "lemma": "kärna",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1326,
+      "lemma": "blad",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1329,
+      "lemma": "trovärdighet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1334,
+      "lemma": "enstaka",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1338,
+      "lemma": "anfall",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1341,
+      "lemma": "nyckel",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1346,
+      "lemma": "tvekan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1353,
+      "lemma": "hemland",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1362,
+      "lemma": "partner",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1364,
+      "lemma": "kapacitet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1369,
+      "lemma": "knä",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1377,
+      "lemma": "självständighet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1385,
+      "lemma": "opinion",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1391,
+      "lemma": "vidare",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1396,
+      "lemma": "skadestånd",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1399,
+      "lemma": "anhörig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "A2",
+      "id": 1400,
+      "lemma": "ångest",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "Folk",
+      "id": 20065,
+      "lemma": "tung",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "Folk",
+      "id": 20070,
+      "lemma": "äcklig",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "Folk",
+      "id": 20083,
+      "lemma": "ren",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "Folk",
+      "id": 20545,
+      "lemma": "midsommar",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "Folk",
+      "id": 20547,
+      "lemma": "intressant",
+      "pos": "adjective",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "Folk",
+      "id": 20551,
+      "lemma": "badbyxor",
+      "pos": "noun-plural",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "Folk",
+      "id": 20561,
+      "lemma": "moms",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "Folk",
+      "id": 20573,
+      "lemma": "buller",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "Folk",
+      "id": 20579,
+      "lemma": "examen",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    }
+  ],
+  "duplicate_candidates": []
+}

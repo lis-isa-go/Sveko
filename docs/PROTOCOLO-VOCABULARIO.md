@@ -1,0 +1,17 @@
+# Protocolo permanente de vocabulario (28-12-2026)
+
+**Cada actualización de main**, aunque sea de diseño o gramática: el workflow `review_vocabulary.yml` ejecuta `scripts/review_vocabulary.py`. Genera el índice público de fichas/lemas/formas y un inventario de morfología pendiente por ID. No incluye usuarios, solicitudes privadas ni contextos. La tarea privada de Supabase consulta el índice de GitHub cada 15 minutos, cruza solicitudes de ambos perfiles y palabras guardadas de Libros sincronizadas, e identifica coincidencias. Una actualización editorial explícita del fichero `vocabulary-editorial.json` puede cerrar solicitudes sin contexto; las ambiguas o incompletas permanecen pendientes. Nunca confundir una coincidencia gráfica con una revisión lingüística.
+
+## Revisión editorial
+1. Consultar la cola privada `sveko_vocabulary_requests`, incluidas las incorporaciones de Libros. Revisar contexto y variantes flexionadas.
+2. Buscar el lema y categoría en el banco de A1, A2, Folkuniversitetet y verbos; no duplicar un lema/categoría existente. No fusionar homógrafos distintos. Conservar IDs, favoritos, rachas y registros; no escribir en `sveko_progress`.
+3. Redactar significado español y ejemplo propio, formas de sustantivos/adjetivos o conjugación cuando corresponda, antónimos cuando sean útiles y realmente equivalentes. No inventar formas ausentes o dudosas: distinguir faltantes de inexistentes.
+4. Fuente de consulta: [svenska.se](https://svenska.se/) (SAOL para ortografía y flexión, SO para uso, SAOB para historia). [Condiciones](https://svenska.se/om/om-webbplatsen/): no reutilizar ni automatizar extracción de sus contenidos sin autorización escrita. Enlaces de consulta, no copia. Para datos reutilizables usar [SALDO morfología](https://sprakbanken.se/en/resources/saldom), Språkbanken (2017), CC BY 4.0, DOI 10.23695/agcm-ny22; registrar fecha, procedencia y licencia si se usa. La fuente externa no se considera consultada por generar un enlace. No se descargó SALDO en esta actualización.
+5. Marcar en el registro editorial `incorporated` solo cuando existe ficha suficientemente completa, y `incomplete` si falta morfología. El campo source debe decir qué se verificó realmente. Para contexto no vacío, resolver manualmente tras comprobar su sentido. No cerrar una solicitud por semejanza ortográfica.
+6. Ejecutar python scripts/review_vocabulary.py, comprobar los IDs y datos, publicar y verificar el registro privado de ejecuciones `sveko_maintenance.vocabulary_runs`. La auditoría no sustituye al editor; nuevas fichas y contrastes necesitan revisión lingüística.
+
+## Auditoría inicial
+- Antes: A1 535/717 tablas, 182 pendientes; A2 636/924, 288 pendientes. Total 470 pendientes, coincidente con la auditoría histórica.
+- En esta entrega: fönster (A2 id 481) completado por redacción propia; quedan 469 (182 + 287), sin atribuirles validación lexicográfica.
+- Se agregaron 25 fichas con identificadores nuevos (20562–20586) y ampliaron söt y färsk conservando IDs y favoritos antiguos. El contraste externo sigue pendiente, igual que las formas de buller y examen.
+- Las fichas son de elaboración propia, no extraídas de svenska.se. La cola de solicitudes es privada y la auditoría de tablas públicas queda en vocab-morphology-pending.json.
