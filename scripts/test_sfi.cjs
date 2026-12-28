@@ -125,3 +125,21 @@ console.log('OK: Folkuniversitetet-style reader, font sizing, index and availabl
  assert.equal(bc.medPages('yrke').length,0);
  console.log('OK: authenticated automatic loading, account-scoped memory and no local persistence of cloud text.');
 })().catch(err=>{console.error(err);process.exitCode=1});
+// Synthetic examples only; copyrighted source pages remain in the private database.
+const structuredFixture={schema:'sveko-private-reading-v1',books:[{id:'yrke',pages:Array.from({length:127},(_,i)=>({n:i+1,text:'En äldre text.',method:'ocr',...(i===0?{title:'En ny rubrik',review:'visual',blocks:[{type:'heading',text:'Kapitel 1'},{type:'paragraph',text:'En brukare läser.'},{type:'bullet',text:'Ta hand om'},{type:'question',text:'1. Vad gör du?'},{type:'glossary',text:'en brukare',extra:'en person som får hjälp'},{type:'toc',text:'Kapitel',extra:'12'},{type:'table',text:'ett ord',extra:'två\ttre\tfyra'}]}:{})}))}]};
+const structured=bc.medValidate(structuredFixture).yrke[0];
+assert.equal(structured.title,'En ny rubrik');
+assert.equal(structured.review,'visual');
+const renderedLayout=bc.medStructured(structured);
+assert.match(renderedLayout,/<h2>/);
+assert.match(renderedLayout,/med-glossary/);
+assert.match(renderedLayout,/<dt>/);
+assert.match(renderedLayout,/<dd>/);
+assert.match(renderedLayout,/med-bullet/);
+assert.match(renderedLayout,/med-exercise/);
+assert.match(renderedLayout,/med-table-4/);
+assert.match(renderedLayout,/med-toc/);
+assert.match(renderedLayout,/data-dn="brukare"/);
+assert.doesNotMatch(bc.medStructured({blocks:[{type:'paragraph',text:'<script>alert(1)</script>'}]}),/<script>/);
+assert.throws(()=>bc.medValidate({...structuredFixture,books:[{...structuredFixture.books[0],pages:structuredFixture.books[0].pages.map((p,i)=>i===0?{...p,blocks:[{type:'html',text:'x'}]}:p)}]}),/Bloque de lectura/);
+console.log('OK: structured private page, headings, questions, glossary, contents, four-column table, escaping and old-schema compatibility.');
