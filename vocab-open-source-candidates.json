@@ -4,9 +4,9 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "status": "compared_not_editorially_verified",
-  "targets": 61,
+  "targets": 94,
   "dataset_sha256": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
-  "matched": 16,
+  "matched": 17,
   "candidates": {
     "arbetskamrat": {
       "N;NOM;PL;DEF": [
@@ -187,6 +187,20 @@
         "räka"
       ]
     },
+    "stödstrumpa": {
+      "N;NOM;PL;DEF": [
+        "stödstrumporna"
+      ],
+      "N;NOM;PL;INDF": [
+        "stödstrumpor"
+      ],
+      "N;NOM;SG;DEF": [
+        "stödstrumpan"
+      ],
+      "N;NOM;SG;INDF": [
+        "stödstrumpa"
+      ]
+    },
     "söt": {
       "ADJ;POS;MASC+FEM;SG;INDF": [
         "söt"
@@ -259,17 +273,26 @@
     }
   },
   "not_found": [
+    "anteckningsmall",
+    "antipsykotisk",
     "bakifrån",
+    "beroendeproblematik",
     "bitti",
     "bröstsmärta",
     "buller",
+    "diagnosmanual",
+    "elbehandling",
     "estland",
     "examen",
     "examensdag",
     "extrapris",
     "feströkare",
+    "friskvårdsanläggning",
     "färsk",
+    "ge upphov till",
     "graviditetsdiabetes",
+    "grå starr",
+    "grön starr",
     "gå ner i vikt",
     "gångsvårighet",
     "göra om",
@@ -280,29 +303,52 @@
     "härifrån",
     "hörselnedsättning",
     "i övermorgon",
+    "idrottsskada",
     "insomningssvårighet",
+    "journalanteckning",
+    "journalhandling",
+    "journalspråk",
     "jättedeppig",
+    "kladdpapper",
+    "kvällsdroppar",
+    "laserbehandling",
+    "legitimerad",
     "långsamt",
     "magont",
+    "morgondroppar",
     "morgonstelhet",
     "mygg",
+    "mätutrustning",
     "möbelaffär",
     "nerför",
+    "omgående",
     "oroskänsla",
     "paddlingssemester",
+    "personporträtt",
     "ps",
+    "psykossjukdom",
     "pälsdjursallergi",
+    "rapportblad",
     "reskompis",
     "ros",
     "ryggsmärta",
+    "skina upp",
     "soffbord",
     "stad",
     "stekt",
+    "strömimpuls",
     "svärson",
     "synsvårighet",
     "sängbord",
+    "sätta in behandling",
+    "ta emot rapport",
+    "tappa medvetandet",
     "tidtabell",
     "uppför",
-    "vårdpersonal"
+    "vårdpersonal",
+    "ångestsyndrom",
+    "ögonbesvär",
+    "ögontryck",
+    "öppenvårdsmottagning"
   ]
 }

@@ -39,3 +39,16 @@ assert.ok(bc.sfiReadingAction('sfi-done-journal'));assert.equal(bc.db.settings['
 assert.equal(bc.sfiReadingAction('sfi-answer-journal-99-0'),false);
 bc.db={settings:{}};assert.equal(bc.sfiReadingState('journal').done,false);
 console.log('OK: '+sfi.length+' SFI cards, existing vocabulary/IDs, provenance, independent mixed review, reading progress and comprehension.');
+const second=audit.second_review;
+assert.equal(second.new_cards,257);
+assert.equal(second.duplicate_lesson_pages,53);
+assert.equal(second.unique_pages_visual,67);
+assert.equal(sfi.length,472);
+assert.deepEqual(sfi.slice(0,215).map(w=>w.id),Array.from({length:215},(_,i)=>30001+i));
+assert.deepEqual(sfi.slice(215).map(w=>w.id),Array.from({length:257},(_,i)=>30216+i));
+assert.match(folk.find(w=>w.id===20360).es,/dar el alta/);
+assert.match(folk.find(w=>w.id===20360).extraExamples[0].sentence,/skriver ut/);
+assert.ok(bc.sfiReadingAction('sfi-read-journalteam'));
+assert.ok(bc.sfiReadingAction('sfi-answer-journalteam-0-0'));
+assert.match(bc.sfiReadingView(),/Correcto/);
+assert.equal(bc.sfiReadingState('journal').done,false);

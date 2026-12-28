@@ -1972,6 +1972,2647 @@
         "journal-12–14"
       ],
       "source": "editorial_unverified"
+    },
+    {
+      "id": 30216,
+      "lemma": "allmäntillstånd",
+      "source_pages": [
+        "journal-09"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "allmäntillstånd..nn.1"
+    },
+    {
+      "id": 30217,
+      "lemma": "anmärkning",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "anmärkning..nn.1"
+    },
+    {
+      "id": 30218,
+      "lemma": "anteckna",
+      "source_pages": [
+        "lesson-26",
+        "lesson-40",
+        "lesson-41"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "anteckna..vb.1"
+    },
+    {
+      "id": 30219,
+      "lemma": "anteckning",
+      "source_pages": [
+        "lesson-26",
+        "lesson-40",
+        "lesson-41"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "anteckning..nn.1"
+    },
+    {
+      "id": 30220,
+      "lemma": "antibiotikum",
+      "source_pages": [
+        "journal-09",
+        "lesson-17"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "antibiotikum..nn.1"
+    },
+    {
+      "id": 30221,
+      "lemma": "anestesi",
+      "source_pages": [
+        "lesson-22",
+        "lesson-23"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "anestesi..nn.1"
+    },
+    {
+      "id": 30222,
+      "lemma": "arbetskläder",
+      "source_pages": [
+        "lesson-26"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "arbetskläder..nn.1",
+      "note": "Entrada plural en SALDO; sin artículo indefinido singular."
+    },
+    {
+      "id": 30223,
+      "lemma": "arbetsverktyg",
+      "source_pages": [
+        "journal-02"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "arbetsverktyg..nn.1"
+    },
+    {
+      "id": 30224,
+      "lemma": "artros",
+      "source_pages": [
+        "lesson-16"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "artros..nn.1"
+    },
+    {
+      "id": 30225,
+      "lemma": "bearbeta",
+      "source_pages": [
+        "lesson-32"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "bearbeta..vb.1"
+    },
+    {
+      "id": 30226,
+      "lemma": "bedövning",
+      "source_pages": [
+        "lesson-22",
+        "lesson-23"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "bedövning..nn.1"
+    },
+    {
+      "id": 30227,
+      "lemma": "besvär",
+      "source_pages": [
+        "lesson-13",
+        "lesson-30",
+        "lesson-31"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "besvär..nn.1"
+    },
+    {
+      "id": 30228,
+      "lemma": "betoning",
+      "source_pages": [
+        "lesson-07",
+        "lesson-16"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "betoning..nn.1"
+    },
+    {
+      "id": 30229,
+      "lemma": "bilateral",
+      "source_pages": [
+        "journal-09"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "bilateral..av.1"
+    },
+    {
+      "id": 30230,
+      "lemma": "biverkning",
+      "source_pages": [
+        "lesson-23"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "biverkning..nn.1"
+    },
+    {
+      "id": 30231,
+      "lemma": "blind",
+      "source_pages": [
+        "lesson-12",
+        "lesson-13",
+        "lesson-14",
+        "lesson-16"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "blind..av.1"
+    },
+    {
+      "id": 30232,
+      "lemma": "bokstav",
+      "source_pages": [
+        "journal-06",
+        "lesson-02",
+        "lesson-05"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "bokstav..nn.1"
+    },
+    {
+      "id": 30233,
+      "lemma": "brits",
+      "source_pages": [
+        "lesson-12"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "brits..nn.1"
+    },
+    {
+      "id": 30234,
+      "lemma": "cancer",
+      "source_pages": [
+        "journal-09"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "cancer..nn.1"
+    },
+    {
+      "id": 30235,
+      "lemma": "chocka",
+      "source_pages": [
+        "lesson-12"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "chocka..vb.1"
+    },
+    {
+      "id": 30236,
+      "lemma": "cigarett",
+      "source_pages": [
+        "journal-04"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "cigarett..nn.1"
+    },
+    {
+      "id": 30237,
+      "lemma": "dagrum",
+      "source_pages": [
+        "lesson-27",
+        "lesson-28"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "dagrum..nn.1"
+    },
+    {
+      "id": 30238,
+      "lemma": "destruktiv",
+      "source_pages": [
+        "lesson-32"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "destruktiv..av.1"
+    },
+    {
+      "id": 30239,
+      "lemma": "diagnos",
+      "source_pages": [
+        "lesson-25",
+        "lesson-27",
+        "lesson-30"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "diagnos..nn.1"
+    },
+    {
+      "id": 30240,
+      "lemma": "diagnostisera",
+      "source_pages": [
+        "lesson-30",
+        "lesson-32"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "diagnostisera..vb.1"
+    },
+    {
+      "id": 30241,
+      "lemma": "diktamen",
+      "source_pages": [
+        "lesson-12"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "diktamen..nn.1"
+    },
+    {
+      "id": 30242,
+      "lemma": "diktat",
+      "source_pages": [
+        "journal-03"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "diktat..nn.1"
+    },
+    {
+      "id": 30243,
+      "lemma": "diktera",
+      "source_pages": [
+        "journal-08"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "diktera..vb.1"
+    },
+    {
+      "id": 30244,
+      "lemma": "dokumentation",
+      "source_pages": [
+        "lesson-28"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "dokumentation..nn.1"
+    },
+    {
+      "id": 30245,
+      "lemma": "domning",
+      "source_pages": [
+        "lesson-19"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "domning..nn.1"
+    },
+    {
+      "id": 30246,
+      "lemma": "donator",
+      "source_pages": [
+        "journal-08"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "donator..nn.1"
+    },
+    {
+      "id": 30247,
+      "lemma": "donera",
+      "source_pages": [
+        "lesson-19"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "donera..vb.1"
+    },
+    {
+      "id": 30248,
+      "lemma": "dopamin",
+      "source_pages": [
+        "lesson-34"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "dopamin..nn.1"
+    },
+    {
+      "id": 30249,
+      "lemma": "dos",
+      "source_pages": [
+        "journal-08",
+        "lesson-27",
+        "lesson-46"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "dos..nn.1"
+    },
+    {
+      "id": 30250,
+      "lemma": "droppa",
+      "source_pages": [
+        "lesson-16",
+        "lesson-18",
+        "lesson-21",
+        "lesson-22"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "droppa..vb.1"
+    },
+    {
+      "id": 30251,
+      "lemma": "droppe",
+      "source_pages": [
+        "lesson-16",
+        "lesson-18",
+        "lesson-22"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "droppe..nn.1"
+    },
+    {
+      "id": 30252,
+      "lemma": "döv",
+      "source_pages": [
+        "lesson-16",
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "döv..av.1"
+    },
+    {
+      "id": 30253,
+      "lemma": "elektricitet",
+      "source_pages": [
+        "lesson-35"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "elektricitet..nn.1"
+    },
+    {
+      "id": 30254,
+      "lemma": "entreprenör",
+      "source_pages": [
+        "lesson-43"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "entreprenör..nn.1"
+    },
+    {
+      "id": 30255,
+      "lemma": "experiment",
+      "source_pages": [
+        "lesson-43"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "experiment..nn.1"
+    },
+    {
+      "id": 30256,
+      "lemma": "facit",
+      "source_pages": [
+        "journal-03"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "facit..nn.1"
+    },
+    {
+      "id": 30257,
+      "lemma": "fläck",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "fläck..nn.1"
+    },
+    {
+      "id": 30258,
+      "lemma": "framstående",
+      "source_pages": [
+        "lesson-43"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "framstående..av.1"
+    },
+    {
+      "id": 30259,
+      "lemma": "fynd",
+      "source_pages": [
+        "journal-09"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "fynd..nn.1"
+    },
+    {
+      "id": 30260,
+      "lemma": "fysik",
+      "source_pages": [
+        "lesson-44"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "fysik..nn.1"
+    },
+    {
+      "id": 30261,
+      "lemma": "fysioterapeut",
+      "source_pages": [
+        "lesson-36"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "fysioterapeut..nn.1"
+    },
+    {
+      "id": 30262,
+      "lemma": "födelsemärke",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "födelsemärke..nn.1"
+    },
+    {
+      "id": 30263,
+      "lemma": "förkorta",
+      "source_pages": [
+        "journal-02",
+        "journal-11"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "förkorta..vb.1"
+    },
+    {
+      "id": 30264,
+      "lemma": "förkortning",
+      "source_pages": [
+        "journal-08",
+        "journal-11",
+        "lesson-15"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "förkortning..nn.1"
+    },
+    {
+      "id": 30265,
+      "lemma": "förlopp",
+      "source_pages": [
+        "lesson-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "förlopp..nn.1"
+    },
+    {
+      "id": 30266,
+      "lemma": "förlossning",
+      "source_pages": [
+        "lesson-35"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "förlossning..nn.1"
+    },
+    {
+      "id": 30267,
+      "lemma": "försiktig",
+      "source_pages": [
+        "journal-08"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "försiktig..av.1"
+    },
+    {
+      "id": 30268,
+      "lemma": "förvirra",
+      "source_pages": [
+        "lesson-26"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "förvirra..vb.1"
+    },
+    {
+      "id": 30269,
+      "lemma": "förvirrad",
+      "source_pages": [
+        "lesson-26"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "förvirrad..av.1"
+    },
+    {
+      "id": 30270,
+      "lemma": "genetisk",
+      "source_pages": [
+        "lesson-31"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "genetisk..av.1"
+    },
+    {
+      "id": 30271,
+      "lemma": "genitiv",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "genitiv..nn.1"
+    },
+    {
+      "id": 30272,
+      "lemma": "gipsa",
+      "source_pages": [
+        "lesson-19"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "gipsa..vb.1"
+    },
+    {
+      "id": 30273,
+      "lemma": "glaukom",
+      "source_pages": [
+        "lesson-11",
+        "lesson-13",
+        "lesson-16",
+        "lesson-21"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "glaukom..nn.1"
+    },
+    {
+      "id": 30274,
+      "lemma": "grammatikregel",
+      "source_pages": [
+        "journal-03"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "grammatikregel..nn.1"
+    },
+    {
+      "id": 30275,
+      "lemma": "grubbla",
+      "source_pages": [
+        "lesson-27",
+        "lesson-29",
+        "lesson-34"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "grubbla..vb.1"
+    },
+    {
+      "id": 30276,
+      "lemma": "gränsfall",
+      "source_pages": [
+        "lesson-13"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "gränsfall..nn.1"
+    },
+    {
+      "id": 30277,
+      "lemma": "halka",
+      "source_pages": [
+        "journal-02"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "halka..vb.1"
+    },
+    {
+      "id": 30278,
+      "lemma": "hanterbar",
+      "source_pages": [
+        "lesson-30"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "hanterbar..av.1"
+    },
+    {
+      "id": 30279,
+      "lemma": "hjärtklappning",
+      "source_pages": [
+        "lesson-31"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "hjärtklappning..nn.1"
+    },
+    {
+      "id": 30280,
+      "lemma": "hormon",
+      "source_pages": [
+        "lesson-34"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "hormon..nn.1"
+    },
+    {
+      "id": 30281,
+      "lemma": "hormonell",
+      "source_pages": [
+        "lesson-36"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "hormonell..av.1"
+    },
+    {
+      "id": 30282,
+      "lemma": "håglös",
+      "source_pages": [
+        "lesson-36"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "håglös..av.1"
+    },
+    {
+      "id": 30283,
+      "lemma": "höft",
+      "source_pages": [
+        "journal-11",
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "höft..nn.1"
+    },
+    {
+      "id": 30284,
+      "lemma": "industrialisering",
+      "source_pages": [
+        "lesson-44"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "industrialisering..nn.1"
+    },
+    {
+      "id": 30285,
+      "lemma": "infektion",
+      "source_pages": [
+        "lesson-18",
+        "lesson-35"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "infektion..nn.1"
+    },
+    {
+      "id": 30286,
+      "lemma": "inflammation",
+      "source_pages": [
+        "lesson-16"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "inflammation..nn.1"
+    },
+    {
+      "id": 30287,
+      "lemma": "inflammerad",
+      "source_pages": [
+        "lesson-16"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "inflammerad..av.1"
+    },
+    {
+      "id": 30288,
+      "lemma": "inflammera",
+      "source_pages": [
+        "lesson-16"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "inflammera..vb.1"
+    },
+    {
+      "id": 30289,
+      "lemma": "ingenjör",
+      "source_pages": [
+        "lesson-43"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ingenjör..nn.1"
+    },
+    {
+      "id": 30290,
+      "lemma": "injektion",
+      "source_pages": [
+        "journal-09"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "injektion..nn.1"
+    },
+    {
+      "id": 30291,
+      "lemma": "inlagd",
+      "source_pages": [
+        "lesson-27"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "inlagd..av.1"
+    },
+    {
+      "id": 30292,
+      "lemma": "inskriva",
+      "source_pages": [
+        "lesson-27"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "inskriva..vb.1"
+    },
+    {
+      "id": 30293,
+      "lemma": "intravenös",
+      "source_pages": [
+        "journal-09"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "intravenös..av.1"
+    },
+    {
+      "id": 30294,
+      "lemma": "katarakt",
+      "source_pages": [
+        "lesson-16"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "katarakt..nn.1"
+    },
+    {
+      "id": 30295,
+      "lemma": "kemi",
+      "source_pages": [
+        "lesson-43",
+        "lesson-44"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "kemi..nn.1"
+    },
+    {
+      "id": 30296,
+      "lemma": "kemist",
+      "source_pages": [
+        "lesson-43"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "kemist..nn.1"
+    },
+    {
+      "id": 30297,
+      "lemma": "knöl",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "knöl..nn.1"
+    },
+    {
+      "id": 30298,
+      "lemma": "kolhydrat",
+      "source_pages": [
+        "lesson-34"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "kolhydrat..nn.1"
+    },
+    {
+      "id": 30299,
+      "lemma": "kompetent",
+      "source_pages": [
+        "lesson-23"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "kompetent..av.1"
+    },
+    {
+      "id": 30300,
+      "lemma": "kontaktperson",
+      "source_pages": [
+        "lesson-26"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "kontaktperson..nn.1"
+    },
+    {
+      "id": 30301,
+      "lemma": "kroppsdel",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "kroppsdel..nn.1"
+    },
+    {
+      "id": 30302,
+      "lemma": "kroppslig",
+      "source_pages": [
+        "lesson-31",
+        "lesson-32"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "kroppslig..av.1"
+    },
+    {
+      "id": 30303,
+      "lemma": "kurator",
+      "source_pages": [
+        "lesson-25"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "kurator..nn.1"
+    },
+    {
+      "id": 30304,
+      "lemma": "laboratorium",
+      "source_pages": [
+        "lesson-43",
+        "lesson-44"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "laboratorium..nn.1"
+    },
+    {
+      "id": 30305,
+      "lemma": "laser",
+      "source_pages": [
+        "lesson-22",
+        "lesson-23"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "laser..nn.1"
+    },
+    {
+      "id": 30306,
+      "lemma": "lindra",
+      "source_pages": [
+        "lesson-31"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "lindra..vb.1"
+    },
+    {
+      "id": 30307,
+      "lemma": "lindring",
+      "source_pages": [
+        "lesson-20"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "lindring..nn.1"
+    },
+    {
+      "id": 30308,
+      "lemma": "lokförare",
+      "source_pages": [
+        "journal-07"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "lokförare..nn.1"
+    },
+    {
+      "id": 30309,
+      "lemma": "lucka",
+      "source_pages": [
+        "lesson-07",
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "lucka..nn.1"
+    },
+    {
+      "id": 30310,
+      "lemma": "lunga",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "lunga..nn.1"
+    },
+    {
+      "id": 30311,
+      "lemma": "läkarbesök",
+      "source_pages": [
+        "lesson-26"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "läkarbesök..nn.1"
+    },
+    {
+      "id": 30312,
+      "lemma": "långvarig",
+      "source_pages": [
+        "lesson-37"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "långvarig..av.1"
+    },
+    {
+      "id": 30313,
+      "lemma": "lår",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "lår..nn.1"
+    },
+    {
+      "id": 30314,
+      "lemma": "manual",
+      "source_pages": [
+        "lesson-30"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "manual..nn.1"
+    },
+    {
+      "id": 30315,
+      "lemma": "medvetande",
+      "source_pages": [
+        "lesson-14"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "medvetande..nn.1"
+    },
+    {
+      "id": 30316,
+      "lemma": "mental",
+      "source_pages": [
+        "lesson-30",
+        "lesson-31",
+        "lesson-32",
+        "lesson-34"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "mental..av.1"
+    },
+    {
+      "id": 30317,
+      "lemma": "mikroskop",
+      "source_pages": [
+        "lesson-13"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "mikroskop..nn.1"
+    },
+    {
+      "id": 30318,
+      "lemma": "misslyckande",
+      "source_pages": [
+        "lesson-43"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "misslyckande..nn.1"
+    },
+    {
+      "id": 30319,
+      "lemma": "motiverad",
+      "source_pages": [
+        "journal-05"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "motiverad..av.1"
+    },
+    {
+      "id": 30320,
+      "lemma": "narkos",
+      "source_pages": [
+        "lesson-35"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "narkos..nn.1"
+    },
+    {
+      "id": 30321,
+      "lemma": "nobelpris",
+      "source_pages": [
+        "lesson-39",
+        "lesson-43",
+        "lesson-44"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "nobelpris..nn.1"
+    },
+    {
+      "id": 30322,
+      "lemma": "nyttig",
+      "source_pages": [
+        "lesson-27"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "nyttig..av.1"
+    },
+    {
+      "id": 30323,
+      "lemma": "obalans",
+      "source_pages": [
+        "lesson-30",
+        "lesson-36"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "obalans..nn.1"
+    },
+    {
+      "id": 30324,
+      "lemma": "obestämd",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "obestämd..av.1"
+    },
+    {
+      "id": 30325,
+      "lemma": "oerfaren",
+      "source_pages": [
+        "lesson-11",
+        "lesson-12"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "oerfaren..av.1"
+    },
+    {
+      "id": 30326,
+      "lemma": "ohälsa",
+      "source_pages": [
+        "lesson-25",
+        "lesson-30",
+        "lesson-31",
+        "lesson-32",
+        "lesson-34",
+        "lesson-37"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ohälsa..nn.1"
+    },
+    {
+      "id": 30327,
+      "lemma": "ohälsosam",
+      "source_pages": [
+        "lesson-34"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ohälsosam..av.1"
+    },
+    {
+      "id": 30328,
+      "lemma": "okänslig",
+      "source_pages": [
+        "lesson-11"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "okänslig..av.1"
+    },
+    {
+      "id": 30329,
+      "lemma": "omgående",
+      "source_pages": [
+        "lesson-13",
+        "lesson-14"
+      ],
+      "source": "saldo_lemma",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "omgående..ab.1"
+    },
+    {
+      "id": 30330,
+      "lemma": "optiker",
+      "source_pages": [
+        "lesson-10",
+        "lesson-11",
+        "lesson-12",
+        "lesson-13"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "optiker..nn.1"
+    },
+    {
+      "id": 30331,
+      "lemma": "oral",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "oral..av.1"
+    },
+    {
+      "id": 30332,
+      "lemma": "orimlig",
+      "source_pages": [
+        "lesson-31"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "orimlig..av.1"
+    },
+    {
+      "id": 30333,
+      "lemma": "oroväckande",
+      "source_pages": [
+        "lesson-12",
+        "lesson-13",
+        "lesson-24"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "oroväckande..av.1"
+    },
+    {
+      "id": 30334,
+      "lemma": "overklig",
+      "source_pages": [
+        "lesson-35"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "overklig..av.1"
+    },
+    {
+      "id": 30335,
+      "lemma": "palpera",
+      "source_pages": [
+        "journal-09"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "palpera..vb.1"
+    },
+    {
+      "id": 30336,
+      "lemma": "paracetamol",
+      "source_pages": [
+        "lesson-17"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "paracetamol..nn.1"
+    },
+    {
+      "id": 30337,
+      "lemma": "personalrum",
+      "source_pages": [
+        "lesson-26"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "personalrum..nn.1"
+    },
+    {
+      "id": 30338,
+      "lemma": "personlighetsstörning",
+      "source_pages": [
+        "lesson-31"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "personlighetsstörning..nn.1"
+    },
+    {
+      "id": 30339,
+      "lemma": "piercing",
+      "source_pages": [
+        "lesson-17"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "piercing..nn.1"
+    },
+    {
+      "id": 30340,
+      "lemma": "pingis",
+      "source_pages": [
+        "lesson-27"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "pingis..nn.1"
+    },
+    {
+      "id": 30341,
+      "lemma": "possessiv",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "possessiv..av.1"
+    },
+    {
+      "id": 30342,
+      "lemma": "prestigefylld",
+      "source_pages": [
+        "lesson-43"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "prestigefylld..av.1"
+    },
+    {
+      "id": 30343,
+      "lemma": "psykiatri",
+      "source_pages": [
+        "lesson-25",
+        "lesson-26",
+        "lesson-35"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "psykiatri..nn.1"
+    },
+    {
+      "id": 30344,
+      "lemma": "psykiatrisk",
+      "source_pages": [
+        "lesson-25",
+        "lesson-26",
+        "lesson-29",
+        "lesson-30",
+        "lesson-31"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "psykiatrisk..av.1"
+    },
+    {
+      "id": 30345,
+      "lemma": "psykolog",
+      "source_pages": [
+        "lesson-35",
+        "lesson-36"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "psykolog..nn.1"
+    },
+    {
+      "id": 30346,
+      "lemma": "psykologisk",
+      "source_pages": [
+        "lesson-36"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "psykologisk..av.1"
+    },
+    {
+      "id": 30347,
+      "lemma": "påfrestning",
+      "source_pages": [
+        "lesson-30"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "påfrestning..nn.1"
+    },
+    {
+      "id": 30348,
+      "lemma": "radioterapi",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "radioterapi..nn.1"
+    },
+    {
+      "id": 30349,
+      "lemma": "referera",
+      "source_pages": [
+        "lesson-16"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "referera..vb.1"
+    },
+    {
+      "id": 30350,
+      "lemma": "reflektion",
+      "source_pages": [
+        "lesson-35"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "reflektion..nn.1"
+    },
+    {
+      "id": 30351,
+      "lemma": "regelbunden",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "regelbunden..av.1"
+    },
+    {
+      "id": 30352,
+      "lemma": "relatera",
+      "source_pages": [
+        "lesson-30"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "relatera..vb.1"
+    },
+    {
+      "id": 30353,
+      "lemma": "rytm",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "rytm..nn.1"
+    },
+    {
+      "id": 30354,
+      "lemma": "rökare",
+      "source_pages": [
+        "journal-06"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "rökare..nn.1"
+    },
+    {
+      "id": 30355,
+      "lemma": "röntgen",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "röntgen..nn.1"
+    },
+    {
+      "id": 30356,
+      "lemma": "sammansättning",
+      "source_pages": [
+        "lesson-19"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "sammansättning..nn.1"
+    },
+    {
+      "id": 30357,
+      "lemma": "sekreterare",
+      "source_pages": [
+        "journal-03"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "sekreterare..nn.1"
+    },
+    {
+      "id": 30358,
+      "lemma": "serotonin",
+      "source_pages": [
+        "lesson-34"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "serotonin..nn.1"
+    },
+    {
+      "id": 30359,
+      "lemma": "simhall",
+      "source_pages": [
+        "lesson-35"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "simhall..nn.1"
+    },
+    {
+      "id": 30360,
+      "lemma": "sjukskriva",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "sjukskriva..vb.1"
+    },
+    {
+      "id": 30361,
+      "lemma": "sjuksköterska",
+      "source_pages": [
+        "journal-02",
+        "journal-10",
+        "lesson-26",
+        "lesson-29"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "sjuksköterska..nn.1"
+    },
+    {
+      "id": 30362,
+      "lemma": "sjukvårdsutbildning",
+      "source_pages": [
+        "journal-02"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "sjukvårdsutbildning..nn.1"
+    },
+    {
+      "id": 30363,
+      "lemma": "självkänsla",
+      "source_pages": [
+        "lesson-30"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "självkänsla..nn.1"
+    },
+    {
+      "id": 30364,
+      "lemma": "skicklig",
+      "source_pages": [
+        "lesson-22",
+        "lesson-23"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "skicklig..av.1"
+    },
+    {
+      "id": 30365,
+      "lemma": "skötare",
+      "source_pages": [
+        "lesson-26",
+        "lesson-29"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "skötare..nn.1"
+    },
+    {
+      "id": 30366,
+      "lemma": "smärtfri",
+      "source_pages": [
+        "lesson-22",
+        "lesson-24"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "smärtfri..av.1"
+    },
+    {
+      "id": 30367,
+      "lemma": "snickare",
+      "source_pages": [
+        "journal-06"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "snickare..nn.1"
+    },
+    {
+      "id": 30368,
+      "lemma": "snusa",
+      "source_pages": [
+        "journal-05"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "snusa..vb.1"
+    },
+    {
+      "id": 30369,
+      "lemma": "specialitet",
+      "source_pages": [
+        "journal-08"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "specialitet..nn.1"
+    },
+    {
+      "id": 30370,
+      "lemma": "specifikation",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "specifikation..nn.1"
+    },
+    {
+      "id": 30371,
+      "lemma": "stadium",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "stadium..nn.1"
+    },
+    {
+      "id": 30372,
+      "lemma": "storleksordning",
+      "source_pages": [
+        "lesson-13"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "storleksordning..nn.1"
+    },
+    {
+      "id": 30373,
+      "lemma": "stress",
+      "source_pages": [
+        "lesson-30",
+        "lesson-34"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "stress..nn.1"
+    },
+    {
+      "id": 30374,
+      "lemma": "stråla",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "stråla..vb.1"
+    },
+    {
+      "id": 30375,
+      "lemma": "stråle",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "stråle..nn.1"
+    },
+    {
+      "id": 30376,
+      "lemma": "stöt",
+      "source_pages": [
+        "lesson-35"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "stöt..nn.1"
+    },
+    {
+      "id": 30377,
+      "lemma": "subjekt",
+      "source_pages": [
+        "journal-04",
+        "lesson-08",
+        "lesson-09"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "subjekt..nn.1"
+    },
+    {
+      "id": 30378,
+      "lemma": "svettning",
+      "source_pages": [
+        "lesson-31"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "svettning..nn.1"
+    },
+    {
+      "id": 30379,
+      "lemma": "svimma",
+      "source_pages": [
+        "lesson-12",
+        "lesson-14"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "svimma..vb.1"
+    },
+    {
+      "id": 30380,
+      "lemma": "sy",
+      "source_pages": [
+        "lesson-26"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "sy..vb.1"
+    },
+    {
+      "id": 30381,
+      "lemma": "synnerv",
+      "source_pages": [
+        "lesson-13"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "synnerv..nn.1"
+    },
+    {
+      "id": 30382,
+      "lemma": "tablett",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "tablett..nn.1"
+    },
+    {
+      "id": 30383,
+      "lemma": "tankemönster",
+      "source_pages": [
+        "lesson-32"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "tankemönster..nn.1"
+    },
+    {
+      "id": 30384,
+      "lemma": "telegramstil",
+      "source_pages": [
+        "journal-04"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "telegramstil..nn.1"
+    },
+    {
+      "id": 30385,
+      "lemma": "terapeut",
+      "source_pages": [
+        "lesson-35"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "terapeut..nn.1"
+    },
+    {
+      "id": 30386,
+      "lemma": "terapi",
+      "source_pages": [
+        "lesson-32"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "terapi..nn.1"
+    },
+    {
+      "id": 30387,
+      "lemma": "testikel",
+      "source_pages": [
+        "lesson-18"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "testikel..nn.1"
+    },
+    {
+      "id": 30388,
+      "lemma": "tillsyn",
+      "source_pages": [
+        "lesson-26",
+        "lesson-27"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "tillsyn..nn.1"
+    },
+    {
+      "id": 30389,
+      "lemma": "trauma",
+      "source_pages": [
+        "journal-02",
+        "lesson-32"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "trauma..nn.1"
+    },
+    {
+      "id": 30390,
+      "lemma": "tvångssyndrom",
+      "source_pages": [
+        "lesson-31"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "tvångssyndrom..nn.1"
+    },
+    {
+      "id": 30391,
+      "lemma": "ultraljud",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ultraljud..nn.1"
+    },
+    {
+      "id": 30392,
+      "lemma": "underförstådd",
+      "source_pages": [
+        "journal-06"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "underförstådd..av.1"
+    },
+    {
+      "id": 30393,
+      "lemma": "undersköterska",
+      "source_pages": [
+        "lesson-26"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "undersköterska..nn.1"
+    },
+    {
+      "id": 30394,
+      "lemma": "undertecknad",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "undertecknad..av.1"
+    },
+    {
+      "id": 30395,
+      "lemma": "universitetssjukhus",
+      "source_pages": [
+        "journal-09",
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "universitetssjukhus..nn.1"
+    },
+    {
+      "id": 30396,
+      "lemma": "uppslag",
+      "source_pages": [
+        "journal-08"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "uppslag..nn.1"
+    },
+    {
+      "id": 30397,
+      "lemma": "uppsöka",
+      "source_pages": [
+        "lesson-14"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "uppsöka..vb.1"
+    },
+    {
+      "id": 30398,
+      "lemma": "uppväxt",
+      "source_pages": [
+        "lesson-32"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "uppväxt..nn.1"
+    },
+    {
+      "id": 30399,
+      "lemma": "utmärkelse",
+      "source_pages": [
+        "lesson-43"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "utmärkelse..nn.1"
+    },
+    {
+      "id": 30400,
+      "lemma": "utvecklas",
+      "source_pages": [
+        "lesson-21"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "utvecklas..vb.1"
+    },
+    {
+      "id": 30401,
+      "lemma": "vaken",
+      "source_pages": [
+        "lesson-22",
+        "lesson-29"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "vaken..av.1"
+    },
+    {
+      "id": 30402,
+      "lemma": "varaktig",
+      "source_pages": [
+        "lesson-30"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "varaktig..av.1"
+    },
+    {
+      "id": 30403,
+      "lemma": "variation",
+      "source_pages": [
+        "journal-03"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "variation..nn.1"
+    },
+    {
+      "id": 30404,
+      "lemma": "varva",
+      "source_pages": [
+        "lesson-36"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "varva..vb.1"
+    },
+    {
+      "id": 30405,
+      "lemma": "vattenstråle",
+      "source_pages": [
+        "lesson-26"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "vattenstråle..nn.1"
+    },
+    {
+      "id": 30406,
+      "lemma": "vedertagen",
+      "source_pages": [
+        "journal-08"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "vedertagen..av.1"
+    },
+    {
+      "id": 30407,
+      "lemma": "värdelös",
+      "source_pages": [
+        "lesson-34"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "värdelös..av.1"
+    },
+    {
+      "id": 30408,
+      "lemma": "vårdcentral",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "vårdcentral..nn.1"
+    },
+    {
+      "id": 30409,
+      "lemma": "ärftlig",
+      "source_pages": [
+        "lesson-34",
+        "lesson-35",
+        "lesson-36"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ärftlig..av.1"
+    },
+    {
+      "id": 30410,
+      "lemma": "ärm",
+      "source_pages": [
+        "lesson-19"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ärm..nn.1"
+    },
+    {
+      "id": 30411,
+      "lemma": "ångestfylld",
+      "source_pages": [
+        "lesson-30"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ångestfylld..av.1"
+    },
+    {
+      "id": 30412,
+      "lemma": "återberätta",
+      "source_pages": [
+        "lesson-11",
+        "lesson-20"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "återberätta..vb.1"
+    },
+    {
+      "id": 30413,
+      "lemma": "återbesök",
+      "source_pages": [
+        "journal-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "återbesök..nn.1"
+    },
+    {
+      "id": 30414,
+      "lemma": "återkommande",
+      "source_pages": [
+        "lesson-34"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "återkommande..av.1"
+    },
+    {
+      "id": 30415,
+      "lemma": "ögonbryn",
+      "source_pages": [
+        "lesson-17"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ögonbryn..nn.1"
+    },
+    {
+      "id": 30416,
+      "lemma": "ögondroppar",
+      "source_pages": [
+        "lesson-20",
+        "lesson-21"
+      ],
+      "source": "saldo_full_applicable",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ögondroppar..nn.1",
+      "note": "Entrada plural en SALDO; sin artículo indefinido singular."
+    },
+    {
+      "id": 30417,
+      "lemma": "ögonläkare",
+      "source_pages": [
+        "lesson-11",
+        "lesson-12",
+        "lesson-13",
+        "lesson-21"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ögonläkare..nn.1"
+    },
+    {
+      "id": 30418,
+      "lemma": "ögonsjukdom",
+      "source_pages": [
+        "lesson-10"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ögonsjukdom..nn.1"
+    },
+    {
+      "id": 30419,
+      "lemma": "överdriven",
+      "source_pages": [
+        "lesson-36",
+        "lesson-37"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "överdriven..av.1"
+    },
+    {
+      "id": 30420,
+      "lemma": "överläkare",
+      "source_pages": [
+        "lesson-17"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "överläkare..nn.1"
+    },
+    {
+      "id": 30421,
+      "lemma": "acceptabel",
+      "source_pages": [
+        "lesson-22"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "acceptabel..av.1"
+    },
+    {
+      "id": 30422,
+      "lemma": "affektiv",
+      "source_pages": [
+        "lesson-31"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "affektiv..av.1"
+    },
+    {
+      "id": 30423,
+      "lemma": "aggressiv",
+      "source_pages": [
+        "lesson-36"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "aggressiv..av.1"
+    },
+    {
+      "id": 30424,
+      "lemma": "banbrytande",
+      "source_pages": [
+        "lesson-44"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "banbrytande..av.1"
+    },
+    {
+      "id": 30425,
+      "lemma": "barndom",
+      "source_pages": [
+        "journal-02",
+        "lesson-36"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "barndom..nn.1"
+    },
+    {
+      "id": 30426,
+      "lemma": "belöna",
+      "source_pages": [
+        "lesson-44"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "belöna..vb.1"
+    },
+    {
+      "id": 30427,
+      "lemma": "blandning",
+      "source_pages": [
+        "lesson-44"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "blandning..nn.1"
+    },
+    {
+      "id": 30428,
+      "lemma": "grundare",
+      "source_pages": [
+        "lesson-39",
+        "lesson-43"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "grundare..nn.1"
+    },
+    {
+      "id": 30429,
+      "lemma": "förödelse",
+      "source_pages": [
+        "lesson-44"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "förödelse..nn.1"
+    },
+    {
+      "id": 30430,
+      "lemma": "reduktion",
+      "source_pages": [
+        "lesson-02",
+        "lesson-03",
+        "lesson-04",
+        "lesson-05",
+        "lesson-07"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "reduktion..nn.1"
+    },
+    {
+      "id": 30431,
+      "lemma": "stavelse",
+      "source_pages": [
+        "lesson-04"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "stavelse..nn.1"
+    },
+    {
+      "id": 30432,
+      "lemma": "obetonad",
+      "source_pages": [
+        "lesson-04",
+        "lesson-06"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "obetonad..av.1"
+    },
+    {
+      "id": 30433,
+      "lemma": "kronisk",
+      "source_pages": [
+        "lesson-05",
+        "lesson-06"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "kronisk..av.1"
+    },
+    {
+      "id": 30434,
+      "lemma": "ambulans",
+      "source_pages": [
+        "lesson-06"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "ambulans..nn.1"
+    },
+    {
+      "id": 30435,
+      "lemma": "rond",
+      "source_pages": [
+        "lesson-06"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "rond..nn.1"
+    },
+    {
+      "id": 30436,
+      "lemma": "journalanteckning",
+      "source_pages": [
+        "journal-02"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30437,
+      "lemma": "journalhandling",
+      "source_pages": [
+        "journal-02"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30438,
+      "lemma": "journalspråk",
+      "source_pages": [
+        "journal-02"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30439,
+      "lemma": "ögonbesvär",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30440,
+      "lemma": "ögontryck",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30441,
+      "lemma": "mätutrustning",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30442,
+      "lemma": "idrottsskada",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30443,
+      "lemma": "laserbehandling",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30444,
+      "lemma": "kvällsdroppar",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30445,
+      "lemma": "morgondroppar",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30446,
+      "lemma": "arbetsuppgift",
+      "source_pages": [
+        "lesson-26–29"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "arbetsuppgift..nn.1"
+    },
+    {
+      "id": 30447,
+      "lemma": "öppenvårdsmottagning",
+      "source_pages": [
+        "lesson-26–29"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30448,
+      "lemma": "rapportblad",
+      "source_pages": [
+        "lesson-26–29"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30449,
+      "lemma": "vårdtagare",
+      "source_pages": [
+        "lesson-26–29"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "vårdtagare..nn.1"
+    },
+    {
+      "id": 30450,
+      "lemma": "stödstrumpa",
+      "source_pages": [
+        "lesson-26–29"
+      ],
+      "source": "unimorph_full",
+      "batch": "2026-12-28-reexport",
+      "source_url": "https://raw.githubusercontent.com/unimorph/swe/master/swe",
+      "note": "Las cuatro formas nominales coinciden con UniMorph; el artículo en se mantiene editorial (el conjunto no codifica género)."
+    },
+    {
+      "id": 30451,
+      "lemma": "elbehandling",
+      "source_pages": [
+        "lesson-26–29"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30452,
+      "lemma": "beroendeproblematik",
+      "source_pages": [
+        "lesson-30–38"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30453,
+      "lemma": "diagnosmanual",
+      "source_pages": [
+        "lesson-30–38"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30454,
+      "lemma": "ångestsyndrom",
+      "source_pages": [
+        "lesson-30–38"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30455,
+      "lemma": "psykossjukdom",
+      "source_pages": [
+        "lesson-30–38"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30456,
+      "lemma": "antipsykotisk",
+      "source_pages": [
+        "lesson-30–38"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30457,
+      "lemma": "strömimpuls",
+      "source_pages": [
+        "lesson-30–38"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30458,
+      "lemma": "friskvårdsanläggning",
+      "source_pages": [
+        "lesson-30–38"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30459,
+      "lemma": "legitimerad",
+      "source_pages": [
+        "lesson-30–38"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30460,
+      "lemma": "personporträtt",
+      "source_pages": [
+        "lesson-39–42"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30461,
+      "lemma": "anteckningsmall",
+      "source_pages": [
+        "lesson-39–42"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30462,
+      "lemma": "kladdpapper",
+      "source_pages": [
+        "lesson-39–42"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30463,
+      "lemma": "kontrollerbar",
+      "source_pages": [
+        "lesson-43"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "kontrollerbar..av.1"
+    },
+    {
+      "id": 30464,
+      "lemma": "avtryck",
+      "source_pages": [
+        "lesson-40"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "avtryck..nn.1"
+    },
+    {
+      "id": 30465,
+      "lemma": "återfå",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "saldo_full",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "återfå..vb.1"
+    },
+    {
+      "id": 30466,
+      "lemma": "grön starr",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "saldo_lemma",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "grön_starr..nnm.1"
+    },
+    {
+      "id": 30467,
+      "lemma": "grå starr",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "saldo_lemma",
+      "batch": "2026-12-28-reexport",
+      "lemgram": "grå_starr..nnm.1"
+    },
+    {
+      "id": 30468,
+      "lemma": "tappa medvetandet",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30469,
+      "lemma": "ge upphov till",
+      "source_pages": [
+        "lesson-30–38"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30470,
+      "lemma": "sätta in behandling",
+      "source_pages": [
+        "lesson-10–23"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30471,
+      "lemma": "skina upp",
+      "source_pages": [
+        "lesson-26–29"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
+    },
+    {
+      "id": 30472,
+      "lemma": "ta emot rapport",
+      "source_pages": [
+        "lesson-26–29"
+      ],
+      "source": "editorial_unverified",
+      "batch": "2026-12-28-reexport"
     }
   ],
   "skipped_existing": [
@@ -2013,6 +4654,55 @@
         "lederna"
       ],
       "note": "Anatomía; otra acepción y género existentes conservados."
+    },
+    {
+      "level": "FOLK",
+      "id": 20360,
+      "lemma": "skriva ut",
+      "note": "Se añaden las acepciones dar el alta e imprimir al sentido previo recetar; ejemplo original de alta. Sin modificar flexión ni ID.",
+      "source": "editorial_semantics_unverified"
     }
-  ]
+  ],
+  "second_review": {
+    "date": "2026-12-28",
+    "unique_pages_visual": 67,
+    "duplicate_lesson_pages": 53,
+    "old_dialogue_pages_without_recovered_background": 11,
+    "ocr": {
+      "tokens": 4451,
+      "direct_existing": 1230,
+      "mapped_existing": 416,
+      "saldo_candidate_lemmas": 634,
+      "unmatched": 2273
+    },
+    "skipped_existing": [
+      "skriva ut"
+    ],
+    "unresolved": [
+      {
+        "lemma": "starr",
+        "reason": "Termino aislado de significado ambiguo; se enseñan grön starr y grå starr."
+      }
+    ],
+    "new_cards": 257,
+    "pdfs": [
+      {
+        "name": "Journalsvenska(1).pdf",
+        "pages": 14,
+        "sha256": "f76b0670298d9b697e505ec455029d31cc2c5757677c3b195ca529079f0dae38"
+      },
+      {
+        "name": "07 Lektion (01_10_26)(1).pdf",
+        "pages": 53,
+        "sha256": "2a57dd8af35346be9023727d61f2d95f4f8a3d0a511f655a03551b13a19e347b"
+      },
+      {
+        "name": "07 Lektion (01_10_26).pdf",
+        "pages": 53,
+        "sha256": "41d24b57c0d0e863b61f39c0aa513848ad99c8794186dea3089c147d164a8618",
+        "duplicate_of": "07 Lektion (01_10_26)(1).pdf",
+        "note": "Same page sequence; older export lacks much printed background."
+      }
+    ]
+  }
 }
