@@ -102,6 +102,7 @@ function audioSpeak(text,options={}){
   if(synth.paused)synth.resume();
   synth.cancel();
   synth.speak(utter);
+  if(typeof markLearningDay==='function'&&typeof page!=='undefined'&&page!=='settings')markLearningDay();
   if(!voice&&!svekoAudioWarned&&audioGetVoices().length===0){
    const all=synth.getVoices();
    if(all.length){svekoAudioWarned=true;toast('No hay voz sueca instalada. La pronunciación puede sonar artificial. Mira Ajustes → Voz.')}
