@@ -5,45 +5,46 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "status": "compared_not_editorially_verified",
   "targets": 498,
+  "dataset_sha256": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
   "matched": 49,
   "candidates": {
     "agerande": {
-      "ADJ;POS;PL;DEF": [
-        "agerande"
-      ],
-      "ADJ;POS;PL;INDF": [
+      "ADJ;POS;MASC+FEM;SG;INDF": [
         "agerande"
       ],
       "ADJ;POS;NEUT;SG;INDF": [
         "agerande"
       ],
-      "ADJ;POS;MASC+FEM;SG;INDF": [
+      "ADJ;POS;PL;DEF": [
+        "agerande"
+      ],
+      "ADJ;POS;PL;INDF": [
         "agerande"
       ]
     },
     "anställd": {
+      "ADJ;POS;MASC+FEM;SG;INDF": [
+        "anställd"
+      ],
+      "ADJ;POS;NEUT;SG;INDF": [
+        "anställt"
+      ],
       "ADJ;POS;PL;DEF": [
         "anställda"
       ],
       "ADJ;POS;PL;INDF": [
         "anställda"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "anställt"
-      ],
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "anställd"
       ]
     },
     "arbetskamrat": {
       "N;NOM;PL;DEF": [
         "arbetskamraterna"
       ],
-      "N;NOM;SG;DEF": [
-        "arbetskamraten"
-      ],
       "N;NOM;PL;INDF": [
         "arbetskamrater"
+      ],
+      "N;NOM;SG;DEF": [
+        "arbetskamraten"
       ],
       "N;NOM;SG;INDF": [
         "arbetskamrat"
@@ -54,12 +55,12 @@
         "basarna",
         "baserna"
       ],
-      "N;NOM;SG;DEF": [
-        "basen"
-      ],
       "N;NOM;PL;INDF": [
         "basar",
         "baser"
+      ],
+      "N;NOM;SG;DEF": [
+        "basen"
       ],
       "N;NOM;SG;INDF": [
         "bas"
@@ -69,13 +70,13 @@
       "N;NOM;PL;DEF": [
         "boendena"
       ],
-      "N;NOM;SG;DEF": [
-        "boenden",
-        "boendet"
-      ],
       "N;NOM;PL;INDF": [
         "boende",
         "boenden"
+      ],
+      "N;NOM;SG;DEF": [
+        "boenden",
+        "boendet"
       ],
       "N;NOM;SG;INDF": [
         "boende"
@@ -86,12 +87,12 @@
         "budgetarna",
         "budgeterna"
       ],
-      "N;NOM;SG;DEF": [
-        "budgeten"
-      ],
       "N;NOM;PL;INDF": [
         "budgetar",
         "budgeter"
+      ],
+      "N;NOM;SG;DEF": [
+        "budgeten"
       ],
       "N;NOM;SG;INDF": [
         "budget"
@@ -103,15 +104,15 @@
         "centrerna",
         "centrumen"
       ],
-      "N;NOM;SG;DEF": [
-        "centret",
-        "centrum",
-        "centrumet"
-      ],
       "N;NOM;PL;INDF": [
         "centra",
         "centrer",
         "centrum"
+      ],
+      "N;NOM;SG;DEF": [
+        "centret",
+        "centrum",
+        "centrumet"
       ],
       "N;NOM;SG;INDF": [
         "centrum"
@@ -121,11 +122,11 @@
       "N;NOM;PL;DEF": [
         "datorna"
       ],
-      "N;NOM;SG;DEF": [
-        "datan"
-      ],
       "N;NOM;PL;INDF": [
         "dator"
+      ],
+      "N;NOM;SG;DEF": [
+        "datan"
       ],
       "N;NOM;SG;INDF": [
         "data"
@@ -136,29 +137,29 @@
         "data",
         "datumen"
       ],
-      "N;NOM;SG;DEF": [
-        "datot",
-        "datumet"
-      ],
       "N;NOM;PL;INDF": [
         "data",
         "datum"
+      ],
+      "N;NOM;SG;DEF": [
+        "datot",
+        "datumet"
       ],
       "N;NOM;SG;INDF": [
         "datum"
       ]
     },
     "deltagande": {
-      "ADJ;POS;PL;DEF": [
-        "deltagande"
-      ],
-      "ADJ;POS;PL;INDF": [
+      "ADJ;POS;MASC+FEM;SG;INDF": [
         "deltagande"
       ],
       "ADJ;POS;NEUT;SG;INDF": [
         "deltagande"
       ],
-      "ADJ;POS;MASC+FEM;SG;INDF": [
+      "ADJ;POS;PL;DEF": [
+        "deltagande"
+      ],
+      "ADJ;POS;PL;INDF": [
         "deltagande"
       ]
     },
@@ -166,61 +167,32 @@
       "V;IMP;ACT": [
         "duscha"
       ],
-      "V;NFIN;ACT": [
-        "duscha"
-      ],
-      "V;V.CVB;ACT": [
-        "duschat"
-      ],
       "V;IND;SG;ACT;PRS": [
         "duschar"
       ],
       "V;IND;SG;ACT;PST": [
         "duschade"
-      ]
-    },
-    "fåtölj": {
-      "N;NOM;PL;DEF": [
-        "fåtöljerna"
       ],
-      "N;NOM;SG;DEF": [
-        "fåtöljen"
+      "V;NFIN;ACT": [
+        "duscha"
       ],
-      "N;NOM;PL;INDF": [
-        "fåtöljer"
-      ],
-      "N;NOM;SG;INDF": [
-        "fåtölj"
+      "V;V.CVB;ACT": [
+        "duschat"
       ]
     },
     "filosofi": {
       "N;NOM;PL;DEF": [
         "filosofierna"
       ],
+      "N;NOM;PL;INDF": [
+        "filosofier"
+      ],
       "N;NOM;SG;DEF": [
         "filosofien",
         "filosofin"
       ],
-      "N;NOM;PL;INDF": [
-        "filosofier"
-      ],
       "N;NOM;SG;INDF": [
         "filosofi"
-      ]
-    },
-    "fönster": {
-      "N;NOM;PL;DEF": [
-        "fönsterna",
-        "fönstren"
-      ],
-      "N;NOM;SG;DEF": [
-        "fönstret"
-      ],
-      "N;NOM;PL;INDF": [
-        "fönster"
-      ],
-      "N;NOM;SG;INDF": [
-        "fönster"
       ]
     },
     "form": {
@@ -228,12 +200,12 @@
         "formarna",
         "formerna"
       ],
-      "N;NOM;SG;DEF": [
-        "formen"
-      ],
       "N;NOM;PL;INDF": [
         "formar",
         "former"
+      ],
+      "N;NOM;SG;DEF": [
+        "formen"
       ],
       "N;NOM;SG;INDF": [
         "form"
@@ -244,32 +216,45 @@
         "främmande",
         "främmandena"
       ],
-      "N;NOM;SG;DEF": [
-        "främmanden",
-        "främmandet"
-      ],
       "N;NOM;PL;INDF": [
         "främmande",
         "främmanden"
+      ],
+      "N;NOM;SG;DEF": [
+        "främmanden",
+        "främmandet"
       ],
       "N;NOM;SG;INDF": [
         "främmande"
       ]
     },
-    "gång": {
+    "fåtölj": {
       "N;NOM;PL;DEF": [
-        "gångarna",
-        "gångerna"
-      ],
-      "N;NOM;SG;DEF": [
-        "gången"
+        "fåtöljerna"
       ],
       "N;NOM;PL;INDF": [
-        "gångar",
-        "gånger"
+        "fåtöljer"
+      ],
+      "N;NOM;SG;DEF": [
+        "fåtöljen"
       ],
       "N;NOM;SG;INDF": [
-        "gång"
+        "fåtölj"
+      ]
+    },
+    "fönster": {
+      "N;NOM;PL;DEF": [
+        "fönsterna",
+        "fönstren"
+      ],
+      "N;NOM;PL;INDF": [
+        "fönster"
+      ],
+      "N;NOM;SG;DEF": [
+        "fönstret"
+      ],
+      "N;NOM;SG;INDF": [
+        "fönster"
       ]
     },
     "graf": {
@@ -277,13 +262,13 @@
         "graferna",
         "grafvarna"
       ],
-      "N;NOM;SG;DEF": [
-        "grafen",
-        "grafven"
-      ],
       "N;NOM;PL;INDF": [
         "grafer",
         "grafvar"
+      ],
+      "N;NOM;SG;DEF": [
+        "grafen",
+        "grafven"
       ],
       "N;NOM;SG;INDF": [
         "graf"
@@ -294,32 +279,23 @@
         "grejerna",
         "grejorna"
       ],
-      "N;NOM;SG;DEF": [
-        "grejen"
-      ],
       "N;NOM;PL;INDF": [
         "grejer",
         "grejor"
+      ],
+      "N;NOM;SG;DEF": [
+        "grejen"
       ],
       "N;NOM;SG;INDF": [
         "grej"
       ]
     },
     "grund": {
-      "N;NOM;PL;DEF": [
-        "grunden",
-        "grunderna"
-      ],
-      "N;NOM;SG;DEF": [
-        "grunden",
-        "grundet"
-      ],
-      "N;NOM;PL;INDF": [
-        "grund",
-        "grunder"
-      ],
-      "N;NOM;SG;INDF": [
+      "ADJ;POS;MASC+FEM;SG;INDF": [
         "grund"
+      ],
+      "ADJ;POS;NEUT;SG;INDF": [
+        "grunt"
       ],
       "ADJ;POS;PL;DEF": [
         "grunda"
@@ -327,86 +303,111 @@
       "ADJ;POS;PL;INDF": [
         "grunda"
       ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "grunt"
+      "N;NOM;PL;DEF": [
+        "grunden",
+        "grunderna"
       ],
-      "ADJ;POS;MASC+FEM;SG;INDF": [
+      "N;NOM;PL;INDF": [
+        "grund",
+        "grunder"
+      ],
+      "N;NOM;SG;DEF": [
+        "grunden",
+        "grundet"
+      ],
+      "N;NOM;SG;INDF": [
         "grund"
       ]
     },
-    "hälsa": {
-      "V;IMP;ACT": [
-        "hälsa"
+    "gång": {
+      "N;NOM;PL;DEF": [
+        "gångarna",
+        "gångerna"
       ],
-      "V;NFIN;ACT": [
-        "hälsa"
+      "N;NOM;PL;INDF": [
+        "gångar",
+        "gånger"
       ],
-      "V;V.CVB;ACT": [
-        "hälsat"
+      "N;NOM;SG;DEF": [
+        "gången"
       ],
-      "V;IND;SG;ACT;PRS": [
-        "hälsar"
-      ],
-      "V;IND;SG;ACT;PST": [
-        "hälsade"
+      "N;NOM;SG;INDF": [
+        "gång"
       ]
     },
     "historia": {
       "N;NOM;PL;DEF": [
         "historierna"
       ],
+      "N;NOM;PL;INDF": [
+        "historier"
+      ],
       "N;NOM;SG;DEF": [
         "historian",
         "historien"
       ],
-      "N;NOM;PL;INDF": [
-        "historier"
-      ],
       "N;NOM;SG;INDF": [
         "historia"
+      ]
+    },
+    "hälsa": {
+      "V;IMP;ACT": [
+        "hälsa"
+      ],
+      "V;IND;SG;ACT;PRS": [
+        "hälsar"
+      ],
+      "V;IND;SG;ACT;PST": [
+        "hälsade"
+      ],
+      "V;NFIN;ACT": [
+        "hälsa"
+      ],
+      "V;V.CVB;ACT": [
+        "hälsat"
       ]
     },
     "industri": {
       "N;NOM;PL;DEF": [
         "industrierna"
       ],
+      "N;NOM;PL;INDF": [
+        "industrier"
+      ],
       "N;NOM;SG;DEF": [
         "industrien",
         "industrin"
-      ],
-      "N;NOM;PL;INDF": [
-        "industrier"
       ],
       "N;NOM;SG;INDF": [
         "industri"
       ]
     },
     "inflytande": {
-      "ADJ;POS;PL;DEF": [
-        "inflytande"
-      ],
-      "ADJ;POS;PL;INDF": [
+      "ADJ;POS;MASC+FEM;SG;INDF": [
         "inflytande"
       ],
       "ADJ;POS;NEUT;SG;INDF": [
         "inflytande"
       ],
-      "ADJ;POS;MASC+FEM;SG;INDF": [
+      "ADJ;POS;PL;DEF": [
+        "inflytande"
+      ],
+      "ADJ;POS;PL;INDF": [
         "inflytande"
       ]
     },
     "intressant": {
+      "ADJ;POS;MASC+FEM;SG;INDF": [
+        "intressant"
+      ],
+      "ADJ;POS;NEUT;SG;INDF": [
+        "intressant"
+      ],
       "ADJ;POS;PL;DEF": [
         "intressanta"
       ],
       "ADJ;POS;PL;INDF": [
         "intressanta"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "intressant"
-      ],
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "intressant"
       ]
     },
     "kammare": {
@@ -414,12 +415,12 @@
         "kammarna",
         "kamrarna"
       ],
-      "N;NOM;SG;DEF": [
-        "kammaren"
-      ],
       "N;NOM;PL;INDF": [
         "kammare",
         "kamrar"
+      ],
+      "N;NOM;SG;DEF": [
+        "kammaren"
       ],
       "N;NOM;SG;INDF": [
         "kammare"
@@ -430,12 +431,12 @@
         "kamparna",
         "kamperna"
       ],
-      "N;NOM;SG;DEF": [
-        "kampen"
-      ],
       "N;NOM;PL;INDF": [
         "kampar",
         "kamper"
+      ],
+      "N;NOM;SG;DEF": [
+        "kampen"
       ],
       "N;NOM;SG;INDF": [
         "kamp"
@@ -445,65 +446,59 @@
       "N;NOM;PL;DEF": [
         "kanoterna"
       ],
-      "N;NOM;SG;DEF": [
-        "kanoten"
-      ],
       "N;NOM;PL;INDF": [
         "kanoter"
+      ],
+      "N;NOM;SG;DEF": [
+        "kanoten"
       ],
       "N;NOM;SG;INDF": [
         "kanot"
       ]
     },
     "kapital": {
+      "ADJ;POS;MASC+FEM;SG;INDF": [
+        "kapital"
+      ],
+      "ADJ;POS;NEUT;SG;INDF": [
+        "kapitalt"
+      ],
       "ADJ;POS;PL;DEF": [
         "kapitala"
       ],
       "ADJ;POS;PL;INDF": [
         "kapitala"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "kapitalt"
-      ],
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "kapital"
       ]
     },
     "knä": {
       "N;NOM;PL;DEF": [
         "knäna"
       ],
+      "N;NOM;PL;INDF": [
+        "knän"
+      ],
       "N;NOM;SG;DEF": [
         "knäet",
         "knät"
-      ],
-      "N;NOM;PL;INDF": [
-        "knän"
       ],
       "N;NOM;SG;INDF": [
         "knä"
       ]
     },
     "matta": {
-      "V;IMP;ACT": [
-        "matta"
-      ],
-      "V;NFIN;ACT": [
-        "matta"
-      ],
-      "V;V.CVB;ACT": [
-        "mattat"
-      ],
       "N;NOM;PL;DEF": [
         "mattorna"
-      ],
-      "N;NOM;SG;DEF": [
-        "mattan"
       ],
       "N;NOM;PL;INDF": [
         "mattor"
       ],
+      "N;NOM;SG;DEF": [
+        "mattan"
+      ],
       "N;NOM;SG;INDF": [
+        "matta"
+      ],
+      "V;IMP;ACT": [
         "matta"
       ],
       "V;IND;SG;ACT;PRS": [
@@ -511,19 +506,18 @@
       ],
       "V;IND;SG;ACT;PST": [
         "mattade"
+      ],
+      "V;NFIN;ACT": [
+        "matta"
+      ],
+      "V;V.CVB;ACT": [
+        "mattat"
       ]
     },
     "nästa": {
       "V;IMP;ACT": [
         "näst",
         "nästa"
-      ],
-      "V;NFIN;ACT": [
-        "nästa"
-      ],
-      "V;V.CVB;ACT": [
-        "näst",
-        "nästat"
       ],
       "V;IND;SG;ACT;PRS": [
         "nästar",
@@ -532,23 +526,13 @@
       "V;IND;SG;ACT;PST": [
         "nästade",
         "näste"
-      ]
-    },
-    "öl": {
-      "N;NOM;PL;DEF": [
-        "ölen",
-        "ölerna"
       ],
-      "N;NOM;SG;DEF": [
-        "ölen",
-        "ölet"
+      "V;NFIN;ACT": [
+        "nästa"
       ],
-      "N;NOM;PL;INDF": [
-        "öl",
-        "öler"
-      ],
-      "N;NOM;SG;INDF": [
-        "öl"
+      "V;V.CVB;ACT": [
+        "näst",
+        "nästat"
       ]
     },
     "oro": {
@@ -556,12 +540,12 @@
         "oroarna",
         "ororna"
       ],
-      "N;NOM;SG;DEF": [
-        "oron"
-      ],
       "N;NOM;PL;INDF": [
         "oroar",
         "oror"
+      ],
+      "N;NOM;SG;DEF": [
+        "oron"
       ],
       "N;NOM;SG;INDF": [
         "oro"
@@ -572,32 +556,23 @@
         "papperen",
         "pappren"
       ],
+      "N;NOM;PL;INDF": [
+        "papper"
+      ],
       "N;NOM;SG;DEF": [
         "papperet",
         "pappret"
-      ],
-      "N;NOM;PL;INDF": [
-        "papper"
       ],
       "N;NOM;SG;INDF": [
         "papper"
       ]
     },
     "plan": {
-      "N;NOM;PL;DEF": [
-        "planen",
-        "planerna"
-      ],
-      "N;NOM;SG;DEF": [
-        "planen",
-        "planet"
-      ],
-      "N;NOM;PL;INDF": [
-        "plan",
-        "planer"
-      ],
-      "N;NOM;SG;INDF": [
+      "ADJ;POS;MASC+FEM;SG;INDF": [
         "plan"
+      ],
+      "ADJ;POS;NEUT;SG;INDF": [
+        "plant"
       ],
       "ADJ;POS;PL;DEF": [
         "plana"
@@ -605,10 +580,19 @@
       "ADJ;POS;PL;INDF": [
         "plana"
       ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "plant"
+      "N;NOM;PL;DEF": [
+        "planen",
+        "planerna"
       ],
-      "ADJ;POS;MASC+FEM;SG;INDF": [
+      "N;NOM;PL;INDF": [
+        "plan",
+        "planer"
+      ],
+      "N;NOM;SG;DEF": [
+        "planen",
+        "planet"
+      ],
+      "N;NOM;SG;INDF": [
         "plan"
       ]
     },
@@ -617,13 +601,13 @@
         "poängen",
         "poängerna"
       ],
-      "N;NOM;SG;DEF": [
-        "poängen",
-        "poänget"
-      ],
       "N;NOM;PL;INDF": [
         "poäng",
         "poänger"
+      ],
+      "N;NOM;SG;DEF": [
+        "poängen",
+        "poänget"
       ],
       "N;NOM;SG;INDF": [
         "poäng"
@@ -634,46 +618,32 @@
         "radioapparaterna",
         "radiorna"
       ],
-      "N;NOM;SG;DEF": [
-        "radion"
-      ],
       "N;NOM;PL;INDF": [
         "radioapparater",
         "radior"
       ],
+      "N;NOM;SG;DEF": [
+        "radion"
+      ],
       "N;NOM;SG;INDF": [
         "radio"
-      ]
-    },
-    "räka": {
-      "N;NOM;PL;DEF": [
-        "räkorna"
-      ],
-      "N;NOM;SG;DEF": [
-        "räkan"
-      ],
-      "N;NOM;PL;INDF": [
-        "räkor"
-      ],
-      "N;NOM;SG;INDF": [
-        "räka"
       ]
     },
     "reda": {
       "V;IMP;ACT": [
         "red"
       ],
-      "V;NFIN;ACT": [
-        "reda"
-      ],
-      "V;V.CVB;ACT": [
-        "rett"
-      ],
       "V;IND;SG;ACT;PRS": [
         "reder"
       ],
       "V;IND;SG;ACT;PST": [
         "redde"
+      ],
+      "V;NFIN;ACT": [
+        "reda"
+      ],
+      "V;V.CVB;ACT": [
+        "rett"
       ]
     },
     "regel": {
@@ -681,29 +651,29 @@
         "reglarna",
         "reglerna"
       ],
-      "N;NOM;SG;DEF": [
-        "regeln"
-      ],
       "N;NOM;PL;INDF": [
         "reglar",
         "regler"
+      ],
+      "N;NOM;SG;DEF": [
+        "regeln"
       ],
       "N;NOM;SG;INDF": [
         "regel"
       ]
     },
-    "söt": {
-      "ADJ;POS;PL;DEF": [
-        "söta"
+    "räka": {
+      "N;NOM;PL;DEF": [
+        "räkorna"
       ],
-      "ADJ;POS;PL;INDF": [
-        "söta"
+      "N;NOM;PL;INDF": [
+        "räkor"
       ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "sött"
+      "N;NOM;SG;DEF": [
+        "räkan"
       ],
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "söt"
+      "N;NOM;SG;INDF": [
+        "räka"
       ]
     },
     "stopp": {
@@ -711,13 +681,13 @@
         "stopparna",
         "stoppen"
       ],
-      "N;NOM;SG;DEF": [
-        "stoppen",
-        "stoppet"
-      ],
       "N;NOM;PL;INDF": [
         "stopp",
         "stoppar"
+      ],
+      "N;NOM;SG;DEF": [
+        "stoppen",
+        "stoppet"
       ],
       "N;NOM;SG;INDF": [
         "stopp"
@@ -728,16 +698,30 @@
         "straffarna",
         "straffen"
       ],
-      "N;NOM;SG;DEF": [
-        "straffen",
-        "straffet"
-      ],
       "N;NOM;PL;INDF": [
         "straff",
         "straffar"
       ],
+      "N;NOM;SG;DEF": [
+        "straffen",
+        "straffet"
+      ],
       "N;NOM;SG;INDF": [
         "straff"
+      ]
+    },
+    "söt": {
+      "ADJ;POS;MASC+FEM;SG;INDF": [
+        "söt"
+      ],
+      "ADJ;POS;NEUT;SG;INDF": [
+        "sött"
+      ],
+      "ADJ;POS;PL;DEF": [
+        "söta"
+      ],
+      "ADJ;POS;PL;INDF": [
+        "söta"
       ]
     },
     "test": {
@@ -746,14 +730,14 @@
         "testen",
         "testerna"
       ],
-      "N;NOM;SG;DEF": [
-        "testen",
-        "testet"
-      ],
       "N;NOM;PL;INDF": [
         "test",
         "testar",
         "tester"
+      ],
+      "N;NOM;SG;DEF": [
+        "testen",
+        "testet"
       ],
       "N;NOM;SG;INDF": [
         "test"
@@ -763,11 +747,11 @@
       "N;NOM;PL;DEF": [
         "tvålarna"
       ],
-      "N;NOM;SG;DEF": [
-        "tvålen"
-      ],
       "N;NOM;PL;INDF": [
         "tvålar"
+      ],
+      "N;NOM;SG;DEF": [
+        "tvålen"
       ],
       "N;NOM;SG;INDF": [
         "tvål"
@@ -778,12 +762,12 @@
         "tygen",
         "tygerna"
       ],
-      "N;NOM;SG;DEF": [
-        "tyget"
-      ],
       "N;NOM;PL;INDF": [
         "tyg",
         "tyger"
+      ],
+      "N;NOM;SG;DEF": [
+        "tyget"
       ],
       "N;NOM;SG;INDF": [
         "tyg"
@@ -793,27 +777,21 @@
       "N;NOM;PL;DEF": [
         "väckarklockorna"
       ],
-      "N;NOM;SG;DEF": [
-        "väckarklockan"
-      ],
       "N;NOM;PL;INDF": [
         "väckarklockor"
+      ],
+      "N;NOM;SG;DEF": [
+        "väckarklockan"
       ],
       "N;NOM;SG;INDF": [
         "väckarklocka"
       ]
     },
     "vänster": {
-      "N;NOM;PL;DEF": [
-        "vänstrarna"
+      "ADJ;POS;MASC+FEM;SG;INDF": [
+        "vänster"
       ],
-      "N;NOM;SG;DEF": [
-        "vänstern"
-      ],
-      "N;NOM;PL;INDF": [
-        "vänstrar"
-      ],
-      "N;NOM;SG;INDF": [
+      "ADJ;POS;NEUT;SG;INDF": [
         "vänster"
       ],
       "ADJ;POS;PL;DEF": [
@@ -822,11 +800,34 @@
       "ADJ;POS;PL;INDF": [
         "vänstra"
       ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "vänster"
+      "N;NOM;PL;DEF": [
+        "vänstrarna"
       ],
-      "ADJ;POS;MASC+FEM;SG;INDF": [
+      "N;NOM;PL;INDF": [
+        "vänstrar"
+      ],
+      "N;NOM;SG;DEF": [
+        "vänstern"
+      ],
+      "N;NOM;SG;INDF": [
         "vänster"
+      ]
+    },
+    "öl": {
+      "N;NOM;PL;DEF": [
+        "ölen",
+        "ölerna"
+      ],
+      "N;NOM;PL;INDF": [
+        "öl",
+        "öler"
+      ],
+      "N;NOM;SG;DEF": [
+        "ölen",
+        "ölet"
+      ],
+      "N;NOM;SG;INDF": [
+        "öl"
       ]
     }
   },
