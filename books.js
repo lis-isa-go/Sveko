@@ -149,11 +149,46 @@ function bkQuestions(){
  return [[f,['Sant','Falskt'],v==='1'?0:1,v==='1'?'El texto lo confirma.':'El texto dice lo contrario.'],['¿Qué significa «'+t+'»?',r?[no,yes]:[yes,no],r,t+' · '+yes],['Ordena según aparecen en el texto',ids.map(j=>seq[j]),seq.map((_,j)=>ids.indexOf(j)).join(''),seq.join(' → ')]]
 }
 function bkData(){return storyLoad('practice')}
+// Contextual multiword expressions. Keep individual tokens clickable; match longest,
+ // within a phrase only (never across punctuation or paragraph boundaries).
+const readingExpressions={
+ 'även om':['även om','aunque; incluso si'],
+ 'trots att':['trots att','a pesar de que'],
+ 'för att':['för att','para; para que (según contexto)'],
+ 'tycker om':['tycka om','gustar'], 'tyckte om':['tycka om','gustar'], 'tycka om':['tycka om','gustar'],
+ 'hälsar på':['hälsa på','visitar; saludar (según contexto)'], 'hälsade på':['hälsa på','visitar; saludar (según contexto)'], 'hälsa på':['hälsa på','visitar; saludar (según contexto)'],
+ 'i alla fall':['i alla fall','de todos modos; al menos'],
+ 'så småningom':['så småningom','poco a poco; con el tiempo'],
+ 'till och med':['till och med','incluso'],
+ 'huller om buller':['huller om buller','todo revuelto; sin orden'],
+ 'till vänster om':['till vänster om','a la izquierda de'],
+ 'till höger om':['till höger om','a la derecha de'],
+ 'stiger upp':['stiga upp','levantarse'], 'stiga upp':['stiga upp','levantarse'],
+ 'går ner':['gå ner','bajar; ponerse (el sol)'], 'gå ner':['gå ner','bajar'],
+ 'sätter upp':['sätta upp','montar; colocar'], 'sätta upp':['sätta upp','montar; colocar']
+};
+function readingMatches(raw){
+ const entries=Object.entries(readingExpressions).sort((a,b)=>b[0].length-a[0].length);
+ const hits=[];const lower=raw.toLowerCase();
+ for(const [surface,[base,meaning]] of entries){
+  const pattern=surface.split(' ').join('[ \\t]+');
+  const re=new RegExp('(^|[^\\p{L}\\p{N}])('+pattern+')(?=$|[^\\p{L}\\p{N}])','gu');
+  for(const match of lower.matchAll(re)){const start=match.index+match[1].length,end=start+match[2].length;if(!hits.some(x=>start<x.end&&end>x.start))hits.push({start,end,surface:raw.slice(start,end),base,meaning})}
+ }
+ return hits;
+}
+function readingPhraseAt(hits,start,end){return hits.find(x=>start>=x.start&&end<=x.end)||null}
+function readingTokens(raw,renderToken){
+ const hits=readingMatches(raw);let out='',at=0;
+ for(const m of raw.matchAll(/[\p{L}\p{N}]+/gu)){out+=bkE(raw.slice(at,m.index));out+=renderToken(m[0],m.index,readingPhraseAt(hits,m.index,m.index+m[0].length));at=m.index+m[0].length}
+ return out+bkE(raw.slice(at));
+}
+
 function bkPages(x,n){
  if(n===7)return bkParse(x);
- return x.map(([line,es],j)=>{let ix=0;return bkE(line).replace(/[a-zåäö0-9]+/gi,t=>{
+ return x.map(([line,es],j)=>{let ix=0;return readingTokens(line,(t,i,phrase)=>{
  const k=t.toLowerCase(),sense=es[ix++],base=({heter:'heta',talar:'tala',bor:'bo',ringer:'ringa',duschar:'duscha',cyklar:'cykla',lägenhet:'lägenhet',ryggsäcken:'ryggsäck',skrivit:'skriva',tvättade:'tvätta',köpte:'köpa',tåget:'tåg',möter:'möta',räkor:'räka',bryggan:'brygga',vandringen:'vandring',väckarklockan:'väckarklocka',föräldrar:'förälder',vänner:'vän',fyllde:'fylla',stannade:'stanna',går:'gå',är:'vara',äter:'äta',har:'ha',dricker:'dricka',sitter:'sitta',pratar:'prata',åker:'åka',ska:'ska',kommer:'komma',tänker:'tänka',tittar:'titta',springer:'springa',finns:'finnas',vaknar:'vakna',gifta:'gifta sig',gifter:'gifta sig',vet:'veta',väggen:'vägg',fönstren:'fönster',lägenheten:'lägenhet'})[k]||k;
- return '<button class="bk-token" data-bk-word="'+bkE(JSON.stringify({t,sense,base,lemma:base,es:sense,n:j}))+'">'+t+'</button>'
+ return '<button class="bk-token" data-bk-word="'+bkE(JSON.stringify({t,sense,base,lemma:base,es:sense,n:j,phrase}))+'">'+t+'</button>'
  })})
 }
 function bkSave(){
@@ -165,13 +200,13 @@ function bkSave(){
 function bkParse(raw){
  let ix=0;return raw.trim().split(/\n\s*\n/).map((p,n)=>{
  const words=p.match(/[a-zåäö0-9]+/gi)||[],lower=words.map(x=>x.toLowerCase());let j=0;
- return bkE(p).replace(/[a-zåäö0-9]+/gi,t=>{
+ return readingTokens(p,(t,i,phrase)=>{
  const k=lower[j],key=Object.keys(bookPhrases).find(f=>{let a=f.split(' ');return a.some((v,i)=>v===k&&j>=i&&lower.slice(j-i,j-i+a.length).join(' ')===f)});
  const override={ 'en fin':'un','en liten':'una','en ö':'una','en underbar':'una','en klippa':'una','för lite':'para','på en':'sobre','vill ha':'quiero','säger de':'dicen','så hungrig':'tan','har en':'pasan','ha tio':'tomar','den så':'él (el velero)','är perfekt':'es','spelar gitarr':'toca'};
  const [es,lemma=k]=(bookGloss[k]||'nombre propio').split('|');
  const gloss=override[k+' '+lower[j+1]]||es;
  const [sense,base]=key?bookPhrases[key].split('|'):[gloss,lemma];
- const data={t,lemma,es:gloss,key,sense,base,n};j++;return '<button class="bk-token" data-bk-word="'+bkE(JSON.stringify(data))+'">'+t+'</button>'
+ const data={t,lemma,es:gloss,key,sense,base,n,phrase};j++;return '<button class="bk-token" data-bk-word="'+bkE(JSON.stringify(data))+'">'+t+'</button>'
  })
  })
 }
@@ -384,10 +419,10 @@ const dnHints={
  'sitter just nu och skriver':'Jag sitter just nu och skriver · Ahora mismo estoy escribiendo, sentado. Sitter och destaca la acción en curso.'
 };
 function dnWords(x){
- const s=bkE(x),lower=s.toLowerCase();
- return s.replace(/[a-zåäö]+/gi,(t,i)=>{
- const hint=Object.keys(dnHints).find(k=>{const j=lower.lastIndexOf(k,i);return j>=0&&i+t.length<=j+k.length&&!/[a-zåäö]/.test(lower[j-1]||'')&&!/[a-zåäö]/.test(lower[j+k.length]||'')});
- return '<span data-dn="'+t+'" '+(hint?'data-note="'+hint+'"':'')+'>'+t+'</span>'
+ const lower=x.toLowerCase();
+ return readingTokens(x,(t,i,phrase)=>{
+ const hint=Object.keys(dnHints).sort((a,b)=>b.length-a.length).find(k=>{const j=lower.lastIndexOf(k,i);return j>=0&&i+t.length<=j+k.length&&!/[a-zåäö]/.test(lower[j-1]||'')&&!/[a-zåäö]/.test(lower[j+k.length]||'')});
+ return '<span data-dn="'+bkE(t)+'" '+(hint?'data-note="'+bkE(hint)+'"':'')+(phrase?' data-phrase="'+bkE(JSON.stringify(phrase))+'"':'')+'>'+bkE(t)+'</span>'
  })
 }
 
@@ -487,7 +522,7 @@ document.addEventListener('change',async ev=>{
 document.addEventListener('click',ev=>{
  if(page!=='books')return;
  const dn=ev.target.closest('[data-dn]');
- if(dn){if(!window.getSelection()?.toString()){const t=dn.dataset.dn.toLowerCase();window.bkLookup(t,t,dnHints[dn.dataset.note])}return}
+ if(dn){if(!window.getSelection()?.toString()){const t=dn.dataset.dn.toLowerCase();window.bkLookup(t,t,dnHints[dn.dataset.note],dn.dataset.phrase?JSON.parse(dn.dataset.phrase):null)}return}
  const b=ev.target.closest('[data-bk],[data-bk-word]');if(!b)return;
  const action=b.dataset.bk,prefs=db.settings;
  if(Object.prototype.hasOwnProperty.call(classics,action)){bookScreen=action;render();window.scrollTo(0,0);return}
@@ -520,11 +555,11 @@ document.addEventListener('click',ev=>{
  }
  const s=bkState(),a=b.dataset.bk;
  if(b.dataset.bkWord){
- const w=JSON.parse(b.dataset.bkWord),d=document.createElement('dialog'),exists=s.words.some(x=>x.base===w.base&&x.sense===w.sense);
- d.className='bk-pop';d.innerHTML='<form method="dialog"><button class="btn btn-sm" style="float:right">Cerrar</button></form><div class="eyebrow">EN ESTE PASAJE</div><h2>'+bkE(w.t)+'</h2><p>'+bkE(w.key?w.key+' · '+w.sense:w.sense)+'</p>'+(w.key?'<small>'+bkE(w.lemma+' · '+w.es)+'</small><br>':'')+'<button class="btn btn-soft" id="bk-lookup">Ficha de Sveko ↗</button><button class="btn btn-primary" id="bk-add" '+(exists?'disabled':'')+'>'+(exists?'✓ En repaso':'+ Añadir a repasos')+'</button><p><small>Si hay una ficha coincidente, también se marcará como favorita.</small></p>';
+ const w=JSON.parse(b.dataset.bkWord),d=document.createElement('dialog'),target=w.phrase?{...w,base:w.phrase.base,sense:w.phrase.meaning,t:w.phrase.surface}:w,exists=s.words.some(x=>x.base===target.base&&x.sense===target.sense);
+ d.className='bk-pop';d.innerHTML='<form method="dialog"><button class="btn btn-sm" style="float:right">Cerrar</button></form><div class="eyebrow">EN ESTE PASAJE</div><h2>'+bkE(target.t)+'</h2><p>'+bkE(w.phrase?target.sense:w.key?w.key+' · '+w.sense:w.sense)+'</p>'+(w.key?'<small>'+bkE(w.lemma+' · '+w.es)+'</small><br>':'')+'<button class="btn btn-soft" id="bk-lookup">Ficha de Sveko ↗</button><button class="btn btn-primary" id="bk-add" '+(exists?'disabled':'')+'>'+(exists?'✓ En repaso':'+ Añadir a repasos')+'</button><p><small>Si hay una ficha coincidente, también se marcará como favorita.</small></p>';
  document.body.append(d);d.onclose=()=>d.remove();d.showModal();
- d.querySelector('#bk-lookup').onclick=()=>{d.close();window.bkLookup(w.base,w.t)};
- d.querySelector('#bk-add').onclick=()=>{window.bkSaveFavorite(w.base);s.words.push(w);d.close();bkSave();toast('Guardada en Libros · Repasar palabras')};return
+ d.querySelector('#bk-lookup').onclick=()=>{d.close();window.bkLookup(w.base,w.t,null,w.phrase)};
+ d.querySelector('#bk-add').onclick=()=>{window.bkSaveFavorite(target.base);s.words.push(target);d.close();bkSave();toast('Guardada en Libros · Repasar palabras')};return
  }
  if(a==='resume'){document.getElementById('bk-p'+s.at)?.scrollIntoView({block:'center'});return}
  if(a.startsWith('mark')){s.at=Math.max(s.at,1+Number(a.slice(4)))}

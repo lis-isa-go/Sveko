@@ -138,5 +138,15 @@
     "target": "räka",
     "source": "redacción propia; svenska.se no verificado",
     "status": "incorporated"
+  },
+  "stan": {
+    "target": "stad",
+    "status": "incorporated",
+    "source": "redacción propia; referencia externa pendiente"
+  },
+  "torra": {
+    "target": "torr",
+    "status": "incorporated",
+    "source": "redacción propia; referencia externa pendiente"
   }
 }

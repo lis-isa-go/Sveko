@@ -33,7 +33,7 @@ def main():
                 else: pending.append({"level":level,"id":i,"lemma":w["sv"],"pos":p,"dictionary":"https://svenska.se/","source_status":"pending"})
             if w.get("duplicateOf"): continue
             ids[(level,i)] = (lemma,p,forms)
-            for form in [w["sv"], *forms, *w.get("verbForms",[])]:
+            for form in [w["sv"], *forms, *w.get("verbForms",[]), *w.get("aliases",[])]:
                 term=norm(re.sub(r"^(en|ett)\s+","",form,flags=re.I))
                 if term and term not in ("—","-"): terms[term].add(f"{level}:{i}:{w['sv']}")
         totals[level]={"entries":len(bank),"expected":expected,"complete":complete,"pending":expected-complete}
