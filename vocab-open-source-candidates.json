@@ -4,38 +4,10 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "status": "compared_not_editorially_verified",
-  "targets": 503,
+  "targets": 38,
   "dataset_sha256": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
-  "matched": 51,
+  "matched": 14,
   "candidates": {
-    "agerande": {
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "agerande"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "agerande"
-      ],
-      "ADJ;POS;PL;DEF": [
-        "agerande"
-      ],
-      "ADJ;POS;PL;INDF": [
-        "agerande"
-      ]
-    },
-    "anställd": {
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "anställd"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "anställt"
-      ],
-      "ADJ;POS;PL;DEF": [
-        "anställda"
-      ],
-      "ADJ;POS;PL;INDF": [
-        "anställda"
-      ]
-    },
     "arbetskamrat": {
       "N;NOM;PL;DEF": [
         "arbetskamraterna"
@@ -48,119 +20,6 @@
       ],
       "N;NOM;SG;INDF": [
         "arbetskamrat"
-      ]
-    },
-    "bas": {
-      "N;NOM;PL;DEF": [
-        "basarna",
-        "baserna"
-      ],
-      "N;NOM;PL;INDF": [
-        "basar",
-        "baser"
-      ],
-      "N;NOM;SG;DEF": [
-        "basen"
-      ],
-      "N;NOM;SG;INDF": [
-        "bas"
-      ]
-    },
-    "boende": {
-      "N;NOM;PL;DEF": [
-        "boendena"
-      ],
-      "N;NOM;PL;INDF": [
-        "boende",
-        "boenden"
-      ],
-      "N;NOM;SG;DEF": [
-        "boenden",
-        "boendet"
-      ],
-      "N;NOM;SG;INDF": [
-        "boende"
-      ]
-    },
-    "budget": {
-      "N;NOM;PL;DEF": [
-        "budgetarna",
-        "budgeterna"
-      ],
-      "N;NOM;PL;INDF": [
-        "budgetar",
-        "budgeter"
-      ],
-      "N;NOM;SG;DEF": [
-        "budgeten"
-      ],
-      "N;NOM;SG;INDF": [
-        "budget"
-      ]
-    },
-    "centrum": {
-      "N;NOM;PL;DEF": [
-        "centra",
-        "centrerna",
-        "centrumen"
-      ],
-      "N;NOM;PL;INDF": [
-        "centra",
-        "centrer",
-        "centrum"
-      ],
-      "N;NOM;SG;DEF": [
-        "centret",
-        "centrum",
-        "centrumet"
-      ],
-      "N;NOM;SG;INDF": [
-        "centrum"
-      ]
-    },
-    "data": {
-      "N;NOM;PL;DEF": [
-        "datorna"
-      ],
-      "N;NOM;PL;INDF": [
-        "dator"
-      ],
-      "N;NOM;SG;DEF": [
-        "datan"
-      ],
-      "N;NOM;SG;INDF": [
-        "data"
-      ]
-    },
-    "datum": {
-      "N;NOM;PL;DEF": [
-        "data",
-        "datumen"
-      ],
-      "N;NOM;PL;INDF": [
-        "data",
-        "datum"
-      ],
-      "N;NOM;SG;DEF": [
-        "datot",
-        "datumet"
-      ],
-      "N;NOM;SG;INDF": [
-        "datum"
-      ]
-    },
-    "deltagande": {
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "deltagande"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "deltagande"
-      ],
-      "ADJ;POS;PL;DEF": [
-        "deltagande"
-      ],
-      "ADJ;POS;PL;INDF": [
-        "deltagande"
       ]
     },
     "duscha": {
@@ -180,52 +39,21 @@
         "duschat"
       ]
     },
-    "filosofi": {
-      "N;NOM;PL;DEF": [
-        "filosofierna"
+    "forska": {
+      "V;IMP;ACT": [
+        "forska"
       ],
-      "N;NOM;PL;INDF": [
-        "filosofier"
+      "V;IND;SG;ACT;PRS": [
+        "forskar"
       ],
-      "N;NOM;SG;DEF": [
-        "filosofien",
-        "filosofin"
+      "V;IND;SG;ACT;PST": [
+        "forskade"
       ],
-      "N;NOM;SG;INDF": [
-        "filosofi"
-      ]
-    },
-    "form": {
-      "N;NOM;PL;DEF": [
-        "formarna",
-        "formerna"
+      "V;NFIN;ACT": [
+        "forska"
       ],
-      "N;NOM;PL;INDF": [
-        "formar",
-        "former"
-      ],
-      "N;NOM;SG;DEF": [
-        "formen"
-      ],
-      "N;NOM;SG;INDF": [
-        "form"
-      ]
-    },
-    "främmande": {
-      "N;NOM;PL;DEF": [
-        "främmande",
-        "främmandena"
-      ],
-      "N;NOM;PL;INDF": [
-        "främmande",
-        "främmanden"
-      ],
-      "N;NOM;SG;DEF": [
-        "främmanden",
-        "främmandet"
-      ],
-      "N;NOM;SG;INDF": [
-        "främmande"
+      "V;V.CVB;ACT": [
+        "forskat"
       ]
     },
     "fåtölj": {
@@ -257,191 +85,6 @@
         "fönster"
       ]
     },
-    "graf": {
-      "N;NOM;PL;DEF": [
-        "graferna",
-        "grafvarna"
-      ],
-      "N;NOM;PL;INDF": [
-        "grafer",
-        "grafvar"
-      ],
-      "N;NOM;SG;DEF": [
-        "grafen",
-        "grafven"
-      ],
-      "N;NOM;SG;INDF": [
-        "graf"
-      ]
-    },
-    "grej": {
-      "N;NOM;PL;DEF": [
-        "grejerna",
-        "grejorna"
-      ],
-      "N;NOM;PL;INDF": [
-        "grejer",
-        "grejor"
-      ],
-      "N;NOM;SG;DEF": [
-        "grejen"
-      ],
-      "N;NOM;SG;INDF": [
-        "grej"
-      ]
-    },
-    "grund": {
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "grund"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "grunt"
-      ],
-      "ADJ;POS;PL;DEF": [
-        "grunda"
-      ],
-      "ADJ;POS;PL;INDF": [
-        "grunda"
-      ],
-      "N;NOM;PL;DEF": [
-        "grunden",
-        "grunderna"
-      ],
-      "N;NOM;PL;INDF": [
-        "grund",
-        "grunder"
-      ],
-      "N;NOM;SG;DEF": [
-        "grunden",
-        "grundet"
-      ],
-      "N;NOM;SG;INDF": [
-        "grund"
-      ]
-    },
-    "gång": {
-      "N;NOM;PL;DEF": [
-        "gångarna",
-        "gångerna"
-      ],
-      "N;NOM;PL;INDF": [
-        "gångar",
-        "gånger"
-      ],
-      "N;NOM;SG;DEF": [
-        "gången"
-      ],
-      "N;NOM;SG;INDF": [
-        "gång"
-      ]
-    },
-    "historia": {
-      "N;NOM;PL;DEF": [
-        "historierna"
-      ],
-      "N;NOM;PL;INDF": [
-        "historier"
-      ],
-      "N;NOM;SG;DEF": [
-        "historian",
-        "historien"
-      ],
-      "N;NOM;SG;INDF": [
-        "historia"
-      ]
-    },
-    "hälsa": {
-      "V;IMP;ACT": [
-        "hälsa"
-      ],
-      "V;IND;SG;ACT;PRS": [
-        "hälsar"
-      ],
-      "V;IND;SG;ACT;PST": [
-        "hälsade"
-      ],
-      "V;NFIN;ACT": [
-        "hälsa"
-      ],
-      "V;V.CVB;ACT": [
-        "hälsat"
-      ]
-    },
-    "industri": {
-      "N;NOM;PL;DEF": [
-        "industrierna"
-      ],
-      "N;NOM;PL;INDF": [
-        "industrier"
-      ],
-      "N;NOM;SG;DEF": [
-        "industrien",
-        "industrin"
-      ],
-      "N;NOM;SG;INDF": [
-        "industri"
-      ]
-    },
-    "inflytande": {
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "inflytande"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "inflytande"
-      ],
-      "ADJ;POS;PL;DEF": [
-        "inflytande"
-      ],
-      "ADJ;POS;PL;INDF": [
-        "inflytande"
-      ]
-    },
-    "intressant": {
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "intressant"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "intressant"
-      ],
-      "ADJ;POS;PL;DEF": [
-        "intressanta"
-      ],
-      "ADJ;POS;PL;INDF": [
-        "intressanta"
-      ]
-    },
-    "kammare": {
-      "N;NOM;PL;DEF": [
-        "kammarna",
-        "kamrarna"
-      ],
-      "N;NOM;PL;INDF": [
-        "kammare",
-        "kamrar"
-      ],
-      "N;NOM;SG;DEF": [
-        "kammaren"
-      ],
-      "N;NOM;SG;INDF": [
-        "kammare"
-      ]
-    },
-    "kamp": {
-      "N;NOM;PL;DEF": [
-        "kamparna",
-        "kamperna"
-      ],
-      "N;NOM;PL;INDF": [
-        "kampar",
-        "kamper"
-      ],
-      "N;NOM;SG;DEF": [
-        "kampen"
-      ],
-      "N;NOM;SG;INDF": [
-        "kamp"
-      ]
-    },
     "kanot": {
       "N;NOM;PL;DEF": [
         "kanoterna"
@@ -454,35 +97,6 @@
       ],
       "N;NOM;SG;INDF": [
         "kanot"
-      ]
-    },
-    "kapital": {
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "kapital"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "kapitalt"
-      ],
-      "ADJ;POS;PL;DEF": [
-        "kapitala"
-      ],
-      "ADJ;POS;PL;INDF": [
-        "kapitala"
-      ]
-    },
-    "knä": {
-      "N;NOM;PL;DEF": [
-        "knäna"
-      ],
-      "N;NOM;PL;INDF": [
-        "knän"
-      ],
-      "N;NOM;SG;DEF": [
-        "knäet",
-        "knät"
-      ],
-      "N;NOM;SG;INDF": [
-        "knä"
       ]
     },
     "matta": {
@@ -514,154 +128,6 @@
         "mattat"
       ]
     },
-    "nästa": {
-      "V;IMP;ACT": [
-        "näst",
-        "nästa"
-      ],
-      "V;IND;SG;ACT;PRS": [
-        "nästar",
-        "näster"
-      ],
-      "V;IND;SG;ACT;PST": [
-        "nästade",
-        "näste"
-      ],
-      "V;NFIN;ACT": [
-        "nästa"
-      ],
-      "V;V.CVB;ACT": [
-        "näst",
-        "nästat"
-      ]
-    },
-    "oro": {
-      "N;NOM;PL;DEF": [
-        "oroarna",
-        "ororna"
-      ],
-      "N;NOM;PL;INDF": [
-        "oroar",
-        "oror"
-      ],
-      "N;NOM;SG;DEF": [
-        "oron"
-      ],
-      "N;NOM;SG;INDF": [
-        "oro"
-      ]
-    },
-    "papper": {
-      "N;NOM;PL;DEF": [
-        "papperen",
-        "pappren"
-      ],
-      "N;NOM;PL;INDF": [
-        "papper"
-      ],
-      "N;NOM;SG;DEF": [
-        "papperet",
-        "pappret"
-      ],
-      "N;NOM;SG;INDF": [
-        "papper"
-      ]
-    },
-    "plan": {
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "plan"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "plant"
-      ],
-      "ADJ;POS;PL;DEF": [
-        "plana"
-      ],
-      "ADJ;POS;PL;INDF": [
-        "plana"
-      ],
-      "N;NOM;PL;DEF": [
-        "planen",
-        "planerna"
-      ],
-      "N;NOM;PL;INDF": [
-        "plan",
-        "planer"
-      ],
-      "N;NOM;SG;DEF": [
-        "planen",
-        "planet"
-      ],
-      "N;NOM;SG;INDF": [
-        "plan"
-      ]
-    },
-    "poäng": {
-      "N;NOM;PL;DEF": [
-        "poängen",
-        "poängerna"
-      ],
-      "N;NOM;PL;INDF": [
-        "poäng",
-        "poänger"
-      ],
-      "N;NOM;SG;DEF": [
-        "poängen",
-        "poänget"
-      ],
-      "N;NOM;SG;INDF": [
-        "poäng"
-      ]
-    },
-    "radio": {
-      "N;NOM;PL;DEF": [
-        "radioapparaterna",
-        "radiorna"
-      ],
-      "N;NOM;PL;INDF": [
-        "radioapparater",
-        "radior"
-      ],
-      "N;NOM;SG;DEF": [
-        "radion"
-      ],
-      "N;NOM;SG;INDF": [
-        "radio"
-      ]
-    },
-    "reda": {
-      "V;IMP;ACT": [
-        "red"
-      ],
-      "V;IND;SG;ACT;PRS": [
-        "reder"
-      ],
-      "V;IND;SG;ACT;PST": [
-        "redde"
-      ],
-      "V;NFIN;ACT": [
-        "reda"
-      ],
-      "V;V.CVB;ACT": [
-        "rett"
-      ]
-    },
-    "regel": {
-      "N;NOM;PL;DEF": [
-        "reglarna",
-        "reglerna"
-      ],
-      "N;NOM;PL;INDF": [
-        "reglar",
-        "regler"
-      ],
-      "N;NOM;SG;DEF": [
-        "regeln"
-      ],
-      "N;NOM;SG;INDF": [
-        "regel"
-      ]
-    },
     "ryggsäck": {
       "N;NOM;PL;DEF": [
         "ryggsäckarna"
@@ -690,40 +156,6 @@
         "räka"
       ]
     },
-    "stopp": {
-      "N;NOM;PL;DEF": [
-        "stopparna",
-        "stoppen"
-      ],
-      "N;NOM;PL;INDF": [
-        "stopp",
-        "stoppar"
-      ],
-      "N;NOM;SG;DEF": [
-        "stoppen",
-        "stoppet"
-      ],
-      "N;NOM;SG;INDF": [
-        "stopp"
-      ]
-    },
-    "straff": {
-      "N;NOM;PL;DEF": [
-        "straffarna",
-        "straffen"
-      ],
-      "N;NOM;PL;INDF": [
-        "straff",
-        "straffar"
-      ],
-      "N;NOM;SG;DEF": [
-        "straffen",
-        "straffet"
-      ],
-      "N;NOM;SG;INDF": [
-        "straff"
-      ]
-    },
     "söt": {
       "ADJ;POS;MASC+FEM;SG;INDF": [
         "söt"
@@ -736,25 +168,6 @@
       ],
       "ADJ;POS;PL;INDF": [
         "söta"
-      ]
-    },
-    "test": {
-      "N;NOM;PL;DEF": [
-        "testarna",
-        "testen",
-        "testerna"
-      ],
-      "N;NOM;PL;INDF": [
-        "test",
-        "testar",
-        "tester"
-      ],
-      "N;NOM;SG;DEF": [
-        "testen",
-        "testet"
-      ],
-      "N;NOM;SG;INDF": [
-        "test"
       ]
     },
     "torr": {
@@ -785,22 +198,6 @@
         "tvål"
       ]
     },
-    "tyg": {
-      "N;NOM;PL;DEF": [
-        "tygen",
-        "tygerna"
-      ],
-      "N;NOM;PL;INDF": [
-        "tyg",
-        "tyger"
-      ],
-      "N;NOM;SG;DEF": [
-        "tyget"
-      ],
-      "N;NOM;SG;INDF": [
-        "tyg"
-      ]
-    },
     "väckarklocka": {
       "N;NOM;PL;DEF": [
         "väckarklockorna"
@@ -815,502 +212,45 @@
         "väckarklocka"
       ]
     },
-    "vänster": {
-      "ADJ;POS;MASC+FEM;SG;INDF": [
-        "vänster"
-      ],
-      "ADJ;POS;NEUT;SG;INDF": [
-        "vänster"
-      ],
-      "ADJ;POS;PL;DEF": [
-        "vänstra"
-      ],
-      "ADJ;POS;PL;INDF": [
-        "vänstra"
-      ],
+    "väninna": {
       "N;NOM;PL;DEF": [
-        "vänstrarna"
+        "väninnorna"
       ],
       "N;NOM;PL;INDF": [
-        "vänstrar"
+        "väninnor"
       ],
       "N;NOM;SG;DEF": [
-        "vänstern"
+        "väninnan"
       ],
       "N;NOM;SG;INDF": [
-        "vänster"
-      ]
-    },
-    "öl": {
-      "N;NOM;PL;DEF": [
-        "ölen",
-        "ölerna"
-      ],
-      "N;NOM;PL;INDF": [
-        "öl",
-        "öler"
-      ],
-      "N;NOM;SG;DEF": [
-        "ölen",
-        "ölet"
-      ],
-      "N;NOM;SG;INDF": [
-        "öl"
+        "väninna"
       ]
     }
   },
   "not_found": [
-    "aktion",
-    "allvar",
-    "anfall",
-    "anhängare",
-    "anhörig",
-    "annorlunda",
-    "anonym",
-    "ansvarig",
-    "ansökan",
-    "användare",
-    "april",
-    "arbetare",
-    "arbetarklass",
-    "arbetsgivare",
-    "arbetskraft",
-    "arbetslöshet",
-    "arbetsplats",
-    "arbetstagare",
-    "arm",
-    "armé",
-    "aspekt",
-    "augusti",
-    "avstånd",
-    "badbyxor",
     "bakifrån",
-    "bakre",
-    "balans",
-    "bar",
-    "befintlig",
-    "begränsning",
-    "ben",
-    "berörd",
-    "besökare",
-    "betydande",
     "bitti",
-    "blad",
-    "blod",
-    "blogginlägg",
-    "borgare",
-    "borgerlig",
-    "bostad",
-    "botten",
-    "brottslighet",
-    "brunch",
     "buller",
-    "by",
-    "byte",
-    "början",
-    "centerparti",
-    "central",
-    "cykel",
-    "december",
-    "decennium",
-    "decimeter",
-    "deltagare",
-    "demokrat",
-    "demokrati",
-    "demonstration",
-    "diskriminering",
-    "diverse",
-    "djup",
-    "dollar",
-    "domare",
-    "död",
-    "död (adjetivo)",
-    "ed",
-    "efterfrågan",
-    "eget",
-    "ekonomi",
-    "el",
-    "enda",
-    "enorm",
-    "enstaka",
-    "era",
     "estland",
-    "etisk",
-    "euro",
     "examen",
     "examensdag",
-    "extra",
     "extrapris",
-    "far",
-    "fara",
-    "fattigdom",
-    "februari",
-    "fel (adjetivo)",
-    "fil",
-    "fildelning",
-    "finger",
-    "fler",
-    "flest",
-    "fokus",
-    "folkparti",
-    "forskare",
-    "forum",
-    "framtida",
-    "frivillig",
-    "främre",
-    "främsta",
-    "fysisk",
     "färsk",
-    "få (adjetivo)",
-    "fåtal",
-    "föregående",
-    "företagare",
-    "företrädare",
-    "författare",
-    "förhoppning",
-    "förra",
-    "förskola",
-    "förståelse",
-    "förtryck",
-    "förväntning",
-    "genomförande",
-    "givare",
-    "glädje",
-    "gram",
-    "grov",
-    "halv",
-    "handel",
-    "hat",
-    "hav",
-    "hela",
-    "hemland",
-    "hemlig",
-    "herr",
-    "hjälp",
     "holland",
-    "homosexuell",
-    "hov",
     "huller om buller",
-    "hushåll",
-    "hänsyn",
-    "hörsel",
-    "individuell",
-    "inflation",
-    "införande",
-    "innehåll",
-    "inre",
-    "inrikesminister",
-    "inrikespolitik",
-    "inspiration",
-    "instrument",
-    "integritet",
-    "intensiv",
-    "internet",
-    "intresserad",
-    "invandrare",
-    "investering",
-    "invånare",
-    "islam",
-    "israel",
-    "januari",
-    "jobbig",
-    "jul",
-    "juli",
-    "juni",
-    "jämn",
-    "jämställdhet",
-    "jävla",
-    "kaffe",
-    "kapacitet",
-    "kapitalistisk",
-    "kejsare",
-    "kille",
-    "kilogram",
-    "kilometer",
-    "kl. (klockan)",
-    "kläder",
-    "kommersiell",
-    "kommitté",
-    "kommunism",
-    "kongress",
-    "konkret",
-    "konkurrens",
-    "konservativ",
-    "kort",
-    "kost",
-    "krig",
-    "kristdemokrat",
-    "kristendom",
-    "kritik",
-    "kul",
-    "kurs",
-    "kvällsmål",
-    "känsel",
-    "kärna",
-    "kön",
-    "kött",
-    "lag (equipo)",
-    "lag (ley)",
-    "landsbygd",
-    "led",
-    "ledamot",
-    "ledare",
-    "lever",
-    "lidande",
-    "lik",
-    "litteratur",
-    "ljus",
-    "lov",
-    "luft",
-    "lycka",
-    "lyckad",
-    "läggning",
-    "läkare",
-    "lära",
-    "lärare",
-    "läsare",
-    "maj",
-    "marknadsföring",
-    "mars",
-    "mat",
-    "medborgare",
-    "medicinsk",
-    "medium",
-    "medlemskap",
-    "mellanmål",
-    "meter",
-    "midsommar",
-    "mil",
-    "miljard (sustantivo)",
-    "miljon (sustantivo)",
-    "miljöparti",
-    "milligram",
-    "millimeter",
-    "misstänkt",
-    "mitt",
-    "mod",
-    "moderat",
-    "moms",
-    "morbror",
-    "motsatt",
-    "motståndare",
-    "motsättning",
-    "mun",
-    "musik",
-    "muslimsk",
-    "mycket (adjetivo)",
+    "i övermorgon",
+    "jättedeppig",
+    "långsamt",
     "mygg",
-    "mänsklighet",
-    "mål",
-    "månadsskifte",
-    "mörker",
-    "natt",
-    "nia",
-    "nordost",
-    "norra",
-    "november",
-    "nuvarande",
-    "nyckel",
-    "närhet",
-    "näringsliv",
-    "närvaro",
-    "nöjd",
-    "oberoende",
-    "oktober",
-    "ologisk",
-    "omsorg",
-    "operation",
-    "opinion",
-    "opposition",
-    "order",
-    "organiserad",
-    "ost",
     "paddlingssemester",
-    "palestinier",
-    "palestinsk",
-    "parlament",
-    "partner",
-    "pass",
-    "pelare",
-    "penningpolitik",
-    "pensionär",
-    "perfekt",
-    "pingst",
-    "piratparti",
-    "planerad",
-    "politiker",
-    "premiärminister",
-    "pris",
-    "procent",
-    "process",
     "ps",
-    "psykisk",
-    "påverkan",
-    "rang",
-    "ras",
-    "rasism",
-    "redo",
-    "regelverk",
-    "reglering",
-    "reklam",
-    "ren",
-    "replik",
-    "representant",
-    "resa (sustantivo)",
-    "reservation",
     "reskompis",
-    "respekt",
-    "riksdagsledamot",
-    "ris",
-    "ro (sustantivo)",
     "ros",
-    "rot",
-    "ryck",
-    "rysk",
-    "ryss",
-    "rätt (adjetivo)",
-    "rätt (sustantivo)",
-    "rättslig",
-    "rättvisa",
-    "saklig",
-    "samtlig",
-    "samverkan",
-    "sektor",
-    "sekvens",
-    "semester",
-    "seminarium",
-    "sen (adjetivo)",
-    "september",
-    "seriös",
-    "service",
-    "sikte",
-    "sista",
-    "sjukvård",
-    "självständighet",
-    "skadestånd",
-    "skild",
-    "skit",
-    "skola (sustantivo)",
-    "skull",
-    "skyldighet",
-    "skön",
-    "slott",
-    "smärta",
-    "snö",
-    "socialdemokratisk",
-    "socialistisk",
     "soffbord",
-    "solidaritet",
-    "sommar",
-    "son",
-    "speciell",
-    "spel",
-    "spelare",
-    "spridning",
-    "språk",
     "stad",
-    "statistik",
     "stekt",
-    "storasyster",
-    "strand",
-    "strategi",
-    "strid",
-    "sträckning",
-    "stund",
-    "styck",
-    "stämning",
-    "stöd",
-    "sund",
     "svärson",
-    "syd",
-    "sydväst",
-    "sydöst",
-    "sällskap",
     "sängbord",
-    "sätt",
-    "södra",
-    "sök",
-    "tack",
-    "talare",
-    "te",
-    "television",
-    "terrorism",
-    "tidpunkt",
-    "tidtabell",
-    "tillvaro",
-    "tillväxt",
-    "ting",
-    "titel",
-    "tjänsteman",
-    "tom",
-    "trafik",
-    "tro (sustantivo)",
-    "trovärdighet",
-    "träd",
-    "trött",
-    "tuff",
-    "tung",
-    "tvekan",
-    "typisk",
-    "tänkande",
-    "unge",
-    "uppdatering",
-    "uppmärksamhet",
-    "utformning",
-    "utsatt",
-    "utsläpp",
-    "val",
-    "vara (sustantivo)",
-    "vd",
-    "vecka",
-    "veckodag",
-    "verkan",
-    "verklig",
-    "vete",
-    "vettig",
-    "vidare",
-    "vilja (sustantivo)",
-    "vin",
-    "vinnare",
-    "vinter",
-    "vis",
-    "visa",
-    "väder",
-    "välfärd",
-    "väljare",
-    "vän",
-    "vändning",
-    "värd",
-    "värde",
-    "värme",
-    "väst",
-    "västerländsk",
-    "västra",
-    "växande",
-    "våg",
-    "våld",
-    "vår (estación)",
-    "vård",
-    "ytterligare (adjetivo)",
-    "yttrandefrihet",
-    "yttre",
-    "äcklig",
-    "ägare",
-    "äldre",
-    "ända",
-    "änkeman",
-    "åklagare",
-    "ålder",
-    "ångest",
-    "århundrade",
-    "ö",
-    "öppenhet",
-    "öst",
-    "östra",
-    "övergrepp",
-    "övertygad",
-    "övervakning",
-    "övre",
-    "övrig"
+    "tidtabell"
   ]
 }
