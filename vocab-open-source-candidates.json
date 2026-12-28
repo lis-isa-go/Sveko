@@ -4,9 +4,9 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "status": "compared_not_editorially_verified",
-  "targets": 498,
+  "targets": 500,
   "dataset_sha256": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
-  "matched": 49,
+  "matched": 50,
   "candidates": {
     "agerande": {
       "ADJ;POS;MASC+FEM;SG;INDF": [
@@ -743,6 +743,20 @@
         "test"
       ]
     },
+    "torr": {
+      "ADJ;POS;MASC+FEM;SG;INDF": [
+        "torr"
+      ],
+      "ADJ;POS;NEUT;SG;INDF": [
+        "torrt"
+      ],
+      "ADJ;POS;PL;DEF": [
+        "torra"
+      ],
+      "ADJ;POS;PL;INDF": [
+        "torra"
+      ]
+    },
     "tvål": {
       "N;NOM;PL;DEF": [
         "tvålarna"
@@ -1178,6 +1192,7 @@
     "spelare",
     "spridning",
     "språk",
+    "stad",
     "statistik",
     "stekt",
     "storasyster",
