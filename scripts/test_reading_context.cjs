@@ -81,3 +81,23 @@ if(process.argv[2]){
  }
  console.log(JSON.stringify({totals,frequent_ambiguities:[...ambiguous].sort((a,b)=>b[1]-a[1]).slice(0,20)},null,2));
 }
+// v256: contextual particle verbs and separated forms; no crossing punctuation.
+const particleTests=[
+ ['Jag skriver ut ett recept på medicin.','skriva ut','recetar'],
+ ['Läkaren skriver ut patienten med ett recept.','skriva ut','dar el alta'],
+ ['Hon skrev ut dokumentet.','skriva ut','imprimir'],
+ ['Skriver du ut receptet?','skriva ut','recetar'],
+ ['Doktorn skriver inte ut medicinen.','skriva ut','recetar'],
+ ['Efter maten ska vi duka av bordet.','duka av','recoger la mesa'],
+ ['Dukade ni av bordet?','duka av','recoger la mesa'],
+ ['Vi dukade inte av bordet.','duka av','recoger la mesa'],
+ ['När går vi ner i vikt?','gå ner i vikt','perder peso'],
+ ['De har bokat om besöket.','boka om','cambiar'],
+ ['Vi lämnar in uppgiften.','lämna in','entregar'],
+ ['Barnet äter upp maten.','äta upp','comerse'],
+ ['Vi andas in och andas ut.','andas in','inhalar'],
+];
+for(const [line,base,meaning] of particleTests){const h=readingMatches(line).find(x=>x.base===base);assert.ok(h,line);assert.ok(h.meaning.includes(meaning),line+' '+h.meaning)}
+for(const line of ['Han skriver ett recept.','Vi dukar bordet.','Hon skriver. Ut kom han.','Han skriver du ut receptet.'])assert.equal(readingMatches(line).length,0,line);
+assert.match(dnWords('Hon skriver ut receptet.'),/skriva ut/);
+console.log('OK: '+particleTests.length+' additional particle cases, 4 negative controls, reading markup.');
