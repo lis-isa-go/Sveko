@@ -16,7 +16,7 @@ assert.ok(html.includes('shown&&m!==\'gap\'?vocabularyContextMarkup(w)'));assert
 const privateFixture=sb.vocabularyPrivateReadingIndex([{id:'ps1-text',body:JSON.stringify({'1':['Test',['Vi går till biblioteket varje dag.','Läkaren skriver ut ett recept idag.','Kort.']]})}]);assert.equal(privateFixture.get('biblioteket').length,1);assert.equal(privateFixture.has('kort'),false);assert.equal(sb.vocabularyContextMatch({sentence:'Läkaren skriver ut ett recept idag.'},new Set(['skriva ut','skriver ut']),new Set(),'skriva ut'),true);
 assert.equal(sb.vocabularyContextMatch({sentence:'Läkaren skriver ut ett recept idag.'},new Set(['skriver']),new Set(),'skriva'),false);
 console.log('OK: reused bilingual contexts, new example fallback, illustrations, stable IDs and revealed-card render hooks.');
-const privatePath=process.env.SVEKO_PRIVATE_CONTEXT_TEST;const privateSelected=new Map();sb.privateSelected=privateSelected; if(privatePath){const rows=JSON.parse(fs.readFileSync(privatePath,'utf8'));const index=sb.vocabularyPrivateReadingIndex(rows);sb.privateTestIndex=index;vm.runInContext('vocabularyPrivateReadingContexts=(forms,ambiguous,lemma)=>{const hit=[...vocabularyContextCandidates(privateTestIndex,forms,ambiguous)].find(x=>vocabularyContextMatch(x,forms,ambiguous,lemma));if(hit)privateSelected.set(hit.sentence,hit);return hit?[hit]:[]}',sb);}
+const privatePath=process.env.SVEKO_PRIVATE_CONTEXT_TEST;const privateSelected=new Map();sb.privateSelected=privateSelected; if(privatePath){const rows=JSON.parse(fs.readFileSync(privatePath,'utf8'));const index=sb.vocabularyPrivateReadingIndex(rows);sb.privateTestIndex=index;vm.runInContext('vocabularyPrivateReadingContexts=(forms,ambiguous,lemma)=>{const hit=[...vocabularyContextCandidates(privateTestIndex,forms,ambiguous)].find(x=>x.translation&&vocabularyContextMatch(x,forms,ambiguous,lemma));if(hit)privateSelected.set(hit.sentence,hit);return hit?[hit]:[]}',sb);}
 const totals={},pending=[];for(const [level,bank] of [['A1',a1],['A2',a2],['Folk',folk],['SFI',sfi]]){sb.activeLevel=level==='A1'?'A1':'A2';let count=0;let illustrated=0,privateOnly=0;for(const w of bank){if(sb.vocabularyContextMarkup(w))count++;else pending.push({level,id:w.id,lemma:w.sv});if(sb.vocabularyExistingContexts(w,true).some(x=>x.source&&!x.translation))privateOnly++;if(sb.adjectiveSenseMarkup(w))illustrated++;}totals[level]={cards:bank.length,example:count,privateOnly,illustrated};}console.log(JSON.stringify(totals));if(process.env.SVEKO_CONTEXT_PENDING_EXPORT)fs.writeFileSync(process.env.SVEKO_CONTEXT_PENDING_EXPORT,JSON.stringify({totals,pending},null,2)+'\n');if(process.env.SVEKO_PRIVATE_CONTEXT_EXPORT)fs.writeFileSync(process.env.SVEKO_PRIVATE_CONTEXT_EXPORT,JSON.stringify([...privateSelected.values()]));
 assert.equal(a1.find(w=>w.id===327).aliases.includes('helst'),true);
 assert.equal(a2.find(w=>w.id===71).aliases.includes('hälso'),true);
@@ -26,3 +26,14 @@ assert.ok(folk.find(w=>w.sv==='damma').aliases.includes('dammat'));
 assert.match(sb.adjectiveSenseMarkup(a1.find(w=>w.sv==='tal')),/discurso/);
 assert.match(sb.adjectiveSenseMarkup(a2.find(w=>w.sv==='ben')),/hueso/);
 console.log('OK: new request lemma deduplication, source examples, and additional semantic illustrations.');
+
+const previous=JSON.parse(fs.readFileSync(path.join(root,'vocab-context-v257-pending.json'),'utf8')).pending;
+const byLevel={A1:a1,A2:a2,Folk:folk,SFI:sfi};
+assert.equal(previous.length,1259);
+for(const {level,id} of previous){const w=byLevel[level].find(x=>x.id===id);assert.ok(w?.extraExamples?.some(x=>x.newExample&&x.sentence&&x.translation),level+':'+id)}
+const translatedFixture=sb.vocabularyPrivateReadingIndex([{id:'ps1-text',body:JSON.stringify({'1':['Test',['Vi går till biblioteket varje dag.']]})},{id:'ps1-vocab-examples-v258',body:JSON.stringify([{sentence:'Vi går till biblioteket varje dag.',source:'Test',translation:'Vamos a la biblioteca todos los días.'}])}]);
+assert.equal(translatedFixture.get('biblioteket')[0].translation,'Vamos a la biblioteca todos los días.');
+assert.match(sb.compactContextExamplesMarkup(translatedFixture.get('biblioteket')),/Lectura: Test/);
+assert.match(sb.adjectiveSenseMarkup(a1.find(w=>w.sv==='skatt')),/tesoro/);
+if(privatePath){assert.equal(pending.length,0);assert.ok(Object.values(totals).every(x=>x.privateOnly===0));}
+console.log('OK: 1259 original bilingual examples, translated private source join and source attribution.');

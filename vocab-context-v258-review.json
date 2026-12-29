@@ -1,0 +1,22 @@
+{
+  "original_examples": {
+    "A1": 381,
+    "A2": 689,
+    "Folk": 189
+  },
+  "gloss_editorial_pending": [
+    {
+      "level": "A2",
+      "id": 1027,
+      "lemma": "israel",
+      "reason": "sentido exacto pendiente de contraste lexicográfico"
+    }
+  ],
+  "source": "ejemplos originales bilingües; no contiene fragmentos privados",
+  "fallback_cards": 11,
+  "private_translations": {
+    "translated": 652,
+    "excluded": 10,
+    "selected": 662
+  }
+}

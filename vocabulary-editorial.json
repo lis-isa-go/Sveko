@@ -201,8 +201,8 @@
   },
   "ärtsoppa": {
     "target": "ärtsoppa",
-    "source": "redacción propia; contraste externo pendiente",
-    "status": "review_pending"
+    "source": "redacción propia; singular contrastado con SALDO; plural no registrado en esta entrada",
+    "status": "incorporated"
   },
   "bröllopsdagen": {
     "target": "bröllopsdag",
@@ -361,8 +361,8 @@
   },
   "rödkål": {
     "target": "rödkål",
-    "source": "redacción propia; contraste externo pendiente",
-    "status": "review_pending"
+    "source": "redacción propia; singular contrastado con SALDO; plural no registrado en esta entrada",
+    "status": "incorporated"
   },
   "sångerska": {
     "target": "sångerska",

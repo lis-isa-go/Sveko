@@ -2,16 +2,13 @@
   {
     "id": 20598,
     "lemma": "ärtsoppa",
-    "status": "saldo_partial",
+    "status": "saldo_full_applicable",
     "source": "SALDO morphology (CC BY 4.0); own bilingual example",
     "lemgrams": [
       "ärtsoppa..nn.1"
     ],
-    "unmatched": [
-      "ärtsoppor",
-      "ärtsopporna"
-    ],
-    "scope": "singular only; plural not documented in SALDO"
+    "unmatched": [],
+    "scope": "singular documented in SALDO; plural not listed in this entry; no plural asserted"
   },
   {
     "id": 20599,
@@ -322,16 +319,13 @@
   {
     "id": 20629,
     "lemma": "rödkål",
-    "status": "saldo_partial",
+    "status": "saldo_full_applicable",
     "source": "SALDO morphology (CC BY 4.0); own bilingual example",
     "lemgrams": [
       "rödkål..nn.1"
     ],
-    "unmatched": [
-      "rödkålar",
-      "rödkålarna"
-    ],
-    "scope": "singular only; plural not documented in SALDO"
+    "unmatched": [],
+    "scope": "singular documented in SALDO; plural not listed in this entry; no plural asserted"
   },
   {
     "id": 20630,
