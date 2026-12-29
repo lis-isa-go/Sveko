@@ -43,7 +43,7 @@ const second=audit.second_review;
 assert.equal(second.new_cards,257);
 assert.equal(second.duplicate_lesson_pages,53);
 assert.equal(second.unique_pages_visual,67);
-assert.equal(sfi.length,613);
+assert.equal(sfi.length,613+audit.final_medical_review.new_cards);
 assert.deepEqual(sfi.slice(0,215).map(w=>w.id),Array.from({length:215},(_,i)=>30001+i));
 assert.deepEqual(sfi.slice(215,472).map(w=>w.id),Array.from({length:257},(_,i)=>30216+i));
 assert.match(folk.find(w=>w.id===20360).es,/dar el alta/);
@@ -53,7 +53,7 @@ assert.ok(bc.sfiReadingAction('sfi-answer-journalteam-0-0'));
 assert.match(bc.sfiReadingView(),/Correcto/);
 assert.equal(bc.sfiReadingState('journal').done,false);
 assert.equal(audit.medical_books_review.new_cards,141);
-assert.deepEqual(sfi.slice(472).map(w=>w.id),Array.from({length:141},(_,i)=>30473+i));
+assert.deepEqual(sfi.slice(472,613).map(w=>w.id),Array.from({length:141},(_,i)=>30473+i));
 assert.ok(catalog.terms.symptom.includes('SFI:30147:symtom'));
 const memory={};
 bc.localStorage={getItem:k=>memory[k]||null,setItem:(k,v)=>memory[k]=v};
@@ -148,7 +148,8 @@ assert.match(renderedLayout,/<dt>/);
 assert.match(renderedLayout,/<dd>/);
 assert.match(renderedLayout,/med-bullet/);
 assert.match(renderedLayout,/med-exercise/);
-assert.match(renderedLayout,/med-table-4/);
+assert.match(renderedLayout,/<table class="med-table">/);
+assert.equal((renderedLayout.match(/<td>/g)||[]).length,4);
 assert.match(renderedLayout,/med-toc/);
 assert.match(renderedLayout,/data-dn="brukare"/);
 assert.doesNotMatch(bc.medStructured({blocks:[{type:'paragraph',text:'<script>alert(1)</script>'}]}),/<script>/);
@@ -177,3 +178,20 @@ assert.ok(bc.medUnitRead({readParts:[uu[0].unitKey]},uu[0]));
 assert.doesNotMatch(bc.medIndex(uu,0),/Portada|Svar/);
 assert.match(bc.medIndex(uu,0),/optgroup label="Kapitel ett"/);
 console.log('OK: virtual reading units, hidden front matter/solutions, source-page state, conditional questions and chapter selector.');
+
+// Empty first columns are legitimate table continuation cells, not empty sections.
+const blank=bc.medUnits([{n:8,text:'',method:'text',blocks:[{type:'table',text:'',extra:'Cell B\tCell C\t'},{type:'table',text:'Label',extra:'\tCell D\tCell E'}]}]);
+assert.equal(blank.length,1);
+assert.equal(blank[0].blocks.length,2);
+const table=bc.medStructured(blank[0]);
+assert.equal((table.match(/<table/g)||[]).length,1);
+assert.equal((table.match(/<td>/g)||[]).length,8);
+assert.match(table,/<tr><td><\/td><td>/);
+assert.equal(blank[0].hasQuestions,false);
+console.log('OK: table continuity, empty cells, four columns and no spurious answer boxes.');
+
+const refOnly=bc.medUnits([{n:1,text:'Reference',method:'text',excludeFromReading:'vocabulary-index',blocks:[{type:'table',text:'word',extra:'10'}]}]);assert.equal(refOnly.length,0);
+
+assert.deepEqual(sfi.slice(613).map(w=>w.id),Array.from({length:audit.final_medical_review.new_cards},(_,i)=>30614+i));
+assert.ok(a1.find(w=>w.id===832).aliases.includes('byta om'));
+assert.ok(a1.find(w=>w.id===199).aliases.includes('tycka om'));

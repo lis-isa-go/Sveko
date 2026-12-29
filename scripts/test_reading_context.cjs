@@ -12,7 +12,7 @@ const cases=[
  ['Tänk om tåget är sent!','tänk','tänk om'],['Kom nu så lägger vi oss.','lägger','lägga sig'],
  ['Lägger ni er tidigt?','ni','lägga sig'],['Vi lägger oss tidigt.','oss','lägga sig'],['Lägg dig nu!','lägg','lägga sig'],
  ['Sätter han sig?','sätter','sätta sig'],['Kände hon sig sjuk?','kände','känna sig'],['Tar du av dig jackan?','tar','ta av sig'],
- ['Även om det regnar.','även','även om'],['Jag vet att han var här.','var','vara'],
+ ['Även om det regnar.','även','även om'],['Hon bytte om före passet.','om','byta om'],['Vi passar på att vila.','på','passa på'],['Vi läser i lugn och ro.','ro','i lugn och ro'],['Hon tar emot en patient.','emot','ta emot'],['Han tar hand om sin far.','hand','ta hand om'],['Vi har tyckt om maten.','om','tycka om'],['Tänk om och försök igen.','tänk','tänka om'],['Vi tar kaffe i stället för te.','stället','istället för'],['Jag vet att han var här.','var','vara'],
  ['Var bor du?','var','var'],['Hon såg en bil.','såg','se'],['Jag får hjälp.','får','få'],['Vi går hem.','hem','hem'],['Det är mitt hem.','hem','hem'],['Hela dagen regnar det.','hela','hel'],['De vill rädda hunden.','rädda','rädda'],['Barnen är rädda.','rädda','rädd'],
  ['På vägen hem såg jag en katt.','hem','hem'],['Ett tryggt hem.','hem','hem'],['Hela semestern regnade det.','hela','hel'],
  ['Det är svårt.','svårt','svår'],['De fattade ett svårt beslut.','svårt','svår'],['De arbetar hårt.','hårt','hårt'],

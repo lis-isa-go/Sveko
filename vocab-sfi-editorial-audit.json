@@ -7062,6 +7062,342 @@
       "source": "saldo_full",
       "lemgram": "väntelista..nn.1",
       "batch": "medical-books-2026-12-28"
+    },
+    {
+      "id": 30614,
+      "lemma": "vårda",
+      "source_pages": [
+        "yrke:6",
+        "yrke:8",
+        "yrke:9",
+        "yrke:18",
+        "yrke:22",
+        "yrke:84",
+        "yrke:113",
+        "yrke:114"
+      ],
+      "source": "saldo_full",
+      "lemgram": "vårda..vb.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30615,
+      "lemma": "läka",
+      "source_pages": [
+        "yrke:82",
+        "medicinsk:103"
+      ],
+      "source": "saldo_full",
+      "lemgram": "läka..vb.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30616,
+      "lemma": "smitta",
+      "source_pages": [
+        "yrke:9",
+        "lakare:37",
+        "lakare:41",
+        "lakare:99",
+        "medicinsk:64"
+      ],
+      "source": "saldo_full",
+      "lemgram": "smitta..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30617,
+      "lemma": "slem",
+      "source_pages": [
+        "medicinsk:26",
+        "medicinsk:27",
+        "medicinsk:28",
+        "medicinsk:48",
+        "medicinsk:51",
+        "medicinsk:73",
+        "medicinsk:85",
+        "medicinsk:86",
+        "medicinsk:90",
+        "medicinsk:99",
+        "medicinsk:103",
+        "medicinsk:104"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "slem..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30618,
+      "lemma": "propp",
+      "source_pages": [
+        "lakare:10",
+        "lakare:15",
+        "lakare:16",
+        "lakare:94",
+        "lakare:95",
+        "medicinsk:22",
+        "medicinsk:53"
+      ],
+      "source": "saldo_full",
+      "lemgram": "propp..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30619,
+      "lemma": "assistans",
+      "source_pages": [
+        "yrke:72",
+        "yrke:78",
+        "yrke:79",
+        "yrke:109",
+        "yrke:127"
+      ],
+      "source": "saldo_full",
+      "lemgram": "assistans..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30620,
+      "lemma": "besvärlig",
+      "source_pages": [
+        "yrke:14",
+        "yrke:16",
+        "medicinsk:17",
+        "medicinsk:51",
+        "medicinsk:78",
+        "medicinsk:79",
+        "medicinsk:85",
+        "medicinsk:98",
+        "medicinsk:100"
+      ],
+      "source": "saldo_full",
+      "lemgram": "besvärlig..av.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30621,
+      "lemma": "rörlig",
+      "source_pages": [
+        "yrke:25",
+        "yrke:37",
+        "lakare:61"
+      ],
+      "source": "saldo_full",
+      "lemgram": "rörlig..av.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30622,
+      "lemma": "hjärtstillestånd",
+      "source_pages": [
+        "medicinsk:27"
+      ],
+      "source": "saldo_full",
+      "lemgram": "hjärtstillestånd..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30623,
+      "lemma": "munsår",
+      "source_pages": [
+        "medicinsk:22"
+      ],
+      "source": "saldo_full",
+      "lemgram": "munsår..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30624,
+      "lemma": "försämring",
+      "source_pages": [
+        "medicinsk:84",
+        "medicinsk:104"
+      ],
+      "source": "saldo_full",
+      "lemgram": "försämring..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30625,
+      "lemma": "yrsel",
+      "source_pages": [
+        "medicinsk:21",
+        "medicinsk:77",
+        "medicinsk:126"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "yrsel..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30626,
+      "lemma": "illamående",
+      "source_pages": [
+        "medicinsk:21"
+      ],
+      "source": "saldo_full_applicable",
+      "lemgram": "illamående..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30627,
+      "lemma": "smärtlindring",
+      "source_pages": [
+        "yrke:125",
+        "yrke:127"
+      ],
+      "source": "saldo_full",
+      "lemgram": "smärtlindring..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30628,
+      "lemma": "vårdbehov",
+      "source_pages": [
+        "yrke:87"
+      ],
+      "source": "saldo_full",
+      "lemgram": "vårdbehov..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30629,
+      "lemma": "svalg",
+      "source_pages": [
+        "lakare:25",
+        "medicinsk:38",
+        "medicinsk:52",
+        "medicinsk:58"
+      ],
+      "source": "saldo_full",
+      "lemgram": "svalg..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30630,
+      "lemma": "blodprov",
+      "source_pages": [
+        "yrke:63"
+      ],
+      "source": "saldo_full",
+      "lemgram": "blodprov..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30631,
+      "lemma": "närstående",
+      "source_pages": [
+        "yrke:109",
+        "yrke:110",
+        "lakare:27",
+        "lakare:44",
+        "lakare:49",
+        "lakare:64"
+      ],
+      "source": "saldo_full",
+      "lemgram": "närstående..av.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30632,
+      "lemma": "handbok",
+      "source_pages": [
+        "medicinsk:39"
+      ],
+      "source": "saldo_full",
+      "lemgram": "handbok..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30633,
+      "lemma": "dusch",
+      "source_pages": [
+        "yrke:29",
+        "yrke:45",
+        "yrke:73",
+        "yrke:82",
+        "yrke:92"
+      ],
+      "source": "saldo_full",
+      "lemgram": "dusch..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30634,
+      "lemma": "tvätta",
+      "source_pages": [
+        "yrke:5",
+        "yrke:6",
+        "yrke:7",
+        "yrke:15",
+        "yrke:17",
+        "yrke:27",
+        "yrke:45",
+        "yrke:47",
+        "yrke:63",
+        "yrke:73",
+        "yrke:117"
+      ],
+      "source": "saldo_full",
+      "lemgram": "tvätta..vb.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30635,
+      "lemma": "åkomma",
+      "source_pages": [
+        "medicinsk:20",
+        "medicinsk:43"
+      ],
+      "source": "saldo_full",
+      "lemgram": "åkomma..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30636,
+      "lemma": "svullnad",
+      "source_pages": [
+        "yrke:63"
+      ],
+      "source": "saldo_full",
+      "lemgram": "svullnad..nn.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30637,
+      "lemma": "passa på",
+      "source_pages": [
+        "yrke:6"
+      ],
+      "source": "saldo_full",
+      "lemgram": "passa_på..vbm.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30638,
+      "lemma": "i lugn och ro",
+      "source_pages": [
+        "yrke:6",
+        "yrke:117"
+      ],
+      "source": "saldo_full",
+      "lemgram": "i_lugn_och_ro..abm.1",
+      "batch": "medical-editorial-2026-12-29"
+    },
+    {
+      "id": 30639,
+      "lemma": "ta emot",
+      "source_pages": [
+        "yrke:8",
+        "yrke:9",
+        "yrke:26",
+        "yrke:69",
+        "yrke:92",
+        "yrke:101"
+      ],
+      "source": "saldo_full",
+      "lemgram": "ta_emot..vbm.2",
+      "batch": "medical-editorial-2026-12-29"
     }
   ],
   "skipped_existing": [
@@ -7190,5 +7526,23 @@
       }
     ],
     "publication": "Solo metadatos, vocabulario y ejercicios originales; texto de PDF en archivo privado local, no en GitHub ni Supabase."
+  },
+  "final_medical_review": {
+    "date": "2026-12-29",
+    "new_cards": 26,
+    "source": "SALDO morphology (local snapshot), source lemgrams and original examples",
+    "existing_card_complements": [
+      {
+        "bank": "A1",
+        "id": 832,
+        "expression": "byta om"
+      },
+      {
+        "bank": "A1",
+        "id": 199,
+        "expression": "tycka om"
+      }
+    ],
+    "deferred_count": 4
   }
 }

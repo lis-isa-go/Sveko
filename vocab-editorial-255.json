@@ -1,0 +1,625 @@
+{
+  "source": "SALDO morphology (local snapshot)",
+  "sha256": "8e484c61722e6ac1b40812aa09d9bea56852c178a95754d7406e752943ea05b2",
+  "verification_scope": "Morphological forms or lemma only; not translation verification or confirmation of every requested surface form. No private request records.",
+  "cards": [
+    {
+      "bank": "Folk",
+      "id": 20571,
+      "lemma": "arbetskamrat",
+      "status": "full_forms",
+      "lemgram": "arbetskamrat..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20551,
+      "lemma": "badbyxor",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20580,
+      "lemma": "bakifrån",
+      "status": "lemma_only",
+      "lemgram": "bakifrån..pp.1",
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20555,
+      "lemma": "bälte",
+      "status": "full_forms",
+      "lemgram": "bälte..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20582,
+      "lemma": "bitti",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20573,
+      "lemma": "buller",
+      "status": "full_forms",
+      "lemgram": "buller..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20583,
+      "lemma": "duscha",
+      "status": "full_forms",
+      "lemgram": "duscha..vb.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20565,
+      "lemma": "Estland",
+      "status": "lemma_only",
+      "lemgram": "Estland..pm.1",
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20579,
+      "lemma": "examen",
+      "status": "full_forms",
+      "lemgram": "examen..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20574,
+      "lemma": "examensdag",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20585,
+      "lemma": "extrapris",
+      "status": "full_forms",
+      "lemgram": "extrapris..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20147,
+      "lemma": "färsk",
+      "status": "full_forms",
+      "lemgram": "färsk..av.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20568,
+      "lemma": "fåtölj",
+      "status": "full_forms",
+      "lemgram": "fåtölj..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "A2",
+      "id": 481,
+      "lemma": "fönster",
+      "status": "full_forms",
+      "lemgram": "fönster..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20590,
+      "lemma": "forska",
+      "status": "full_forms",
+      "lemgram": "forska..vb.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20553,
+      "lemma": "halsduk",
+      "status": "full_forms",
+      "lemgram": "halsduk..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20552,
+      "lemma": "handske",
+      "status": "full_forms",
+      "lemgram": "handske..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20554,
+      "lemma": "hatt",
+      "status": "full_forms",
+      "lemgram": "hatt..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20562,
+      "lemma": "Holland",
+      "status": "lemma_only",
+      "lemgram": "Holland..pm.1",
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20572,
+      "lemma": "huller om buller",
+      "status": "lemma_only",
+      "lemgram": "huller_om_buller..abm.1",
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20591,
+      "lemma": "jättedeppig",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20577,
+      "lemma": "kanot",
+      "status": "full_forms",
+      "lemgram": "kanot..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20550,
+      "lemma": "kavaj",
+      "status": "full_forms",
+      "lemgram": "kavaj..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20556,
+      "lemma": "låna ut",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20592,
+      "lemma": "långsam",
+      "status": "full_forms",
+      "lemgram": "långsam..av.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20593,
+      "lemma": "långsamt",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20558,
+      "lemma": "Letar ni efter något speciellt?",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20596,
+      "lemma": "lösenord",
+      "status": "full_forms",
+      "lemgram": "lösenord..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20566,
+      "lemma": "matta",
+      "status": "full_forms",
+      "lemgram": "matta..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20597,
+      "lemma": "möbelaffär",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20561,
+      "lemma": "moms",
+      "status": "full_forms",
+      "lemgram": "moms..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "not-applicable",
+        "not-applicable"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20190,
+      "lemma": "fylla år",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20557,
+      "lemma": "nederst",
+      "status": "lemma_only",
+      "lemgram": "nederst..ab.1",
+      "slots": []
+    },
+    {
+      "bank": "A2",
+      "id": 623,
+      "lemma": "ordentligt",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20559,
+      "lemma": "ordentligt",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20594,
+      "lemma": "i övermorgon",
+      "status": "lemma_only",
+      "lemgram": "i_övermorgon..abm.1",
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20576,
+      "lemma": "paddlingssemester",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20589,
+      "lemma": "PS",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20586,
+      "lemma": "räka",
+      "status": "full_forms",
+      "lemgram": "räka..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20578,
+      "lemma": "reskompis",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20575,
+      "lemma": "ros",
+      "status": "full_forms",
+      "lemgram": "ros..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20549,
+      "lemma": "rutig",
+      "status": "full_forms",
+      "lemgram": "rutig..av.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20588,
+      "lemma": "ryggsäck",
+      "status": "full_forms",
+      "lemgram": "ryggsäck..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20569,
+      "lemma": "sängbord",
+      "status": "full_forms",
+      "lemgram": "sängbord..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20567,
+      "lemma": "soffbord",
+      "status": "full_forms",
+      "lemgram": "soffbord..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20073,
+      "lemma": "söt",
+      "status": "full_forms",
+      "lemgram": "söt..av.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "A1",
+      "id": 306,
+      "lemma": "stad",
+      "status": "full_forms",
+      "lemgram": "stad..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20570,
+      "lemma": "stekt",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20581,
+      "lemma": "svärson",
+      "status": "full_forms",
+      "lemgram": "svärson..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20294,
+      "lemma": "tårtbit",
+      "status": "no_match",
+      "lemgram": null,
+      "slots": []
+    },
+    {
+      "bank": "Folk",
+      "id": 20564,
+      "lemma": "tidtabell",
+      "status": "full_forms",
+      "lemgram": "tidtabell..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20213,
+      "lemma": "torr",
+      "status": "full_forms",
+      "lemgram": "torr..av.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20560,
+      "lemma": "tull",
+      "status": "full_forms",
+      "lemgram": "tull..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20584,
+      "lemma": "tvål",
+      "status": "full_forms",
+      "lemgram": "tvål..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20563,
+      "lemma": "väckarklocka",
+      "status": "full_forms",
+      "lemgram": "väckarklocka..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    },
+    {
+      "bank": "Folk",
+      "id": 20595,
+      "lemma": "väninna",
+      "status": "full_forms",
+      "lemgram": "väninna..nn.1",
+      "slots": [
+        "match",
+        "match",
+        "match",
+        "match"
+      ]
+    }
+  ]
+}

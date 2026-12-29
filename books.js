@@ -155,7 +155,14 @@ const readingExpressions={
  'i stället för':['istället för','en lugar de; en vez de'], 'istället för':['istället för','en lugar de; en vez de'],
  'i stället':['istället','en su lugar; en vez de eso'], 'istället':['istället','en su lugar; en vez de eso'],
  'även om':['även om','aunque; incluso si'],
- 'tänk om':['tänk om','¿y si…?; imagínate si…'],
+ 'tänk om':['tänk om','¿y si…?; imagínate si… (también puede ser «reconsidera» en imperativo)'],
+ 'byta om':['byta om','cambiarse de ropa'], 'byt om':['byta om','cambiarse de ropa'], 'byter om':['byta om','cambiarse de ropa'], 'bytte om':['byta om','cambiarse de ropa'], 'bytt om':['byta om','cambiarse de ropa'],
+ 'passa på':['passa på','aprovechar la ocasión'], 'passar på':['passa på','aprovechar la ocasión'], 'passade på':['passa på','aprovechar la ocasión'], 'passat på':['passa på','aprovechar la ocasión'],
+ 'i lugn och ro':['i lugn och ro','con calma; tranquilamente'],
+ 'ta emot':['ta emot','recibir; acoger'], 'tar emot':['ta emot','recibir; acoger'], 'tog emot':['ta emot','recibir; acoger'], 'tagit emot':['ta emot','recibir; acoger'],
+ 'tyckt om':['tycka om','gustar; tener aprecio'], 'tyck om':['tycka om','gustar; tener aprecio'],
+ 'ta hand om':['ta hand om','cuidar; encargarse de'], 'tar hand om':['ta hand om','cuidar; encargarse de'], 'tog hand om':['ta hand om','cuidar; encargarse de'], 'tagit hand om':['ta hand om','cuidar; encargarse de'],
+ 'bädda rent':['bädda rent','cambiar la ropa de cama'], 'bäddar rent':['bädda rent','cambiar la ropa de cama'],
  'skiljs åt':['skiljas åt','separarse; despedirse'], 'skildes åt':['skiljas åt','separarse'],
  'hjälps åt':['hjälpas åt','ayudarse mutuamente'], 'hjälptes åt':['hjälpas åt','ayudarse mutuamente'],
  'åt sidan':['åt sidan','a un lado'], 'åt höger':['åt höger','hacia la derecha'], 'åt vänster':['åt vänster','hacia la izquierda'],
@@ -203,7 +210,11 @@ function readingMatches(raw){
  for(const [surface,[base,meaning]] of Object.entries(readingExpressions)){
   const parts=surface.split(' ');
   for(let i=0;i+parts.length<=tokens.length;i++){
-   if(parts.every((w,j)=>tokens[i+j].word===w&&(!j||adjacent(tokens[i+j-1],tokens[i+j]))))add(tokens[i].start,tokens[i+parts.length-1].end,base,meaning);
+   if(!parts.every((w,j)=>tokens[i+j].word===w&&(!j||adjacent(tokens[i+j-1],tokens[i+j]))))continue;
+   // Tänk om + coordinated imperative is a particle verb, not a hypothetical clause.
+   const after=tokens[i+parts.length];
+   if(surface==='tänk om'&&adjacent(tokens[i+1],after)&&after.word==='och')add(tokens[i].start,tokens[i+1].end,'tänka om','reconsiderar; cambiar de idea','verb');
+   else add(tokens[i].start,tokens[i+parts.length-1].end,base,meaning);
   }
  }
  for(const [base,meaning,forms,particle] of readingReflexives){
@@ -748,6 +759,7 @@ function medValidate(data){
    if(p.chapter!==undefined){if(typeof p.chapter!=='string'||p.chapter.length>200)throw Error('Capítulo no válido.');result.chapter=p.chapter}
    if(['front','solutions','no-text','reference','continued'].includes(p.skip))result.skip=p.skip;
    if(p.needsReview===true)result.needsReview=true;
+   if(['vocabulary-index','divider','answer-transcript','back-cover'].includes(p.excludeFromReading))result.excludeFromReading=p.excludeFromReading;
    return result;
   });
  }
@@ -781,18 +793,27 @@ function medBlock(block){
   case 'question':return '<div class="med-exercise">'+text+'</div>';
   case 'glossary':return '<div class="med-definition"><dt>'+text+'</dt><dd>'+extra+'</dd></div>';
   case 'toc':return '<div class="med-toc"><span>'+text+'</span><span>'+bkE(block.extra||'')+'</span></div>';
-  case 'table':return '<div class="med-table med-table-'+(1+(block.extra||'').split('\t').length)+'"><span>'+text+'</span>'+(block.extra||'').split('\t').map(cell=>'<span>'+dnWords(cell)+'</span>').join('')+'</div>';
+  case 'table':return medTable([block]);
   case 'line':return '<div class="med-line">'+text+'</div>';
   default:return medPara(block.text);
  }
 }
+function medTable(rows){
+ // Keep empty cells, column order and multi-column rows; never flatten a table
+ // into prose or reflow columns into an ambiguous list on narrow screens.
+ const cells=rows.map(b=>[b.text,...(b.extra===undefined?[]:b.extra.split('\t'))]);
+ const width=Math.max(...cells.map(row=>row.length));
+ return '<div class="med-table-scroll" role="region" aria-label="Tabla de lectura" tabindex="0"><table class="med-table"><tbody>'+cells.map(row=>'<tr>'+Array.from({length:width},(_,i)=>'<td>'+dnWords(row[i]||'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
 function medStructured(p){
  if(!p.blocks)return medParagraphs(p.text).map(medPara).join('');
  let html='',inGlossary=false;
- for(const block of p.blocks){
+ for(let i=0;i<p.blocks.length;i++){
+  const block=p.blocks[i];
   if(block.type==='glossary'&&!inGlossary){html+='<dl class="med-glossary">';inGlossary=true}
   else if(block.type!=='glossary'&&inGlossary){html+='</dl>';inGlossary=false}
-  html+=medBlock(block);
+  if(block.type==='table'){const rows=[block];while(p.blocks[i+1]?.type==='table')rows.push(p.blocks[++i]);html+=medTable(rows)}
+  else html+=medBlock(block);
  }
  return html+(inGlossary?'</dl>':'');
 }
@@ -806,12 +827,12 @@ function medCountWords(text){return (String(text).match(/[\p{L}\p{N}]+/gu)||[]).
 function medUnits(pages){
  const units=[];
  for(const p of pages){
-  if(p.skip)continue;
-  const blocks=(p.blocks||medParagraphs(p.text).map(text=>({type:'paragraph',text}))).filter(x=>x.type!=='toc'&&x.text.trim());
+  if(p.skip||p.excludeFromReading)continue;
+  const blocks=(p.blocks||medParagraphs(p.text).map(text=>({type:'paragraph',text}))).filter(x=>x.type!=='toc'&&(x.text.trim()||x.type==='table'&&String(x.extra||'').trim()));
   if(!blocks.length)continue;
   const pieces=[];
   for(const block of blocks){
-   if(block.type==='paragraph'&&medCountWords(block.text)>165){
+   if(['paragraph','question'].includes(block.type)&&medCountWords(block.text)>165){
     let chunk='',count=0;
     for(const sentence of medSentences(block.text)){
      const n=medCountWords(sentence);
@@ -830,8 +851,8 @@ function medUnits(pages){
    // never leave a heading at the bottom of a unit.
    const wasQuestion=bundle.some(y=>y.type==='question');
    const wasReading=bundle.some(y=>y.type==='paragraph')&&!wasQuestion;
-   const exerciseStart=x.type==='question'&&wasReading&&count>=55;
-   const boundary=bundle.length&&((heading&&count>=90)||(exerciseStart)||(count+size>165&&count>=65&&!['heading','subheading'].includes(bundle.at(-1)?.type)));
+   const exerciseStart=x.type==='question'&&wasReading&&count>=55&&!['heading','subheading'].includes(bundle.at(-1)?.type);
+   const boundary=bundle.length&&((heading&&count>=90)||(exerciseStart)||(count+size>165&&count>=45&&!['heading','subheading'].includes(bundle.at(-1)?.type)));
    if(boundary)push();
    bundle.push(x);count+=size;
    if(count>=165&&next&&!['heading','subheading'].includes(x.type)&&!((next.type==='bullet'||next.type==='question')&&x.type==='paragraph'&&/[:;,]$/.test(x.text)))push();
@@ -859,7 +880,7 @@ function medIndex(units,index){
 }
 function medAnswerBox(b,p){
  if(!p.hasQuestions)return '';
- return '<details class="med-questions"><summary>Responder a los ejercicios</summary><label class="muted small" for="med-note">Tus respuestas (solo en este dispositivo)</label><textarea id="med-note" maxlength="10000" rows="4">'+bkE(medNote(b.id,p.n))+'</textarea>'+bkBtn('med-note-save','Guardar respuestas')+'<p id="med-note-status" role="status"></p></details>';
+ return '<details class="med-questions"><summary>Responder a los ejercicios</summary><label class="muted small" for="med-note">Tus respuestas de la página original (solo en este dispositivo)</label><textarea id="med-note" maxlength="10000" rows="4">'+bkE(medNote(b.id,p.n))+'</textarea>'+bkBtn('med-note-save','Guardar respuestas')+'<p id="med-note-status" role="status"></p></details>';
 }
 function medReader(){
  const b=medBook();if(!medReadable(b)){bookScreen='med-shelf';return medShelf()}const s=medState(b.id),pages=medPages(b.id),units=medUnits(pages),index=medUnitPosition(units,s),p=units[index],n=p?.n||1,r=b.practice[medPracticeIndex],answers=s.answers||{},practice=medMode==='practice'&&r;
@@ -888,14 +909,14 @@ function medReader(){
  .med-reader article h2{font-size:1.3em}.med-reader article h3{font-size:1.06em}
  .med-reader .med-bullet{display:grid;grid-template-columns:1em 1fr;gap:.45em;margin:.35em 0}
  .med-reader .med-bullet>span:first-child{color:#32836f}
- .med-reader .med-exercise{padding:.45em .7em;border-left:3px solid #b5d8c8;margin:.5em 0;background:#f1f6f2;border-radius:0 7px 7px 0}
+ .med-reader .med-exercise{white-space:pre-line;padding:.45em .7em;border-left:3px solid #b5d8c8;margin:.5em 0;background:#f1f6f2;border-radius:0 7px 7px 0}
  .med-reader .med-glossary{border-top:1px solid #cfe0d6;border-bottom:1px solid #cfe0d6;margin:1.5em 0;padding:.3em 0}
- .med-reader .med-definition,.med-reader .med-table{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1em;padding:.6em 0;border-bottom:1px solid #e6eee8;line-height:1.5}
- .med-reader .med-table-4{grid-template-columns:repeat(4,minmax(0,1fr));font-size:.76em;gap:.45em}.med-reader .med-table>span:first-child{font-weight:bold}
+ .med-reader .med-definition{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1em;padding:.6em 0;border-bottom:1px solid #e6eee8;line-height:1.5}
+ .med-reader .med-table-scroll{overflow-x:auto;margin:1.15em 0;border:1px solid #d5e5db;border-radius:10px}.med-reader .med-table{border-collapse:collapse;width:100%;font-size:.86em;line-height:1.5}.med-reader .med-table td{min-width:6em;padding:.65em .8em;vertical-align:top;border-bottom:1px solid #d5e5db;border-right:1px solid #e6eee8}.med-reader .med-table td:first-child{font-weight:600}.med-reader .med-table tr:nth-child(even){background:#f4f8f5}.med-reader .med-table tr:last-child td{border-bottom:0}.med-reader .med-table td:last-child{border-right:0}
  .med-reader .med-definition:last-child{border-bottom:0}.med-reader .med-definition dt{font-weight:bold;color:#286e5c}.med-reader .med-definition dd{margin:0}
  .med-reader .med-toc{display:flex;justify-content:space-between;gap:1em;line-height:1.5;margin:.35em 0;padding-bottom:.2em;border-bottom:1px dotted #dce5df}
  .med-reader .med-toc>span:last-child{color:#6b7b72;font-variant-numeric:tabular-nums}.med-reader .med-line{margin:.22em 0}
- @media(max-width:570px){.med-reader .med-definition,.med-reader .med-table{grid-template-columns:1fr;gap:.15em}.med-reader .med-table-4{grid-template-columns:1fr 1fr}}
+ @media(max-width:570px){.med-reader .med-definition{grid-template-columns:1fr;gap:.15em}.med-reader .med-table td{min-width:5.5em}}
 
  .med-reader [data-dn]{cursor:pointer;border-radius:4px}.med-reader [data-dn]:hover{background:#e2f1e8;color:#184c40}
  .med-reader .dn-line{display:grid;grid-template-columns:6em 1fr;gap:8px}.med-reader .dn-line b{font:700 .77em/2.25 system-ui;color:#30816e}
