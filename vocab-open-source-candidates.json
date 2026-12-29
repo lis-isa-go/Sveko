@@ -4,9 +4,9 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "status": "compared_not_editorially_verified",
-  "targets": 95,
+  "targets": 134,
   "dataset_sha256": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
-  "matched": 17,
+  "matched": 37,
   "candidates": {
     "arbetskamrat": {
       "N;NOM;PL;DEF": [
@@ -20,6 +20,54 @@
       ],
       "N;NOM;SG;INDF": [
         "arbetskamrat"
+      ]
+    },
+    "bröllopsdag": {
+      "N;NOM;PL;DEF": [
+        "bröllopsdagarna"
+      ],
+      "N;NOM;PL;INDF": [
+        "bröllopsdagar"
+      ],
+      "N;NOM;SG;DEF": [
+        "bröllopsdagen"
+      ],
+      "N;NOM;SG;INDF": [
+        "bröllopsdag"
+      ]
+    },
+    "damma": {
+      "V;IMP;ACT": [
+        "damma"
+      ],
+      "V;IND;SG;ACT;PRS": [
+        "dammar"
+      ],
+      "V;IND;SG;ACT;PST": [
+        "dammade"
+      ],
+      "V;NFIN;ACT": [
+        "damma"
+      ],
+      "V;V.CVB;ACT": [
+        "dammat"
+      ]
+    },
+    "dammsuga": {
+      "V;IMP;ACT": [
+        "dammsug"
+      ],
+      "V;IND;SG;ACT;PRS": [
+        "dammsuger"
+      ],
+      "V;IND;SG;ACT;PST": [
+        "dammsög"
+      ],
+      "V;NFIN;ACT": [
+        "dammsuga"
+      ],
+      "V;V.CVB;ACT": [
+        "dammsugit"
       ]
     },
     "duscha": {
@@ -37,6 +85,23 @@
       ],
       "V;V.CVB;ACT": [
         "duschat"
+      ]
+    },
+    "döpa": {
+      "V;IMP;ACT": [
+        "döp"
+      ],
+      "V;IND;SG;ACT;PRS": [
+        "döper"
+      ],
+      "V;IND;SG;ACT;PST": [
+        "döpte"
+      ],
+      "V;NFIN;ACT": [
+        "döpa"
+      ],
+      "V;V.CVB;ACT": [
+        "döpt"
       ]
     },
     "forska": {
@@ -85,6 +150,124 @@
         "fönster"
       ]
     },
+    "förort": {
+      "N;NOM;PL;DEF": [
+        "förorterna"
+      ],
+      "N;NOM;PL;INDF": [
+        "förorter"
+      ],
+      "N;NOM;SG;DEF": [
+        "förorten"
+      ],
+      "N;NOM;SG;INDF": [
+        "förort"
+      ]
+    },
+    "grabb": {
+      "N;NOM;PL;DEF": [
+        "grabbarna"
+      ],
+      "N;NOM;PL;INDF": [
+        "grabbar"
+      ],
+      "N;NOM;SG;DEF": [
+        "grabben"
+      ],
+      "N;NOM;SG;INDF": [
+        "grabb"
+      ]
+    },
+    "gräla": {
+      "V;IMP;ACT": [
+        "gräla"
+      ],
+      "V;IND;SG;ACT;PRS": [
+        "grälar"
+      ],
+      "V;IND;SG;ACT;PST": [
+        "grälade"
+      ],
+      "V;NFIN;ACT": [
+        "gräla"
+      ],
+      "V;V.CVB;ACT": [
+        "grälat"
+      ]
+    },
+    "hemlös": {
+      "ADJ;POS;MASC+FEM;SG;INDF": [
+        "hemlös"
+      ],
+      "ADJ;POS;NEUT;SG;INDF": [
+        "hemlöst"
+      ],
+      "ADJ;POS;PL;DEF": [
+        "hemlösa"
+      ],
+      "ADJ;POS;PL;INDF": [
+        "hemlösa"
+      ]
+    },
+    "hundvalp": {
+      "N;NOM;PL;DEF": [
+        "hundvalparna"
+      ],
+      "N;NOM;PL;INDF": [
+        "hundvalpar"
+      ],
+      "N;NOM;SG;DEF": [
+        "hundvalpen"
+      ],
+      "N;NOM;SG;INDF": [
+        "hundvalp"
+      ]
+    },
+    "hälsa": {
+      "V;IMP;ACT": [
+        "hälsa"
+      ],
+      "V;IND;SG;ACT;PRS": [
+        "hälsar"
+      ],
+      "V;IND;SG;ACT;PST": [
+        "hälsade"
+      ],
+      "V;NFIN;ACT": [
+        "hälsa"
+      ],
+      "V;V.CVB;ACT": [
+        "hälsat"
+      ]
+    },
+    "händig": {
+      "ADJ;POS;MASC+FEM;SG;INDF": [
+        "händig"
+      ],
+      "ADJ;POS;NEUT;SG;INDF": [
+        "händigt"
+      ],
+      "ADJ;POS;PL;DEF": [
+        "händiga"
+      ],
+      "ADJ;POS;PL;INDF": [
+        "händiga"
+      ]
+    },
+    "jordgubbe": {
+      "N;NOM;PL;DEF": [
+        "jordgubbarna"
+      ],
+      "N;NOM;PL;INDF": [
+        "jordgubbar"
+      ],
+      "N;NOM;SG;DEF": [
+        "jordgubben"
+      ],
+      "N;NOM;SG;INDF": [
+        "jordgubbe"
+      ]
+    },
     "kanot": {
       "N;NOM;PL;DEF": [
         "kanoterna"
@@ -97,6 +280,65 @@
       ],
       "N;NOM;SG;INDF": [
         "kanot"
+      ]
+    },
+    "kompromissa": {
+      "V;IMP;ACT": [
+        "kompromissa"
+      ],
+      "V;IND;SG;ACT;PRS": [
+        "kompromissar"
+      ],
+      "V;IND;SG;ACT;PST": [
+        "kompromissade"
+      ],
+      "V;NFIN;ACT": [
+        "kompromissa"
+      ],
+      "V;V.CVB;ACT": [
+        "kompromissat"
+      ]
+    },
+    "kräfta": {
+      "N;NOM;PL;DEF": [
+        "kräftorna"
+      ],
+      "N;NOM;PL;INDF": [
+        "kräftor"
+      ],
+      "N;NOM;SG;DEF": [
+        "kräftan"
+      ],
+      "N;NOM;SG;INDF": [
+        "kräfta"
+      ]
+    },
+    "lutfisk": {
+      "N;NOM;PL;DEF": [
+        "lutfiskarna"
+      ],
+      "N;NOM;PL;INDF": [
+        "lutfiskar"
+      ],
+      "N;NOM;SG;DEF": [
+        "lutfisken"
+      ],
+      "N;NOM;SG;INDF": [
+        "lutfisk"
+      ]
+    },
+    "löjlig": {
+      "ADJ;POS;MASC+FEM;SG;INDF": [
+        "löjlig"
+      ],
+      "ADJ;POS;NEUT;SG;INDF": [
+        "löjligt"
+      ],
+      "ADJ;POS;PL;DEF": [
+        "löjliga"
+      ],
+      "ADJ;POS;PL;INDF": [
+        "löjliga"
       ]
     },
     "lösenord": {
@@ -187,6 +429,23 @@
         "räka"
       ]
     },
+    "skvallra": {
+      "V;IMP;ACT": [
+        "skvallra"
+      ],
+      "V;IND;SG;ACT;PRS": [
+        "skvallrar"
+      ],
+      "V;IND;SG;ACT;PST": [
+        "skvallrade"
+      ],
+      "V;NFIN;ACT": [
+        "skvallra"
+      ],
+      "V;V.CVB;ACT": [
+        "skvallrat"
+      ]
+    },
     "stödstrumpa": {
       "N;NOM;PL;DEF": [
         "stödstrumporna"
@@ -199,6 +458,34 @@
       ],
       "N;NOM;SG;INDF": [
         "stödstrumpa"
+      ]
+    },
+    "svartsjuk": {
+      "ADJ;POS;MASC+FEM;SG;INDF": [
+        "svartsjuk"
+      ],
+      "ADJ;POS;NEUT;SG;INDF": [
+        "svartsjukt"
+      ],
+      "ADJ;POS;PL;DEF": [
+        "svartsjuka"
+      ],
+      "ADJ;POS;PL;INDF": [
+        "svartsjuka"
+      ]
+    },
+    "sångerska": {
+      "N;NOM;PL;DEF": [
+        "sångerskorna"
+      ],
+      "N;NOM;PL;INDF": [
+        "sångerskor"
+      ],
+      "N;NOM;SG;DEF": [
+        "sångerskan"
+      ],
+      "N;NOM;SG;INDF": [
+        "sångerska"
       ]
     },
     "söt": {
@@ -270,6 +557,20 @@
       "N;NOM;SG;INDF": [
         "väninna"
       ]
+    },
+    "våffla": {
+      "N;NOM;PL;DEF": [
+        "våfflorna"
+      ],
+      "N;NOM;PL;INDF": [
+        "våfflor"
+      ],
+      "N;NOM;SG;DEF": [
+        "våfflan"
+      ],
+      "N;NOM;SG;INDF": [
+        "våffla"
+      ]
     }
   },
   "not_found": [
@@ -278,6 +579,7 @@
     "bakifrån",
     "beroendeproblematik",
     "bitti",
+    "bröllopsresa",
     "bröstsmärta",
     "buller",
     "diagnosmanual",
@@ -290,11 +592,14 @@
     "friskvårdsanläggning",
     "färsk",
     "ge upphov till",
+    "glögg",
     "graviditetsdiabetes",
     "grå starr",
     "grön starr",
+    "gärna",
     "gå ner i vikt",
     "gångsvårighet",
+    "gås",
     "göra om",
     "halsont",
     "holland",
@@ -308,23 +613,33 @@
     "journalanteckning",
     "journalhandling",
     "journalspråk",
+    "julotta",
     "jättedeppig",
+    "kastspö",
     "kladdpapper",
     "kvällsdroppar",
+    "kör",
     "laserbehandling",
     "legitimerad",
+    "luciatåg",
     "långsamt",
     "magont",
+    "mammaledig",
+    "misstänksamhet",
     "morgondroppar",
     "morgonstelhet",
     "mygg",
     "mätutrustning",
     "möbelaffär",
     "nerför",
+    "nyårsafton",
     "omgående",
     "oroskänsla",
     "paddlingssemester",
+    "pappaledig",
     "personporträtt",
+    "pingstafton",
+    "polkagris",
     "ps",
     "psykossjukdom",
     "pälsdjursallergi",
@@ -332,7 +647,9 @@
     "reskompis",
     "ros",
     "ryggsmärta",
+    "rödkål",
     "skina upp",
+    "småtimmarna",
     "soffbord",
     "stad",
     "stekt",
@@ -345,8 +662,11 @@
     "ta emot rapport",
     "tappa medvetandet",
     "tidtabell",
+    "turné",
     "uppför",
+    "valborgsmässoafton",
     "vårdpersonal",
+    "ärtsoppa",
     "ångestsyndrom",
     "ögonbesvär",
     "ögontryck",
