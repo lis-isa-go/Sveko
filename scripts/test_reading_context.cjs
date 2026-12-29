@@ -102,3 +102,20 @@ for(const [line,base,meaning] of particleTests){const h=readingMatches(line).fin
 for(const line of ['Han skriver ett recept.','Vi dukar bordet.','Hon skriver. Ut kom han.','Han skriver du ut receptet.'])assert.equal(readingMatches(line).length,0,line);
 assert.match(dnWords('Hon skriver ut receptet.'),/skriva ut/);
 console.log('OK: '+particleTests.length+' additional particle cases, 4 negative controls, reading markup.');
+const v257Cases=[
+ ['Vi ställer in mötet.','ställa in','cancelar'],
+ ['Hon ställer in temperaturen.','ställa in','ajustar'],
+ ['Han sätter på radion.','sätta på','encender'],
+ ['Hon hoppade av kursen.','hoppa av','abandonar'],
+ ['Hon tar ut pengar.','ta ut','retirar dinero'],
+ ['Han tar upp frågan.','ta upp','plantear'],
+ ['Läkaren sätter in behandling.','sätta in','instaurar'],
+ ['Hon lägger om förbandet.','lägga om','vendaje'],
+ ['Han slår på lampan.','slå på','encender'],
+ ['Vi slår av datorn.','slå av','apagar']
+];
+for(const [sentence,base,meaning] of v257Cases){
+ const hit=readingMatches(sentence).find(x=>x.base===base);
+ assert.ok(hit,sentence);assert.ok(hit.meaning.includes(meaning),sentence+' '+hit.meaning);
+}
+console.log('OK: 10 v257 contextual particle senses.');

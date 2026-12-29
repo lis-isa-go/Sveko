@@ -198,5 +198,205 @@
     "target": "möbelaffär",
     "source": "SALDO affär..nn.1 (cabeza del compuesto); Synonymer.se singular en möbelaffär; flexión editorial parcialmente contrastada; 28-12-2026",
     "status": "incorporated"
+  },
+  "ärtsoppa": {
+    "target": "ärtsoppa",
+    "source": "redacción propia; contraste externo pendiente",
+    "status": "review_pending"
+  },
+  "bröllopsdagen": {
+    "target": "bröllopsdag",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "bröllopsresa": {
+    "target": "bröllopsresa",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "damma": {
+    "target": "damma",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "dammat": {
+    "target": "damma",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "dammsuga": {
+    "target": "dammsuga",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "döpte": {
+    "target": "döpa",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "förort": {
+    "target": "förort",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "gås": {
+    "target": "gås",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "glögg": {
+    "target": "glögg",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "grabbar": {
+    "target": "grabb",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "gräla": {
+    "target": "gräla",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "hälso": {
+    "target": "hälsa",
+    "source": "SALDO morphology (ci/cm); redacción propia",
+    "status": "incorporated"
+  },
+  "händig": {
+    "target": "händig",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "helst": {
+    "target": "gärna",
+    "source": "SALDO gärna..ab.1 (super); redacción propia",
+    "status": "incorporated"
+  },
+  "hemlösa": {
+    "target": "hemlös",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "hundvalp": {
+    "target": "hundvalp",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "jordgubbar": {
+    "target": "jordgubbe",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "julotta": {
+    "target": "julotta",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "kastspöet": {
+    "target": "kastspö",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "kompromissade": {
+    "target": "kompromissa",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "kör": {
+    "target": "kör",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "kräftor": {
+    "target": "kräfta",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "löjlig": {
+    "target": "löjlig",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "luciatåg": {
+    "target": "luciatåg",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "lutfisk": {
+    "target": "lutfisk",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "mammaledig": {
+    "target": "mammaledig",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "misstänksamhet": {
+    "target": "misstänksamhet",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "nyårsafton": {
+    "target": "nyårsafton",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "pappaledig": {
+    "target": "pappaledig",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "pingstafton": {
+    "target": "pingstafton",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "polkagris": {
+    "target": "polkagris",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "rödkål": {
+    "target": "rödkål",
+    "source": "redacción propia; contraste externo pendiente",
+    "status": "review_pending"
+  },
+  "sångerska": {
+    "target": "sångerska",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "skvallrade": {
+    "target": "skvallra",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "småtimmarna": {
+    "target": "småtimmarna",
+    "source": "SALDO småtimmarna..nn.1; SAG vol. 2, §71",
+    "status": "incorporated"
+  },
+  "svartsjuk": {
+    "target": "svartsjuk",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "turné": {
+    "target": "turné",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "våfflor": {
+    "target": "våffla",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
+  },
+  "valborgsmissoafton": {
+    "target": "valborgsmässoafton",
+    "source": "redacción propia; formas contrastadas con SALDO",
+    "status": "incorporated"
   }
 }

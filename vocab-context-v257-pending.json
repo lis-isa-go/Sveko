@@ -1,0 +1,6325 @@
+{
+  "totals": {
+    "A1": {
+      "cards": 1404,
+      "example": 1023,
+      "privateOnly": 335,
+      "illustrated": 22
+    },
+    "A2": {
+      "cards": 1404,
+      "example": 715,
+      "privateOnly": 327,
+      "illustrated": 8
+    },
+    "Folk": {
+      "cards": 634,
+      "example": 445,
+      "privateOnly": 155,
+      "illustrated": 10
+    },
+    "SFI": {
+      "cards": 639,
+      "example": 639,
+      "privateOnly": 0,
+      "illustrated": 0
+    }
+  },
+  "pending": [
+    {
+      "level": "A1",
+      "id": 4,
+      "lemma": "brunch"
+    },
+    {
+      "level": "A1",
+      "id": 5,
+      "lemma": "decimeter"
+    },
+    {
+      "level": "A1",
+      "id": 7,
+      "lemma": "ett"
+    },
+    {
+      "level": "A1",
+      "id": 8,
+      "lemma": "Europa"
+    },
+    {
+      "level": "A1",
+      "id": 11,
+      "lemma": "femtio"
+    },
+    {
+      "level": "A1",
+      "id": 15,
+      "lemma": "främre"
+    },
+    {
+      "level": "A1",
+      "id": 17,
+      "lemma": "fyrtio"
+    },
+    {
+      "level": "A1",
+      "id": 21,
+      "lemma": "hekto"
+    },
+    {
+      "level": "A1",
+      "id": 23,
+      "lemma": "hundra"
+    },
+    {
+      "level": "A1",
+      "id": 24,
+      "lemma": "hundratusen"
+    },
+    {
+      "level": "A1",
+      "id": 26,
+      "lemma": "inrikesminister"
+    },
+    {
+      "level": "A1",
+      "id": 27,
+      "lemma": "inrikespolitik"
+    },
+    {
+      "level": "A1",
+      "id": 29,
+      "lemma": "Kina"
+    },
+    {
+      "level": "A1",
+      "id": 30,
+      "lemma": "kvällsmål"
+    },
+    {
+      "level": "A1",
+      "id": 33,
+      "lemma": "miljard"
+    },
+    {
+      "level": "A1",
+      "id": 34,
+      "lemma": "miljon"
+    },
+    {
+      "level": "A1",
+      "id": 35,
+      "lemma": "milligram"
+    },
+    {
+      "level": "A1",
+      "id": 36,
+      "lemma": "millimeter"
+    },
+    {
+      "level": "A1",
+      "id": 38,
+      "lemma": "månadsskifte"
+    },
+    {
+      "level": "A1",
+      "id": 39,
+      "lemma": "nia"
+    },
+    {
+      "level": "A1",
+      "id": 41,
+      "lemma": "nionde"
+    },
+    {
+      "level": "A1",
+      "id": 42,
+      "lemma": "nittio"
+    },
+    {
+      "level": "A1",
+      "id": 44,
+      "lemma": "nordost"
+    },
+    {
+      "level": "A1",
+      "id": 46,
+      "lemma": "pingst"
+    },
+    {
+      "level": "A1",
+      "id": 47,
+      "lemma": "Polen"
+    },
+    {
+      "level": "A1",
+      "id": 50,
+      "lemma": "sexa"
+    },
+    {
+      "level": "A1",
+      "id": 51,
+      "lemma": "sextio"
+    },
+    {
+      "level": "A1",
+      "id": 52,
+      "lemma": "sexton"
+    },
+    {
+      "level": "A1",
+      "id": 54,
+      "lemma": "sjua"
+    },
+    {
+      "level": "A1",
+      "id": 55,
+      "lemma": "sjunde"
+    },
+    {
+      "level": "A1",
+      "id": 56,
+      "lemma": "sjuttio"
+    },
+    {
+      "level": "A1",
+      "id": 58,
+      "lemma": "sjätte"
+    },
+    {
+      "level": "A1",
+      "id": 61,
+      "lemma": "Storbritannien"
+    },
+    {
+      "level": "A1",
+      "id": 62,
+      "lemma": "syd"
+    },
+    {
+      "level": "A1",
+      "id": 63,
+      "lemma": "sydväst"
+    },
+    {
+      "level": "A1",
+      "id": 64,
+      "lemma": "sydöst"
+    },
+    {
+      "level": "A1",
+      "id": 65,
+      "lemma": "syssling"
+    },
+    {
+      "level": "A1",
+      "id": 68,
+      "lemma": "tionde"
+    },
+    {
+      "level": "A1",
+      "id": 69,
+      "lemma": "tiotusen"
+    },
+    {
+      "level": "A1",
+      "id": 74,
+      "lemma": "trettio"
+    },
+    {
+      "level": "A1",
+      "id": 78,
+      "lemma": "utbildningsminister"
+    },
+    {
+      "level": "A1",
+      "id": 80,
+      "lemma": "åtta (sustantivo)"
+    },
+    {
+      "level": "A1",
+      "id": 81,
+      "lemma": "åtta (numeral)"
+    },
+    {
+      "level": "A1",
+      "id": 82,
+      "lemma": "åttio"
+    },
+    {
+      "level": "A1",
+      "id": 83,
+      "lemma": "åttonde"
+    },
+    {
+      "level": "A1",
+      "id": 84,
+      "lemma": "änkeman"
+    },
+    {
+      "level": "A1",
+      "id": 91,
+      "lemma": "dess"
+    },
+    {
+      "level": "A1",
+      "id": 92,
+      "lemma": "det"
+    },
+    {
+      "level": "A1",
+      "id": 93,
+      "lemma": "en"
+    },
+    {
+      "level": "A1",
+      "id": 94,
+      "lemma": "som (pronombre)"
+    },
+    {
+      "level": "A1",
+      "id": 107,
+      "lemma": "den (artículo)"
+    },
+    {
+      "level": "A1",
+      "id": 108,
+      "lemma": "ett (artículo)"
+    },
+    {
+      "level": "A1",
+      "id": 109,
+      "lemma": "analog"
+    },
+    {
+      "level": "A1",
+      "id": 110,
+      "lemma": "unna"
+    },
+    {
+      "level": "A1",
+      "id": 114,
+      "lemma": "man (pronombre)"
+    },
+    {
+      "level": "A1",
+      "id": 115,
+      "lemma": "de (determinante)"
+    },
+    {
+      "level": "A1",
+      "id": 117,
+      "lemma": "så (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 118,
+      "lemma": "som (conjunción)"
+    },
+    {
+      "level": "A1",
+      "id": 121,
+      "lemma": "de (pronombre)"
+    },
+    {
+      "level": "A1",
+      "id": 124,
+      "lemma": "det (artículo)"
+    },
+    {
+      "level": "A1",
+      "id": 128,
+      "lemma": "mycket (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 132,
+      "lemma": "om (conjunción)"
+    },
+    {
+      "level": "A1",
+      "id": 146,
+      "lemma": "den (pronombre)"
+    },
+    {
+      "level": "A1",
+      "id": 147,
+      "lemma": "vad"
+    },
+    {
+      "level": "A1",
+      "id": 165,
+      "lemma": "än"
+    },
+    {
+      "level": "A1",
+      "id": 166,
+      "lemma": "bra (adjetivo)"
+    },
+    {
+      "level": "A1",
+      "id": 170,
+      "lemma": "upp"
+    },
+    {
+      "level": "A1",
+      "id": 178,
+      "lemma": "vår"
+    },
+    {
+      "level": "A1",
+      "id": 184,
+      "lemma": "ju"
+    },
+    {
+      "level": "A1",
+      "id": 185,
+      "lemma": "sedan"
+    },
+    {
+      "level": "A1",
+      "id": 186,
+      "lemma": "te sig"
+    },
+    {
+      "level": "A1",
+      "id": 187,
+      "lemma": "riva"
+    },
+    {
+      "level": "A1",
+      "id": 209,
+      "lemma": "ro"
+    },
+    {
+      "level": "A1",
+      "id": 221,
+      "lemma": "visa"
+    },
+    {
+      "level": "A1",
+      "id": 241,
+      "lemma": "dock"
+    },
+    {
+      "level": "A1",
+      "id": 244,
+      "lemma": "regering"
+    },
+    {
+      "level": "A1",
+      "id": 245,
+      "lemma": "fram"
+    },
+    {
+      "level": "A1",
+      "id": 249,
+      "lemma": "utan (conjunción)"
+    },
+    {
+      "level": "A1",
+      "id": 272,
+      "lemma": "slag"
+    },
+    {
+      "level": "A1",
+      "id": 282,
+      "lemma": "så (conjunción)"
+    },
+    {
+      "level": "A1",
+      "id": 291,
+      "lemma": "kapa"
+    },
+    {
+      "level": "A1",
+      "id": 293,
+      "lemma": "blogg"
+    },
+    {
+      "level": "A1",
+      "id": 295,
+      "lemma": "som (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 301,
+      "lemma": "för (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 313,
+      "lemma": "politisk"
+    },
+    {
+      "level": "A1",
+      "id": 317,
+      "lemma": "inlägg"
+    },
+    {
+      "level": "A1",
+      "id": 354,
+      "lemma": "utveckling"
+    },
+    {
+      "level": "A1",
+      "id": 358,
+      "lemma": "ner (partícula)"
+    },
+    {
+      "level": "A1",
+      "id": 369,
+      "lemma": "igen"
+    },
+    {
+      "level": "A1",
+      "id": 377,
+      "lemma": "bort"
+    },
+    {
+      "level": "A1",
+      "id": 382,
+      "lemma": "ämna"
+    },
+    {
+      "level": "A1",
+      "id": 384,
+      "lemma": "miljon (sustantivo)"
+    },
+    {
+      "level": "A1",
+      "id": 385,
+      "lemma": "vidare"
+    },
+    {
+      "level": "A1",
+      "id": 388,
+      "lemma": "varenda"
+    },
+    {
+      "level": "A1",
+      "id": 397,
+      "lemma": "beta"
+    },
+    {
+      "level": "A1",
+      "id": 400,
+      "lemma": "bra (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 406,
+      "lemma": "åta sig"
+    },
+    {
+      "level": "A1",
+      "id": 426,
+      "lemma": "en (pronombre)"
+    },
+    {
+      "level": "A1",
+      "id": 435,
+      "lemma": "procent"
+    },
+    {
+      "level": "A1",
+      "id": 438,
+      "lemma": "ätt"
+    },
+    {
+      "level": "A1",
+      "id": 441,
+      "lemma": "rätt (sustantivo)"
+    },
+    {
+      "level": "A1",
+      "id": 460,
+      "lemma": "debatt"
+    },
+    {
+      "level": "A1",
+      "id": 464,
+      "lemma": "europeisk"
+    },
+    {
+      "level": "A1",
+      "id": 466,
+      "lemma": "orm"
+    },
+    {
+      "level": "A1",
+      "id": 469,
+      "lemma": "makt"
+    },
+    {
+      "level": "A1",
+      "id": 472,
+      "lemma": "kvar"
+    },
+    {
+      "level": "A1",
+      "id": 477,
+      "lemma": "krav"
+    },
+    {
+      "level": "A1",
+      "id": 479,
+      "lemma": "riksdag"
+    },
+    {
+      "level": "A1",
+      "id": 490,
+      "lemma": "medium"
+    },
+    {
+      "level": "A1",
+      "id": 497,
+      "lemma": "oktober"
+    },
+    {
+      "level": "A1",
+      "id": 499,
+      "lemma": "organisation"
+    },
+    {
+      "level": "A1",
+      "id": 507,
+      "lemma": "rättighet"
+    },
+    {
+      "level": "A1",
+      "id": 511,
+      "lemma": "därmed"
+    },
+    {
+      "level": "A1",
+      "id": 512,
+      "lemma": "med (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 516,
+      "lemma": "februari"
+    },
+    {
+      "level": "A1",
+      "id": 530,
+      "lemma": "rätt (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 532,
+      "lemma": "ledning"
+    },
+    {
+      "level": "A1",
+      "id": 541,
+      "lemma": "direkt"
+    },
+    {
+      "level": "A1",
+      "id": 548,
+      "lemma": "rad"
+    },
+    {
+      "level": "A1",
+      "id": 549,
+      "lemma": "faktum"
+    },
+    {
+      "level": "A1",
+      "id": 553,
+      "lemma": "rätt (adjetivo)"
+    },
+    {
+      "level": "A1",
+      "id": 559,
+      "lemma": "myndighet"
+    },
+    {
+      "level": "A1",
+      "id": 560,
+      "lemma": "nummer"
+    },
+    {
+      "level": "A1",
+      "id": 561,
+      "lemma": "allmän"
+    },
+    {
+      "level": "A1",
+      "id": 567,
+      "lemma": "driva"
+    },
+    {
+      "level": "A1",
+      "id": 571,
+      "lemma": "ifrån"
+    },
+    {
+      "level": "A1",
+      "id": 572,
+      "lemma": "länka"
+    },
+    {
+      "level": "A1",
+      "id": 576,
+      "lemma": "amerikansk"
+    },
+    {
+      "level": "A1",
+      "id": 587,
+      "lemma": "dom (sustantivo)"
+    },
+    {
+      "level": "A1",
+      "id": 596,
+      "lemma": "såsom"
+    },
+    {
+      "level": "A1",
+      "id": 598,
+      "lemma": "gram"
+    },
+    {
+      "level": "A1",
+      "id": 608,
+      "lemma": "utgöra"
+    },
+    {
+      "level": "A1",
+      "id": 609,
+      "lemma": "politiker"
+    },
+    {
+      "level": "A1",
+      "id": 626,
+      "lemma": "bildning"
+    },
+    {
+      "level": "A1",
+      "id": 630,
+      "lemma": "offentlig"
+    },
+    {
+      "level": "A1",
+      "id": 635,
+      "lemma": "mänsklig"
+    },
+    {
+      "level": "A1",
+      "id": 636,
+      "lemma": "demokrati"
+    },
+    {
+      "level": "A1",
+      "id": 643,
+      "lemma": "enskild"
+    },
+    {
+      "level": "A1",
+      "id": 644,
+      "lemma": "rätt (partícula)"
+    },
+    {
+      "level": "A1",
+      "id": 648,
+      "lemma": "mission"
+    },
+    {
+      "level": "A1",
+      "id": 650,
+      "lemma": "kommission"
+    },
+    {
+      "level": "A1",
+      "id": 651,
+      "lemma": "ort"
+    },
+    {
+      "level": "A1",
+      "id": 665,
+      "lemma": "samarbete"
+    },
+    {
+      "level": "A1",
+      "id": 668,
+      "lemma": "nära (adjetivo)"
+    },
+    {
+      "level": "A1",
+      "id": 674,
+      "lemma": "hov"
+    },
+    {
+      "level": "A1",
+      "id": 676,
+      "lemma": "bidra"
+    },
+    {
+      "level": "A1",
+      "id": 678,
+      "lemma": "luta"
+    },
+    {
+      "level": "A1",
+      "id": 684,
+      "lemma": "socialdemokrat"
+    },
+    {
+      "level": "A1",
+      "id": 687,
+      "lemma": "dels"
+    },
+    {
+      "level": "A1",
+      "id": 696,
+      "lemma": "rösta"
+    },
+    {
+      "level": "A1",
+      "id": 701,
+      "lemma": "kommentera"
+    },
+    {
+      "level": "A1",
+      "id": 715,
+      "lemma": "brott"
+    },
+    {
+      "level": "A1",
+      "id": 720,
+      "lemma": "hävda"
+    },
+    {
+      "level": "A1",
+      "id": 723,
+      "lemma": "enhet"
+    },
+    {
+      "level": "A1",
+      "id": 729,
+      "lemma": "sats"
+    },
+    {
+      "level": "A1",
+      "id": 730,
+      "lemma": "medlemsstat"
+    },
+    {
+      "level": "A1",
+      "id": 737,
+      "lemma": "medborgare"
+    },
+    {
+      "level": "A1",
+      "id": 740,
+      "lemma": "miljard (sustantivo)"
+    },
+    {
+      "level": "A1",
+      "id": 744,
+      "lemma": "drag"
+    },
+    {
+      "level": "A1",
+      "id": 746,
+      "lemma": "författare"
+    },
+    {
+      "level": "A1",
+      "id": 747,
+      "lemma": "tillgång"
+    },
+    {
+      "level": "A1",
+      "id": 752,
+      "lemma": "lokal"
+    },
+    {
+      "level": "A1",
+      "id": 753,
+      "lemma": "ytterligare (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 755,
+      "lemma": "införa"
+    },
+    {
+      "level": "A1",
+      "id": 756,
+      "lemma": "ledare"
+    },
+    {
+      "level": "A1",
+      "id": 760,
+      "lemma": "hemma"
+    },
+    {
+      "level": "A1",
+      "id": 763,
+      "lemma": "efter (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 765,
+      "lemma": "tro (sustantivo)"
+    },
+    {
+      "level": "A1",
+      "id": 767,
+      "lemma": "lätt (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 768,
+      "lemma": "sann"
+    },
+    {
+      "level": "A1",
+      "id": 770,
+      "lemma": "demokrat"
+    },
+    {
+      "level": "A1",
+      "id": 771,
+      "lemma": "bolag"
+    },
+    {
+      "level": "A1",
+      "id": 773,
+      "lemma": "kritik"
+    },
+    {
+      "level": "A1",
+      "id": 775,
+      "lemma": "jude"
+    },
+    {
+      "level": "A1",
+      "id": 778,
+      "lemma": "kamp"
+    },
+    {
+      "level": "A1",
+      "id": 781,
+      "lemma": "spelare"
+    },
+    {
+      "level": "A1",
+      "id": 788,
+      "lemma": "konstatera"
+    },
+    {
+      "level": "A1",
+      "id": 791,
+      "lemma": "nuvarande"
+    },
+    {
+      "level": "A1",
+      "id": 798,
+      "lemma": "besluta"
+    },
+    {
+      "level": "A1",
+      "id": 799,
+      "lemma": "befolkning"
+    },
+    {
+      "level": "A1",
+      "id": 801,
+      "lemma": "ro (sustantivo)"
+    },
+    {
+      "level": "A1",
+      "id": 804,
+      "lemma": "art"
+    },
+    {
+      "level": "A1",
+      "id": 806,
+      "lemma": "ond"
+    },
+    {
+      "level": "A1",
+      "id": 818,
+      "lemma": "ange"
+    },
+    {
+      "level": "A1",
+      "id": 828,
+      "lemma": "ek"
+    },
+    {
+      "level": "A1",
+      "id": 840,
+      "lemma": "skott"
+    },
+    {
+      "level": "A1",
+      "id": 846,
+      "lemma": "borgare"
+    },
+    {
+      "level": "A1",
+      "id": 849,
+      "lemma": "tysk"
+    },
+    {
+      "level": "A1",
+      "id": 854,
+      "lemma": "bestämmelse"
+    },
+    {
+      "level": "A1",
+      "id": 859,
+      "lemma": "resurs"
+    },
+    {
+      "level": "A1",
+      "id": 863,
+      "lemma": "argument"
+    },
+    {
+      "level": "A1",
+      "id": 869,
+      "lemma": "våld"
+    },
+    {
+      "level": "A1",
+      "id": 876,
+      "lemma": "visst"
+    },
+    {
+      "level": "A1",
+      "id": 881,
+      "lemma": "tillbaka (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 883,
+      "lemma": "president"
+    },
+    {
+      "level": "A1",
+      "id": 891,
+      "lemma": "så kallad"
+    },
+    {
+      "level": "A1",
+      "id": 893,
+      "lemma": "ande"
+    },
+    {
+      "level": "A1",
+      "id": 894,
+      "lemma": "bilda"
+    },
+    {
+      "level": "A1",
+      "id": 898,
+      "lemma": "innehåll"
+    },
+    {
+      "level": "A1",
+      "id": 906,
+      "lemma": "samtidigt som"
+    },
+    {
+      "level": "A1",
+      "id": 908,
+      "lemma": "fel (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 909,
+      "lemma": "läge"
+    },
+    {
+      "level": "A1",
+      "id": 914,
+      "lemma": "styck"
+    },
+    {
+      "level": "A1",
+      "id": 915,
+      "lemma": "utskott"
+    },
+    {
+      "level": "A1",
+      "id": 916,
+      "lemma": "muslim"
+    },
+    {
+      "level": "A1",
+      "id": 918,
+      "lemma": "uppdrag"
+    },
+    {
+      "level": "A1",
+      "id": 920,
+      "lemma": "säkerhet"
+    },
+    {
+      "level": "A1",
+      "id": 928,
+      "lemma": "statlig"
+    },
+    {
+      "level": "A1",
+      "id": 930,
+      "lemma": "fel (adjetivo)"
+    },
+    {
+      "level": "A1",
+      "id": 934,
+      "lemma": "hot"
+    },
+    {
+      "level": "A1",
+      "id": 939,
+      "lemma": "omfatta"
+    },
+    {
+      "level": "A1",
+      "id": 941,
+      "lemma": "pelare"
+    },
+    {
+      "level": "A1",
+      "id": 943,
+      "lemma": "knappast"
+    },
+    {
+      "level": "A1",
+      "id": 945,
+      "lemma": "part"
+    },
+    {
+      "level": "A1",
+      "id": 951,
+      "lemma": "döda"
+    },
+    {
+      "level": "A1",
+      "id": 952,
+      "lemma": "stånd"
+    },
+    {
+      "level": "A1",
+      "id": 965,
+      "lemma": "tillåta"
+    },
+    {
+      "level": "A1",
+      "id": 967,
+      "lemma": "konsekvens"
+    },
+    {
+      "level": "A1",
+      "id": 970,
+      "lemma": "majoritet"
+    },
+    {
+      "level": "A1",
+      "id": 971,
+      "lemma": "domstol"
+    },
+    {
+      "level": "A1",
+      "id": 972,
+      "lemma": "ordförande"
+    },
+    {
+      "level": "A1",
+      "id": 975,
+      "lemma": "herr"
+    },
+    {
+      "level": "A1",
+      "id": 976,
+      "lemma": "sekvens"
+    },
+    {
+      "level": "A1",
+      "id": 980,
+      "lemma": "journalist"
+    },
+    {
+      "level": "A1",
+      "id": 981,
+      "lemma": "kris"
+    },
+    {
+      "level": "A1",
+      "id": 982,
+      "lemma": "rycka"
+    },
+    {
+      "level": "A1",
+      "id": 984,
+      "lemma": "betydligt"
+    },
+    {
+      "level": "A1",
+      "id": 986,
+      "lemma": "band"
+    },
+    {
+      "level": "A1",
+      "id": 990,
+      "lemma": "igen (partícula)"
+    },
+    {
+      "level": "A1",
+      "id": 995,
+      "lemma": "global"
+    },
+    {
+      "level": "A1",
+      "id": 996,
+      "lemma": "mitt"
+    },
+    {
+      "level": "A1",
+      "id": 998,
+      "lemma": "ytterligare (adjetivo)"
+    },
+    {
+      "level": "A1",
+      "id": 999,
+      "lemma": "effektiv"
+    },
+    {
+      "level": "A1",
+      "id": 1000,
+      "lemma": "resa (verbo)"
+    },
+    {
+      "level": "A1",
+      "id": 1003,
+      "lemma": "list"
+    },
+    {
+      "level": "A1",
+      "id": 1005,
+      "lemma": "agera"
+    },
+    {
+      "level": "A1",
+      "id": 1009,
+      "lemma": "uppnå"
+    },
+    {
+      "level": "A1",
+      "id": 1011,
+      "lemma": "perspektiv"
+    },
+    {
+      "level": "A1",
+      "id": 1019,
+      "lemma": "sökning"
+    },
+    {
+      "level": "A1",
+      "id": 1020,
+      "lemma": "ökning"
+    },
+    {
+      "level": "A1",
+      "id": 1022,
+      "lemma": "rysk"
+    },
+    {
+      "level": "A1",
+      "id": 1030,
+      "lemma": "vika"
+    },
+    {
+      "level": "A1",
+      "id": 1035,
+      "lemma": "täcka"
+    },
+    {
+      "level": "A1",
+      "id": 1040,
+      "lemma": "ryck"
+    },
+    {
+      "level": "A1",
+      "id": 1042,
+      "lemma": "tydligen"
+    },
+    {
+      "level": "A1",
+      "id": 1046,
+      "lemma": "varken...eller"
+    },
+    {
+      "level": "A1",
+      "id": 1052,
+      "lemma": "grundläggande"
+    },
+    {
+      "level": "A1",
+      "id": 1062,
+      "lemma": "teknisk"
+    },
+    {
+      "level": "A1",
+      "id": 1067,
+      "lemma": "tillväxt"
+    },
+    {
+      "level": "A1",
+      "id": 1070,
+      "lemma": "bidrag"
+    },
+    {
+      "level": "A1",
+      "id": 1071,
+      "lemma": "onsdag"
+    },
+    {
+      "level": "A1",
+      "id": 1074,
+      "lemma": "inte minst"
+    },
+    {
+      "level": "A1",
+      "id": 1075,
+      "lemma": "analys"
+    },
+    {
+      "level": "A1",
+      "id": 1077,
+      "lemma": "lagstiftning"
+    },
+    {
+      "level": "A1",
+      "id": 1078,
+      "lemma": "militär"
+    },
+    {
+      "level": "A1",
+      "id": 1079,
+      "lemma": "toppa"
+    },
+    {
+      "level": "A1",
+      "id": 1080,
+      "lemma": "sort"
+    },
+    {
+      "level": "A1",
+      "id": 1081,
+      "lemma": "fördel"
+    },
+    {
+      "level": "A1",
+      "id": 1083,
+      "lemma": "nyttja"
+    },
+    {
+      "level": "A1",
+      "id": 1084,
+      "lemma": "utnyttja"
+    },
+    {
+      "level": "A1",
+      "id": 1085,
+      "lemma": "teori"
+    },
+    {
+      "level": "A1",
+      "id": 1086,
+      "lemma": "fransk"
+    },
+    {
+      "level": "A1",
+      "id": 1088,
+      "lemma": "samling"
+    },
+    {
+      "level": "A1",
+      "id": 1092,
+      "lemma": "modell"
+    },
+    {
+      "level": "A1",
+      "id": 1103,
+      "lemma": "fast (conjunción)"
+    },
+    {
+      "level": "A1",
+      "id": 1109,
+      "lemma": "ägna"
+    },
+    {
+      "level": "A1",
+      "id": 1111,
+      "lemma": "poäng"
+    },
+    {
+      "level": "A1",
+      "id": 1112,
+      "lemma": "satsa"
+    },
+    {
+      "level": "A1",
+      "id": 1113,
+      "lemma": "moderat"
+    },
+    {
+      "level": "A1",
+      "id": 1123,
+      "lemma": "sedan (conjunción)"
+    },
+    {
+      "level": "A1",
+      "id": 1126,
+      "lemma": "fram (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 1129,
+      "lemma": "unge"
+    },
+    {
+      "level": "A1",
+      "id": 1131,
+      "lemma": "vikt"
+    },
+    {
+      "level": "A1",
+      "id": 1136,
+      "lemma": "mycket (pronombre)"
+    },
+    {
+      "level": "A1",
+      "id": 1138,
+      "lemma": "igång"
+    },
+    {
+      "level": "A1",
+      "id": 1139,
+      "lemma": "vändning"
+    },
+    {
+      "level": "A1",
+      "id": 1140,
+      "lemma": "antingen...eller"
+    },
+    {
+      "level": "A1",
+      "id": 1141,
+      "lemma": "föda"
+    },
+    {
+      "level": "A1",
+      "id": 1143,
+      "lemma": "arbetare"
+    },
+    {
+      "level": "A1",
+      "id": 1147,
+      "lemma": "församling"
+    },
+    {
+      "level": "A1",
+      "id": 1152,
+      "lemma": "fast (partícula)"
+    },
+    {
+      "level": "A1",
+      "id": 1153,
+      "lemma": "påpeka"
+    },
+    {
+      "level": "A1",
+      "id": 1154,
+      "lemma": "bättra"
+    },
+    {
+      "level": "A1",
+      "id": 1157,
+      "lemma": "samtlig"
+    },
+    {
+      "level": "A1",
+      "id": 1161,
+      "lemma": "grepp"
+    },
+    {
+      "level": "A1",
+      "id": 1163,
+      "lemma": "utsätta"
+    },
+    {
+      "level": "A1",
+      "id": 1167,
+      "lemma": "revolution"
+    },
+    {
+      "level": "A1",
+      "id": 1175,
+      "lemma": "siffra"
+    },
+    {
+      "level": "A1",
+      "id": 1177,
+      "lemma": "än (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 1179,
+      "lemma": "absolut"
+    },
+    {
+      "level": "A1",
+      "id": 1180,
+      "lemma": "eka"
+    },
+    {
+      "level": "A1",
+      "id": 1183,
+      "lemma": "förmodligen"
+    },
+    {
+      "level": "A1",
+      "id": 1188,
+      "lemma": "union"
+    },
+    {
+      "level": "A1",
+      "id": 1189,
+      "lemma": "kommande"
+    },
+    {
+      "level": "A1",
+      "id": 1192,
+      "lemma": "vis"
+    },
+    {
+      "level": "A1",
+      "id": 1193,
+      "lemma": "strid"
+    },
+    {
+      "level": "A1",
+      "id": 1194,
+      "lemma": "sända"
+    },
+    {
+      "level": "A1",
+      "id": 1196,
+      "lemma": "bedriva"
+    },
+    {
+      "level": "A1",
+      "id": 1197,
+      "lemma": "etcetera"
+    },
+    {
+      "level": "A1",
+      "id": 1198,
+      "lemma": "anföra"
+    },
+    {
+      "level": "A1",
+      "id": 1205,
+      "lemma": "konst"
+    },
+    {
+      "level": "A1",
+      "id": 1207,
+      "lemma": "allvar"
+    },
+    {
+      "level": "A1",
+      "id": 1212,
+      "lemma": "tillämpa"
+    },
+    {
+      "level": "A1",
+      "id": 1216,
+      "lemma": "position"
+    },
+    {
+      "level": "A1",
+      "id": 1218,
+      "lemma": "omfattande"
+    },
+    {
+      "level": "A1",
+      "id": 1220,
+      "lemma": "kritisera"
+    },
+    {
+      "level": "A1",
+      "id": 1223,
+      "lemma": "oerhört"
+    },
+    {
+      "level": "A1",
+      "id": 1226,
+      "lemma": "islam"
+    },
+    {
+      "level": "A1",
+      "id": 1230,
+      "lemma": "meter"
+    },
+    {
+      "level": "A1",
+      "id": 1231,
+      "lemma": "evolution"
+    },
+    {
+      "level": "A1",
+      "id": 1234,
+      "lemma": "värdering"
+    },
+    {
+      "level": "A1",
+      "id": 1236,
+      "lemma": "ersättning"
+    },
+    {
+      "level": "A1",
+      "id": 1238,
+      "lemma": "självklart"
+    },
+    {
+      "level": "A1",
+      "id": 1240,
+      "lemma": "ting"
+    },
+    {
+      "level": "A1",
+      "id": 1242,
+      "lemma": "strategi"
+    },
+    {
+      "level": "A1",
+      "id": 1243,
+      "lemma": "dyka"
+    },
+    {
+      "level": "A1",
+      "id": 1250,
+      "lemma": "finansiell"
+    },
+    {
+      "level": "A1",
+      "id": 1251,
+      "lemma": "ständigt"
+    },
+    {
+      "level": "A1",
+      "id": 1255,
+      "lemma": "allians"
+    },
+    {
+      "level": "A1",
+      "id": 1256,
+      "lemma": "faktor"
+    },
+    {
+      "level": "A1",
+      "id": 1257,
+      "lemma": "kvalitet"
+    },
+    {
+      "level": "A1",
+      "id": 1258,
+      "lemma": "upp (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 1264,
+      "lemma": "framgå"
+    },
+    {
+      "level": "A1",
+      "id": 1265,
+      "lemma": "judisk"
+    },
+    {
+      "level": "A1",
+      "id": 1274,
+      "lemma": "visserligen"
+    },
+    {
+      "level": "A1",
+      "id": 1277,
+      "lemma": "tillgänglig"
+    },
+    {
+      "level": "A1",
+      "id": 1281,
+      "lemma": "aktion"
+    },
+    {
+      "level": "A1",
+      "id": 1283,
+      "lemma": "relativt"
+    },
+    {
+      "level": "A1",
+      "id": 1292,
+      "lemma": "givare"
+    },
+    {
+      "level": "A1",
+      "id": 1295,
+      "lemma": "rättelse"
+    },
+    {
+      "level": "A1",
+      "id": 1296,
+      "lemma": "delvis"
+    },
+    {
+      "level": "A1",
+      "id": 1297,
+      "lemma": "medföra"
+    },
+    {
+      "level": "A1",
+      "id": 1298,
+      "lemma": "ifrågasätta"
+    },
+    {
+      "level": "A1",
+      "id": 1300,
+      "lemma": "län"
+    },
+    {
+      "level": "A1",
+      "id": 1302,
+      "lemma": "medveten"
+    },
+    {
+      "level": "A1",
+      "id": 1303,
+      "lemma": "serie"
+    },
+    {
+      "level": "A1",
+      "id": 1304,
+      "lemma": "rimlig"
+    },
+    {
+      "level": "A1",
+      "id": 1305,
+      "lemma": "ty"
+    },
+    {
+      "level": "A1",
+      "id": 1306,
+      "lemma": "invandrare"
+    },
+    {
+      "level": "A1",
+      "id": 1308,
+      "lemma": "direktiv"
+    },
+    {
+      "level": "A1",
+      "id": 1310,
+      "lemma": "tiga"
+    },
+    {
+      "level": "A1",
+      "id": 1313,
+      "lemma": "vag"
+    },
+    {
+      "level": "A1",
+      "id": 1316,
+      "lemma": "ner (adverbio)"
+    },
+    {
+      "level": "A1",
+      "id": 1320,
+      "lemma": "kategori"
+    },
+    {
+      "level": "A1",
+      "id": 1321,
+      "lemma": "brittisk"
+    },
+    {
+      "level": "A1",
+      "id": 1329,
+      "lemma": "inkomst"
+    },
+    {
+      "level": "A1",
+      "id": 1336,
+      "lemma": "slutligen"
+    },
+    {
+      "level": "A1",
+      "id": 1338,
+      "lemma": "muslimsk"
+    },
+    {
+      "level": "A1",
+      "id": 1339,
+      "lemma": "vetenskaplig"
+    },
+    {
+      "level": "A1",
+      "id": 1341,
+      "lemma": "framtida"
+    },
+    {
+      "level": "A1",
+      "id": 1343,
+      "lemma": "fast (adjetivo)"
+    },
+    {
+      "level": "A1",
+      "id": 1344,
+      "lemma": "sexuell"
+    },
+    {
+      "level": "A1",
+      "id": 1346,
+      "lemma": "arbetsmarknad"
+    },
+    {
+      "level": "A1",
+      "id": 1349,
+      "lemma": "extra"
+    },
+    {
+      "level": "A1",
+      "id": 1350,
+      "lemma": "offer"
+    },
+    {
+      "level": "A1",
+      "id": 1351,
+      "lemma": "sektor"
+    },
+    {
+      "level": "A1",
+      "id": 1352,
+      "lemma": "vinst"
+    },
+    {
+      "level": "A1",
+      "id": 1354,
+      "lemma": "inflytande"
+    },
+    {
+      "level": "A1",
+      "id": 1355,
+      "lemma": "budskap"
+    },
+    {
+      "level": "A1",
+      "id": 1356,
+      "lemma": "klicka"
+    },
+    {
+      "level": "A1",
+      "id": 1358,
+      "lemma": "världskrig"
+    },
+    {
+      "level": "A1",
+      "id": 1360,
+      "lemma": "självklar"
+    },
+    {
+      "level": "A1",
+      "id": 1363,
+      "lemma": "regional"
+    },
+    {
+      "level": "A1",
+      "id": 1365,
+      "lemma": "karaktär"
+    },
+    {
+      "level": "A1",
+      "id": 1367,
+      "lemma": "omkring"
+    },
+    {
+      "level": "A1",
+      "id": 1373,
+      "lemma": "motsvarande"
+    },
+    {
+      "level": "A1",
+      "id": 1374,
+      "lemma": "synas"
+    },
+    {
+      "level": "A1",
+      "id": 1377,
+      "lemma": "samman"
+    },
+    {
+      "level": "A1",
+      "id": 1378,
+      "lemma": "ända"
+    },
+    {
+      "level": "A1",
+      "id": 1379,
+      "lemma": "ledamot"
+    },
+    {
+      "level": "A1",
+      "id": 1381,
+      "lemma": "civil"
+    },
+    {
+      "level": "A1",
+      "id": 1382,
+      "lemma": "uppenbar"
+    },
+    {
+      "level": "A1",
+      "id": 1384,
+      "lemma": "arbetslöshet"
+    },
+    {
+      "level": "A1",
+      "id": 1389,
+      "lemma": "initiativ"
+    },
+    {
+      "level": "A1",
+      "id": 1390,
+      "lemma": "fastställa"
+    },
+    {
+      "level": "A1",
+      "id": 1391,
+      "lemma": "parlament"
+    },
+    {
+      "level": "A1",
+      "id": 1392,
+      "lemma": "säsong"
+    },
+    {
+      "level": "A1",
+      "id": 1395,
+      "lemma": "hota"
+    },
+    {
+      "level": "A1",
+      "id": 1396,
+      "lemma": "tusentals"
+    },
+    {
+      "level": "A1",
+      "id": 1399,
+      "lemma": "version"
+    },
+    {
+      "level": "A1",
+      "id": 1400,
+      "lemma": "existera"
+    },
+    {
+      "level": "A2",
+      "id": 2,
+      "lemma": "rikta"
+    },
+    {
+      "level": "A2",
+      "id": 6,
+      "lemma": "öst"
+    },
+    {
+      "level": "A2",
+      "id": 11,
+      "lemma": "vetenskap"
+    },
+    {
+      "level": "A2",
+      "id": 13,
+      "lemma": "handel"
+    },
+    {
+      "level": "A2",
+      "id": 14,
+      "lemma": "sträckning"
+    },
+    {
+      "level": "A2",
+      "id": 16,
+      "lemma": "redovisa"
+    },
+    {
+      "level": "A2",
+      "id": 17,
+      "lemma": "uttalande"
+    },
+    {
+      "level": "A2",
+      "id": 19,
+      "lemma": "para"
+    },
+    {
+      "level": "A2",
+      "id": 28,
+      "lemma": "omständighet"
+    },
+    {
+      "level": "A2",
+      "id": 31,
+      "lemma": "begära"
+    },
+    {
+      "level": "A2",
+      "id": 33,
+      "lemma": "producera"
+    },
+    {
+      "level": "A2",
+      "id": 34,
+      "lemma": "utsträckning"
+    },
+    {
+      "level": "A2",
+      "id": 35,
+      "lemma": "anonym"
+    },
+    {
+      "level": "A2",
+      "id": 36,
+      "lemma": "begå"
+    },
+    {
+      "level": "A2",
+      "id": 38,
+      "lemma": "institution"
+    },
+    {
+      "level": "A2",
+      "id": 44,
+      "lemma": "industri"
+    },
+    {
+      "level": "A2",
+      "id": 47,
+      "lemma": "nordisk"
+    },
+    {
+      "level": "A2",
+      "id": 49,
+      "lemma": "akta"
+    },
+    {
+      "level": "A2",
+      "id": 50,
+      "lemma": "förhandling"
+    },
+    {
+      "level": "A2",
+      "id": 60,
+      "lemma": "israelisk"
+    },
+    {
+      "level": "A2",
+      "id": 61,
+      "lemma": "drygt"
+    },
+    {
+      "level": "A2",
+      "id": 63,
+      "lemma": "bloggare"
+    },
+    {
+      "level": "A2",
+      "id": 66,
+      "lemma": "kritisk"
+    },
+    {
+      "level": "A2",
+      "id": 72,
+      "lemma": "piratparti"
+    },
+    {
+      "level": "A2",
+      "id": 74,
+      "lemma": "otroligt"
+    },
+    {
+      "level": "A2",
+      "id": 80,
+      "lemma": "dansk"
+    },
+    {
+      "level": "A2",
+      "id": 81,
+      "lemma": "vidta"
+    },
+    {
+      "level": "A2",
+      "id": 82,
+      "lemma": "reda"
+    },
+    {
+      "level": "A2",
+      "id": 83,
+      "lemma": "mana"
+    },
+    {
+      "level": "A2",
+      "id": 84,
+      "lemma": "väljare"
+    },
+    {
+      "level": "A2",
+      "id": 90,
+      "lemma": "vänsterparti"
+    },
+    {
+      "level": "A2",
+      "id": 92,
+      "lemma": "användare"
+    },
+    {
+      "level": "A2",
+      "id": 93,
+      "lemma": "inre"
+    },
+    {
+      "level": "A2",
+      "id": 94,
+      "lemma": "avslöja"
+    },
+    {
+      "level": "A2",
+      "id": 98,
+      "lemma": "utmaning"
+    },
+    {
+      "level": "A2",
+      "id": 100,
+      "lemma": "konkurrens"
+    },
+    {
+      "level": "A2",
+      "id": 106,
+      "lemma": "ana"
+    },
+    {
+      "level": "A2",
+      "id": 107,
+      "lemma": "inställning"
+    },
+    {
+      "level": "A2",
+      "id": 108,
+      "lemma": "armé"
+    },
+    {
+      "level": "A2",
+      "id": 110,
+      "lemma": "pröva"
+    },
+    {
+      "level": "A2",
+      "id": 111,
+      "lemma": "egenskap"
+    },
+    {
+      "level": "A2",
+      "id": 113,
+      "lemma": "liberal"
+    },
+    {
+      "level": "A2",
+      "id": 117,
+      "lemma": "unik"
+    },
+    {
+      "level": "A2",
+      "id": 124,
+      "lemma": "bevisa"
+    },
+    {
+      "level": "A2",
+      "id": 128,
+      "lemma": "investering"
+    },
+    {
+      "level": "A2",
+      "id": 130,
+      "lemma": "försäljning"
+    },
+    {
+      "level": "A2",
+      "id": 134,
+      "lemma": "palestinier"
+    },
+    {
+      "level": "A2",
+      "id": 135,
+      "lemma": "utrymme"
+    },
+    {
+      "level": "A2",
+      "id": 140,
+      "lemma": "aktör"
+    },
+    {
+      "level": "A2",
+      "id": 141,
+      "lemma": "klassisk"
+    },
+    {
+      "level": "A2",
+      "id": 145,
+      "lemma": "beröra"
+    },
+    {
+      "level": "A2",
+      "id": 146,
+      "lemma": "palestinsk"
+    },
+    {
+      "level": "A2",
+      "id": 148,
+      "lemma": "kapital"
+    },
+    {
+      "level": "A2",
+      "id": 150,
+      "lemma": "minister"
+    },
+    {
+      "level": "A2",
+      "id": 151,
+      "lemma": "anpassa"
+    },
+    {
+      "level": "A2",
+      "id": 155,
+      "lemma": "utgångspunkt"
+    },
+    {
+      "level": "A2",
+      "id": 156,
+      "lemma": "nätverk"
+    },
+    {
+      "level": "A2",
+      "id": 159,
+      "lemma": "hållbar"
+    },
+    {
+      "level": "A2",
+      "id": 160,
+      "lemma": "begränsa"
+    },
+    {
+      "level": "A2",
+      "id": 161,
+      "lemma": "sikte"
+    },
+    {
+      "level": "A2",
+      "id": 163,
+      "lemma": "kvinnlig"
+    },
+    {
+      "level": "A2",
+      "id": 167,
+      "lemma": "betydande"
+    },
+    {
+      "level": "A2",
+      "id": 168,
+      "lemma": "skyldig"
+    },
+    {
+      "level": "A2",
+      "id": 170,
+      "lemma": "inflation"
+    },
+    {
+      "level": "A2",
+      "id": 172,
+      "lemma": "definition"
+    },
+    {
+      "level": "A2",
+      "id": 173,
+      "lemma": "uppmärksamhet"
+    },
+    {
+      "level": "A2",
+      "id": 177,
+      "lemma": "kommunal"
+    },
+    {
+      "level": "A2",
+      "id": 179,
+      "lemma": "herre"
+    },
+    {
+      "level": "A2",
+      "id": 181,
+      "lemma": "klimat"
+    },
+    {
+      "level": "A2",
+      "id": 182,
+      "lemma": "var"
+    },
+    {
+      "level": "A2",
+      "id": 183,
+      "lemma": "topp"
+    },
+    {
+      "level": "A2",
+      "id": 184,
+      "lemma": "troligen"
+    },
+    {
+      "level": "A2",
+      "id": 186,
+      "lemma": "främja"
+    },
+    {
+      "level": "A2",
+      "id": 187,
+      "lemma": "landsting"
+    },
+    {
+      "level": "A2",
+      "id": 190,
+      "lemma": "reform"
+    },
+    {
+      "level": "A2",
+      "id": 194,
+      "lemma": "uppenbarligen"
+    },
+    {
+      "level": "A2",
+      "id": 196,
+      "lemma": "socialdemokratisk"
+    },
+    {
+      "level": "A2",
+      "id": 197,
+      "lemma": "trupp"
+    },
+    {
+      "level": "A2",
+      "id": 200,
+      "lemma": "centerparti"
+    },
+    {
+      "level": "A2",
+      "id": 201,
+      "lemma": "förlust"
+    },
+    {
+      "level": "A2",
+      "id": 202,
+      "lemma": "själ"
+    },
+    {
+      "level": "A2",
+      "id": 203,
+      "lemma": "öde"
+    },
+    {
+      "level": "A2",
+      "id": 204,
+      "lemma": "mord"
+    },
+    {
+      "level": "A2",
+      "id": 206,
+      "lemma": "upphöra"
+    },
+    {
+      "level": "A2",
+      "id": 207,
+      "lemma": "folkparti"
+    },
+    {
+      "level": "A2",
+      "id": 213,
+      "lemma": "södra"
+    },
+    {
+      "level": "A2",
+      "id": 214,
+      "lemma": "fast"
+    },
+    {
+      "level": "A2",
+      "id": 216,
+      "lemma": "förordning"
+    },
+    {
+      "level": "A2",
+      "id": 218,
+      "lemma": "skuld"
+    },
+    {
+      "level": "A2",
+      "id": 223,
+      "lemma": "skrivning"
+    },
+    {
+      "level": "A2",
+      "id": 224,
+      "lemma": "yrkande"
+    },
+    {
+      "level": "A2",
+      "id": 227,
+      "lemma": "hänvisa"
+    },
+    {
+      "level": "A2",
+      "id": 232,
+      "lemma": "antagligen"
+    },
+    {
+      "level": "A2",
+      "id": 234,
+      "lemma": "stil"
+    },
+    {
+      "level": "A2",
+      "id": 235,
+      "lemma": "förbund"
+    },
+    {
+      "level": "A2",
+      "id": 236,
+      "lemma": "tolkning"
+    },
+    {
+      "level": "A2",
+      "id": 240,
+      "lemma": "motståndare"
+    },
+    {
+      "level": "A2",
+      "id": 246,
+      "lemma": "vare sig"
+    },
+    {
+      "level": "A2",
+      "id": 247,
+      "lemma": "äktenskap"
+    },
+    {
+      "level": "A2",
+      "id": 252,
+      "lemma": "delning"
+    },
+    {
+      "level": "A2",
+      "id": 253,
+      "lemma": "kapitalism"
+    },
+    {
+      "level": "A2",
+      "id": 257,
+      "lemma": "struktur"
+    },
+    {
+      "level": "A2",
+      "id": 258,
+      "lemma": "politiskt"
+    },
+    {
+      "level": "A2",
+      "id": 260,
+      "lemma": "mer eller mindre"
+    },
+    {
+      "level": "A2",
+      "id": 261,
+      "lemma": "främsta"
+    },
+    {
+      "level": "A2",
+      "id": 263,
+      "lemma": "visning"
+    },
+    {
+      "level": "A2",
+      "id": 268,
+      "lemma": "aspekt"
+    },
+    {
+      "level": "A2",
+      "id": 270,
+      "lemma": "felaktig"
+    },
+    {
+      "level": "A2",
+      "id": 274,
+      "lemma": "kinesisk"
+    },
+    {
+      "level": "A2",
+      "id": 277,
+      "lemma": "helhet"
+    },
+    {
+      "level": "A2",
+      "id": 278,
+      "lemma": "satsning"
+    },
+    {
+      "level": "A2",
+      "id": 279,
+      "lemma": "statistik"
+    },
+    {
+      "level": "A2",
+      "id": 281,
+      "lemma": "resonemang"
+    },
+    {
+      "level": "A2",
+      "id": 282,
+      "lemma": "förbud"
+    },
+    {
+      "level": "A2",
+      "id": 283,
+      "lemma": "dollar"
+    },
+    {
+      "level": "A2",
+      "id": 289,
+      "lemma": "överleva"
+    },
+    {
+      "level": "A2",
+      "id": 293,
+      "lemma": "näringsliv"
+    },
+    {
+      "level": "A2",
+      "id": 295,
+      "lemma": "förståelse"
+    },
+    {
+      "level": "A2",
+      "id": 296,
+      "lemma": "möjligen"
+    },
+    {
+      "level": "A2",
+      "id": 298,
+      "lemma": "konsument"
+    },
+    {
+      "level": "A2",
+      "id": 299,
+      "lemma": "framhålla"
+    },
+    {
+      "level": "A2",
+      "id": 302,
+      "lemma": "kön"
+    },
+    {
+      "level": "A2",
+      "id": 303,
+      "lemma": "slut"
+    },
+    {
+      "level": "A2",
+      "id": 306,
+      "lemma": "lån"
+    },
+    {
+      "level": "A2",
+      "id": 311,
+      "lemma": "övertygad"
+    },
+    {
+      "level": "A2",
+      "id": 312,
+      "lemma": "skit"
+    },
+    {
+      "level": "A2",
+      "id": 313,
+      "lemma": "tänkande"
+    },
+    {
+      "level": "A2",
+      "id": 315,
+      "lemma": "bruk"
+    },
+    {
+      "level": "A2",
+      "id": 317,
+      "lemma": "granska"
+    },
+    {
+      "level": "A2",
+      "id": 318,
+      "lemma": "i synnerhet"
+    },
+    {
+      "level": "A2",
+      "id": 321,
+      "lemma": "hinder"
+    },
+    {
+      "level": "A2",
+      "id": 323,
+      "lemma": "personligen"
+    },
+    {
+      "level": "A2",
+      "id": 324,
+      "lemma": "bana"
+    },
+    {
+      "level": "A2",
+      "id": 325,
+      "lemma": "reklam"
+    },
+    {
+      "level": "A2",
+      "id": 329,
+      "lemma": "artist"
+    },
+    {
+      "level": "A2",
+      "id": 331,
+      "lemma": "huruvida"
+    },
+    {
+      "level": "A2",
+      "id": 334,
+      "lemma": "ytterst"
+    },
+    {
+      "level": "A2",
+      "id": 335,
+      "lemma": "förbli"
+    },
+    {
+      "level": "A2",
+      "id": 340,
+      "lemma": "vänster"
+    },
+    {
+      "level": "A2",
+      "id": 341,
+      "lemma": "fartyg"
+    },
+    {
+      "level": "A2",
+      "id": 345,
+      "lemma": "ränta"
+    },
+    {
+      "level": "A2",
+      "id": 346,
+      "lemma": "proposition"
+    },
+    {
+      "level": "A2",
+      "id": 350,
+      "lemma": "berörd"
+    },
+    {
+      "level": "A2",
+      "id": 351,
+      "lemma": "avsikt"
+    },
+    {
+      "level": "A2",
+      "id": 353,
+      "lemma": "opposition"
+    },
+    {
+      "level": "A2",
+      "id": 355,
+      "lemma": "intryck"
+    },
+    {
+      "level": "A2",
+      "id": 356,
+      "lemma": "visa"
+    },
+    {
+      "level": "A2",
+      "id": 358,
+      "lemma": "ideologi"
+    },
+    {
+      "level": "A2",
+      "id": 359,
+      "lemma": "representant"
+    },
+    {
+      "level": "A2",
+      "id": 360,
+      "lemma": "tack"
+    },
+    {
+      "level": "A2",
+      "id": 361,
+      "lemma": "engagemang"
+    },
+    {
+      "level": "A2",
+      "id": 364,
+      "lemma": "överallt"
+    },
+    {
+      "level": "A2",
+      "id": 365,
+      "lemma": "gäng"
+    },
+    {
+      "level": "A2",
+      "id": 366,
+      "lemma": "träda"
+    },
+    {
+      "level": "A2",
+      "id": 369,
+      "lemma": "vad"
+    },
+    {
+      "level": "A2",
+      "id": 372,
+      "lemma": "representera"
+    },
+    {
+      "level": "A2",
+      "id": 373,
+      "lemma": "miljöparti"
+    },
+    {
+      "level": "A2",
+      "id": 379,
+      "lemma": "seriös"
+    },
+    {
+      "level": "A2",
+      "id": 380,
+      "lemma": "omedelbart"
+    },
+    {
+      "level": "A2",
+      "id": 383,
+      "lemma": "kommitté"
+    },
+    {
+      "level": "A2",
+      "id": 386,
+      "lemma": "högskola"
+    },
+    {
+      "level": "A2",
+      "id": 388,
+      "lemma": "integritet"
+    },
+    {
+      "level": "A2",
+      "id": 390,
+      "lemma": "organ"
+    },
+    {
+      "level": "A2",
+      "id": 393,
+      "lemma": "kvar"
+    },
+    {
+      "level": "A2",
+      "id": 398,
+      "lemma": "överenskommelse"
+    },
+    {
+      "level": "A2",
+      "id": 399,
+      "lemma": "kampanj"
+    },
+    {
+      "level": "A2",
+      "id": 400,
+      "lemma": "grej"
+    },
+    {
+      "level": "A2",
+      "id": 401,
+      "lemma": "åstadkomma"
+    },
+    {
+      "level": "A2",
+      "id": 402,
+      "lemma": "budget"
+    },
+    {
+      "level": "A2",
+      "id": 405,
+      "lemma": "press"
+    },
+    {
+      "level": "A2",
+      "id": 406,
+      "lemma": "digital"
+    },
+    {
+      "level": "A2",
+      "id": 407,
+      "lemma": "framstå"
+    },
+    {
+      "level": "A2",
+      "id": 413,
+      "lemma": "leverera"
+    },
+    {
+      "level": "A2",
+      "id": 414,
+      "lemma": "kompetens"
+    },
+    {
+      "level": "A2",
+      "id": 416,
+      "lemma": "långsiktig"
+    },
+    {
+      "level": "A2",
+      "id": 418,
+      "lemma": "gripa"
+    },
+    {
+      "level": "A2",
+      "id": 420,
+      "lemma": "evig"
+    },
+    {
+      "level": "A2",
+      "id": 421,
+      "lemma": "företrädare"
+    },
+    {
+      "level": "A2",
+      "id": 422,
+      "lemma": "etnisk"
+    },
+    {
+      "level": "A2",
+      "id": 423,
+      "lemma": "med andra ord"
+    },
+    {
+      "level": "A2",
+      "id": 427,
+      "lemma": "för"
+    },
+    {
+      "level": "A2",
+      "id": 428,
+      "lemma": "bereda"
+    },
+    {
+      "level": "A2",
+      "id": 431,
+      "lemma": "yta"
+    },
+    {
+      "level": "A2",
+      "id": 434,
+      "lemma": "föreligga"
+    },
+    {
+      "level": "A2",
+      "id": 435,
+      "lemma": "tillämpning"
+    },
+    {
+      "level": "A2",
+      "id": 436,
+      "lemma": "garantera"
+    },
+    {
+      "level": "A2",
+      "id": 437,
+      "lemma": "jakt"
+    },
+    {
+      "level": "A2",
+      "id": 438,
+      "lemma": "utse"
+    },
+    {
+      "level": "A2",
+      "id": 441,
+      "lemma": "konferens"
+    },
+    {
+      "level": "A2",
+      "id": 442,
+      "lemma": "framföra"
+    },
+    {
+      "level": "A2",
+      "id": 443,
+      "lemma": "runt"
+    },
+    {
+      "level": "A2",
+      "id": 444,
+      "lemma": "specifik"
+    },
+    {
+      "level": "A2",
+      "id": 448,
+      "lemma": "regim"
+    },
+    {
+      "level": "A2",
+      "id": 449,
+      "lemma": "utöva"
+    },
+    {
+      "level": "A2",
+      "id": 451,
+      "lemma": "belopp"
+    },
+    {
+      "level": "A2",
+      "id": 452,
+      "lemma": "bransch"
+    },
+    {
+      "level": "A2",
+      "id": 455,
+      "lemma": "torde"
+    },
+    {
+      "level": "A2",
+      "id": 462,
+      "lemma": "framgångsrik"
+    },
+    {
+      "level": "A2",
+      "id": 463,
+      "lemma": "identitet"
+    },
+    {
+      "level": "A2",
+      "id": 468,
+      "lemma": "avskaffa"
+    },
+    {
+      "level": "A2",
+      "id": 471,
+      "lemma": "uppge"
+    },
+    {
+      "level": "A2",
+      "id": 475,
+      "lemma": "insikt"
+    },
+    {
+      "level": "A2",
+      "id": 476,
+      "lemma": "forum"
+    },
+    {
+      "level": "A2",
+      "id": 480,
+      "lemma": "definiera"
+    },
+    {
+      "level": "A2",
+      "id": 483,
+      "lemma": "likhet"
+    },
+    {
+      "level": "A2",
+      "id": 486,
+      "lemma": "synd"
+    },
+    {
+      "level": "A2",
+      "id": 489,
+      "lemma": "definitivt"
+    },
+    {
+      "level": "A2",
+      "id": 490,
+      "lemma": "omfattning"
+    },
+    {
+      "level": "A2",
+      "id": 493,
+      "lemma": "fenomen"
+    },
+    {
+      "level": "A2",
+      "id": 495,
+      "lemma": "profet"
+    },
+    {
+      "level": "A2",
+      "id": 496,
+      "lemma": "decennium"
+    },
+    {
+      "level": "A2",
+      "id": 497,
+      "lemma": "i stort sett"
+    },
+    {
+      "level": "A2",
+      "id": 499,
+      "lemma": "misslyckas"
+    },
+    {
+      "level": "A2",
+      "id": 501,
+      "lemma": "finansiera"
+    },
+    {
+      "level": "A2",
+      "id": 503,
+      "lemma": "kristendom"
+    },
+    {
+      "level": "A2",
+      "id": 504,
+      "lemma": "dess"
+    },
+    {
+      "level": "A2",
+      "id": 507,
+      "lemma": "skatta"
+    },
+    {
+      "level": "A2",
+      "id": 508,
+      "lemma": "upprätta"
+    },
+    {
+      "level": "A2",
+      "id": 509,
+      "lemma": "förhoppningsvis"
+    },
+    {
+      "level": "A2",
+      "id": 510,
+      "lemma": "gynna"
+    },
+    {
+      "level": "A2",
+      "id": 512,
+      "lemma": "oberoende"
+    },
+    {
+      "level": "A2",
+      "id": 519,
+      "lemma": "förutsätta"
+    },
+    {
+      "level": "A2",
+      "id": 520,
+      "lemma": "replik"
+    },
+    {
+      "level": "A2",
+      "id": 521,
+      "lemma": "koppling"
+    },
+    {
+      "level": "A2",
+      "id": 522,
+      "lemma": "snitt"
+    },
+    {
+      "level": "A2",
+      "id": 528,
+      "lemma": "oavsett"
+    },
+    {
+      "level": "A2",
+      "id": 529,
+      "lemma": "avseende"
+    },
+    {
+      "level": "A2",
+      "id": 533,
+      "lemma": "bekämpa"
+    },
+    {
+      "level": "A2",
+      "id": 534,
+      "lemma": "synd"
+    },
+    {
+      "level": "A2",
+      "id": 538,
+      "lemma": "logisk"
+    },
+    {
+      "level": "A2",
+      "id": 542,
+      "lemma": "euro"
+    },
+    {
+      "level": "A2",
+      "id": 543,
+      "lemma": "mänsklighet"
+    },
+    {
+      "level": "A2",
+      "id": 544,
+      "lemma": "nere"
+    },
+    {
+      "level": "A2",
+      "id": 545,
+      "lemma": "betona"
+    },
+    {
+      "level": "A2",
+      "id": 547,
+      "lemma": "fildelning"
+    },
+    {
+      "level": "A2",
+      "id": 548,
+      "lemma": "olja"
+    },
+    {
+      "level": "A2",
+      "id": 550,
+      "lemma": "förfarande"
+    },
+    {
+      "level": "A2",
+      "id": 553,
+      "lemma": "i själva verket"
+    },
+    {
+      "level": "A2",
+      "id": 561,
+      "lemma": "flykting"
+    },
+    {
+      "level": "A2",
+      "id": 562,
+      "lemma": "koppla"
+    },
+    {
+      "level": "A2",
+      "id": 564,
+      "lemma": "bibel"
+    },
+    {
+      "level": "A2",
+      "id": 570,
+      "lemma": "extra"
+    },
+    {
+      "level": "A2",
+      "id": 572,
+      "lemma": "lokal"
+    },
+    {
+      "level": "A2",
+      "id": 575,
+      "lemma": "äcklig"
+    },
+    {
+      "level": "A2",
+      "id": 576,
+      "lemma": "tona"
+    },
+    {
+      "level": "A2",
+      "id": 577,
+      "lemma": "tendens"
+    },
+    {
+      "level": "A2",
+      "id": 585,
+      "lemma": "socialistisk"
+    },
+    {
+      "level": "A2",
+      "id": 586,
+      "lemma": "framställa"
+    },
+    {
+      "level": "A2",
+      "id": 587,
+      "lemma": "ända"
+    },
+    {
+      "level": "A2",
+      "id": 588,
+      "lemma": "mångfald"
+    },
+    {
+      "level": "A2",
+      "id": 589,
+      "lemma": "strand"
+    },
+    {
+      "level": "A2",
+      "id": 591,
+      "lemma": "hem"
+    },
+    {
+      "level": "A2",
+      "id": 592,
+      "lemma": "diskriminering"
+    },
+    {
+      "level": "A2",
+      "id": 593,
+      "lemma": "misstänka"
+    },
+    {
+      "level": "A2",
+      "id": 594,
+      "lemma": "utsläpp"
+    },
+    {
+      "level": "A2",
+      "id": 600,
+      "lemma": "individuell"
+    },
+    {
+      "level": "A2",
+      "id": 602,
+      "lemma": "ifrån"
+    },
+    {
+      "level": "A2",
+      "id": 603,
+      "lemma": "yttre"
+    },
+    {
+      "level": "A2",
+      "id": 605,
+      "lemma": "erhålla"
+    },
+    {
+      "level": "A2",
+      "id": 606,
+      "lemma": "moralisk"
+    },
+    {
+      "level": "A2",
+      "id": 607,
+      "lemma": "revolutionär"
+    },
+    {
+      "level": "A2",
+      "id": 608,
+      "lemma": "egendom"
+    },
+    {
+      "level": "A2",
+      "id": 610,
+      "lemma": "välfärd"
+    },
+    {
+      "level": "A2",
+      "id": 613,
+      "lemma": "helvete"
+    },
+    {
+      "level": "A2",
+      "id": 614,
+      "lemma": "tuff"
+    },
+    {
+      "level": "A2",
+      "id": 615,
+      "lemma": "jordbruk"
+    },
+    {
+      "level": "A2",
+      "id": 617,
+      "lemma": "medverka"
+    },
+    {
+      "level": "A2",
+      "id": 618,
+      "lemma": "arbetstagare"
+    },
+    {
+      "level": "A2",
+      "id": 620,
+      "lemma": "blogga"
+    },
+    {
+      "level": "A2",
+      "id": 621,
+      "lemma": "terrorism"
+    },
+    {
+      "level": "A2",
+      "id": 627,
+      "lemma": "prägla"
+    },
+    {
+      "level": "A2",
+      "id": 634,
+      "lemma": "rasism"
+    },
+    {
+      "level": "A2",
+      "id": 635,
+      "lemma": "ståndpunkt"
+    },
+    {
+      "level": "A2",
+      "id": 637,
+      "lemma": "rang"
+    },
+    {
+      "level": "A2",
+      "id": 638,
+      "lemma": "resultera"
+    },
+    {
+      "level": "A2",
+      "id": 639,
+      "lemma": "karriär"
+    },
+    {
+      "level": "A2",
+      "id": 640,
+      "lemma": "trend"
+    },
+    {
+      "level": "A2",
+      "id": 643,
+      "lemma": "yttrandefrihet"
+    },
+    {
+      "level": "A2",
+      "id": 644,
+      "lemma": "fortsättning"
+    },
+    {
+      "level": "A2",
+      "id": 645,
+      "lemma": "diverse"
+    },
+    {
+      "level": "A2",
+      "id": 648,
+      "lemma": "väsentlig"
+    },
+    {
+      "level": "A2",
+      "id": 649,
+      "lemma": "manlig"
+    },
+    {
+      "level": "A2",
+      "id": 650,
+      "lemma": "demonstration"
+    },
+    {
+      "level": "A2",
+      "id": 653,
+      "lemma": "kandidat"
+    },
+    {
+      "level": "A2",
+      "id": 654,
+      "lemma": "upprätthålla"
+    },
+    {
+      "level": "A2",
+      "id": 655,
+      "lemma": "fördrag"
+    },
+    {
+      "level": "A2",
+      "id": 660,
+      "lemma": "genomförande"
+    },
+    {
+      "level": "A2",
+      "id": 661,
+      "lemma": "konservativ"
+    },
+    {
+      "level": "A2",
+      "id": 663,
+      "lemma": "föreställning"
+    },
+    {
+      "level": "A2",
+      "id": 664,
+      "lemma": "än"
+    },
+    {
+      "level": "A2",
+      "id": 666,
+      "lemma": "juridisk"
+    },
+    {
+      "level": "A2",
+      "id": 668,
+      "lemma": "höjd"
+    },
+    {
+      "level": "A2",
+      "id": 669,
+      "lemma": "utrikesminister"
+    },
+    {
+      "level": "A2",
+      "id": 676,
+      "lemma": "eventuellt"
+    },
+    {
+      "level": "A2",
+      "id": 678,
+      "lemma": "medge"
+    },
+    {
+      "level": "A2",
+      "id": 679,
+      "lemma": "ologisk"
+    },
+    {
+      "level": "A2",
+      "id": 681,
+      "lemma": "invandring"
+    },
+    {
+      "level": "A2",
+      "id": 682,
+      "lemma": "arbetarklass"
+    },
+    {
+      "level": "A2",
+      "id": 684,
+      "lemma": "yttrande"
+    },
+    {
+      "level": "A2",
+      "id": 686,
+      "lemma": "varav"
+    },
+    {
+      "level": "A2",
+      "id": 688,
+      "lemma": "olaglig"
+    },
+    {
+      "level": "A2",
+      "id": 689,
+      "lemma": "gränsa"
+    },
+    {
+      "level": "A2",
+      "id": 690,
+      "lemma": "vision"
+    },
+    {
+      "level": "A2",
+      "id": 692,
+      "lemma": "över"
+    },
+    {
+      "level": "A2",
+      "id": 693,
+      "lemma": "omgivning"
+    },
+    {
+      "level": "A2",
+      "id": 695,
+      "lemma": "ansluta"
+    },
+    {
+      "level": "A2",
+      "id": 696,
+      "lemma": "bas"
+    },
+    {
+      "level": "A2",
+      "id": 698,
+      "lemma": "föredra"
+    },
+    {
+      "level": "A2",
+      "id": 699,
+      "lemma": "hemma"
+    },
+    {
+      "level": "A2",
+      "id": 701,
+      "lemma": "etablerad"
+    },
+    {
+      "level": "A2",
+      "id": 704,
+      "lemma": "ambition"
+    },
+    {
+      "level": "A2",
+      "id": 705,
+      "lemma": "aktie"
+    },
+    {
+      "level": "A2",
+      "id": 709,
+      "lemma": "hur som helst"
+    },
+    {
+      "level": "A2",
+      "id": 710,
+      "lemma": "norm"
+    },
+    {
+      "level": "A2",
+      "id": 713,
+      "lemma": "republik"
+    },
+    {
+      "level": "A2",
+      "id": 718,
+      "lemma": "länsstyrelse"
+    },
+    {
+      "level": "A2",
+      "id": 719,
+      "lemma": "smart"
+    },
+    {
+      "level": "A2",
+      "id": 721,
+      "lemma": "diktatur"
+    },
+    {
+      "level": "A2",
+      "id": 723,
+      "lemma": "dominera"
+    },
+    {
+      "level": "A2",
+      "id": 727,
+      "lemma": "förvandla"
+    },
+    {
+      "level": "A2",
+      "id": 728,
+      "lemma": "påbörja"
+    },
+    {
+      "level": "A2",
+      "id": 730,
+      "lemma": "vete"
+    },
+    {
+      "level": "A2",
+      "id": 732,
+      "lemma": "kommunistisk"
+    },
+    {
+      "level": "A2",
+      "id": 734,
+      "lemma": "aktivt"
+    },
+    {
+      "level": "A2",
+      "id": 735,
+      "lemma": "granskning"
+    },
+    {
+      "level": "A2",
+      "id": 738,
+      "lemma": "teckna"
+    },
+    {
+      "level": "A2",
+      "id": 742,
+      "lemma": "kommunist"
+    },
+    {
+      "level": "A2",
+      "id": 745,
+      "lemma": "för närvarande"
+    },
+    {
+      "level": "A2",
+      "id": 747,
+      "lemma": "befintlig"
+    },
+    {
+      "level": "A2",
+      "id": 749,
+      "lemma": "socialism"
+    },
+    {
+      "level": "A2",
+      "id": 750,
+      "lemma": "ursprunglig"
+    },
+    {
+      "level": "A2",
+      "id": 751,
+      "lemma": "anställning"
+    },
+    {
+      "level": "A2",
+      "id": 753,
+      "lemma": "protest"
+    },
+    {
+      "level": "A2",
+      "id": 757,
+      "lemma": "katastrof"
+    },
+    {
+      "level": "A2",
+      "id": 761,
+      "lemma": "tjänsteman"
+    },
+    {
+      "level": "A2",
+      "id": 763,
+      "lemma": "beakta"
+    },
+    {
+      "level": "A2",
+      "id": 765,
+      "lemma": "reglera"
+    },
+    {
+      "level": "A2",
+      "id": 766,
+      "lemma": "kristdemokrat"
+    },
+    {
+      "level": "A2",
+      "id": 768,
+      "lemma": "talare"
+    },
+    {
+      "level": "A2",
+      "id": 770,
+      "lemma": "begränsning"
+    },
+    {
+      "level": "A2",
+      "id": 772,
+      "lemma": "agerande"
+    },
+    {
+      "level": "A2",
+      "id": 773,
+      "lemma": "minoritet"
+    },
+    {
+      "level": "A2",
+      "id": 774,
+      "lemma": "etablera"
+    },
+    {
+      "level": "A2",
+      "id": 775,
+      "lemma": "dam"
+    },
+    {
+      "level": "A2",
+      "id": 778,
+      "lemma": "olikhet"
+    },
+    {
+      "level": "A2",
+      "id": 779,
+      "lemma": "rättslig"
+    },
+    {
+      "level": "A2",
+      "id": 782,
+      "lemma": "huvudstad"
+    },
+    {
+      "level": "A2",
+      "id": 783,
+      "lemma": "likt"
+    },
+    {
+      "level": "A2",
+      "id": 784,
+      "lemma": "terrorist"
+    },
+    {
+      "level": "A2",
+      "id": 788,
+      "lemma": "fullständig"
+    },
+    {
+      "level": "A2",
+      "id": 789,
+      "lemma": "mäktig"
+    },
+    {
+      "level": "A2",
+      "id": 792,
+      "lemma": "förvaltning"
+    },
+    {
+      "level": "A2",
+      "id": 793,
+      "lemma": "hat"
+    },
+    {
+      "level": "A2",
+      "id": 794,
+      "lemma": "mönster"
+    },
+    {
+      "level": "A2",
+      "id": 797,
+      "lemma": "fastighet"
+    },
+    {
+      "level": "A2",
+      "id": 798,
+      "lemma": "inta"
+    },
+    {
+      "level": "A2",
+      "id": 801,
+      "lemma": "moral"
+    },
+    {
+      "level": "A2",
+      "id": 803,
+      "lemma": "myt"
+    },
+    {
+      "level": "A2",
+      "id": 805,
+      "lemma": "snacka"
+    },
+    {
+      "level": "A2",
+      "id": 807,
+      "lemma": "förmedla"
+    },
+    {
+      "level": "A2",
+      "id": 809,
+      "lemma": "tillhandahålla"
+    },
+    {
+      "level": "A2",
+      "id": 812,
+      "lemma": "utforma"
+    },
+    {
+      "level": "A2",
+      "id": 813,
+      "lemma": "konvention"
+    },
+    {
+      "level": "A2",
+      "id": 818,
+      "lemma": "läggning"
+    },
+    {
+      "level": "A2",
+      "id": 819,
+      "lemma": "kilogram"
+    },
+    {
+      "level": "A2",
+      "id": 820,
+      "lemma": "finansiering"
+    },
+    {
+      "level": "A2",
+      "id": 822,
+      "lemma": "mörda"
+    },
+    {
+      "level": "A2",
+      "id": 825,
+      "lemma": "rit"
+    },
+    {
+      "level": "A2",
+      "id": 826,
+      "lemma": "status"
+    },
+    {
+      "level": "A2",
+      "id": 828,
+      "lemma": "dikt"
+    },
+    {
+      "level": "A2",
+      "id": 831,
+      "lemma": "medarbetare"
+    },
+    {
+      "level": "A2",
+      "id": 835,
+      "lemma": "tingsrätt"
+    },
+    {
+      "level": "A2",
+      "id": 837,
+      "lemma": "säkerställa"
+    },
+    {
+      "level": "A2",
+      "id": 838,
+      "lemma": "åklagare"
+    },
+    {
+      "level": "A2",
+      "id": 841,
+      "lemma": "syna"
+    },
+    {
+      "level": "A2",
+      "id": 842,
+      "lemma": "standard"
+    },
+    {
+      "level": "A2",
+      "id": 848,
+      "lemma": "fattigdom"
+    },
+    {
+      "level": "A2",
+      "id": 850,
+      "lemma": "intern"
+    },
+    {
+      "level": "A2",
+      "id": 851,
+      "lemma": "trolig"
+    },
+    {
+      "level": "A2",
+      "id": 854,
+      "lemma": "statsråd"
+    },
+    {
+      "level": "A2",
+      "id": 855,
+      "lemma": "inrätta"
+    },
+    {
+      "level": "A2",
+      "id": 858,
+      "lemma": "därigenom"
+    },
+    {
+      "level": "A2",
+      "id": 859,
+      "lemma": "ras"
+    },
+    {
+      "level": "A2",
+      "id": 860,
+      "lemma": "tysk"
+    },
+    {
+      "level": "A2",
+      "id": 861,
+      "lemma": "favorit"
+    },
+    {
+      "level": "A2",
+      "id": 863,
+      "lemma": "tillvaro"
+    },
+    {
+      "level": "A2",
+      "id": 864,
+      "lemma": "faktisk"
+    },
+    {
+      "level": "A2",
+      "id": 867,
+      "lemma": "strida"
+    },
+    {
+      "level": "A2",
+      "id": 868,
+      "lemma": "angelägen"
+    },
+    {
+      "level": "A2",
+      "id": 869,
+      "lemma": "skylla"
+    },
+    {
+      "level": "A2",
+      "id": 872,
+      "lemma": "beräkning"
+    },
+    {
+      "level": "A2",
+      "id": 874,
+      "lemma": "ideologisk"
+    },
+    {
+      "level": "A2",
+      "id": 877,
+      "lemma": "prövning"
+    },
+    {
+      "level": "A2",
+      "id": 878,
+      "lemma": "vettig"
+    },
+    {
+      "level": "A2",
+      "id": 885,
+      "lemma": "homosexuell"
+    },
+    {
+      "level": "A2",
+      "id": 886,
+      "lemma": "brottslighet"
+    },
+    {
+      "level": "A2",
+      "id": 887,
+      "lemma": "rejäl"
+    },
+    {
+      "level": "A2",
+      "id": 888,
+      "lemma": "rättegång"
+    },
+    {
+      "level": "A2",
+      "id": 889,
+      "lemma": "mått"
+    },
+    {
+      "level": "A2",
+      "id": 891,
+      "lemma": "nazist"
+    },
+    {
+      "level": "A2",
+      "id": 892,
+      "lemma": "förefalla"
+    },
+    {
+      "level": "A2",
+      "id": 894,
+      "lemma": "försäkring"
+    },
+    {
+      "level": "A2",
+      "id": 895,
+      "lemma": "konung"
+    },
+    {
+      "level": "A2",
+      "id": 896,
+      "lemma": "såklart"
+    },
+    {
+      "level": "A2",
+      "id": 897,
+      "lemma": "ändamål"
+    },
+    {
+      "level": "A2",
+      "id": 898,
+      "lemma": "avsedd"
+    },
+    {
+      "level": "A2",
+      "id": 899,
+      "lemma": "generell"
+    },
+    {
+      "level": "A2",
+      "id": 900,
+      "lemma": "kommunism"
+    },
+    {
+      "level": "A2",
+      "id": 901,
+      "lemma": "dölja"
+    },
+    {
+      "level": "A2",
+      "id": 902,
+      "lemma": "arab"
+    },
+    {
+      "level": "A2",
+      "id": 903,
+      "lemma": "sträva"
+    },
+    {
+      "level": "A2",
+      "id": 912,
+      "lemma": "uppgå"
+    },
+    {
+      "level": "A2",
+      "id": 913,
+      "lemma": "visst"
+    },
+    {
+      "level": "A2",
+      "id": 915,
+      "lemma": "anläggning"
+    },
+    {
+      "level": "A2",
+      "id": 916,
+      "lemma": "filosofi"
+    },
+    {
+      "level": "A2",
+      "id": 920,
+      "lemma": "förespråka"
+    },
+    {
+      "level": "A2",
+      "id": 922,
+      "lemma": "uppror"
+    },
+    {
+      "level": "A2",
+      "id": 923,
+      "lemma": "strategisk"
+    },
+    {
+      "level": "A2",
+      "id": 925,
+      "lemma": "radikal"
+    },
+    {
+      "level": "A2",
+      "id": 926,
+      "lemma": "VD"
+    },
+    {
+      "level": "A2",
+      "id": 928,
+      "lemma": "arbetskraft"
+    },
+    {
+      "level": "A2",
+      "id": 931,
+      "lemma": "förmå"
+    },
+    {
+      "level": "A2",
+      "id": 932,
+      "lemma": "rak"
+    },
+    {
+      "level": "A2",
+      "id": 933,
+      "lemma": "formulera"
+    },
+    {
+      "level": "A2",
+      "id": 934,
+      "lemma": "jämställdhet"
+    },
+    {
+      "level": "A2",
+      "id": 935,
+      "lemma": "existens"
+    },
+    {
+      "level": "A2",
+      "id": 938,
+      "lemma": "italiensk"
+    },
+    {
+      "level": "A2",
+      "id": 940,
+      "lemma": "förbättring"
+    },
+    {
+      "level": "A2",
+      "id": 944,
+      "lemma": "service"
+    },
+    {
+      "level": "A2",
+      "id": 948,
+      "lemma": "förtryck"
+    },
+    {
+      "level": "A2",
+      "id": 950,
+      "lemma": "tyst"
+    },
+    {
+      "level": "A2",
+      "id": 954,
+      "lemma": "evangelium"
+    },
+    {
+      "level": "A2",
+      "id": 958,
+      "lemma": "omröstning"
+    },
+    {
+      "level": "A2",
+      "id": 960,
+      "lemma": "fåtal"
+    },
+    {
+      "level": "A2",
+      "id": 962,
+      "lemma": "överväga"
+    },
+    {
+      "level": "A2",
+      "id": 963,
+      "lemma": "stopp"
+    },
+    {
+      "level": "A2",
+      "id": 964,
+      "lemma": "tråd"
+    },
+    {
+      "level": "A2",
+      "id": 968,
+      "lemma": "ensamt"
+    },
+    {
+      "level": "A2",
+      "id": 969,
+      "lemma": "gemensamt"
+    },
+    {
+      "level": "A2",
+      "id": 970,
+      "lemma": "bort"
+    },
+    {
+      "level": "A2",
+      "id": 971,
+      "lemma": "kommersiell"
+    },
+    {
+      "level": "A2",
+      "id": 974,
+      "lemma": "i huvudsak"
+    },
+    {
+      "level": "A2",
+      "id": 975,
+      "lemma": "lämpa sig"
+    },
+    {
+      "level": "A2",
+      "id": 977,
+      "lemma": "lura"
+    },
+    {
+      "level": "A2",
+      "id": 978,
+      "lemma": "förvisso"
+    },
+    {
+      "level": "A2",
+      "id": 980,
+      "lemma": "pågående"
+    },
+    {
+      "level": "A2",
+      "id": 981,
+      "lemma": "utvärdering"
+    },
+    {
+      "level": "A2",
+      "id": 985,
+      "lemma": "besvara"
+    },
+    {
+      "level": "A2",
+      "id": 986,
+      "lemma": "övergrepp"
+    },
+    {
+      "level": "A2",
+      "id": 989,
+      "lemma": "uppdatering"
+    },
+    {
+      "level": "A2",
+      "id": 991,
+      "lemma": "närvaro"
+    },
+    {
+      "level": "A2",
+      "id": 992,
+      "lemma": "tidskrift"
+    },
+    {
+      "level": "A2",
+      "id": 993,
+      "lemma": "infrastruktur"
+    },
+    {
+      "level": "A2",
+      "id": 998,
+      "lemma": "efterhand"
+    },
+    {
+      "level": "A2",
+      "id": 1001,
+      "lemma": "jävla"
+    },
+    {
+      "level": "A2",
+      "id": 1005,
+      "lemma": "penningpolitik"
+    },
+    {
+      "level": "A2",
+      "id": 1006,
+      "lemma": "röstning"
+    },
+    {
+      "level": "A2",
+      "id": 1008,
+      "lemma": "video"
+    },
+    {
+      "level": "A2",
+      "id": 1015,
+      "lemma": "förena"
+    },
+    {
+      "level": "A2",
+      "id": 1017,
+      "lemma": "kärnkraft"
+    },
+    {
+      "level": "A2",
+      "id": 1019,
+      "lemma": "ryss"
+    },
+    {
+      "level": "A2",
+      "id": 1022,
+      "lemma": "order"
+    },
+    {
+      "level": "A2",
+      "id": 1023,
+      "lemma": "avancerad"
+    },
+    {
+      "level": "A2",
+      "id": 1024,
+      "lemma": "deltagande"
+    },
+    {
+      "level": "A2",
+      "id": 1025,
+      "lemma": "nämnd"
+    },
+    {
+      "level": "A2",
+      "id": 1026,
+      "lemma": "absolut"
+    },
+    {
+      "level": "A2",
+      "id": 1027,
+      "lemma": "israel"
+    },
+    {
+      "level": "A2",
+      "id": 1028,
+      "lemma": "prioritera"
+    },
+    {
+      "level": "A2",
+      "id": 1037,
+      "lemma": "överlämna"
+    },
+    {
+      "level": "A2",
+      "id": 1038,
+      "lemma": "vinnare"
+    },
+    {
+      "level": "A2",
+      "id": 1039,
+      "lemma": "oskyldig"
+    },
+    {
+      "level": "A2",
+      "id": 1041,
+      "lemma": "förväntning"
+    },
+    {
+      "level": "A2",
+      "id": 1043,
+      "lemma": "övergripande"
+    },
+    {
+      "level": "A2",
+      "id": 1044,
+      "lemma": "motverka"
+    },
+    {
+      "level": "A2",
+      "id": 1045,
+      "lemma": "våldsam"
+    },
+    {
+      "level": "A2",
+      "id": 1047,
+      "lemma": "komplettera"
+    },
+    {
+      "level": "A2",
+      "id": 1048,
+      "lemma": "protokoll"
+    },
+    {
+      "level": "A2",
+      "id": 1049,
+      "lemma": "webb"
+    },
+    {
+      "level": "A2",
+      "id": 1051,
+      "lemma": "förlag"
+    },
+    {
+      "level": "A2",
+      "id": 1052,
+      "lemma": "bege sig"
+    },
+    {
+      "level": "A2",
+      "id": 1058,
+      "lemma": "därtill"
+    },
+    {
+      "level": "A2",
+      "id": 1059,
+      "lemma": "recension"
+    },
+    {
+      "level": "A2",
+      "id": 1060,
+      "lemma": "till"
+    },
+    {
+      "level": "A2",
+      "id": 1064,
+      "lemma": "extrem"
+    },
+    {
+      "level": "A2",
+      "id": 1065,
+      "lemma": "förbindelse"
+    },
+    {
+      "level": "A2",
+      "id": 1066,
+      "lemma": "angrepp"
+    },
+    {
+      "level": "A2",
+      "id": 1067,
+      "lemma": "lansera"
+    },
+    {
+      "level": "A2",
+      "id": 1069,
+      "lemma": "basera"
+    },
+    {
+      "level": "A2",
+      "id": 1071,
+      "lemma": "design"
+    },
+    {
+      "level": "A2",
+      "id": 1072,
+      "lemma": "frivillig"
+    },
+    {
+      "level": "A2",
+      "id": 1074,
+      "lemma": "västra"
+    },
+    {
+      "level": "A2",
+      "id": 1076,
+      "lemma": "verkan"
+    },
+    {
+      "level": "A2",
+      "id": 1078,
+      "lemma": "kongress"
+    },
+    {
+      "level": "A2",
+      "id": 1080,
+      "lemma": "testamente"
+    },
+    {
+      "level": "A2",
+      "id": 1085,
+      "lemma": "reservation"
+    },
+    {
+      "level": "A2",
+      "id": 1088,
+      "lemma": "århundrade"
+    },
+    {
+      "level": "A2",
+      "id": 1089,
+      "lemma": "anslag"
+    },
+    {
+      "level": "A2",
+      "id": 1092,
+      "lemma": "äkta"
+    },
+    {
+      "level": "A2",
+      "id": 1099,
+      "lemma": "övergå"
+    },
+    {
+      "level": "A2",
+      "id": 1102,
+      "lemma": "utformning"
+    },
+    {
+      "level": "A2",
+      "id": 1103,
+      "lemma": "elektronisk"
+    },
+    {
+      "level": "A2",
+      "id": 1104,
+      "lemma": "obligatorisk"
+    },
+    {
+      "level": "A2",
+      "id": 1105,
+      "lemma": "investera"
+    },
+    {
+      "level": "A2",
+      "id": 1106,
+      "lemma": "fond"
+    },
+    {
+      "level": "A2",
+      "id": 1107,
+      "lemma": "dubbel"
+    },
+    {
+      "level": "A2",
+      "id": 1110,
+      "lemma": "ställningstagande"
+    },
+    {
+      "level": "A2",
+      "id": 1111,
+      "lemma": "utesluta"
+    },
+    {
+      "level": "A2",
+      "id": 1113,
+      "lemma": "förhoppning"
+    },
+    {
+      "level": "A2",
+      "id": 1114,
+      "lemma": "facklig"
+    },
+    {
+      "level": "A2",
+      "id": 1117,
+      "lemma": "advokat"
+    },
+    {
+      "level": "A2",
+      "id": 1118,
+      "lemma": "kapitalistisk"
+    },
+    {
+      "level": "A2",
+      "id": 1119,
+      "lemma": "tveksam"
+    },
+    {
+      "level": "A2",
+      "id": 1120,
+      "lemma": "anlända"
+    },
+    {
+      "level": "A2",
+      "id": 1122,
+      "lemma": "röja"
+    },
+    {
+      "level": "A2",
+      "id": 1124,
+      "lemma": "referens"
+    },
+    {
+      "level": "A2",
+      "id": 1125,
+      "lemma": "fabrik"
+    },
+    {
+      "level": "A2",
+      "id": 1126,
+      "lemma": "i och för sig"
+    },
+    {
+      "level": "A2",
+      "id": 1127,
+      "lemma": "japansk"
+    },
+    {
+      "level": "A2",
+      "id": 1128,
+      "lemma": "plus"
+    },
+    {
+      "level": "A2",
+      "id": 1129,
+      "lemma": "marknadsföring"
+    },
+    {
+      "level": "A2",
+      "id": 1131,
+      "lemma": "innebörd"
+    },
+    {
+      "level": "A2",
+      "id": 1133,
+      "lemma": "online"
+    },
+    {
+      "level": "A2",
+      "id": 1134,
+      "lemma": "omgång"
+    },
+    {
+      "level": "A2",
+      "id": 1136,
+      "lemma": "tillkomma"
+    },
+    {
+      "level": "A2",
+      "id": 1138,
+      "lemma": "tränga"
+    },
+    {
+      "level": "A2",
+      "id": 1139,
+      "lemma": "bestående"
+    },
+    {
+      "level": "A2",
+      "id": 1141,
+      "lemma": "överföra"
+    },
+    {
+      "level": "A2",
+      "id": 1142,
+      "lemma": "solidaritet"
+    },
+    {
+      "level": "A2",
+      "id": 1143,
+      "lemma": "lydelse"
+    },
+    {
+      "level": "A2",
+      "id": 1145,
+      "lemma": "riksdagsledamot"
+    },
+    {
+      "level": "A2",
+      "id": 1148,
+      "lemma": "gärning"
+    },
+    {
+      "level": "A2",
+      "id": 1149,
+      "lemma": "samverkan"
+    },
+    {
+      "level": "A2",
+      "id": 1150,
+      "lemma": "rymma"
+    },
+    {
+      "level": "A2",
+      "id": 1151,
+      "lemma": "blogginlägg"
+    },
+    {
+      "level": "A2",
+      "id": 1153,
+      "lemma": "östra"
+    },
+    {
+      "level": "A2",
+      "id": 1156,
+      "lemma": "gräva"
+    },
+    {
+      "level": "A2",
+      "id": 1157,
+      "lemma": "stryka"
+    },
+    {
+      "level": "A2",
+      "id": 1159,
+      "lemma": "till dess"
+    },
+    {
+      "level": "A2",
+      "id": 1160,
+      "lemma": "intensiv"
+    },
+    {
+      "level": "A2",
+      "id": 1161,
+      "lemma": "sålunda"
+    },
+    {
+      "level": "A2",
+      "id": 1163,
+      "lemma": "understryka"
+    },
+    {
+      "level": "A2",
+      "id": 1165,
+      "lemma": "album"
+    },
+    {
+      "level": "A2",
+      "id": 1166,
+      "lemma": "territorium"
+    },
+    {
+      "level": "A2",
+      "id": 1167,
+      "lemma": "möjliggöra"
+    },
+    {
+      "level": "A2",
+      "id": 1168,
+      "lemma": "fördelning"
+    },
+    {
+      "level": "A2",
+      "id": 1169,
+      "lemma": "folkomröstning"
+    },
+    {
+      "level": "A2",
+      "id": 1170,
+      "lemma": "skede"
+    },
+    {
+      "level": "A2",
+      "id": 1175,
+      "lemma": "värna"
+    },
+    {
+      "level": "A2",
+      "id": 1177,
+      "lemma": "kriminell"
+    },
+    {
+      "level": "A2",
+      "id": 1179,
+      "lemma": "närvarande"
+    },
+    {
+      "level": "A2",
+      "id": 1180,
+      "lemma": "automatiskt"
+    },
+    {
+      "level": "A2",
+      "id": 1181,
+      "lemma": "skämma"
+    },
+    {
+      "level": "A2",
+      "id": 1182,
+      "lemma": "vittna"
+    },
+    {
+      "level": "A2",
+      "id": 1183,
+      "lemma": "spendera"
+    },
+    {
+      "level": "A2",
+      "id": 1185,
+      "lemma": "ledarskap"
+    },
+    {
+      "level": "A2",
+      "id": 1189,
+      "lemma": "spridning"
+    },
+    {
+      "level": "A2",
+      "id": 1190,
+      "lemma": "lyckad"
+    },
+    {
+      "level": "A2",
+      "id": 1192,
+      "lemma": "betalning"
+    },
+    {
+      "level": "A2",
+      "id": 1195,
+      "lemma": "motsatt"
+    },
+    {
+      "level": "A2",
+      "id": 1196,
+      "lemma": "knyta"
+    },
+    {
+      "level": "A2",
+      "id": 1200,
+      "lemma": "institut"
+    },
+    {
+      "level": "A2",
+      "id": 1201,
+      "lemma": "kritiker"
+    },
+    {
+      "level": "A2",
+      "id": 1203,
+      "lemma": "moderat"
+    },
+    {
+      "level": "A2",
+      "id": 1204,
+      "lemma": "data"
+    },
+    {
+      "level": "A2",
+      "id": 1206,
+      "lemma": "inhemsk"
+    },
+    {
+      "level": "A2",
+      "id": 1209,
+      "lemma": "blott"
+    },
+    {
+      "level": "A2",
+      "id": 1210,
+      "lemma": "förhålla sig"
+    },
+    {
+      "level": "A2",
+      "id": 1211,
+      "lemma": "förhålla"
+    },
+    {
+      "level": "A2",
+      "id": 1213,
+      "lemma": "regelverk"
+    },
+    {
+      "level": "A2",
+      "id": 1214,
+      "lemma": "nackdel"
+    },
+    {
+      "level": "A2",
+      "id": 1217,
+      "lemma": "medvetet"
+    },
+    {
+      "level": "A2",
+      "id": 1218,
+      "lemma": "gas"
+    },
+    {
+      "level": "A2",
+      "id": 1219,
+      "lemma": "tipsa"
+    },
+    {
+      "level": "A2",
+      "id": 1220,
+      "lemma": "våldtäkt"
+    },
+    {
+      "level": "A2",
+      "id": 1222,
+      "lemma": "sådan här"
+    },
+    {
+      "level": "A2",
+      "id": 1223,
+      "lemma": "ekologisk"
+    },
+    {
+      "level": "A2",
+      "id": 1224,
+      "lemma": "återfinna"
+    },
+    {
+      "level": "A2",
+      "id": 1225,
+      "lemma": "huvudsakligen"
+    },
+    {
+      "level": "A2",
+      "id": 1226,
+      "lemma": "överge"
+    },
+    {
+      "level": "A2",
+      "id": 1227,
+      "lemma": "ockupation"
+    },
+    {
+      "level": "A2",
+      "id": 1228,
+      "lemma": "likaså"
+    },
+    {
+      "level": "A2",
+      "id": 1229,
+      "lemma": "bringa"
+    },
+    {
+      "level": "A2",
+      "id": 1230,
+      "lemma": "hylla"
+    },
+    {
+      "level": "A2",
+      "id": 1232,
+      "lemma": "liberal"
+    },
+    {
+      "level": "A2",
+      "id": 1233,
+      "lemma": "graf"
+    },
+    {
+      "level": "A2",
+      "id": 1235,
+      "lemma": "anspråk"
+    },
+    {
+      "level": "A2",
+      "id": 1236,
+      "lemma": "motsättning"
+    },
+    {
+      "level": "A2",
+      "id": 1237,
+      "lemma": "byte"
+    },
+    {
+      "level": "A2",
+      "id": 1238,
+      "lemma": "logik"
+    },
+    {
+      "level": "A2",
+      "id": 1239,
+      "lemma": "resonera"
+    },
+    {
+      "level": "A2",
+      "id": 1241,
+      "lemma": "krönika"
+    },
+    {
+      "level": "A2",
+      "id": 1244,
+      "lemma": "instans"
+    },
+    {
+      "level": "A2",
+      "id": 1245,
+      "lemma": "företagare"
+    },
+    {
+      "level": "A2",
+      "id": 1246,
+      "lemma": "medlemskap"
+    },
+    {
+      "level": "A2",
+      "id": 1247,
+      "lemma": "egentlig"
+    },
+    {
+      "level": "A2",
+      "id": 1248,
+      "lemma": "landsbygd"
+    },
+    {
+      "level": "A2",
+      "id": 1249,
+      "lemma": "integration"
+    },
+    {
+      "level": "A2",
+      "id": 1250,
+      "lemma": "gest"
+    },
+    {
+      "level": "A2",
+      "id": 1251,
+      "lemma": "tyst"
+    },
+    {
+      "level": "A2",
+      "id": 1253,
+      "lemma": "föreskrift"
+    },
+    {
+      "level": "A2",
+      "id": 1254,
+      "lemma": "generellt"
+    },
+    {
+      "level": "A2",
+      "id": 1256,
+      "lemma": "ju"
+    },
+    {
+      "level": "A2",
+      "id": 1257,
+      "lemma": "tämligen"
+    },
+    {
+      "level": "A2",
+      "id": 1259,
+      "lemma": "ryka"
+    },
+    {
+      "level": "A2",
+      "id": 1263,
+      "lemma": "bete sig"
+    },
+    {
+      "level": "A2",
+      "id": 1264,
+      "lemma": "kollektiv"
+    },
+    {
+      "level": "A2",
+      "id": 1268,
+      "lemma": "administrativ"
+    },
+    {
+      "level": "A2",
+      "id": 1271,
+      "lemma": "fordon"
+    },
+    {
+      "level": "A2",
+      "id": 1272,
+      "lemma": "nöja sig"
+    },
+    {
+      "level": "A2",
+      "id": 1275,
+      "lemma": "mandat"
+    },
+    {
+      "level": "A2",
+      "id": 1276,
+      "lemma": "inledning"
+    },
+    {
+      "level": "A2",
+      "id": 1277,
+      "lemma": "införande"
+    },
+    {
+      "level": "A2",
+      "id": 1278,
+      "lemma": "antyda"
+    },
+    {
+      "level": "A2",
+      "id": 1279,
+      "lemma": "innefatta"
+    },
+    {
+      "level": "A2",
+      "id": 1282,
+      "lemma": "förmån"
+    },
+    {
+      "level": "A2",
+      "id": 1283,
+      "lemma": "motivering"
+    },
+    {
+      "level": "A2",
+      "id": 1285,
+      "lemma": "valuta"
+    },
+    {
+      "level": "A2",
+      "id": 1286,
+      "lemma": "genomgå"
+    },
+    {
+      "level": "A2",
+      "id": 1287,
+      "lemma": "nåd"
+    },
+    {
+      "level": "A2",
+      "id": 1288,
+      "lemma": "redaktion"
+    },
+    {
+      "level": "A2",
+      "id": 1289,
+      "lemma": "extern"
+    },
+    {
+      "level": "A2",
+      "id": 1290,
+      "lemma": "sfär"
+    },
+    {
+      "level": "A2",
+      "id": 1293,
+      "lemma": "premiärminister"
+    },
+    {
+      "level": "A2",
+      "id": 1294,
+      "lemma": "botten"
+    },
+    {
+      "level": "A2",
+      "id": 1295,
+      "lemma": "västerländsk"
+    },
+    {
+      "level": "A2",
+      "id": 1296,
+      "lemma": "skala"
+    },
+    {
+      "level": "A2",
+      "id": 1298,
+      "lemma": "besegra"
+    },
+    {
+      "level": "A2",
+      "id": 1299,
+      "lemma": "utfärda"
+    },
+    {
+      "level": "A2",
+      "id": 1300,
+      "lemma": "stimulera"
+    },
+    {
+      "level": "A2",
+      "id": 1301,
+      "lemma": "kraftfull"
+    },
+    {
+      "level": "A2",
+      "id": 1302,
+      "lemma": "utöka"
+    },
+    {
+      "level": "A2",
+      "id": 1303,
+      "lemma": "angripa"
+    },
+    {
+      "level": "A2",
+      "id": 1304,
+      "lemma": "utseende"
+    },
+    {
+      "level": "A2",
+      "id": 1306,
+      "lemma": "universum"
+    },
+    {
+      "level": "A2",
+      "id": 1308,
+      "lemma": "pensionär"
+    },
+    {
+      "level": "A2",
+      "id": 1310,
+      "lemma": "järnväg"
+    },
+    {
+      "level": "A2",
+      "id": 1312,
+      "lemma": "utbyte"
+    },
+    {
+      "level": "A2",
+      "id": 1313,
+      "lemma": "öppenhet"
+    },
+    {
+      "level": "A2",
+      "id": 1314,
+      "lemma": "grundval"
+    },
+    {
+      "level": "A2",
+      "id": 1315,
+      "lemma": "attackera"
+    },
+    {
+      "level": "A2",
+      "id": 1316,
+      "lemma": "slita"
+    },
+    {
+      "level": "A2",
+      "id": 1318,
+      "lemma": "föregående"
+    },
+    {
+      "level": "A2",
+      "id": 1319,
+      "lemma": "föreskriva"
+    },
+    {
+      "level": "A2",
+      "id": 1320,
+      "lemma": "inspiration"
+    },
+    {
+      "level": "A2",
+      "id": 1321,
+      "lemma": "anhängare"
+    },
+    {
+      "level": "A2",
+      "id": 1323,
+      "lemma": "kärna"
+    },
+    {
+      "level": "A2",
+      "id": 1324,
+      "lemma": "över huvud taget"
+    },
+    {
+      "level": "A2",
+      "id": 1325,
+      "lemma": "löpa"
+    },
+    {
+      "level": "A2",
+      "id": 1327,
+      "lemma": "gårdag"
+    },
+    {
+      "level": "A2",
+      "id": 1328,
+      "lemma": "tillföra"
+    },
+    {
+      "level": "A2",
+      "id": 1329,
+      "lemma": "trovärdighet"
+    },
+    {
+      "level": "A2",
+      "id": 1330,
+      "lemma": "varv"
+    },
+    {
+      "level": "A2",
+      "id": 1331,
+      "lemma": "värdighet"
+    },
+    {
+      "level": "A2",
+      "id": 1335,
+      "lemma": "flyg"
+    },
+    {
+      "level": "A2",
+      "id": 1338,
+      "lemma": "anfall"
+    },
+    {
+      "level": "A2",
+      "id": 1339,
+      "lemma": "utarbeta"
+    },
+    {
+      "level": "A2",
+      "id": 1342,
+      "lemma": "skribent"
+    },
+    {
+      "level": "A2",
+      "id": 1343,
+      "lemma": "garanti"
+    },
+    {
+      "level": "A2",
+      "id": 1346,
+      "lemma": "tvekan"
+    },
+    {
+      "level": "A2",
+      "id": 1348,
+      "lemma": "yrka"
+    },
+    {
+      "level": "A2",
+      "id": 1353,
+      "lemma": "hemland"
+    },
+    {
+      "level": "A2",
+      "id": 1355,
+      "lemma": "avvisa"
+    },
+    {
+      "level": "A2",
+      "id": 1356,
+      "lemma": "potentiell"
+    },
+    {
+      "level": "A2",
+      "id": 1357,
+      "lemma": "sovjetisk"
+    },
+    {
+      "level": "A2",
+      "id": 1358,
+      "lemma": "skepp"
+    },
+    {
+      "level": "A2",
+      "id": 1359,
+      "lemma": "utgång"
+    },
+    {
+      "level": "A2",
+      "id": 1361,
+      "lemma": "omedelbar"
+    },
+    {
+      "level": "A2",
+      "id": 1363,
+      "lemma": "rejält"
+    },
+    {
+      "level": "A2",
+      "id": 1364,
+      "lemma": "kapacitet"
+    },
+    {
+      "level": "A2",
+      "id": 1365,
+      "lemma": "genomsnitt"
+    },
+    {
+      "level": "A2",
+      "id": 1367,
+      "lemma": "gymnasium"
+    },
+    {
+      "level": "A2",
+      "id": 1370,
+      "lemma": "element"
+    },
+    {
+      "level": "A2",
+      "id": 1371,
+      "lemma": "fredlig"
+    },
+    {
+      "level": "A2",
+      "id": 1373,
+      "lemma": "gubbe"
+    },
+    {
+      "level": "A2",
+      "id": 1374,
+      "lemma": "arrangera"
+    },
+    {
+      "level": "A2",
+      "id": 1376,
+      "lemma": "pressa"
+    },
+    {
+      "level": "A2",
+      "id": 1377,
+      "lemma": "självständighet"
+    },
+    {
+      "level": "A2",
+      "id": 1378,
+      "lemma": "densamma"
+    },
+    {
+      "level": "A2",
+      "id": 1380,
+      "lemma": "tvivel"
+    },
+    {
+      "level": "A2",
+      "id": 1384,
+      "lemma": "utbud"
+    },
+    {
+      "level": "A2",
+      "id": 1385,
+      "lemma": "opinion"
+    },
+    {
+      "level": "A2",
+      "id": 1386,
+      "lemma": "värdera"
+    },
+    {
+      "level": "A2",
+      "id": 1390,
+      "lemma": "ursprungligen"
+    },
+    {
+      "level": "A2",
+      "id": 1391,
+      "lemma": "vidare"
+    },
+    {
+      "level": "A2",
+      "id": 1392,
+      "lemma": "fördela"
+    },
+    {
+      "level": "A2",
+      "id": 1394,
+      "lemma": "reducera"
+    },
+    {
+      "level": "A2",
+      "id": 1396,
+      "lemma": "skadestånd"
+    },
+    {
+      "level": "A2",
+      "id": 1401,
+      "lemma": "vakt"
+    },
+    {
+      "level": "A2",
+      "id": 1404,
+      "lemma": "tabell"
+    },
+    {
+      "level": "Folk",
+      "id": 20009,
+      "lemma": "kasta ankar"
+    },
+    {
+      "level": "Folk",
+      "id": 20010,
+      "lemma": "ankra vid"
+    },
+    {
+      "level": "Folk",
+      "id": 20020,
+      "lemma": "gå ner"
+    },
+    {
+      "level": "Folk",
+      "id": 20022,
+      "lemma": "gymnastisera"
+    },
+    {
+      "level": "Folk",
+      "id": 20023,
+      "lemma": "åka långfärdsskridskor"
+    },
+    {
+      "level": "Folk",
+      "id": 20025,
+      "lemma": "jogga"
+    },
+    {
+      "level": "Folk",
+      "id": 20027,
+      "lemma": "spela innebandy"
+    },
+    {
+      "level": "Folk",
+      "id": 20028,
+      "lemma": "husvagn"
+    },
+    {
+      "level": "Folk",
+      "id": 20030,
+      "lemma": "kolonilott"
+    },
+    {
+      "level": "Folk",
+      "id": 20032,
+      "lemma": "sjunga i kör"
+    },
+    {
+      "level": "Folk",
+      "id": 20035,
+      "lemma": "för"
+    },
+    {
+      "level": "Folk",
+      "id": 20039,
+      "lemma": "vik"
+    },
+    {
+      "level": "Folk",
+      "id": 20041,
+      "lemma": "allemansrätten"
+    },
+    {
+      "level": "Folk",
+      "id": 20042,
+      "lemma": "tillåta"
+    },
+    {
+      "level": "Folk",
+      "id": 20044,
+      "lemma": "tälta"
+    },
+    {
+      "level": "Folk",
+      "id": 20046,
+      "lemma": "elda"
+    },
+    {
+      "level": "Folk",
+      "id": 20051,
+      "lemma": "alldeles våt"
+    },
+    {
+      "level": "Folk",
+      "id": 20054,
+      "lemma": "åskväder"
+    },
+    {
+      "level": "Folk",
+      "id": 20055,
+      "lemma": "regnet står som spön i backen"
+    },
+    {
+      "level": "Folk",
+      "id": 20056,
+      "lemma": "väster"
+    },
+    {
+      "level": "Folk",
+      "id": 20058,
+      "lemma": "söder"
+    },
+    {
+      "level": "Folk",
+      "id": 20070,
+      "lemma": "äcklig"
+    },
+    {
+      "level": "Folk",
+      "id": 20074,
+      "lemma": "sur"
+    },
+    {
+      "level": "Folk",
+      "id": 20075,
+      "lemma": "lockig"
+    },
+    {
+      "level": "Folk",
+      "id": 20076,
+      "lemma": "rak"
+    },
+    {
+      "level": "Folk",
+      "id": 20077,
+      "lemma": "krokig"
+    },
+    {
+      "level": "Folk",
+      "id": 20080,
+      "lemma": "enfärgad"
+    },
+    {
+      "level": "Folk",
+      "id": 20081,
+      "lemma": "randig"
+    },
+    {
+      "level": "Folk",
+      "id": 20082,
+      "lemma": "mönstrad"
+    },
+    {
+      "level": "Folk",
+      "id": 20084,
+      "lemma": "smutsig"
+    },
+    {
+      "level": "Folk",
+      "id": 20095,
+      "lemma": "socka"
+    },
+    {
+      "level": "Folk",
+      "id": 20096,
+      "lemma": "ett par strumpbyxor"
+    },
+    {
+      "level": "Folk",
+      "id": 20097,
+      "lemma": "baddräkt"
+    },
+    {
+      "level": "Folk",
+      "id": 20098,
+      "lemma": "stövel"
+    },
+    {
+      "level": "Folk",
+      "id": 20099,
+      "lemma": "nattlinne"
+    },
+    {
+      "level": "Folk",
+      "id": 20100,
+      "lemma": "morgonrock"
+    },
+    {
+      "level": "Folk",
+      "id": 20101,
+      "lemma": "ett par trosor"
+    },
+    {
+      "level": "Folk",
+      "id": 20104,
+      "lemma": "scarf"
+    },
+    {
+      "level": "Folk",
+      "id": 20105,
+      "lemma": "toffel"
+    },
+    {
+      "level": "Folk",
+      "id": 20106,
+      "lemma": "ett par byxor"
+    },
+    {
+      "level": "Folk",
+      "id": 20107,
+      "lemma": "ett par kalsonger"
+    },
+    {
+      "level": "Folk",
+      "id": 20108,
+      "lemma": "sommarrea"
+    },
+    {
+      "level": "Folk",
+      "id": 20109,
+      "lemma": "studiemedel"
+    },
+    {
+      "level": "Folk",
+      "id": 20111,
+      "lemma": "få lön"
+    },
+    {
+      "level": "Folk",
+      "id": 20112,
+      "lemma": "senap"
+    },
+    {
+      "level": "Folk",
+      "id": 20117,
+      "lemma": "allt fler"
+    },
+    {
+      "level": "Folk",
+      "id": 20118,
+      "lemma": "ringmur"
+    },
+    {
+      "level": "Folk",
+      "id": 20121,
+      "lemma": "turistbyrå"
+    },
+    {
+      "level": "Folk",
+      "id": 20123,
+      "lemma": "broschyr"
+    },
+    {
+      "level": "Folk",
+      "id": 20129,
+      "lemma": "charterresa"
+    },
+    {
+      "level": "Folk",
+      "id": 20130,
+      "lemma": "campa"
+    },
+    {
+      "level": "Folk",
+      "id": 20131,
+      "lemma": "solsemester"
+    },
+    {
+      "level": "Folk",
+      "id": 20133,
+      "lemma": "vildmark"
+    },
+    {
+      "level": "Folk",
+      "id": 20134,
+      "lemma": "få motion"
+    },
+    {
+      "level": "Folk",
+      "id": 20138,
+      "lemma": "uttrycka en åsikt"
+    },
+    {
+      "level": "Folk",
+      "id": 20143,
+      "lemma": "vems"
+    },
+    {
+      "level": "Folk",
+      "id": 20145,
+      "lemma": "sitta länge"
+    },
+    {
+      "level": "Folk",
+      "id": 20149,
+      "lemma": "pussa"
+    },
+    {
+      "level": "Folk",
+      "id": 20151,
+      "lemma": "skiljas åt"
+    },
+    {
+      "level": "Folk",
+      "id": 20164,
+      "lemma": "enkelrum"
+    },
+    {
+      "level": "Folk",
+      "id": 20168,
+      "lemma": "väckning"
+    },
+    {
+      "level": "Folk",
+      "id": 20169,
+      "lemma": "be att få betala"
+    },
+    {
+      "level": "Folk",
+      "id": 20170,
+      "lemma": "kontokort"
+    },
+    {
+      "level": "Folk",
+      "id": 20176,
+      "lemma": "flygresa"
+    },
+    {
+      "level": "Folk",
+      "id": 20177,
+      "lemma": "bara sola"
+    },
+    {
+      "level": "Folk",
+      "id": 20178,
+      "lemma": "ha det skönt"
+    },
+    {
+      "level": "Folk",
+      "id": 20183,
+      "lemma": "vila sig"
+    },
+    {
+      "level": "Folk",
+      "id": 20186,
+      "lemma": "hälsningar"
+    },
+    {
+      "level": "Folk",
+      "id": 20187,
+      "lemma": "vi hörs"
+    },
+    {
+      "level": "Folk",
+      "id": 20188,
+      "lemma": "med vänlig hälsning"
+    },
+    {
+      "level": "Folk",
+      "id": 20189,
+      "lemma": "vänliga hälsningar"
+    },
+    {
+      "level": "Folk",
+      "id": 20193,
+      "lemma": "faktaruta"
+    },
+    {
+      "level": "Folk",
+      "id": 20195,
+      "lemma": "renskötsel"
+    },
+    {
+      "level": "Folk",
+      "id": 20196,
+      "lemma": "jakt"
+    },
+    {
+      "level": "Folk",
+      "id": 20197,
+      "lemma": "fiske"
+    },
+    {
+      "level": "Folk",
+      "id": 20198,
+      "lemma": "jojk"
+    },
+    {
+      "level": "Folk",
+      "id": 20199,
+      "lemma": "jojka"
+    },
+    {
+      "level": "Folk",
+      "id": 20203,
+      "lemma": "flagga"
+    },
+    {
+      "level": "Folk",
+      "id": 20204,
+      "lemma": "hundspann"
+    },
+    {
+      "level": "Folk",
+      "id": 20205,
+      "lemma": "hantverk"
+    },
+    {
+      "level": "Folk",
+      "id": 20206,
+      "lemma": "läder"
+    },
+    {
+      "level": "Folk",
+      "id": 20208,
+      "lemma": "silver"
+    },
+    {
+      "level": "Folk",
+      "id": 20209,
+      "lemma": "torkat renkött"
+    },
+    {
+      "level": "Folk",
+      "id": 20215,
+      "lemma": "mygga"
+    },
+    {
+      "level": "Folk",
+      "id": 20223,
+      "lemma": "lifta"
+    },
+    {
+      "level": "Folk",
+      "id": 20229,
+      "lemma": "unge"
+    },
+    {
+      "level": "Folk",
+      "id": 20232,
+      "lemma": "luftslott"
+    },
+    {
+      "level": "Folk",
+      "id": 20233,
+      "lemma": "sprängas"
+    },
+    {
+      "level": "Folk",
+      "id": 20234,
+      "lemma": "skådespelare"
+    },
+    {
+      "level": "Folk",
+      "id": 20238,
+      "lemma": "sjunde"
+    },
+    {
+      "level": "Folk",
+      "id": 20241,
+      "lemma": "författare"
+    },
+    {
+      "level": "Folk",
+      "id": 20242,
+      "lemma": "regissör"
+    },
+    {
+      "level": "Folk",
+      "id": 20245,
+      "lemma": "upptagen"
+    },
+    {
+      "level": "Folk",
+      "id": 20258,
+      "lemma": "skärgårdsbåt"
+    },
+    {
+      "level": "Folk",
+      "id": 20261,
+      "lemma": "mitt inne i stan"
+    },
+    {
+      "level": "Folk",
+      "id": 20268,
+      "lemma": "huvudsats"
+    },
+    {
+      "level": "Folk",
+      "id": 20269,
+      "lemma": "konjunktion"
+    },
+    {
+      "level": "Folk",
+      "id": 20271,
+      "lemma": "skoja"
+    },
+    {
+      "level": "Folk",
+      "id": 20285,
+      "lemma": "uppfinnare"
+    },
+    {
+      "level": "Folk",
+      "id": 20286,
+      "lemma": "makt"
+    },
+    {
+      "level": "Folk",
+      "id": 20287,
+      "lemma": "påse"
+    },
+    {
+      "level": "Folk",
+      "id": 20293,
+      "lemma": "sant"
+    },
+    {
+      "level": "Folk",
+      "id": 20294,
+      "lemma": "tårtbit"
+    },
+    {
+      "level": "Folk",
+      "id": 20295,
+      "lemma": "banta"
+    },
+    {
+      "level": "Folk",
+      "id": 20306,
+      "lemma": "utomhuskonsert"
+    },
+    {
+      "level": "Folk",
+      "id": 20309,
+      "lemma": "deppig"
+    },
+    {
+      "level": "Folk",
+      "id": 20315,
+      "lemma": "vardagsspråk"
+    },
+    {
+      "level": "Folk",
+      "id": 20316,
+      "lemma": "vardaglig"
+    },
+    {
+      "level": "Folk",
+      "id": 20317,
+      "lemma": "störst"
+    },
+    {
+      "level": "Folk",
+      "id": 20319,
+      "lemma": "godast"
+    },
+    {
+      "level": "Folk",
+      "id": 20320,
+      "lemma": "funka"
+    },
+    {
+      "level": "Folk",
+      "id": 20322,
+      "lemma": "macka"
+    },
+    {
+      "level": "Folk",
+      "id": 20329,
+      "lemma": "för mörk"
+    },
+    {
+      "level": "Folk",
+      "id": 20332,
+      "lemma": "kvitta"
+    },
+    {
+      "level": "Folk",
+      "id": 20334,
+      "lemma": "öppet köp"
+    },
+    {
+      "level": "Folk",
+      "id": 20335,
+      "lemma": "bytesrätt"
+    },
+    {
+      "level": "Folk",
+      "id": 20337,
+      "lemma": "fattas"
+    },
+    {
+      "level": "Folk",
+      "id": 20339,
+      "lemma": "lite för liten"
+    },
+    {
+      "level": "Folk",
+      "id": 20343,
+      "lemma": "kristallvas"
+    },
+    {
+      "level": "Folk",
+      "id": 20348,
+      "lemma": "ta tempen"
+    },
+    {
+      "level": "Folk",
+      "id": 20352,
+      "lemma": "sätta sig ner"
+    },
+    {
+      "level": "Folk",
+      "id": 20358,
+      "lemma": "andas ut"
+    },
+    {
+      "level": "Folk",
+      "id": 20366,
+      "lemma": "Var har hon fått det ifrån?"
+    },
+    {
+      "level": "Folk",
+      "id": 20371,
+      "lemma": "dagen innan"
+    },
+    {
+      "level": "Folk",
+      "id": 20375,
+      "lemma": "haka"
+    },
+    {
+      "level": "Folk",
+      "id": 20382,
+      "lemma": "midja"
+    },
+    {
+      "level": "Folk",
+      "id": 20383,
+      "lemma": "stjärt"
+    },
+    {
+      "level": "Folk",
+      "id": 20384,
+      "lemma": "könsorgan"
+    },
+    {
+      "level": "Folk",
+      "id": 20385,
+      "lemma": "vad"
+    },
+    {
+      "level": "Folk",
+      "id": 20388,
+      "lemma": "tå"
+    },
+    {
+      "level": "Folk",
+      "id": 20389,
+      "lemma": "prosit"
+    },
+    {
+      "level": "Folk",
+      "id": 20391,
+      "lemma": "läkarmottagning"
+    },
+    {
+      "level": "Folk",
+      "id": 20396,
+      "lemma": "låt bli"
+    },
+    {
+      "level": "Folk",
+      "id": 20405,
+      "lemma": "para ihop"
+    },
+    {
+      "level": "Folk",
+      "id": 20409,
+      "lemma": "sax"
+    },
+    {
+      "level": "Folk",
+      "id": 20411,
+      "lemma": "hårtork"
+    },
+    {
+      "level": "Folk",
+      "id": 20412,
+      "lemma": "ekonom"
+    },
+    {
+      "level": "Folk",
+      "id": 20413,
+      "lemma": "mäklare"
+    },
+    {
+      "level": "Folk",
+      "id": 20426,
+      "lemma": "hembakad"
+    },
+    {
+      "level": "Folk",
+      "id": 20431,
+      "lemma": "maträtt"
+    },
+    {
+      "level": "Folk",
+      "id": 20432,
+      "lemma": "fiskgratäng"
+    },
+    {
+      "level": "Folk",
+      "id": 20434,
+      "lemma": "hummer"
+    },
+    {
+      "level": "Folk",
+      "id": 20435,
+      "lemma": "gravad lax"
+    },
+    {
+      "level": "Folk",
+      "id": 20437,
+      "lemma": "varmrätt"
+    },
+    {
+      "level": "Folk",
+      "id": 20438,
+      "lemma": "huvudrätt"
+    },
+    {
+      "level": "Folk",
+      "id": 20440,
+      "lemma": "dessert"
+    },
+    {
+      "level": "Folk",
+      "id": 20441,
+      "lemma": "småprata"
+    },
+    {
+      "level": "Folk",
+      "id": 20442,
+      "lemma": "skvaller"
+    },
+    {
+      "level": "Folk",
+      "id": 20443,
+      "lemma": "Nej, det menar du inte!"
+    },
+    {
+      "level": "Folk",
+      "id": 20444,
+      "lemma": "stå i tidningen"
+    },
+    {
+      "level": "Folk",
+      "id": 20450,
+      "lemma": "föreställning"
+    },
+    {
+      "level": "Folk",
+      "id": 20451,
+      "lemma": "rad"
+    },
+    {
+      "level": "Folk",
+      "id": 20452,
+      "lemma": "botten"
+    },
+    {
+      "level": "Folk",
+      "id": 20455,
+      "lemma": "urdålig"
+    },
+    {
+      "level": "Folk",
+      "id": 20457,
+      "lemma": "inköpare"
+    },
+    {
+      "level": "Folk",
+      "id": 20458,
+      "lemma": "middagsbjudning"
+    },
+    {
+      "level": "Folk",
+      "id": 20460,
+      "lemma": "gå hemifrån"
+    },
+    {
+      "level": "Folk",
+      "id": 20462,
+      "lemma": "förfest"
+    },
+    {
+      "level": "Folk",
+      "id": 20467,
+      "lemma": "Skulle du kunna …?"
+    },
+    {
+      "level": "Folk",
+      "id": 20472,
+      "lemma": "saluhall"
+    },
+    {
+      "level": "Folk",
+      "id": 20473,
+      "lemma": "markerad"
+    },
+    {
+      "level": "Folk",
+      "id": 20474,
+      "lemma": "bankomat"
+    },
+    {
+      "level": "Folk",
+      "id": 20477,
+      "lemma": "skomakeri"
+    },
+    {
+      "level": "Folk",
+      "id": 20478,
+      "lemma": "pendlarparkering"
+    },
+    {
+      "level": "Folk",
+      "id": 20481,
+      "lemma": "kondis"
+    },
+    {
+      "level": "Folk",
+      "id": 20483,
+      "lemma": "affischering"
+    },
+    {
+      "level": "Folk",
+      "id": 20489,
+      "lemma": "gröna fingrar"
+    },
+    {
+      "level": "Folk",
+      "id": 20493,
+      "lemma": "koloni"
+    },
+    {
+      "level": "Folk",
+      "id": 20497,
+      "lemma": "konst"
+    },
+    {
+      "level": "Folk",
+      "id": 20499,
+      "lemma": "årets höjdpunkt"
+    },
+    {
+      "level": "Folk",
+      "id": 20502,
+      "lemma": "höghus"
+    },
+    {
+      "level": "Folk",
+      "id": 20503,
+      "lemma": "stuga på landet"
+    },
+    {
+      "level": "Folk",
+      "id": 20504,
+      "lemma": "likhet"
+    },
+    {
+      "level": "Folk",
+      "id": 20505,
+      "lemma": "fördel"
+    },
+    {
+      "level": "Folk",
+      "id": 20506,
+      "lemma": "nackdel"
+    },
+    {
+      "level": "Folk",
+      "id": 20512,
+      "lemma": "studiecirkel"
+    },
+    {
+      "level": "Folk",
+      "id": 20513,
+      "lemma": "matlagning"
+    },
+    {
+      "level": "Folk",
+      "id": 20514,
+      "lemma": "skolbarn"
+    },
+    {
+      "level": "Folk",
+      "id": 20515,
+      "lemma": "fritidshem"
+    },
+    {
+      "level": "Folk",
+      "id": 20516,
+      "lemma": "kollektivt"
+    },
+    {
+      "level": "Folk",
+      "id": 20517,
+      "lemma": "spalt"
+    },
+    {
+      "level": "Folk",
+      "id": 20518,
+      "lemma": "skriva till"
+    },
+    {
+      "level": "Folk",
+      "id": 20526,
+      "lemma": "svåger"
+    },
+    {
+      "level": "Folk",
+      "id": 20527,
+      "lemma": "svägerska"
+    },
+    {
+      "level": "Folk",
+      "id": 20531,
+      "lemma": "farbror"
+    },
+    {
+      "level": "Folk",
+      "id": 20532,
+      "lemma": "moster"
+    },
+    {
+      "level": "Folk",
+      "id": 20533,
+      "lemma": "faster"
+    },
+    {
+      "level": "Folk",
+      "id": 20546,
+      "lemma": "tusentals"
+    },
+    {
+      "level": "Folk",
+      "id": 20591,
+      "lemma": "jättedeppig"
+    }
+  ]
+}

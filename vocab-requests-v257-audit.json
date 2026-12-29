@@ -1,0 +1,407 @@
+[
+  {
+    "id": 20598,
+    "lemma": "ärtsoppa",
+    "status": "saldo_partial",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "ärtsoppa..nn.1"
+    ],
+    "unmatched": [
+      "ärtsoppor",
+      "ärtsopporna"
+    ],
+    "scope": "singular only; plural not documented in SALDO"
+  },
+  {
+    "id": 20599,
+    "lemma": "bröllopsdag",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "bröllopsdag..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20600,
+    "lemma": "bröllopsresa",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "bröllopsresa..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20601,
+    "lemma": "damma",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "damma..vb.1",
+      "damma..vb.2"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20602,
+    "lemma": "dammsuga",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "dammsuga..vb.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20603,
+    "lemma": "döpa",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "döpa..vb.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20604,
+    "lemma": "förort",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "förort..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20605,
+    "lemma": "gås",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "gås..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20606,
+    "lemma": "glögg",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "glögg..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20607,
+    "lemma": "grabb",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "grabb..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20608,
+    "lemma": "gräla",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "gräla..vb.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 71,
+    "lemma": "hälsa",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [],
+    "unmatched": [],
+    "level": "A2",
+    "requested": "hälso",
+    "scope": "compound form"
+  },
+  {
+    "id": 20610,
+    "lemma": "händig",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "händig..av.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 327,
+    "lemma": "gärna",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "gärna..ab.1"
+    ],
+    "unmatched": [],
+    "level": "A1",
+    "requested": "helst",
+    "scope": "superlative"
+  },
+  {
+    "id": 20612,
+    "lemma": "hemlös",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "hemlös..av.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20613,
+    "lemma": "hundvalp",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "hundvalp..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20614,
+    "lemma": "jordgubbe",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "jordgubbe..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20615,
+    "lemma": "julotta",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "julotta..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20616,
+    "lemma": "kastspö",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "kastspö..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20617,
+    "lemma": "kompromissa",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "kompromissa..vb.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20618,
+    "lemma": "kör",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "kör..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20619,
+    "lemma": "kräfta",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "kräfta..nn.1",
+      "kräfta..nn.2"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20620,
+    "lemma": "löjlig",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "löjlig..av.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20621,
+    "lemma": "luciatåg",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "luciatåg..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20622,
+    "lemma": "lutfisk",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "lutfisk..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20623,
+    "lemma": "mammaledig",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "mammaledig..av.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20624,
+    "lemma": "misstänksamhet",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "misstänksamhet..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20625,
+    "lemma": "nyårsafton",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "nyårsafton..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20626,
+    "lemma": "pappaledig",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "pappaledig..av.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20627,
+    "lemma": "pingstafton",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "pingstafton..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20628,
+    "lemma": "polkagris",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "polkagris..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20629,
+    "lemma": "rödkål",
+    "status": "saldo_partial",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "rödkål..nn.1"
+    ],
+    "unmatched": [
+      "rödkålar",
+      "rödkålarna"
+    ],
+    "scope": "singular only; plural not documented in SALDO"
+  },
+  {
+    "id": 20630,
+    "lemma": "sångerska",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "sångerska..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20631,
+    "lemma": "skvallra",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "skvallra..vb.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20632,
+    "lemma": "småtimmarna",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "småtimmarna..nn.1"
+    ],
+    "unmatched": [],
+    "scope": "fixed definite plural"
+  },
+  {
+    "id": 20633,
+    "lemma": "svartsjuk",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "svartsjuk..av.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20634,
+    "lemma": "turné",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "turné..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20635,
+    "lemma": "våffla",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "våffla..nn.1"
+    ],
+    "unmatched": []
+  },
+  {
+    "id": 20636,
+    "lemma": "valborgsmässoafton",
+    "status": "saldo_full",
+    "source": "SALDO morphology (CC BY 4.0); own bilingual example",
+    "lemgrams": [
+      "valborgsmässoafton..nn.1"
+    ],
+    "unmatched": []
+  }
+]

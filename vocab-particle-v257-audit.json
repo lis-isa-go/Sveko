@@ -1,0 +1,1922 @@
+{
+  "andas in": {
+    "base": "andas",
+    "saldo_lemgrams": [
+      "andas..vb.1"
+    ],
+    "forms": [
+      "andades in",
+      "andas in",
+      "andats in"
+    ],
+    "unmatched": []
+  },
+  "andas ut": {
+    "base": "andas",
+    "saldo_lemgrams": [
+      "andas..vb.1"
+    ],
+    "forms": [
+      "andades ut",
+      "andas ut",
+      "andats ut"
+    ],
+    "unmatched": []
+  },
+  "bestå av": {
+    "base": "bestå",
+    "saldo_lemgrams": [
+      "bestå..vb.1",
+      "bestå..vb.2"
+    ],
+    "forms": [
+      "bestod av",
+      "bestå av",
+      "består av",
+      "bestått av"
+    ],
+    "unmatched": []
+  },
+  "betala tillbaka": {
+    "base": "betala",
+    "saldo_lemgrams": [
+      "betala..vb.1"
+    ],
+    "forms": [
+      "betala tillbaka",
+      "betalade tillbaka",
+      "betalar tillbaka",
+      "betalat tillbaka"
+    ],
+    "unmatched": []
+  },
+  "blanda ihop": {
+    "base": "blanda",
+    "saldo_lemgrams": [
+      "blanda..vb.1"
+    ],
+    "forms": [
+      "blanda ihop",
+      "blandade ihop",
+      "blandar ihop",
+      "blandat ihop"
+    ],
+    "unmatched": []
+  },
+  "boka av": {
+    "base": "boka",
+    "saldo_lemgrams": [
+      "boka..vb.1"
+    ],
+    "forms": [
+      "boka av",
+      "bokade av",
+      "bokar av",
+      "bokat av"
+    ],
+    "unmatched": []
+  },
+  "boka om": {
+    "base": "boka",
+    "saldo_lemgrams": [
+      "boka..vb.1"
+    ],
+    "forms": [
+      "boka om",
+      "bokade om",
+      "bokar om",
+      "bokat om"
+    ],
+    "unmatched": []
+  },
+  "bygga om": {
+    "base": "bygga",
+    "saldo_lemgrams": [
+      "bygga..vb.1"
+    ],
+    "forms": [
+      "bygg om",
+      "bygga om",
+      "byggde om",
+      "bygger om",
+      "byggt om"
+    ],
+    "unmatched": []
+  },
+  "bygga ut": {
+    "base": "bygga",
+    "saldo_lemgrams": [
+      "bygga..vb.1"
+    ],
+    "forms": [
+      "bygg ut",
+      "bygga ut",
+      "byggde ut",
+      "bygger ut",
+      "byggt ut"
+    ],
+    "unmatched": []
+  },
+  "byta om": {
+    "base": "byta",
+    "saldo_lemgrams": [
+      "byta..vb.1"
+    ],
+    "forms": [
+      "byt om",
+      "byta om",
+      "byter om",
+      "bytt om",
+      "bytte om"
+    ],
+    "unmatched": []
+  },
+  "byta ut": {
+    "base": "byta",
+    "saldo_lemgrams": [
+      "byta..vb.1"
+    ],
+    "forms": [
+      "byt ut",
+      "byta ut",
+      "byter ut",
+      "bytt ut",
+      "bytte ut"
+    ],
+    "unmatched": []
+  },
+  "bära upp": {
+    "base": "bära",
+    "saldo_lemgrams": [
+      "bära..vb.1"
+    ],
+    "forms": [
+      "bar upp",
+      "burit upp",
+      "bär upp",
+      "bära upp"
+    ],
+    "unmatched": []
+  },
+  "börja om": {
+    "base": "börja",
+    "saldo_lemgrams": [
+      "börja..vb.1",
+      "börja..vb.2"
+    ],
+    "forms": [
+      "börja om",
+      "började om",
+      "börjar om",
+      "börjat om"
+    ],
+    "unmatched": []
+  },
+  "dela upp": {
+    "base": "dela",
+    "saldo_lemgrams": [
+      "dela..vb.1"
+    ],
+    "forms": [
+      "dela upp",
+      "delade upp",
+      "delar upp",
+      "delat upp"
+    ],
+    "unmatched": []
+  },
+  "dela ut": {
+    "base": "dela",
+    "saldo_lemgrams": [
+      "dela..vb.1"
+    ],
+    "forms": [
+      "dela ut",
+      "delade ut",
+      "delar ut",
+      "delat ut"
+    ],
+    "unmatched": []
+  },
+  "dricka upp": {
+    "base": "dricka",
+    "saldo_lemgrams": [
+      "dricka..vb.1"
+    ],
+    "forms": [
+      "drack upp",
+      "drick upp",
+      "dricka upp",
+      "dricker upp",
+      "druckit upp"
+    ],
+    "unmatched": []
+  },
+  "duka av": {
+    "base": "duka",
+    "saldo_lemgrams": [
+      "duka..vb.1"
+    ],
+    "forms": [
+      "duka av",
+      "dukade av",
+      "dukar av",
+      "dukat av"
+    ],
+    "unmatched": []
+  },
+  "flytta in": {
+    "base": "flytta",
+    "saldo_lemgrams": [
+      "flytta..vb.1"
+    ],
+    "forms": [
+      "flytta in",
+      "flyttade in",
+      "flyttar in",
+      "flyttat in"
+    ],
+    "unmatched": []
+  },
+  "flytta ut": {
+    "base": "flytta",
+    "saldo_lemgrams": [
+      "flytta..vb.1"
+    ],
+    "forms": [
+      "flytta ut",
+      "flyttade ut",
+      "flyttar ut",
+      "flyttat ut"
+    ],
+    "unmatched": []
+  },
+  "fylla i": {
+    "base": "fylla",
+    "saldo_lemgrams": [
+      "fylla..vb.1"
+    ],
+    "forms": [
+      "fyll i",
+      "fylla i",
+      "fyllde i",
+      "fyller i",
+      "fyllt i"
+    ],
+    "unmatched": []
+  },
+  "följa med": {
+    "base": "följa",
+    "saldo_lemgrams": [
+      "följa..vb.1"
+    ],
+    "forms": [
+      "följ med",
+      "följa med",
+      "följde med",
+      "följer med",
+      "följt med"
+    ],
+    "unmatched": []
+  },
+  "följa upp": {
+    "base": "följa",
+    "saldo_lemgrams": [
+      "följa..vb.1"
+    ],
+    "forms": [
+      "följ upp",
+      "följa upp",
+      "följde upp",
+      "följer upp",
+      "följt upp"
+    ],
+    "unmatched": []
+  },
+  "förhandla fram": {
+    "base": "förhandla",
+    "saldo_lemgrams": [
+      "förhandla..vb.1"
+    ],
+    "forms": [
+      "förhandla fram",
+      "förhandlade fram",
+      "förhandlar fram",
+      "förhandlat fram"
+    ],
+    "unmatched": []
+  },
+  "ge bort": {
+    "base": "ge",
+    "saldo_lemgrams": [
+      "ge..vb.1"
+    ],
+    "forms": [
+      "gav bort",
+      "ge bort",
+      "ger bort",
+      "gett bort",
+      "givit bort"
+    ],
+    "unmatched": []
+  },
+  "ge tillbaka": {
+    "base": "ge",
+    "saldo_lemgrams": [
+      "ge..vb.1"
+    ],
+    "forms": [
+      "gav tillbaka",
+      "ge tillbaka",
+      "ger tillbaka",
+      "gett tillbaka",
+      "givit tillbaka"
+    ],
+    "unmatched": []
+  },
+  "ge upp": {
+    "base": "ge",
+    "saldo_lemgrams": [
+      "ge..vb.1"
+    ],
+    "forms": [
+      "gav upp",
+      "ge upp",
+      "ger upp",
+      "gett upp",
+      "givit upp"
+    ],
+    "unmatched": []
+  },
+  "glömma bort": {
+    "base": "glömma",
+    "saldo_lemgrams": [
+      "glömma..vb.1"
+    ],
+    "forms": [
+      "glöm bort",
+      "glömde bort",
+      "glömma bort",
+      "glömmer bort",
+      "glömt bort"
+    ],
+    "unmatched": []
+  },
+  "glömma kvar": {
+    "base": "glömma",
+    "saldo_lemgrams": [
+      "glömma..vb.1"
+    ],
+    "forms": [
+      "glöm kvar",
+      "glömde kvar",
+      "glömma kvar",
+      "glömmer kvar",
+      "glömt kvar"
+    ],
+    "unmatched": []
+  },
+  "gå hemifrån": {
+    "base": "gå",
+    "saldo_lemgrams": [
+      "gå..vb.1"
+    ],
+    "forms": [
+      "gick hemifrån",
+      "gå hemifrån",
+      "går hemifrån",
+      "gått hemifrån"
+    ],
+    "unmatched": []
+  },
+  "gå igenom": {
+    "base": "gå",
+    "saldo_lemgrams": [
+      "gå..vb.1"
+    ],
+    "forms": [
+      "gick igenom",
+      "gå igenom",
+      "går igenom",
+      "gått igenom"
+    ],
+    "unmatched": []
+  },
+  "gå in": {
+    "base": "gå",
+    "saldo_lemgrams": [
+      "gå..vb.1"
+    ],
+    "forms": [
+      "gick in",
+      "gå in",
+      "går in",
+      "gått in"
+    ],
+    "unmatched": []
+  },
+  "gå ner": {
+    "base": "gå",
+    "saldo_lemgrams": [
+      "gå..vb.1"
+    ],
+    "forms": [
+      "gick ner",
+      "gå ner",
+      "går ner",
+      "gått ner"
+    ],
+    "unmatched": []
+  },
+  "gå ner i vikt": {
+    "base": "gå",
+    "saldo_lemgrams": [
+      "gå..vb.1"
+    ],
+    "forms": [
+      "gick ner i vikt",
+      "gå ner i vikt",
+      "går ner i vikt",
+      "gått ner i vikt"
+    ],
+    "unmatched": []
+  },
+  "gå upp": {
+    "base": "gå",
+    "saldo_lemgrams": [
+      "gå..vb.1"
+    ],
+    "forms": [
+      "gick upp",
+      "gå upp",
+      "går upp",
+      "gått upp"
+    ],
+    "unmatched": []
+  },
+  "göra klart": {
+    "base": "göra",
+    "saldo_lemgrams": [
+      "göra..vb.1"
+    ],
+    "forms": [
+      "gjorde klart",
+      "gjort klart",
+      "gör klart",
+      "göra klart"
+    ],
+    "unmatched": []
+  },
+  "göra om": {
+    "base": "göra",
+    "saldo_lemgrams": [
+      "göra..vb.1"
+    ],
+    "forms": [
+      "gjorde om",
+      "gjort om",
+      "gör om",
+      "göra om"
+    ],
+    "unmatched": []
+  },
+  "hinna med": {
+    "base": "hinna",
+    "saldo_lemgrams": [
+      "hinna..vb.1"
+    ],
+    "forms": [
+      "hann med",
+      "hinn med",
+      "hinna med",
+      "hinner med",
+      "hunnit med"
+    ],
+    "unmatched": []
+  },
+  "hitta på": {
+    "base": "hitta",
+    "saldo_lemgrams": [
+      "hitta..vb.1"
+    ],
+    "forms": [
+      "hitta på",
+      "hittade på",
+      "hittar på",
+      "hittat på"
+    ],
+    "unmatched": []
+  },
+  "hoppa av": {
+    "base": "hoppa",
+    "saldo_lemgrams": [
+      "hoppa..vb.1"
+    ],
+    "forms": [
+      "hoppa av",
+      "hoppade av",
+      "hoppar av",
+      "hoppat av"
+    ],
+    "unmatched": []
+  },
+  "hoppa in": {
+    "base": "hoppa",
+    "saldo_lemgrams": [
+      "hoppa..vb.1"
+    ],
+    "forms": [
+      "hoppa in",
+      "hoppade in",
+      "hoppar in",
+      "hoppat in"
+    ],
+    "unmatched": []
+  },
+  "hoppa över": {
+    "base": "hoppa",
+    "saldo_lemgrams": [
+      "hoppa..vb.1"
+    ],
+    "forms": [
+      "hoppa över",
+      "hoppade över",
+      "hoppar över",
+      "hoppat över"
+    ],
+    "unmatched": []
+  },
+  "hyra ut": {
+    "base": "hyra",
+    "saldo_lemgrams": [
+      "hyra..vb.1"
+    ],
+    "forms": [
+      "hyr ut",
+      "hyra ut",
+      "hyrde ut",
+      "hyrt ut"
+    ],
+    "unmatched": []
+  },
+  "hälsa på": {
+    "base": "hälsa",
+    "saldo_lemgrams": [
+      "hälsa..vb.1"
+    ],
+    "forms": [
+      "hälsa på",
+      "hälsade på",
+      "hälsar på",
+      "hälsat på"
+    ],
+    "unmatched": []
+  },
+  "hämta ut": {
+    "base": "hämta",
+    "saldo_lemgrams": [
+      "hämta..vb.1"
+    ],
+    "forms": [
+      "hämta ut",
+      "hämtade ut",
+      "hämtar ut",
+      "hämtat ut"
+    ],
+    "unmatched": []
+  },
+  "hålla med": {
+    "base": "hålla",
+    "saldo_lemgrams": [
+      "hålla..vb.1"
+    ],
+    "forms": [
+      "håll med",
+      "hålla med",
+      "håller med",
+      "hållit med",
+      "höll med"
+    ],
+    "unmatched": []
+  },
+  "jobba över": {
+    "base": "jobba",
+    "saldo_lemgrams": [
+      "jobba..vb.1"
+    ],
+    "forms": [
+      "jobba över",
+      "jobbade över",
+      "jobbar över",
+      "jobbat över"
+    ],
+    "unmatched": []
+  },
+  "kasta bort": {
+    "base": "kasta",
+    "saldo_lemgrams": [
+      "kasta..vb.2",
+      "kasta..vb.1"
+    ],
+    "forms": [
+      "kasta bort",
+      "kastade bort",
+      "kastar bort",
+      "kastat bort"
+    ],
+    "unmatched": []
+  },
+  "kolla upp": {
+    "base": "kolla",
+    "saldo_lemgrams": [
+      "kolla..vb.2",
+      "kolla..vb.1"
+    ],
+    "forms": [
+      "kolla upp",
+      "kollade upp",
+      "kollar upp",
+      "kollat upp"
+    ],
+    "unmatched": []
+  },
+  "komma fram": {
+    "base": "komma",
+    "saldo_lemgrams": [
+      "komma..vb.1"
+    ],
+    "forms": [
+      "kom fram",
+      "komma fram",
+      "kommer fram",
+      "kommit fram"
+    ],
+    "unmatched": []
+  },
+  "komma ihåg": {
+    "base": "komma",
+    "saldo_lemgrams": [
+      "komma..vb.1"
+    ],
+    "forms": [
+      "kom ihåg",
+      "komma ihåg",
+      "kommer ihåg",
+      "kommit ihåg"
+    ],
+    "unmatched": []
+  },
+  "komma in": {
+    "base": "komma",
+    "saldo_lemgrams": [
+      "komma..vb.1"
+    ],
+    "forms": [
+      "kom in",
+      "komma in",
+      "kommer in",
+      "kommit in"
+    ],
+    "unmatched": []
+  },
+  "komma på": {
+    "base": "komma",
+    "saldo_lemgrams": [
+      "komma..vb.1"
+    ],
+    "forms": [
+      "kom på",
+      "komma på",
+      "kommer på",
+      "kommit på"
+    ],
+    "unmatched": []
+  },
+  "komma tillbaka": {
+    "base": "komma",
+    "saldo_lemgrams": [
+      "komma..vb.1"
+    ],
+    "forms": [
+      "kom tillbaka",
+      "komma tillbaka",
+      "kommer tillbaka",
+      "kommit tillbaka"
+    ],
+    "unmatched": []
+  },
+  "koppla av": {
+    "base": "koppla",
+    "saldo_lemgrams": [
+      "koppla..vb.1"
+    ],
+    "forms": [
+      "koppla av",
+      "kopplade av",
+      "kopplar av",
+      "kopplat av"
+    ],
+    "unmatched": []
+  },
+  "köpa in": {
+    "base": "köpa",
+    "saldo_lemgrams": [
+      "köpa..vb.2",
+      "köpa..vb.1"
+    ],
+    "forms": [
+      "köp in",
+      "köpa in",
+      "köper in",
+      "köpt in",
+      "köpte in"
+    ],
+    "unmatched": []
+  },
+  "ladda ner": {
+    "base": "ladda",
+    "saldo_lemgrams": [
+      "ladda..vb.1"
+    ],
+    "forms": [
+      "ladda ner",
+      "laddade ner",
+      "laddar ner",
+      "laddat ner"
+    ],
+    "unmatched": []
+  },
+  "ladda upp": {
+    "base": "ladda",
+    "saldo_lemgrams": [
+      "ladda..vb.1"
+    ],
+    "forms": [
+      "ladda upp",
+      "laddade upp",
+      "laddar upp",
+      "laddat upp"
+    ],
+    "unmatched": []
+  },
+  "leta fram": {
+    "base": "leta",
+    "saldo_lemgrams": [
+      "leta..vb.1"
+    ],
+    "forms": [
+      "leta fram",
+      "letade fram",
+      "letar fram",
+      "letat fram"
+    ],
+    "unmatched": []
+  },
+  "leta upp": {
+    "base": "leta",
+    "saldo_lemgrams": [
+      "leta..vb.1"
+    ],
+    "forms": [
+      "leta upp",
+      "letade upp",
+      "letar upp",
+      "letat upp"
+    ],
+    "unmatched": []
+  },
+  "ligga kvar": {
+    "base": "ligga",
+    "saldo_lemgrams": [
+      "ligga..vb.1"
+    ],
+    "forms": [
+      "legat kvar",
+      "ligg kvar",
+      "ligga kvar",
+      "ligger kvar",
+      "låg kvar"
+    ],
+    "unmatched": []
+  },
+  "logga in": {
+    "base": "logga",
+    "saldo_lemgrams": [
+      "logga..vb.1"
+    ],
+    "forms": [
+      "logga in",
+      "loggade in",
+      "loggar in",
+      "loggat in"
+    ],
+    "unmatched": []
+  },
+  "logga ut": {
+    "base": "logga",
+    "saldo_lemgrams": [
+      "logga..vb.1"
+    ],
+    "forms": [
+      "logga ut",
+      "loggade ut",
+      "loggar ut",
+      "loggat ut"
+    ],
+    "unmatched": []
+  },
+  "lägga till": {
+    "base": "lägga",
+    "saldo_lemgrams": [
+      "lägga..vb.1"
+    ],
+    "forms": [
+      "la till",
+      "lade till",
+      "lagt till",
+      "lägg till",
+      "lägga till",
+      "lägger till"
+    ],
+    "unmatched": []
+  },
+  "lägga undan": {
+    "base": "lägga",
+    "saldo_lemgrams": [
+      "lägga..vb.1"
+    ],
+    "forms": [
+      "la undan",
+      "lade undan",
+      "lagt undan",
+      "lägg undan",
+      "lägga undan",
+      "lägger undan"
+    ],
+    "unmatched": []
+  },
+  "lämna in": {
+    "base": "lämna",
+    "saldo_lemgrams": [
+      "lämna..vb.1"
+    ],
+    "forms": [
+      "lämna in",
+      "lämnade in",
+      "lämnar in",
+      "lämnat in"
+    ],
+    "unmatched": []
+  },
+  "lämna tillbaka": {
+    "base": "lämna",
+    "saldo_lemgrams": [
+      "lämna..vb.1"
+    ],
+    "forms": [
+      "lämna tillbaka",
+      "lämnade tillbaka",
+      "lämnar tillbaka",
+      "lämnat tillbaka"
+    ],
+    "unmatched": []
+  },
+  "läsa igenom": {
+    "base": "läsa",
+    "saldo_lemgrams": [
+      "läsa..vb.1"
+    ],
+    "forms": [
+      "läs igenom",
+      "läsa igenom",
+      "läser igenom",
+      "läst igenom",
+      "läste igenom"
+    ],
+    "unmatched": []
+  },
+  "läsa på": {
+    "base": "läsa",
+    "saldo_lemgrams": [
+      "läsa..vb.1"
+    ],
+    "forms": [
+      "läs på",
+      "läsa på",
+      "läser på",
+      "läst på",
+      "läste på"
+    ],
+    "unmatched": []
+  },
+  "läsa ut": {
+    "base": "läsa",
+    "saldo_lemgrams": [
+      "läsa..vb.1"
+    ],
+    "forms": [
+      "läs ut",
+      "läsa ut",
+      "läser ut",
+      "läst ut",
+      "läste ut"
+    ],
+    "unmatched": []
+  },
+  "låna ut": {
+    "base": "låna",
+    "saldo_lemgrams": [
+      "låna..vb.1"
+    ],
+    "forms": [
+      "låna ut",
+      "lånade ut",
+      "lånar ut",
+      "lånat ut"
+    ],
+    "unmatched": []
+  },
+  "lösa in": {
+    "base": "lösa",
+    "saldo_lemgrams": [
+      "lösa..vb.1"
+    ],
+    "forms": [
+      "lös in",
+      "lösa in",
+      "löser in",
+      "löst in",
+      "löste in"
+    ],
+    "unmatched": []
+  },
+  "lösa upp": {
+    "base": "lösa",
+    "saldo_lemgrams": [
+      "lösa..vb.1"
+    ],
+    "forms": [
+      "lös upp",
+      "lösa upp",
+      "löser upp",
+      "löst upp",
+      "löste upp"
+    ],
+    "unmatched": []
+  },
+  "må illa": {
+    "base": "må",
+    "saldo_lemgrams": [
+      "må..vb.1",
+      "må..vb.2"
+    ],
+    "forms": [
+      "må illa",
+      "mådde illa",
+      "mår illa",
+      "mått illa"
+    ],
+    "unmatched": []
+  },
+  "packa in": {
+    "base": "packa",
+    "saldo_lemgrams": [
+      "packa..vb.1"
+    ],
+    "forms": [
+      "packa in",
+      "packade in",
+      "packar in",
+      "packat in"
+    ],
+    "unmatched": []
+  },
+  "passa på": {
+    "base": "passa",
+    "saldo_lemgrams": [
+      "passa..vb.1",
+      "passa..vb.2"
+    ],
+    "forms": [
+      "passa på",
+      "passade på",
+      "passar på",
+      "passat på"
+    ],
+    "unmatched": []
+  },
+  "peka ut": {
+    "base": "peka",
+    "saldo_lemgrams": [
+      "peka..vb.1"
+    ],
+    "forms": [
+      "peka ut",
+      "pekade ut",
+      "pekar ut",
+      "pekat ut"
+    ],
+    "unmatched": []
+  },
+  "planera in": {
+    "base": "planera",
+    "saldo_lemgrams": [
+      "planera..vb.1"
+    ],
+    "forms": [
+      "planera in",
+      "planerade in",
+      "planerar in",
+      "planerat in"
+    ],
+    "unmatched": []
+  },
+  "plocka bort": {
+    "base": "plocka",
+    "saldo_lemgrams": [
+      "plocka..vb.1"
+    ],
+    "forms": [
+      "plocka bort",
+      "plockade bort",
+      "plockar bort",
+      "plockat bort"
+    ],
+    "unmatched": []
+  },
+  "plocka fram": {
+    "base": "plocka",
+    "saldo_lemgrams": [
+      "plocka..vb.1"
+    ],
+    "forms": [
+      "plocka fram",
+      "plockade fram",
+      "plockar fram",
+      "plockat fram"
+    ],
+    "unmatched": []
+  },
+  "plocka undan": {
+    "base": "plocka",
+    "saldo_lemgrams": [
+      "plocka..vb.1"
+    ],
+    "forms": [
+      "plocka undan",
+      "plockade undan",
+      "plockar undan",
+      "plockat undan"
+    ],
+    "unmatched": []
+  },
+  "plocka upp": {
+    "base": "plocka",
+    "saldo_lemgrams": [
+      "plocka..vb.1"
+    ],
+    "forms": [
+      "plocka upp",
+      "plockade upp",
+      "plockar upp",
+      "plockat upp"
+    ],
+    "unmatched": []
+  },
+  "prata igenom": {
+    "base": "prata",
+    "saldo_lemgrams": [
+      "prata..vb.1"
+    ],
+    "forms": [
+      "prata igenom",
+      "pratade igenom",
+      "pratar igenom",
+      "pratat igenom"
+    ],
+    "unmatched": []
+  },
+  "prova på": {
+    "base": "prova",
+    "saldo_lemgrams": [
+      "prova..vb.1"
+    ],
+    "forms": [
+      "prova på",
+      "provade på",
+      "provar på",
+      "provat på"
+    ],
+    "unmatched": []
+  },
+  "räkna med": {
+    "base": "räkna",
+    "saldo_lemgrams": [
+      "räkna..vb.1"
+    ],
+    "forms": [
+      "räkna med",
+      "räknade med",
+      "räknar med",
+      "räknat med"
+    ],
+    "unmatched": []
+  },
+  "räkna ut": {
+    "base": "räkna",
+    "saldo_lemgrams": [
+      "räkna..vb.1"
+    ],
+    "forms": [
+      "räkna ut",
+      "räknade ut",
+      "räknar ut",
+      "räknat ut"
+    ],
+    "unmatched": []
+  },
+  "röra om": {
+    "base": "röra",
+    "saldo_lemgrams": [
+      "röra..vb.1"
+    ],
+    "forms": [
+      "rör om",
+      "röra om",
+      "rörde om",
+      "rört om"
+    ],
+    "unmatched": []
+  },
+  "samla ihop": {
+    "base": "samla",
+    "saldo_lemgrams": [
+      "samla..vb.1",
+      "samla..vb.2"
+    ],
+    "forms": [
+      "samla ihop",
+      "samlade ihop",
+      "samlar ihop",
+      "samlat ihop"
+    ],
+    "unmatched": []
+  },
+  "samla in": {
+    "base": "samla",
+    "saldo_lemgrams": [
+      "samla..vb.1",
+      "samla..vb.2"
+    ],
+    "forms": [
+      "samla in",
+      "samlade in",
+      "samlar in",
+      "samlat in"
+    ],
+    "unmatched": []
+  },
+  "sitta kvar": {
+    "base": "sitta",
+    "saldo_lemgrams": [
+      "sitta..vb.1"
+    ],
+    "forms": [
+      "satt kvar",
+      "sitt kvar",
+      "sitta kvar",
+      "sitter kvar",
+      "suttit kvar"
+    ],
+    "unmatched": []
+  },
+  "sitta ner": {
+    "base": "sitta",
+    "saldo_lemgrams": [
+      "sitta..vb.1"
+    ],
+    "forms": [
+      "satt ner",
+      "sitt ner",
+      "sitta ner",
+      "sitter ner",
+      "suttit ner"
+    ],
+    "unmatched": []
+  },
+  "sjunga med": {
+    "base": "sjunga",
+    "saldo_lemgrams": [
+      "sjunga..vb.1"
+    ],
+    "forms": [
+      "sjung med",
+      "sjunga med",
+      "sjunger med",
+      "sjungit med",
+      "sjöng med"
+    ],
+    "unmatched": []
+  },
+  "skicka in": {
+    "base": "skicka",
+    "saldo_lemgrams": [
+      "skicka..vb.1"
+    ],
+    "forms": [
+      "skicka in",
+      "skickade in",
+      "skickar in",
+      "skickat in"
+    ],
+    "unmatched": []
+  },
+  "skicka tillbaka": {
+    "base": "skicka",
+    "saldo_lemgrams": [
+      "skicka..vb.1"
+    ],
+    "forms": [
+      "skicka tillbaka",
+      "skickade tillbaka",
+      "skickar tillbaka",
+      "skickat tillbaka"
+    ],
+    "unmatched": []
+  },
+  "skriva ner": {
+    "base": "skriva",
+    "saldo_lemgrams": [
+      "skriva..vb.1"
+    ],
+    "forms": [
+      "skrev ner",
+      "skriv ner",
+      "skriva ner",
+      "skriver ner",
+      "skrivit ner"
+    ],
+    "unmatched": []
+  },
+  "skriva under": {
+    "base": "skriva",
+    "saldo_lemgrams": [
+      "skriva..vb.1"
+    ],
+    "forms": [
+      "skrev under",
+      "skriv under",
+      "skriva under",
+      "skriver under",
+      "skrivit under"
+    ],
+    "unmatched": []
+  },
+  "skriva ut": {
+    "base": "skriva",
+    "saldo_lemgrams": [
+      "skriva..vb.1"
+    ],
+    "forms": [
+      "skrev ut",
+      "skriv ut",
+      "skriva ut",
+      "skriver ut",
+      "skrivit ut"
+    ],
+    "unmatched": []
+  },
+  "skära bort": {
+    "base": "skära",
+    "saldo_lemgrams": [
+      "skära..vb.1",
+      "skära..vb.2"
+    ],
+    "forms": [
+      "skar bort",
+      "skurit bort",
+      "skär bort",
+      "skära bort"
+    ],
+    "unmatched": []
+  },
+  "skära upp": {
+    "base": "skära",
+    "saldo_lemgrams": [
+      "skära..vb.1",
+      "skära..vb.2"
+    ],
+    "forms": [
+      "skar upp",
+      "skurit upp",
+      "skär upp",
+      "skära upp"
+    ],
+    "unmatched": []
+  },
+  "slänga bort": {
+    "base": "slänga",
+    "saldo_lemgrams": [
+      "slänga..vb.1"
+    ],
+    "forms": [
+      "släng bort",
+      "slänga bort",
+      "slängde bort",
+      "slänger bort",
+      "slängt bort"
+    ],
+    "unmatched": []
+  },
+  "slänga ihop": {
+    "base": "slänga",
+    "saldo_lemgrams": [
+      "slänga..vb.1"
+    ],
+    "forms": [
+      "släng ihop",
+      "slänga ihop",
+      "slängde ihop",
+      "slänger ihop",
+      "slängt ihop"
+    ],
+    "unmatched": []
+  },
+  "sova över": {
+    "base": "sova",
+    "saldo_lemgrams": [
+      "sova..vb.1"
+    ],
+    "forms": [
+      "sov över",
+      "sova över",
+      "sover över",
+      "sovit över"
+    ],
+    "unmatched": []
+  },
+  "spela in": {
+    "base": "spela",
+    "saldo_lemgrams": [
+      "spela..vb.1",
+      "spela..vb.2"
+    ],
+    "forms": [
+      "spela in",
+      "spelade in",
+      "spelar in",
+      "spelat in"
+    ],
+    "unmatched": []
+  },
+  "spela upp": {
+    "base": "spela",
+    "saldo_lemgrams": [
+      "spela..vb.1",
+      "spela..vb.2"
+    ],
+    "forms": [
+      "spela upp",
+      "spelade upp",
+      "spelar upp",
+      "spelat upp"
+    ],
+    "unmatched": []
+  },
+  "springa på": {
+    "base": "springa",
+    "saldo_lemgrams": [
+      "springa..vb.1"
+    ],
+    "forms": [
+      "sprang på",
+      "spring på",
+      "springa på",
+      "springer på",
+      "sprungit på"
+    ],
+    "unmatched": []
+  },
+  "stanna kvar": {
+    "base": "stanna",
+    "saldo_lemgrams": [
+      "stanna..vb.1"
+    ],
+    "forms": [
+      "stanna kvar",
+      "stannade kvar",
+      "stannar kvar",
+      "stannat kvar"
+    ],
+    "unmatched": []
+  },
+  "stiga upp": {
+    "base": "stiga",
+    "saldo_lemgrams": [
+      "stiga..vb.1"
+    ],
+    "forms": [
+      "steg upp",
+      "stig upp",
+      "stiga upp",
+      "stiger upp",
+      "stigit upp"
+    ],
+    "unmatched": []
+  },
+  "ställa in": {
+    "base": "ställa",
+    "saldo_lemgrams": [
+      "ställa..vb.1"
+    ],
+    "forms": [
+      "ställ in",
+      "ställa in",
+      "ställde in",
+      "ställer in",
+      "ställt in"
+    ],
+    "unmatched": []
+  },
+  "ställa upp för": {
+    "base": "ställa",
+    "saldo_lemgrams": [
+      "ställa..vb.1"
+    ],
+    "forms": [
+      "ställ upp för",
+      "ställa upp för",
+      "ställde upp för",
+      "ställer upp för",
+      "ställt upp för"
+    ],
+    "unmatched": []
+  },
+  "stänga av": {
+    "base": "stänga",
+    "saldo_lemgrams": [
+      "stänga..vb.1"
+    ],
+    "forms": [
+      "stäng av",
+      "stänga av",
+      "stängde av",
+      "stänger av",
+      "stängt av"
+    ],
+    "unmatched": []
+  },
+  "stå kvar": {
+    "base": "stå",
+    "saldo_lemgrams": [
+      "stå..vb.1"
+    ],
+    "forms": [
+      "stod kvar",
+      "stå kvar",
+      "står kvar",
+      "stått kvar"
+    ],
+    "unmatched": []
+  },
+  "stå upp": {
+    "base": "stå",
+    "saldo_lemgrams": [
+      "stå..vb.1"
+    ],
+    "forms": [
+      "stod upp",
+      "stå upp",
+      "står upp",
+      "stått upp"
+    ],
+    "unmatched": []
+  },
+  "säga till": {
+    "base": "säga",
+    "saldo_lemgrams": [
+      "säga..vb.1"
+    ],
+    "forms": [
+      "sa till",
+      "sade till",
+      "sagt till",
+      "säg till",
+      "säga till",
+      "säger till"
+    ],
+    "unmatched": []
+  },
+  "sätta på": {
+    "base": "sätta",
+    "saldo_lemgrams": [
+      "sätta..vb.1"
+    ],
+    "forms": [
+      "satt på",
+      "satte på",
+      "sätt på",
+      "sätta på",
+      "sätter på"
+    ],
+    "unmatched": []
+  },
+  "sätta upp": {
+    "base": "sätta",
+    "saldo_lemgrams": [
+      "sätta..vb.1"
+    ],
+    "forms": [
+      "satt upp",
+      "satte upp",
+      "sätt upp",
+      "sätta upp",
+      "sätter upp"
+    ],
+    "unmatched": []
+  },
+  "ta emot": {
+    "base": "ta",
+    "saldo_lemgrams": [
+      "ta..vb.1"
+    ],
+    "forms": [
+      "ta emot",
+      "tagit emot",
+      "tar emot",
+      "tog emot"
+    ],
+    "unmatched": []
+  },
+  "ta med": {
+    "base": "ta",
+    "saldo_lemgrams": [
+      "ta..vb.1"
+    ],
+    "forms": [
+      "ta med",
+      "tagit med",
+      "tar med",
+      "tog med"
+    ],
+    "unmatched": []
+  },
+  "ta reda på": {
+    "base": "ta",
+    "saldo_lemgrams": [
+      "ta..vb.1"
+    ],
+    "forms": [
+      "ta reda på",
+      "tagit reda på",
+      "tar reda på",
+      "tog reda på"
+    ],
+    "unmatched": []
+  },
+  "tala om": {
+    "base": "tala",
+    "saldo_lemgrams": [
+      "tala..vb.1"
+    ],
+    "forms": [
+      "tala om",
+      "talade om",
+      "talar om",
+      "talat om"
+    ],
+    "unmatched": []
+  },
+  "titta igenom": {
+    "base": "titta",
+    "saldo_lemgrams": [
+      "titta..vb.1"
+    ],
+    "forms": [
+      "titta igenom",
+      "tittade igenom",
+      "tittar igenom",
+      "tittat igenom"
+    ],
+    "unmatched": []
+  },
+  "titta in": {
+    "base": "titta",
+    "saldo_lemgrams": [
+      "titta..vb.1"
+    ],
+    "forms": [
+      "titta in",
+      "tittade in",
+      "tittar in",
+      "tittat in"
+    ],
+    "unmatched": []
+  },
+  "titta ut": {
+    "base": "titta",
+    "saldo_lemgrams": [
+      "titta..vb.1"
+    ],
+    "forms": [
+      "titta ut",
+      "tittade ut",
+      "tittar ut",
+      "tittat ut"
+    ],
+    "unmatched": []
+  },
+  "tycka om": {
+    "base": "tycka",
+    "saldo_lemgrams": [
+      "tycka..vb.1"
+    ],
+    "forms": [
+      "tyck om",
+      "tycka om",
+      "tycker om",
+      "tyckt om",
+      "tyckte om"
+    ],
+    "unmatched": []
+  },
+  "vara med": {
+    "base": "vara",
+    "saldo_lemgrams": [
+      "vara..vb.1",
+      "vara..vb.2"
+    ],
+    "forms": [
+      "var med",
+      "vara med",
+      "varit med",
+      "är med"
+    ],
+    "unmatched": []
+  },
+  "vinna tillbaka": {
+    "base": "vinna",
+    "saldo_lemgrams": [
+      "vinna..vb.1"
+    ],
+    "forms": [
+      "vann tillbaka",
+      "vinn tillbaka",
+      "vinna tillbaka",
+      "vinner tillbaka",
+      "vunnit tillbaka"
+    ],
+    "unmatched": []
+  },
+  "välja bort": {
+    "base": "välja",
+    "saldo_lemgrams": [
+      "välja..vb.1"
+    ],
+    "forms": [
+      "valde bort",
+      "valt bort",
+      "välj bort",
+      "välja bort",
+      "väljer bort"
+    ],
+    "unmatched": []
+  },
+  "välja ut": {
+    "base": "välja",
+    "saldo_lemgrams": [
+      "välja..vb.1"
+    ],
+    "forms": [
+      "valde ut",
+      "valt ut",
+      "välj ut",
+      "välja ut",
+      "väljer ut"
+    ],
+    "unmatched": []
+  },
+  "vända om": {
+    "base": "vända",
+    "saldo_lemgrams": [
+      "vända..vb.1",
+      "vända..vb.2"
+    ],
+    "forms": [
+      "vänd om",
+      "vända om",
+      "vände om",
+      "vänder om",
+      "vänt om"
+    ],
+    "unmatched": []
+  },
+  "växa upp": {
+    "base": "växa",
+    "saldo_lemgrams": [
+      "växa..vb.1"
+    ],
+    "forms": [
+      "vuxit upp",
+      "väx upp",
+      "växa upp",
+      "växer upp",
+      "växt upp",
+      "växte upp"
+    ],
+    "unmatched": [
+      "väx upp"
+    ]
+  },
+  "äta upp": {
+    "base": "äta",
+    "saldo_lemgrams": [
+      "äta..vb.1"
+    ],
+    "forms": [
+      "ät upp",
+      "äta upp",
+      "äter upp",
+      "ätit upp",
+      "åt upp"
+    ],
+    "unmatched": []
+  },
+  "gå ut": {
+    "base": "gå",
+    "saldo_lemgrams": [
+      "gå..vb.1"
+    ],
+    "forms": [
+      "gå ut",
+      "går ut",
+      "gick ut",
+      "gått ut"
+    ],
+    "unmatched": []
+  },
+  "ta ut": {
+    "base": "ta",
+    "saldo_lemgrams": [
+      "ta..vb.1"
+    ],
+    "forms": [
+      "ta ut",
+      "tar ut",
+      "tog ut",
+      "tagit ut"
+    ],
+    "unmatched": []
+  },
+  "ta upp": {
+    "base": "ta",
+    "saldo_lemgrams": [
+      "ta..vb.1"
+    ],
+    "forms": [
+      "ta upp",
+      "tar upp",
+      "tog upp",
+      "tagit upp"
+    ],
+    "unmatched": []
+  },
+  "ta bort": {
+    "base": "ta",
+    "saldo_lemgrams": [
+      "ta..vb.1"
+    ],
+    "forms": [
+      "ta bort",
+      "tar bort",
+      "tog bort",
+      "tagit bort"
+    ],
+    "unmatched": []
+  },
+  "slå på": {
+    "base": "slå",
+    "saldo_lemgrams": [
+      "slå..vb.1"
+    ],
+    "forms": [
+      "slå på",
+      "slår på",
+      "slog på",
+      "slagit på"
+    ],
+    "unmatched": []
+  },
+  "slå av": {
+    "base": "slå",
+    "saldo_lemgrams": [
+      "slå..vb.1"
+    ],
+    "forms": [
+      "slå av",
+      "slår av",
+      "slog av",
+      "slagit av"
+    ],
+    "unmatched": []
+  },
+  "sätta ihop": {
+    "base": "sätta",
+    "saldo_lemgrams": [
+      "sätta..vb.1"
+    ],
+    "forms": [
+      "sätt ihop",
+      "sätta ihop",
+      "sätter ihop",
+      "satte ihop",
+      "satt ihop"
+    ],
+    "unmatched": []
+  },
+  "sätta in": {
+    "base": "sätta",
+    "saldo_lemgrams": [
+      "sätta..vb.1"
+    ],
+    "forms": [
+      "sätt in",
+      "sätta in",
+      "sätter in",
+      "satte in",
+      "satt in"
+    ],
+    "unmatched": []
+  },
+  "lägga ner": {
+    "base": "lägga",
+    "saldo_lemgrams": [
+      "lägga..vb.1"
+    ],
+    "forms": [
+      "lägg ner",
+      "lägga ner",
+      "lägger ner",
+      "lade ner",
+      "la ner",
+      "lagt ner"
+    ],
+    "unmatched": []
+  },
+  "lägga om": {
+    "base": "lägga",
+    "saldo_lemgrams": [
+      "lägga..vb.1"
+    ],
+    "forms": [
+      "lägg om",
+      "lägga om",
+      "lägger om",
+      "lade om",
+      "la om",
+      "lagt om"
+    ],
+    "unmatched": []
+  },
+  "stå ut": {
+    "base": "stå",
+    "saldo_lemgrams": [
+      "stå..vb.1"
+    ],
+    "forms": [
+      "stå ut",
+      "står ut",
+      "stod ut",
+      "stått ut"
+    ],
+    "unmatched": []
+  },
+  "säga upp": {
+    "base": "säga",
+    "saldo_lemgrams": [
+      "säga..vb.1"
+    ],
+    "forms": [
+      "säg upp",
+      "säga upp",
+      "säger upp",
+      "sa upp",
+      "sade upp",
+      "sagt upp"
+    ],
+    "unmatched": []
+  },
+  "ta igen": {
+    "base": "ta",
+    "saldo_lemgrams": [
+      "ta..vb.1"
+    ],
+    "forms": [
+      "ta igen",
+      "tar igen",
+      "tog igen",
+      "tagit igen"
+    ],
+    "unmatched": []
+  }
+}
