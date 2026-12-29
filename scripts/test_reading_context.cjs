@@ -86,6 +86,7 @@ const particleTests=[
  ['Jag skriver ut ett recept på medicin.','skriva ut','recetar'],
  ['Läkaren skriver ut patienten med ett recept.','skriva ut','dar el alta'],
  ['Hon skrev ut dokumentet.','skriva ut','imprimir'],
+ ['Hon skriver ut en lista över recept.','skriva ut','imprimir'],
  ['Skriver du ut receptet?','skriva ut','recetar'],
  ['Doktorn skriver inte ut medicinen.','skriva ut','recetar'],
  ['Efter maten ska vi duka av bordet.','duka av','recoger la mesa'],

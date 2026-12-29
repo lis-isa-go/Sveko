@@ -189,8 +189,8 @@ function readingParticleMeaning(base,meaning,raw,end){
  const after=raw.slice(end).split(/[.!?;\n]/,1)[0].toLowerCase();
  if(base==='skriva ut'){
   // Prefer the first recognized direct-object noun, not a later complement.
-  const object=after.trim().split(/\s+/).slice(0,5).join(' ').split(/\b(?:med|på|till|åt|från|för|och|men)\b/u,1)[0];
-  const hit=object.match(/\b(recept(?:et|en)?|läkemedel|medicin(?:en|er)?|patient(?:en|er|erna)?|sjukhuset|avdelningen|papper(?:et|na)?|dokument(?:et|en)?|biljett(?:en|er)?|text(?:en|er)?|fil(?:en|er)?)\b/u)?.[1];
+  const object=after.trim().split(/\s+/).slice(0,5).join(' ').split(/\b(?:med|på|till|åt|från|för|över|och|men)\b/u,1)[0];
+  const hit=object.match(/\b(recept(?:et|en)?|läkemedel|medicin(?:en|er)?|patient(?:en|er|erna)?|sjukhuset|avdelningen|papper(?:et|na)?|dokument(?:et|en)?|biljett(?:en|er)?|text(?:en|er)?|fil(?:en|er)?|list(?:a|an|or|orna)|rapport(?:en|er)?|blankett(?:en|er)?)\b/u)?.[1];
   if(hit&&/^(recept|läkemedel|medicin)/.test(hit))return 'recetar; expedir una receta';
   if(hit&&/^(patient|sjukhus|avdelning)/.test(hit))return 'dar el alta';
   if(hit)return 'imprimir';
