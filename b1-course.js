@@ -59,7 +59,11 @@ const B1_AUDIO=["https://media.pasvenska123.se/2017/03/01-Hur-lar-du-dig-ett-nyt
 const B1_DICTATION=[
 'Jag lär mig nya ord varje dag.','Hon säger att hon inte förstår frågan.','I dag kan jag inte komma till lektionen.','Vi har ingen tid på morgonen.','Jag undrar vem som kommer på festen.','De berättar att de trivs tillsammans.','Många människor reste till andra länder.','När man är trött behöver man vila.','Jag har en vän vars syster bor i Umeå.','Vi besökte den gamla staden.','Det är kallare här än i södra Sverige.','Vi letar efter en liten lägenhet.','Patientens arm är bruten.','Min väska är försvunnen.','Hon berättade att hon inte hade hört något.'
 ];
-let b1Current=0,b1Assessment=false;
+// Guided dictation hides one word in the early lessons and two from lesson 7 onward.
+const B1_GAP_WORDS=[['nya'],['inte'],['komma'],['ingen'],['som'],['trivs'],['reste','länder'],['trött','vila'],['vars','Umeå'],['gamla','staden'],['kallare','södra'],['liten','lägenhet'],['arm','bruten'],['väska','försvunnen'],['inte','hört']];
+let b1Current=0,b1Assessment=false,b1DictMode='guided';
+function b1GapWords(n){return B1_GAP_WORDS[n-1]}
+function b1GapResult(n,values){const expected=b1GapWords(n);return expected.map((word,i)=>b1Normalize(values?.[i])===b1Normalize(word));}
 const b1E=s=>escapeHTML(s);
 function b1State(){return db.settings.b1course??={lessons:{},tests:{}}}
 function b1LessonState(n){return b1State().lessons[n]??={checked:{},answers:{},draft:'',dictation:''}}
@@ -83,7 +87,28 @@ function b1FolkEntry(original){
  const html='<section class="card" style="margin-bottom:16px"><div class="section-title"><h2>Kurser</h2></div><button class="mode-tile mode-green" style="width:100%;text-align:left" data-b1="open"><span class="mode-icon">📚</span><strong>B1.1 · På svenska! 2</strong><small>15 lektioner · '+Math.round(total)+' %</small><span class="mode-arrow">↗</span></button></section>';
  return original.replace('</header>','</header>'+html);
 }
-function b1Check(k,label,s){return '<label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input type="checkbox" data-b1-check="'+k+'" '+(s.checked[k]?'checked':'')+'> '+b1E(label)+'</label>'}
+function b1Check(k,label,s){return '<label class="b1-check" title="'+b1E(label)+'"><input type="checkbox" aria-label="'+b1E(label)+'" data-b1-check="'+k+'" '+(s.checked[k]?'checked':'')+'><span aria-hidden="true"></span></label>'}
+function b1Heading(title,check=''){return '<div class="b1-section-head"><h2>'+b1E(title)+'</h2>'+check+'</div>'}
+function b1Info(){return '<details class="b1-info"><summary aria-label="Información del material" title="Material">ⓘ</summary><div class="b1-info-panel"><p><strong>På svenska! 2 · edición 2017</strong></p><p>Lärobok: s. 8–50<br>Övningsbok: s. 8–61<br>Facit: s. 125–133<br>Grammatik: referencias en cada lección.</p><a href="https://pasvenska123.se/pa-svenska-2/ljud/" target="_blank" rel="noopener noreferrer">Ljud · editorial ↗</a></div></details>'}
+function b1VocabTile(sv,es){return '<div class="b1-vocab-item"><button class="b1-vocab-lookup" data-b1-lookup="'+b1E(sv)+'" lang="sv" title="Consultar en el diccionario"><strong>'+b1E(sv)+'</strong><small>'+b1E(es)+'</small></button><button class="btn btn-sm btn-soft b1-vocab-audio" data-b1-speak="'+b1E(sv)+'" aria-label="Escuchar '+b1E(sv)+'">♫</button></div>'}
+function b1ExerciseGroup(kind,qs,s){const items=qs.filter(q=>q.kind===kind);return '<details class="b1-exercise-group"><summary>'+b1E(kind)+' <span class="b1-group-count" data-b1-group="'+kind+'">'+items.filter(q=>s.answers[q.id]===q.correct).length+' / '+items.length+'</span></summary><div class="b1-exercise-list">'+items.map(q=>b1QuestionView(q,s.answers)).join('')+'</div></details>'}
+function b1DictationView(n,s){
+ const sentence=B1_DICTATION[n-1],expected=b1GapWords(n),values=Array.isArray(s.dictationGap)?s.dictationGap:[],graded=!!s.dictationGapGraded,results=b1GapResult(n,values);
+ const full=b1DictMode==='full',fullCorrect=b1Normalize(s.dictation)===b1Normalize(sentence);
+ let i=0;
+ const parts=sentence.split(/(\p{L}+)/u).map(part=>{
+  if(i<expected.length&&part===expected[i]){
+   const ix=i++;return '<input class="field b1-gap '+(graded?(results[ix]?'b1-correct':'b1-wrong'):'')+'" data-b1-gap="'+ix+'" aria-label="Palabra '+(ix+1)+'" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+b1E(values[ix]||'')+'" placeholder="…" />';
+  }
+  return b1E(part);
+ }).join('');
+ const feedback=full?(s.dictation?'<p role="status" class="b1-dict-feedback '+(fullCorrect?'good':'bad')+'">'+(fullCorrect?'✓ Rätt!':'Escucha de nuevo y corrige la frase.')+'</p>':''):(graded?'<p role="status" class="b1-dict-feedback '+(results.every(Boolean)?'good':'bad')+'">'+(results.every(Boolean)?'✓ Rätt!':results.filter(Boolean).length+' / '+expected.length+' correctas. Escucha otra vez.')+'</p>':'');
+ return b1Heading('Diktamen',s.checked.dictation?'<span class="b1-completion" aria-label="Dictado completado" title="Dictado completado">✓</span>':'')+
+ '<div class="b1-dict-controls"><button class="btn btn-sm btn-soft" data-b1="dict-speak">♫ Lyssna</button><button class="btn btn-sm btn-plain" data-b1="dict-slow">0,85×</button><label class="b1-dict-mode"><span class="sr-only">Dificultad del dictado</span><select class="field" id="b1-dict-mode"><option value="guided" '+(!full?'selected':'')+'>Con pistas</option><option value="full" '+(full?'selected':'')+'>Frase completa</option></select></label></div>'+
+ '<p class="muted small">'+(full?'Escucha y escribe la frase completa.':'Escucha y completa '+(expected.length===1?'la palabra que falta.':'las palabras que faltan.'))+'</p>'+
+ (full?'<input id="b1-dictation" aria-label="Escribe la frase completa" class="field" style="width:100%" value="'+b1E(s.dictation||'')+'" placeholder="Skriv meningen" autocomplete="off" spellcheck="false">':'<div class="b1-dict-phrase" lang="sv">'+parts+'</div>')+
+ feedback+'<div class="b1-dict-actions"><button class="btn btn-sm btn-primary" data-b1="dict-check">Rätta</button><details><summary>Visa lösning</summary><p lang="sv">'+b1E(sentence)+'</p></details></div>';
+}
 function b1QuestionView(q,answers){
  const response=answers[q.id],correct=response===q.correct;
  return '<div class="card" style="padding:14px;margin:10px 0"><small class="muted">'+q.kind+'</small><p lang="sv"><strong>'+b1E(q.q)+'</strong></p><div style="display:flex;flex-wrap:wrap;gap:7px">'+b1Options(q).map((a,i)=>'<button class="btn btn-sm '+(response===a?(correct?'btn-primary':'btn-dark'):'btn-soft')+'" data-b1-answer="'+q.id+'" data-b1-option="'+i+'" aria-pressed="'+(response===a)+'">'+b1E(a)+'</button>').join('')+'</div>'+(response===undefined?'':'<p role="status" class="small" style="margin-top:8px">'+(correct?'✓ Rätt!':'Inte riktigt. Försök igen.')+'</p>')+'</div>';
@@ -96,22 +121,23 @@ function b1TestQuestions(n){
 function b1CoursePage(){
  const state=b1State(),header=topbar(),back='<button class="btn btn-sm btn-soft" data-b1="shelf">‹ B1.1</button>';
  if(!b1Current){
-  const courses=B1_UNITS.map((unit,u)=>'<section class="card" style="margin:14px 0"><h2>'+b1E(unit)+'</h2>'+B1_LESSONS.slice(u*3,u*3+3).map((l,i)=>{const n=u*3+i+1;return '<button class="btn btn-soft btn-block" style="text-align:left;margin:6px 0;display:block" data-b1="lesson-'+n+'"><strong>Lektion '+n+' · '+b1E(l[0])+'</strong><br><small>'+l[4]+' h · '+b1Pct(n)+' %</small>'+progress(b1Score(n).done,b1Score(n).total)+'</button>'}).join('')+'</section>').join('');
-  return header+'<div class="page-head"><div><h1>B1.1</h1><p class="muted">På svenska! 2 · Curso propio de Sveko · Avsnitt 1–5</p></div><button data-nav="folk" class="btn btn-soft">‹ Folkuniversitetet</button></div>'+courses+'<section class="card"><h2>Material</h2><p>Utiliza tus ejemplares de la edición 2017. Lärobok s. 8–50; Övningsbok s. 8–61; Facit s. 125–133. Grammatik: referencias en cada lección.</p><a href="https://pasvenska123.se/pa-svenska-2/ljud/" target="_blank" rel="noopener noreferrer">Ljud · editorial</a></section>';
+  const courses=B1_UNITS.map((unit,u)=>'<section class="card b1-unit"><h2>'+b1E(unit)+'</h2>'+B1_LESSONS.slice(u*3,u*3+3).map((l,i)=>{const n=u*3+i+1;return '<button class="b1-lesson-link" aria-label="Lektion '+n+' · '+b1E(l[0])+'" data-b1="lesson-'+n+'"><span class="b1-lesson-number">'+n+'</span><span><strong>'+b1E(l[0])+'</strong><small>'+l[4]+' h</small>'+progress(b1Score(n).done,b1Score(n).total)+'</span><span class="b1-lesson-percent">'+b1Pct(n)+' %</span></button>'}).join('')+'</section>').join('');
+  return header+'<div class="page-head"><div><h1>B1.1</h1><p class="muted">På svenska! 2 · 15 lektioner</p></div><div class="b1-head-actions">'+b1Info()+'<button data-nav="folk" class="btn btn-sm btn-soft">‹ Folkuniversitetet</button></div></div><div class="b1-unit-grid">'+courses+'</div>';
+
  }
  const n=b1Current,l=B1_LESSONS[n-1],s=b1LessonState(n),isEnd=n%3===0;
  if(b1Assessment){const qs=b1TestQuestions(n),a=state.tests[n]??={};const count=qs.filter(q=>a[q.id]===q.correct).length;return header+'<div class="page-head"><div><h1>'+(n===15?'Sluttest B1.1':'Avsnittstest '+(n/3))+'</h1><p>'+count+' / '+qs.length+' rätt</p></div><button class="btn btn-soft" data-b1="return">‹ Lektion '+n+'</button></div>'+progress(count,qs.length)+qs.map(q=>b1QuestionView(q,a)).join('')+(count===qs.length?'<p role="status" class="card">✓ Alla rätt!</p>':'');}
- const qs=b1Questions(n),score=b1Score(n),voc=B1_VOCAB[n-1].split(';').map(x=>x.split('|')),dict=s.dictation||'',correct=!!dict&&b1Normalize(dict)===b1Normalize(B1_DICTATION[n-1]);
- const audio=l[5].map(i=>'<div style="margin:12px 0"><strong>Ljud '+i+'</strong><audio aria-label="Ljud '+i+'" controls preload="none" style="width:100%;display:block" src="'+B1_AUDIO[i-1]+'"></audio><div style="display:flex;gap:8px"><a class="btn btn-sm btn-soft" href="'+B1_AUDIO[i-1]+'" target="_blank" rel="noopener noreferrer">Öppna ljud</a><a class="btn btn-sm btn-plain" href="https://pasvenska123.se/pa-svenska-2/ljud/avsnitt-'+(b1Unit(n)+1)+'/" target="_blank" rel="noopener noreferrer">Källa ↗</a></div></div>').join('');
- return header+'<div class="page-head"><div><p class="muted">B1.1 · '+b1E(B1_UNITS[b1Unit(n)])+'</p><h1>Lektion '+n+' · '+b1E(l[0])+'</h1><p>'+b1E(l[6])+'</p><small>'+l[4]+' h de estudio</small></div>'+back+'</div><section class="card"><strong>'+b1Pct(n)+' % · '+score.done+' / '+score.total+' actividades</strong>'+progress(score.done,score.total)+'</section>'
- +'<section class="card" style="margin-top:14px"><h2>Förberedelse · Nya ord</h2><p class="muted small">Prepara también las palabras de tu Övningsbok. Pulsa una palabra para consultar el diccionario.</p>'+voc.map(([sv,es])=>'<div class="word-row"><button class="btn btn-sm btn-plain" data-b1-lookup="'+b1E(sv)+'" lang="sv">'+b1E(sv)+'</button><span class="muted">'+b1E(es)+'</span><button class="btn btn-sm btn-soft" data-b1-speak="'+b1E(sv)+'">♫</button></div>').join('')+b1Check('words','Vocabulario preparado',s)+'</section>'
- +'<section class="card" style="margin-top:14px"><h2>Läs · Lärobok</h2><p>Sidorna '+l[1]+'</p>'+b1Check('read','Lectura terminada',s)+'</section>'
- +'<section class="card" style="margin-top:14px"><h2>Lyssna</h2>'+audio+'<p>Lyssna först utan text. Lyssna sedan igen, läs och upprepa högt.</p>'+b1Check('audio','Escucha y comprensión realizadas',s)+'</section>'
- +'<section class="card" style="margin-top:14px"><h2>Studera · Grammatik</h2><p>'+b1E(l[3])+'</p>'+b1Check('grammar','Gramática estudiada',s)+'<h2>Skriv · Övningsbok</h2><p>Sidorna '+b1E(l[2])+'</p>'+b1Check('workbook','Ejercicios revisados con Facit',s)+'</section>'
- +'<section style="margin-top:18px"><h2>Interaktiva övningar</h2><p class="muted">'+qs.filter(q=>s.answers[q.id]===q.correct).length+' / '+qs.length+' rätt · Ejercicios propios</p>'+qs.map(q=>b1QuestionView(q,s.answers)).join('')+'</section>'
- +'<section class="card" style="margin-top:14px"><h2>Diktamen</h2><p>Escucha la frase original de Sveko y escríbela sin ver la solución.</p><button class="btn btn-soft" data-b1="dict-speak">♫ Lyssna</button><input id="b1-dictation" class="field" style="width:100%;margin:12px 0" value="'+b1E(dict)+'" placeholder="Skriv meningen"><button class="btn btn-primary" data-b1="dict-check">Rätta</button>'+(dict?'<p role="status">'+(correct?'✓ Rätt!':'Intenta de nuevo. Puedes escuchar otra vez.')+'</p>':'')+'<details><summary>Visa lösning</summary><p lang="sv">'+b1E(B1_DICTATION[n-1])+'</p></details></section>'
- +'<section class="card" style="margin-top:14px"><h2>Tala · Diskussion</h2><p lang="sv">'+b1E(l[7])+'</p>'+b1Check('oral','Actividad oral completada',s)+'</section>'
- +(l[8]?'<section class="card" style="margin-top:14px"><h2>Skrivuppgift</h2><p>'+b1E(l[8])+'</p><textarea id="b1-draft" class="field" style="width:100%;min-height:120px" maxlength="16000" placeholder="Skriv på svenska…">'+b1E(s.draft||'')+'</textarea><p class="muted small" id="b1-wordcount">'+b1Count(s.draft)+' ord</p><button class="btn btn-primary" data-b1="save-draft">Spara text</button><button class="btn btn-soft" data-b1="copy-draft">Kopiera för återkoppling</button><p class="muted small">Revisa la gramática, el vocabulario, la coherencia y la ortografía con tu compañera o con ChatGPT. No se califica automáticamente.</p>'+b1Check('writing','Redacción revisada',s)+'</section>':'')
+ const qs=b1Questions(n),score=b1Score(n),voc=B1_VOCAB[n-1].split(';').map(x=>x.split('|'));
+ const audio=l[5].map(i=>'<div class="b1-audio-row"><strong>Ljud '+i+'</strong><audio aria-label="Ljud '+i+'" controls preload="none" src="'+B1_AUDIO[i-1]+'"></audio><a class="b1-audio-link" href="'+B1_AUDIO[i-1]+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir audio '+i+'">↗ Abrir</a></div>').join('');
+ return header+'<div class="page-head"><div><p class="muted">B1.1 · '+b1E(B1_UNITS[b1Unit(n)])+'</p><h1>Lektion '+n+' · '+b1E(l[0])+'</h1><p>'+b1E(l[6])+'</p><small>'+l[4]+' h de estudio</small></div><div class="b1-head-actions">'+b1Info()+back+'</div></div><section class="card b1-compact"><strong>'+b1Pct(n)+' % · '+score.done+' / '+score.total+' actividades</strong>'+progress(score.done,score.total)+'</section>'
+ +'<section class="card b1-compact">'+b1Heading('Förberedelse · Nya ord',b1Check('words','Vocabulario preparado',s))+'<div class="b1-vocab">'+voc.map(([sv,es])=>b1VocabTile(sv,es)).join('')+'</div></section>'
+ +'<section class="card b1-compact">'+b1Heading('Läs · Lärobok',b1Check('read','Lectura terminada',s))+'<p class="b1-book-ref">Sidorna '+l[1]+'</p></section>'
+ +'<section class="card b1-compact">'+b1Heading('Lyssna',b1Check('audio','Escucha y comprensión realizadas',s))+audio+'<p class="muted small">Lyssna först utan text. Lyssna sedan igen, läs och upprepa högt.</p></section>'
+ +'<section class="card b1-compact"><div class="b1-book-row">'+b1Heading('Studera · Grammatik',b1Check('grammar','Gramática estudiada',s))+'<p class="b1-book-ref">'+b1E(l[3])+'</p></div><div class="b1-book-row">'+b1Heading('Skriv · Övningsbok',b1Check('workbook','Ejercicios revisados con Facit',s))+'<p class="b1-book-ref">Sidorna '+b1E(l[2])+'</p></div></section>'
+ +'<section class="b1-exercises"><h2>Interaktiva övningar</h2>'+b1ExerciseGroup('Grammatik',qs,s)+b1ExerciseGroup('Ordförråd',qs,s)+'</section>'
+ +'<section class="card b1-compact" id="b1-dict-card">'+b1DictationView(n,s)+'</section>'
+ +'<section class="card b1-compact">'+b1Heading('Tala · Diskussion',b1Check('oral','Actividad oral completada',s))+'<p lang="sv">'+b1E(l[7])+'</p></section>'
+ +(l[8]?'<section class="card b1-compact">'+b1Heading('Skrivuppgift',b1Check('writing','Redacción revisada',s))+'<p>'+b1E(l[8])+'</p><textarea id="b1-draft" class="field" maxlength="16000" placeholder="Skriv på svenska…">'+b1E(s.draft||'')+'</textarea><p class="muted small" id="b1-wordcount">'+b1Count(s.draft)+' ord</p><button class="btn btn-sm btn-primary" data-b1="save-draft">Spara text</button> <button class="btn btn-sm btn-soft" data-b1="copy-draft">Kopiera för återkoppling</button></section>':'')
  +(isEnd?'<section class="card" style="margin-top:14px"><button class="btn btn-primary btn-block" data-b1="test">'+(n===15?'Sluttest B1.1':'Avsnittstest '+(n/3))+'</button><p class="muted small">Repaso de gramática y vocabulario · '+b1TestQuestions(n).length+' preguntas</p></section>':'')
  +'<div style="display:flex;justify-content:space-between;margin:16px 0">'+(n>1?'<button class="btn btn-soft" data-b1="lesson-'+(n-1)+'">‹ Föregående</button>':'<button class="btn btn-soft" data-b1="shelf">‹ B1.1</button>')+(n<15?'<button class="btn btn-primary" data-b1="lesson-'+(n+1)+'">Nästa lektion ›</button>':'<button class="btn btn-primary" data-b1="shelf">Till kursen</button>')+'</div>';
 }
@@ -126,18 +152,22 @@ function b1SaveDraftIfNeeded(){
 document.addEventListener('click',e=>{
  const button=e.target.closest('[data-b1],[data-b1-answer],[data-b1-lookup],[data-b1-speak]');
  if(!button)return;const act=button.dataset.b1;
- if(act==='open'){b1Current=0;b1Assessment=false;navigate('b1-course');return}
+ if(act==='open'){b1Current=0;b1Assessment=false;b1DictMode='guided';navigate('b1-course');return}
  if(page!=='b1-course')return;
  if(button.dataset.b1Lookup){const sv=button.dataset.b1Lookup;window.bkLookup?.(sv,sv);return}
  if(button.dataset.b1Speak){audioSpeak(button.dataset.b1Speak);return}
  const draftChanged=b1SaveDraftIfNeeded(),n=b1Current;
  if(draftChanged)b1Persist();
- if(act==='shelf'||act?.startsWith('lesson-')){b1Current=act==='shelf'?0:Number(act.slice(7));b1Assessment=false;render();window.scrollTo(0,0);return}
+ if(act==='shelf'||act?.startsWith('lesson-')){b1Current=act==='shelf'?0:Number(act.slice(7));b1Assessment=false;b1DictMode='guided';render();window.scrollTo(0,0);return}
  if(!n)return;
  const s=b1LessonState(n);
  if(button.dataset.b1Answer){const qs=b1Assessment?b1TestQuestions(n):b1Questions(n);const q=qs.find(x=>x.id===button.dataset.b1Answer);if(!q)return;const answer=b1Options(q)[Number(button.dataset.b1Option)];if(answer===undefined)return;const a=b1Assessment?(b1State().tests[n]??={}):s.answers;a[q.id]=answer;b1Persist();const y=window.scrollY;const card=button.closest('.card');if(card){const tmp=document.createElement('div');tmp.innerHTML=b1QuestionView(q,a);card.replaceWith(tmp.firstElementChild)}b1UpdateSummary(n);window.scrollTo(0,y);return}
- if(act==='dict-speak'){audioSpeak(B1_DICTATION[n-1]);return}
- if(act==='dict-check'){s.dictation=document.getElementById('b1-dictation')?.value||'';s.checked.dictation=!!s.dictation&&b1Normalize(s.dictation)===b1Normalize(B1_DICTATION[n-1]);b1Persist();b1RenderKeepScroll();return}
+ if(act==='dict-speak'||act==='dict-slow'){audioSpeak(B1_DICTATION[n-1],{slow:act==='dict-slow'});return}
+ if(act==='dict-check'){
+  if(b1DictMode==='full'){s.dictation=document.getElementById('b1-dictation')?.value||'';if(b1Normalize(s.dictation)===b1Normalize(B1_DICTATION[n-1]))s.checked.dictation=true;}
+  else{s.dictationGap=Array.from(document.querySelectorAll('#b1-dict-card [data-b1-gap]')).map(el=>el.value);s.dictationGapGraded=true;if(b1GapResult(n,s.dictationGap).every(Boolean))s.checked.dictation=true;}
+  b1Persist();document.getElementById('b1-dict-card').innerHTML=b1DictationView(n,s);b1UpdateSummary(n);return;
+ }
  if(act==='save-draft'){b1Persist();toast('Text sparad');return}
  if(act==='copy-draft'){const draft=s.draft||'';if(!draft){toast('Skriv din text först.');return}navigator.clipboard?.writeText('Corrige mi redacción B1.1 (sueco). Explica los errores sin reescribir todo.\n\n'+draft).then(()=>toast('Text kopierad')).catch(()=>toast('No se pudo copiar.'));return}
  if(act==='test'||act==='return'){b1Assessment=act==='test';render();window.scrollTo(0,0);}
@@ -146,7 +176,8 @@ function b1UpdateSummary(n){
  // Refresh only text/progress, so answering never interrupts an audio track.
  const root=document.getElementById('content');if(!root)return;
  if(b1Assessment){const qs=b1TestQuestions(n),a=b1State().tests[n]||{},p=root.querySelector('.page-head p');const count=qs.filter(q=>a[q.id]===q.correct).length;if(p)p.textContent=count+' / '+qs.length+' rätt';const fill=root.querySelector('.page-head + .progress-track .progress-fill');if(fill)fill.style.width=(100*count/qs.length)+'%';return}
+ const qs=b1Questions(n),s=b1LessonState(n);root.querySelectorAll('[data-b1-group]').forEach(el=>{const group=qs.filter(q=>q.kind===el.dataset.b1Group);el.textContent=group.filter(q=>s.answers[q.id]===q.correct).length+' / '+group.length});
  const score=b1Score(n),card=root.querySelector('.page-head + .card');if(card){const label=card.querySelector('strong'),fill=card.querySelector('.progress-fill');if(label)label.textContent=b1Pct(n)+' % · '+score.done+' / '+score.total+' actividades';if(fill)fill.style.width=b1Pct(n)+'%';}
 }
-document.addEventListener('change',e=>{const el=e.target;if(!el.matches('[data-b1-check]')||page!=='b1-course'||!b1Current)return;const s=b1LessonState(b1Current);b1SaveDraftIfNeeded();if(el.dataset.b1Check==='writing'&&el.checked&&!s.draft.trim()){el.checked=false;toast('Skriv och spara texten först.');return}s.checked[el.dataset.b1Check]=el.checked;b1Persist();b1UpdateSummary(b1Current);});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='b1-dict-mode'&&page==='b1-course'&&b1Current){b1DictMode=el.value;document.getElementById('b1-dict-card').innerHTML=b1DictationView(b1Current,b1LessonState(b1Current));return}if(!el.matches('[data-b1-check]')||page!=='b1-course'||!b1Current)return;const s=b1LessonState(b1Current);b1SaveDraftIfNeeded();if(el.dataset.b1Check==='writing'&&el.checked&&!s.draft.trim()){el.checked=false;toast('Skriv och spara texten först.');return}s.checked[el.dataset.b1Check]=el.checked;b1Persist();b1UpdateSummary(b1Current);});
 document.addEventListener('input',e=>{if(e.target.id==='b1-draft'){const el=document.getElementById('b1-wordcount');if(el)el.textContent=b1Count(e.target.value)+' ord'}});

@@ -1,0 +1,69 @@
+/* B1.1 uses Sveko's existing colors and profile theme. */
+.b1-unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.b1-unit.card{padding:16px;margin:0;min-width:0}
+.b1-unit h2{margin:0 0 10px;font-size:17px}
+.b1-lesson-link{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) 40px;align-items:center;gap:10px;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:10px 0;color:var(--ink);border-radius:0}
+.b1-lesson-link:hover{color:var(--accent)}
+.b1-lesson-number{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--bg);color:var(--accent);font-weight:800;font-size:12px}
+.b1-lesson-link strong{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.b1-lesson-link small{display:block;color:var(--muted);font-size:11px;margin:3px 0 0}
+.b1-lesson-link .progress-track{height:4px;margin-top:5px}
+.b1-lesson-percent{color:var(--muted);font-size:12px;text-align:right;font-weight:650}
+.b1-head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.b1-info{position:relative;display:inline-block}
+.b1-info>summary{list-style:none;cursor:pointer;width:35px;height:35px;border:1px solid var(--line);background:var(--card);border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1;color:var(--accent);font-weight:700}
+.b1-info>summary::-webkit-details-marker{display:none}
+.b1-info-panel{position:absolute;z-index:15;right:0;top:44px;width:min(300px,82vw);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px;font-size:13px;color:var(--ink)}
+.b1-info-panel p{margin:0 0 8px;line-height:1.5}
+.b1-info-panel a{font-weight:650;color:var(--accent)}
+.b1-compact.card{padding:15px 19px;margin:10px 0;min-width:0}
+.b1-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;margin-bottom:8px}
+.b1-section-head h2{font-size:18px;margin:0;line-height:1.2}
+.b1-section-head p,.b1-compact p{margin:0 0 7px}
+.b1-section-head:only-child{margin-bottom:0}
+.b1-check{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:36px;margin:0;cursor:pointer}
+.b1-check input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);margin:0;cursor:pointer;transition:background .15s,border .15s}
+.b1-check input:checked{background:var(--accent);border-color:var(--accent)}
+.b1-check input:checked+span::before{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:15px;font-weight:850;pointer-events:none}
+.b1-check input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.b1-completion{width:42px;text-align:center;color:var(--accent);font-weight:800}
+.b1-vocab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.b1-vocab-item{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.b1-vocab-lookup{min-width:0;padding:0;text-align:left;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.b1-vocab-lookup strong,.b1-vocab-lookup small{display:block;overflow-wrap:anywhere}
+.b1-vocab-lookup strong{font-size:14px;font-weight:750}
+.b1-vocab-lookup small{color:var(--muted);font-size:12px}
+.b1-vocab-audio{width:33px;height:33px;flex:0 0 33px;padding:0!important;display:grid;place-items:center}
+.b1-audio-row{display:flex;align-items:center;gap:10px;padding:6px 0;flex-wrap:wrap}
+.b1-audio-row audio{flex:1 1 200px;min-width:0;height:34px;width:100%}
+.b1-audio-link{font-size:12px;color:var(--accent);white-space:nowrap}
+.b1-compact .b1-book-ref{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.b1-book-row+.b1-book-row{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.b1-exercises{margin:15px 0}
+.b1-exercises>h2{font-size:18px;margin:0 0 7px}
+.b1-exercise-group{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:8px 0;overflow:hidden}
+.b1-exercise-group summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:700;padding:12px 16px}
+.b1-exercise-group summary::-webkit-details-marker{display:none}
+.b1-exercise-group summary:after{content:'›';font-size:22px;color:var(--muted);line-height:1}
+.b1-exercise-group[open] summary:after{transform:rotate(90deg)}
+.b1-group-count{color:var(--muted);font-weight:500;font-size:12px;margin-left:auto}
+.b1-exercise-list{padding:0 12px 8px}
+.b1-exercise-list>.card{box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0!important;padding:12px 4px!important}
+.b1-exercise-list>.card p{margin:5px 0 9px}
+.b1-dict-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0}
+.b1-dict-phrase{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:16px;line-height:1.7}
+.b1-gap{width:clamp(84px,16vw,125px);padding:6px 9px!important;min-height:38px;text-align:center;border-radius:8px!important}
+.b1-gap.b1-correct{border-color:var(--accent)}
+.b1-gap.b1-wrong{border-color:var(--red)}
+.b1-dict-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px}
+.b1-dict-actions details{font-size:13px;color:var(--muted)}
+.b1-dict-actions summary{cursor:pointer}
+.b1-dict-mode{margin-left:auto;font-size:12px;display:inline-flex;align-items:center;gap:5px}
+.b1-dict-mode select{max-width:175px}
+.b1-dict-feedback{font-size:13px;margin:8px 0 0!important;color:var(--muted)}
+.b1-dict-feedback.good{color:var(--accent)}
+.b1-dict-feedback.bad{color:var(--red)}
+.b1-compact textarea{width:100%;min-height:105px}
+@media(max-width:850px){.b1-vocab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.b1-unit-grid{grid-template-columns:1fr}.b1-compact.card{padding:13px}.b1-vocab{grid-template-columns:repeat(2,minmax(0,1fr))}.b1-vocab-item{padding:7px;gap:5px}.b1-vocab-lookup strong{font-size:13px}.b1-vocab-lookup small{font-size:11px}.b1-section-head h2{font-size:16px}.b1-check{width:36px;flex-basis:36px}.b1-info-panel{right:0}.b1-dict-mode{margin-left:0}}
+@media(max-width:355px){.b1-vocab{grid-template-columns:1fr}}
