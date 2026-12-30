@@ -12,11 +12,19 @@ for(let n=1;n<=15;n++){
  b1DictMode='full';if(!b1DictationView(n,s).includes('id="b1-dictation"'))throw Error('Full mode '+n);
  b1DictMode='guided';s.checked.dictation=true;if(!b1DictationView(n,s).includes('Dictado completado'))throw Error('Existing progress lost');
  b1Current=n;const page=b1CoursePage();if(!page.includes('b1-vocab')||!page.includes('b1-check')||!page.includes('b1-info'))throw Error('Missing compact components');
- const reading=page.split('<section class="card b1-compact b1-reading-card">')[1]?.split('</section>')[0];
+ const header=page.split('<div class="page-head b1-lesson-head">')[1]?.split('<section')[0];
+ if(!header||!header.includes('id="b1-lesson-progress"')||!header.includes('actividades')||header.includes('h de estudio')||header.includes(b1E(B1_LESSONS[n-1][6])))throw Error('Compact header '+n);
+ const group=page.split('<div class="b1-book-stack">')[1]?.split('<section class="b1-exercises">')[0];
+ if(!group||!group.includes('b1-book-blue')||!group.includes('b1-book-purple')||!group.includes('b1-book-orange')||!group.includes('data-b1-check="grammar"')||!group.includes('data-b1-check="workbook"'))throw Error('Three grouped books '+n);
+ const reading=page.split('<section class="card b1-compact b1-reading-card b1-book-blue">')[1]?.split('</section>')[0];
  if(!reading||!reading.includes('data-b1-check="read"')||!reading.includes('data-b1-check="audio"')||!reading.includes('<details class="b1-listen">')||reading.includes('<details class="b1-listen" open'))throw Error('Reading audio disclosure '+n);
  if((reading.match(/<audio /g)||[]).length!==B1_LESSONS[n-1][5].length||page.includes('<h2>Lyssna</h2>'))throw Error('Lost or duplicate audio '+n);
  for(const track of B1_LESSONS[n-1][5])if(!reading.includes(B1_AUDIO[track-1]))throw Error('Incorrect track '+track);
  s.checked.audio=true;s.checked.read=true;const completed=b1CoursePage();
+ const label={textContent:''},fill={style:{}},card={querySelector:q=>q==='strong'?label:fill};
+ document.getElementById=()=>({querySelectorAll:()=>[],querySelector:q=>q==='#b1-lesson-progress'?card:null});
+ b1UpdateSummary(n);
+ if(!label.textContent.startsWith(b1Pct(n)+' %')||fill.style.width!==b1Pct(n)+'%')throw Error('Live header progress '+n);
  if(!completed.includes('data-b1-check="audio" checked')||!completed.includes('data-b1-check="read" checked'))throw Error('Completion lost '+n);
 
 }

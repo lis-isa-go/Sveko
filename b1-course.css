@@ -82,3 +82,25 @@
 .b1-listen-panel .b1-audio-row audio{max-width:640px}
 .b1-listen-panel p{margin:4px 0 0}
 @media(max-width:650px){.b1-reading-audio{gap:7px}.b1-listen-panel .b1-audio-row audio{flex-basis:100%;order:3}.b1-listen-panel .b1-audio-link{margin-left:auto}}
+
+
+/* A single compact header and three clearly distinguished study books. */
+.page-head.b1-lesson-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px) auto;grid-template-areas:'title progress actions';gap:18px;align-items:center;margin:5px 0 16px}
+.b1-lesson-title{grid-area:title;min-width:0}
+.b1-lesson-title p{margin:0 0 4px}
+.b1-lesson-title h1{font-size:clamp(25px,3vw,42px);line-height:1.13;margin:0;overflow-wrap:anywhere}
+.b1-lesson-progress{grid-area:progress;min-width:0;align-self:center}
+.b1-lesson-progress strong{display:block;font-size:12px;line-height:1.4;font-weight:650;color:var(--muted)}
+.b1-lesson-progress .progress-track{height:7px;margin:6px 0 0}
+.b1-lesson-head .b1-head-actions{grid-area:actions;align-self:start;justify-self:end}
+.b1-book-stack{display:grid;gap:6px;margin:10px 0 14px}
+.b1-book-stack>.b1-compact.card{margin:0;border-radius:15px;box-shadow:none;padding-block:12px}
+.b1-book-stack>.b1-book-blue{background:#e8f2fd;border-color:#cddff1;color:#213e56}
+.b1-book-stack>.b1-book-purple{background:#f1eafd;border-color:#e0d4f1;color:#473b63}
+.b1-book-stack>.b1-book-orange{background:#fff0e1;border-color:#f0d7be;color:#68472a}
+.b1-book-stack .b1-book-ref,.b1-book-stack .b1-listen-panel .muted{color:inherit;opacity:.82}
+.b1-book-stack .b1-section-head{margin-bottom:3px}
+.b1-book-blue .b1-listen>summary{background:#f3f8ff;border-color:#ccdef0;color:#315b7e}
+.b1-book-stack .b1-check input:not(:checked){background:rgba(255,255,255,.82);border-color:rgba(43,55,66,.22)}
+@media(max-width:850px){.page-head.b1-lesson-head{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'title actions' 'progress progress';gap:8px 12px}.b1-lesson-progress{max-width:330px;width:100%}}
+@media(max-width:460px){.page-head.b1-lesson-head{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'title title' 'progress actions';align-items:center}.b1-lesson-head .b1-head-actions{align-self:center}.b1-lesson-title h1{font-size:26px}.b1-lesson-progress strong{font-size:11px}}

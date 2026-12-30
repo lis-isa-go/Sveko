@@ -1,6 +1,6 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-v261-b1-reading-audio';
-const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js?v=64','./a1-articles.js','./gap-bank.js','./grammar-bank.js?v=64','./grammar-engine.js?v=182','./order-bank.js','./order-engine.js','./cloze-engine.js?v=70','./audio-engine.js?v=245','./verb-bank.js?v=64','./verb-engine.js?v=187','./milestone-engine.js','./korsord.js?v=117','./grammar-library-bank.js?v=224','./grammar-library.js?v=232','./grammar-visual.js?v=232','./books.js?v=257','./spraktips.js?v=171','./vocabulary-requests.js?v=242','./b1-course.js?v=261','./b1-course.css?v=261'];
+const CACHE='sveko-studio-v262-b1-pastel-books';
+const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js?v=64','./a1-articles.js','./gap-bank.js','./grammar-bank.js?v=64','./grammar-engine.js?v=182','./order-bank.js','./order-engine.js','./cloze-engine.js?v=70','./audio-engine.js?v=245','./verb-bank.js?v=64','./verb-engine.js?v=187','./milestone-engine.js','./korsord.js?v=117','./grammar-library-bank.js?v=224','./grammar-library.js?v=232','./grammar-visual.js?v=232','./books.js?v=257','./spraktips.js?v=171','./vocabulary-requests.js?v=242','./b1-course.js?v=262','./b1-course.css?v=262'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
