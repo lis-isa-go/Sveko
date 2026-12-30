@@ -20,7 +20,7 @@ for(const w of sfi){
  if(w.pos.startsWith('noun')||w.pos==='adjective')assert.equal(w.forms.length,4,w.sv);
  if(w.pos==='verb')assert.equal(w.verbForms.length,4,w.sv);
 }
-const ctx=vm.createContext({SFI_WORDS:sfi,FOLK_WORDS:folk,WORDS:a1,activeLevel:'A1',mode:'mix',db:{records:{},studySessions:{},settings:{}},NOW:()=>1000,shuffle:x=>x.slice(),record:()=>undefined});
+const ctx=vm.createContext({SFI_WORDS:sfi,FOLK_WORDS:folk,WORDS:a1,activeLevel:'A1',activeProfile:'lis',localStorage:{getItem:()=>null,setItem:()=>{}},mode:'mix',db:{records:{},studySessions:{},settings:{}},NOW:()=>1000,shuffle:x=>x.slice(),record:()=>undefined});
 const between=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
 vm.runInContext(between('const recordKey=','\n',)+'\n'+between('const COURSE_WORDS=','function folkPage')+between('function studySessionKey','// Adaptación sin borrar')+between('function folkMixedIds','function startMixed'),ctx);
 assert.equal(vm.runInContext('recordKey(20001)',ctx),'folk:a12:20001');assert.equal(vm.runInContext('recordKey(30001)',ctx),'folk:a12:30001');
@@ -28,6 +28,14 @@ assert.equal(vm.runInContext('studySessionKey("sfi-mix")',ctx),'sfi:a12:mix');
 assert.equal(vm.runInContext('studySessionKey("folk-mix")',ctx),'folk:a12:mix');
 assert.ok(vm.runInContext('folkMixedIds("sfi").every(id=>id>=30001)',ctx));
 assert.ok(vm.runInContext('folkMixedIds().every(id=>id<30001)',ctx));
+// Book filtering retains the legacy A2 session key and isolates B1/SFI.
+vm.runInContext('FOLK_WORDS.push({id:29999,folkBooks:["B1"]});folkBookMemory.lis="B1"',ctx);
+assert.equal(vm.runInContext('studySessionKey("folk-mix")',ctx),'folk:B1:mix');
+assert.equal(vm.runInContext('courseWords("folk","B1").map(w=>w.id).join(",")',ctx),'29999');
+assert.equal(vm.runInContext('folkMixedIds().join(",")',ctx),'29999');
+assert.ok(vm.runInContext('folkMixedIds("sfi").every(id=>id>=30001)',ctx));
+vm.runInContext('FOLK_WORDS.pop();folkBookMemory.lis="A2"',ctx);
+
 vm.runInContext('db.studySessions["sfi:a12:mix"]={mode:"mix",session:{id:30001,active:true,options:[],mix:{queue:[],wordIds:[30001],states:{}}}}',ctx);
 assert.ok(vm.runInContext('savedStudySession("sfi-mix")',ctx));assert.equal(vm.runInContext('savedStudySession("folk-mix")',ctx),null);
 let saves=0,days=0;
