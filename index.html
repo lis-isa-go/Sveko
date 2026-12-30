@@ -121,7 +121,7 @@ body{background:var(--bg);font-family:ui-rounded,system-ui,-apple-system,"Segoe 
 .mixed-next .answer-actions{margin-top:0}
 
 /* Selector A1/A2: bloques contiguos e independientes */
-.level-chooser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 25px}
+.level-chooser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 25px}
 .level-card{background:#fff;border:1.5px solid #e0e9e1;border-radius:20px;min-height:119px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:7px;padding:17px 22px;cursor:pointer;transition:box-shadow .16s,border-color .16s,background .16s}
 .level-card:hover:not(:disabled){box-shadow:0 6px 22px #193e2915;border-color:#aacbb6}
 .level-card.selected{background:#e8f4eb;border-color:#92bea2}
@@ -131,7 +131,7 @@ body{background:var(--bg);font-family:ui-rounded,system-ui,-apple-system,"Segoe 
 .level-card strong{font-family:ui-rounded,"Nunito",system-ui,sans-serif;font-size:20px;font-weight:850;letter-spacing:-.03em;color:#173c31}
 .level-check{font-size:11px;font-weight:750;color:#477761}
 .level-meta{font-size:12px;color:#779084}
-@media(max-width:650px){.level-chooser{gap:9px}.level-card{min-height:116px;padding:14px 13px;border-radius:16px}.level-card strong{font-size:17px}.level-check{font-size:10px}.level-meta{font-size:11px}}
+@media(max-width:650px){.level-chooser{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.level-card{min-height:116px;padding:14px 13px;border-radius:16px}.level-card strong{font-size:17px}.level-check{font-size:10px}.level-meta{font-size:11px}}
 
 /* Pistas opcionales, discretas y progresivas en ejercicios de escribir */
 .writing-hints{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:12px 0 0;min-height:28px}
@@ -644,7 +644,7 @@ let KEY=profileKey(activeProfile||'lis');
 const WORDS_A2=Array.isArray(window.SVEKO_A2_WORDS)?window.SVEKO_A2_WORDS:[];
 function preferredLevel(){try{return localStorage.getItem(KEY+'_level')==='A2'&&WORDS_A2.length===1404?'A2':'A1'}catch(e){return 'A1'}}
 let activeLevel=preferredLevel(),WORDS=activeLevel==='A2'?WORDS_A2:WORDS_A1;
-const levelReady=l=>l==='A1'||WORDS_A2.length===1404;
+const levelReady=l=>l==='A1'||(l==='A2'&&WORDS_A2.length===1404);
 const studyVocabCount=()=>WORDS.filter(w=>!w.duplicateOf).length;
 const recordKey=id=>id>=20001?'folk:a12:'+id:id>=10001?'book:'+activeLevel+':'+id:activeLevel==='A2'?'a2:'+id:String(id);
 const activityKey=(date=localDate())=>activeLevel==='A2'?'a2:'+date:date;
@@ -674,15 +674,15 @@ function selectLevel(l){
 
 function levelChooser(){
  function card(l,name){
-  const ready=levelReady(l),selected=activeLevel===l,arr=l==='A1'?WORDS_A1:WORDS_A2;
+  const ready=levelReady(l),selected=activeLevel===l,arr=l==='A1'?WORDS_A1:l==='A2'?WORDS_A2:[];
   const validWords=arr.filter(w=>!w.duplicateOf);
   const unique=validWords.length;
   const archived=validWords.filter(w=>db.records[(l==='A2'?'a2:':'')+w.id]?.archived===true).length;
   const remaining=Math.max(0,unique-archived);
   const pct=(unique?archived/unique*100:0).toLocaleString('es-ES',{maximumFractionDigits:1});
-  return '<button class="level-card '+(selected?'selected':'')+'" type="button" data-level="'+l+'" aria-pressed="'+selected+'" '+(ready?'':'disabled')+'><span class="level-head"><span class="level-chip">'+l+'</span><span class="level-check">'+(selected?'✓ Seleccionado':ready?'↗ Elegir':'En preparación')+'</span></span><strong>'+name+'</strong><span class="level-meta">'+(ready?remaining.toLocaleString('es-ES')+' palabras por aprender · '+pct+' % dominado':'Cargando vocabulario…')+'</span></button>';
+  return '<button class="level-card '+(selected?'selected':'')+'" type="button" data-level="'+l+'" aria-pressed="'+selected+'" '+(ready?'':'disabled')+'><span class="level-head"><span class="level-chip">'+l+'</span><span class="level-check">'+(selected?'✓ Seleccionado':ready?'↗ Elegir':'En preparación')+'</span></span><strong>'+name+'</strong><span class="level-meta">'+(ready?remaining.toLocaleString('es-ES')+' palabras por aprender · '+pct+' % dominado':l==='B1'?'1.404 entradas de Kelly · En revisión':'Cargando vocabulario…')+'</span></button>';
  }
- return '<div class="level-chooser" role="group" aria-label="Elegir nivel de sueco">'+card('A1','Desde cero')+card('A2','Siguiente nivel')+'</div>';
+ return '<div class="level-chooser" role="group" aria-label="Elegir nivel de sueco">'+card('A1','Desde cero')+card('A2','Siguiente nivel')+card('B1','Nivel intermedio')+'</div>';
 }
 
 const DEFAULT={version:1,records:{},activity:{},studySessions:{},grammarProgress:{A1:{},A2:{}},grammarSessions:{},milestones:{},settings:{newPerDay:15,dailyGoal:20,reminderTime:'20:00',remindInApp:true},theme:'light'};
@@ -2038,7 +2038,7 @@ function reviewHistoryRefresh(){
 
 function render(){
  document.body.classList.toggle('article-ett-revealed',ettAnswerRevealed());
- updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,'b1-course':b1CoursePage,sfi:()=>folkPage('sfi'),study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage,korsord:korsPage,favorites:favoriteDeckPage,books:booksPage,"grammar-library":grammarLibraryPage,spraktips:spraktipsPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v260</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(['study','verb-drill'].includes(page)){const card=c.querySelector('.question-card')||c.querySelector('.verb-panel');const star=favoriteReviewButton();if(card&&star){card.classList.add('favorite-card');card.insertAdjacentHTML('afterbegin',star)}}if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();markLearningView(c);milestoneShowNext();try{reviewHistoryRefresh()}catch(error){console.warn('Sveko: history',error)}}
+ updateSidebarQuote();const c=document.getElementById('content');if(!c)return;if(!activeProfile){c.innerHTML=chooseProfileView();return}if(!authReady){c.innerHTML=cloudBusy();return}if(!authUser){c.innerHTML=authScreen();return}if(!syncReady){c.innerHTML=cloudBusy();return}milestoneInit();navUpdate();c.innerHTML={home:dashboard,folk:folkPage,'b1-course':b1CoursePage,sfi:()=>folkPage('sfi'),study:studyPage,words:wordsPage,stats:statsPage,settings:settingsPage,grammar:grammarPage,order:orderPage,cloze:clozePage,'cloze-mixed':clozeMixedPage,'verb-drill':verbStudyPage,korsord:korsPage,favorites:favoriteDeckPage,books:booksPage,"grammar-library":grammarLibraryPage,spraktips:spraktipsPage}[page]()+`<footer class="footer">Sveko Studio <span title="Versión de la aplicación">v265</span> · Perfil ${PROFILES[activeProfile]} · Sincronización en la nube · <button class="cloud-footer-logout" data-cloud-action="logout">Cerrar sesión</button>${currentTranslationTargets().length?' · <button type="button" class="cloud-footer-logout translation-edit-link" data-action="translation-edit">Editar</button>':''}</footer>`;if(page==='words')renderWordRows();if(['study','verb-drill'].includes(page)){const card=c.querySelector('.question-card')||c.querySelector('.verb-panel');const star=favoriteReviewButton();if(card&&star){card.classList.add('favorite-card');card.insertAdjacentHTML('afterbegin',star)}}if(page==='settings'&&activeProfile==='lis')milestoneHydrateGallery();markLearningView(c);milestoneShowNext();try{reviewHistoryRefresh()}catch(error){console.warn('Sveko: history',error)}}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style='position:fixed;z-index:70;bottom:88px;left:50%;transform:translateX(-50%);background:#174d46;color:white;padding:13px 19px;border-radius:14px;box-shadow:0 8px 24px #0024;max-width:90vw;text-align:center;font-size:13px';document.body.appendChild(el)}el.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.remove()},3500)}
 function speak(id){
  const w=byId(id);if(!w)return false;
