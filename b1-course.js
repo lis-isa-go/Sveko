@@ -55,13 +55,94 @@ const B1_ITEMS=[
 ['Dörren är ___. (låsa)|låst|låsta|låser','De har ___ dörrarna. (låsa)|låst|låsta|låser','Hon sa att hon ___ hade hört ryktet.|inte|hade inte|hörde inte','Vem berättade det? → Han undrar vem ___ berättade det.|som|att|om','Vi tror inte ___ allt vi hör.|på|av|till','En berättelse ___ slut är oväntat.|vars|som|vem','De ___ hem innan det började regna.|gick|gått|går','Jag ringde, ___ ingen svarade. (kontrast)|men|eller|så']
 ];
 
+// Original supplementary practice: three prepositions, four verb forms and three written gaps per lesson.
+// Each line is a separate item; the first answer is canonical. Cues constrain written answers.
+const B1_EXTRA=[
+[
+['Jag är intresserad ___ svenska språket.|av|på|till','Vi övar ___ uttalet tillsammans.|på|av|till','Hon ber läraren ___ ett råd.|om|på|till'],
+['I går ___ jag en kort text. (läsa, preteritum)|läste','Jag har ___ många nya ord. (lära sig, supinum + reflexivo)|lärt mig','Varje dag ___ hon i sin anteckningsbok. (skriva, presens)|skriver','I morgon ska vi ___ en text. (översätta, infinitiv)|översätta'],
+['Jag förstår ordet, ___ jag kan inte uttala det. (pero)|men','I morgon ___ jag till biblioteket. (gå, presens)|går','Vi vill ___ några uttryck från filmen. (imitar, infinitiv)|härma']
+],
+[
+['Hon är bra ___ att förklara svåra ord.|på|av|till','Vad tycker du ___ förslaget?|om|av|till','Det beror ___ vem som lyssnar.|på|av|till'],
+['Förra året ___ han engelska varje dag. (använda, preteritum)|använde','Vi har ___ om språkets framtid. (diskutera, supinum)|diskuterat','Han ___ ofta sin kollega om hjälp. (be, presens)|ber','De vill ___ på svenska. (svara, infinitiv)|svara'],
+['Hon säger: ”Jag är nöjd.” → Hon säger att ___ är nöjd. (pronomen)|hon','Jag undrar ___ du kan översätta meningen. (si; pregunta indirecta)|om','Han skrev en ___ i tidningen. (anuncio, singular)|annons']
+],
+[
+['Hon har svårt ___ uttalet.|med|från|åt','Jag är van ___ att läsa på svenska.|vid|med|av','Vi koncentrerar oss ___ uppgiften.|på|för|av'],
+['I går ___ jag ett nytt uttryck. (höra, preteritum)|hörde','Jag har aldrig ___ det ordet. (förstå, supinum)|förstått','Hon ___ alltid på svenska. (tänka, presens)|tänker','Vi måste ___ mer. (träna, infinitiv)|träna'],
+['Jag stannar hemma eftersom jag ___ kan komma. (no)|inte','I morgon ___ vi på uttalet. (öva, presens)|övar','Spanska är mitt ___. (lengua materna, singular)|modersmål']
+],
+[
+['Hon tar hand ___ barnen.|om|på|av','Jag blir trött ___ allt oväsen.|av|till|på','Vi delar ___ arbetet hemma. (repartir)|på|av|till'],
+['I går ___ jag inte städa. (hinna, preteritum)|hann','Vi har redan ___ disken. (ta, supinum)|tagit','Varje kväll ___ han efter jobbet. (vila, presens)|vilar','Hon behöver ___ tidigare. (somna, infinitiv)|somna'],
+['Jag har ___ tid över. (ningún, en-ord)|ingen','Vi hittade ___ fel i texten. (ningún, plural)|inga','Han vill ___ efter jobbet. (descansar, infinitiv)|vila']
+],
+[
+['De bjöd oss ___ kaffe efter bröllopet.|på|av|från','Hon gifte sig ___ sin partner.|med|på|av','Vi skålade ___ brudparet.|för|av|på'],
+['I lördags ___ vi en väns födelsedag. (fira, preteritum)|firade','De har ___ gästerna till festen. (bjuda, supinum)|bjudit','Hon ___ ofta blommor till sin mamma. (köpa, presens)|köper','De tänker ___ en gemensam fest. (ordna, infinitiv)|ordna'],
+['Vem hjälpte dig? → Jag undrar vem ___ hjälpte dig. (pronombre relativo)|som','Var bor han? → Jag undrar var han ___. (bo, presens)|bor','De firade sitt ___ i juni. (boda, singular)|bröllop']
+],
+[
+['Jag känner mig trygg ___ min familj.|med|av|till','Vi har mycket gemensamt ___ våra grannar.|med|av|på','Barnet längtar ___ sin pappa.|efter|på|av'],
+['I går ___ hon en släkting. (träffa, preteritum)|träffade','De har ___ om sina erfarenheter. (berätta, supinum)|berättat','Han ___ i samma stad som sin syster. (bo, presens)|bor','Vill du ___ på en enkät? (svara, infinitiv)|svara'],
+['Vem ringde? → Jag undrar vem ___ ringde. (pronombre relativo)|som','Hur mår du? → Hon frågar hur jag ___. (må, presens)|mår','Min kusin är en nära ___. (pariente, singular)|släkting']
+],
+[
+['Vikingarna seglade ___ olika länder. (destino)|till|av|åt','De bytte varor ___ silver. (a cambio de)|mot|på|av','Vi läser ___ vikingarnas vardag.|om|av|till'],
+['Förr ___ människor över havet. (segla, preteritum)|seglade','De har ___ spår från forntiden. (hitta, supinum)|hittat','Museet ___ gamla föremål. (visa, presens)|visar','Vi vill ___ mer om handeln. (veta, infinitiv)|veta'],
+['Jag undrar hur de ___ över havet. (resa, preteritum)|reste','En ___ kan berätta om människor förr. (piedra rúnica, singular)|runsten','Vem ristade stenen? → Vi undrar vem ___ ristade stenen. (pronombre relativo)|som']
+],
+[
+['De tror ___ gamla gudar.|på|av|till','Berättelsen handlar ___ en hjälte.|om|av|till','Han var rädd ___ åskan.|för|på|av'],
+['Barnen ___ en saga i går. (höra, preteritum)|hörde','Vi har ___ flera berättelser. (läsa, supinum)|läst','Hon ___ ofta egna berättelser. (skapa, presens)|skapar','Kan du ___ en saga? (berätta, infinitiv)|berätta'],
+['Man ska ta hand om ___ egna saker. (posesivo reflexivo plural)|sina','När man är trött bör ___ vila. (pronombre impersonal)|man','Det kan göra ___ glad att höra en bra berättelse. (objeto de man)|en']
+],
+[
+['Hon ärvde ringen ___ sin mormor. (de)|från|på|till','Vi tittar ___ gamla fotografier.|på|av|till','Han berättar ___ sin barndom.|om|av|till'],
+['Min morfar ___ på en gård. (växa upp, preteritum)|växte upp','Jag har ___ ett foto av honom. (spara, supinum)|sparat','Hon ___ fortfarande sina barndomsvänner. (minnas, presens)|minns','Vi vill ___ mer om vår släkt. (forska, infinitiv)|forska'],
+['Det är en man ___ syster bor i Uppsala. (cuyo)|vars','Jag har en granne ___ föddes i Kiruna. (que)|som','Min mormor ___ i en liten by. (bo, preteritum)|bodde']
+],
+[
+['Vi åker ___ Göteborg på lördag. (destino)|till|av|för','Museet ligger ___ havet. (junto a)|vid|av|till','Vi går ___ stan och tittar på husen. (por toda la ciudad)|runt i|av|för'],
+['I somras ___ vi ett museum. (besöka, preteritum)|besökte','Vi har ___ en lång promenad. (ta, supinum)|tagit','Turisten ___ efter en karta. (fråga, presens)|frågar','Vi ska ___ ett nytt resmål. (välja, infinitiv)|välja'],
+['Den ___ bron är värd ett besök. (gammal, forma definida)|gamla','Det är ett ___ landskap. (vacker)|vackert','Två ___ städer (stor).|stora']
+],
+[
+['Tåget var försenat ___ grund av snön.|på|av|till','Vi skyddar oss ___ kylan.|mot|av|på','Hon väntar ___ tåget.|på|av|för'],
+['I går ___ det hela dagen. (snöa, preteritum)|snöade','Jag har ___ i stark kyla. (frysa, supinum)|frusit','Han ___ ofta varmt te på vintern. (dricka, presens)|dricker','Vi måste ___ oss varmt. (klä, infinitiv)|klä'],
+['I januari är det ofta ___ än i april. (kall, komparativ)|kallare','En ___ jacka (varm).|varm','Det var den ___ resan hittills. (bra, forma definida superlativ)|bästa']
+],
+[
+['Vi är nöjda ___ lägenheten.|med|av|på','Vi flyttar ___ ett större hus. (destino)|till|av|för','Soffan står ___ fönstret. (junto a)|vid|av|till'],
+['I våras ___ vi till en ny bostad. (flytta, preteritum)|flyttade','Vi har ___ ett kontrakt. (skriva, supinum)|skrivit','Hon ___ en lägenhet i centrum. (hyra, presens)|hyr','De hoppas kunna ___ ett hus. (köpa, infinitiv)|köpa'],
+['Den ___ stugan ligger nära sjön. (liten, forma definida)|lilla','Man bör betala ___ hyra i tid. (posesivo reflexivo)|sin','Ett ___ sovrum (ljus).|ljust']
+],
+[
+['Han blev skadad ___ en olycka.|i|på|till','Hon har ont ___ knät.|i|på|till','Patienten behöver hjälp ___ att gå.|med|av|till'],
+['I går ___ han armen. (bryta, preteritum)|bröt','Läkaren har ___ såret. (sy, supinum)|sytt','Patienten ___ långsamt bättre. (bli, presens)|blir','Hon måste ___ armen. (vila, infinitiv)|vila'],
+['Armen är ___. (bryta, participio)|bruten','Båda knäna är ___. (skada, participio)|skadade','Läkaren har ___ patienten. (undersöka, supinum)|undersökt']
+],
+[
+['Vi anmälde förlusten ___ flygbolaget. (a)|till|av|på','Resenären fick ersättning ___ sitt bagage.|för|av|på','Jag letar ___ mitt pass.|efter|av|på'],
+['I går ___ vi på fel buss. (stiga, preteritum)|steg','Hon har ___ sin mobil. (tappa, supinum)|tappat','Han ___ på flygplatsen. (arbeta, presens)|arbetar','Kan du ___ kvittot? (visa, infinitiv)|visa'],
+['Passet är ___. (försvinna, participio)|försvunnet','Väskorna är ___. (packa, participio)|packade','Vi har ___ bagaget. (hitta, supinum)|hittat']
+],
+[
+['Han tvivlar ___ berättelsen.|på|av|till','Vi pratade ___ vad som hände.|om|av|till','Hon blev förvånad ___ nyheten.|över|på|till'],
+['I går ___ jag ett märkligt rykte. (höra, preteritum)|hörde','Vi har ___ flera olika versioner. (få, supinum)|fått','Han ___ fortfarande händelsen. (minnas, presens)|minns','Hon hade redan ___ när jag ringde. (gå, supinum)|gått'],
+['Hon sade att hon ___ hade sett honom. (no)|inte','Det var en berättelse ___ slut förvånade oss. (cuyo)|vars','Brevet är ___. (skriva, participio)|skrivet']
+]
+];
+
 const B1_AUDIO=["https://media.pasvenska123.se/2017/03/01-Hur-lar-du-dig-ett-nytt-s-8.mp3","https://media.pasvenska123.se/2017/03/02-Farmor-och-engelska-s-10.mp3","https://media.pasvenska123.se/2017/03/03-Lar-dig-ett-nytt-sprak-s-12.mp3","https://media.pasvenska123.se/2017/03/04-Horovning-lite-om-sven-s-14.mp3","https://media.pasvenska123.se/2017/03/05-Ingen-gor-nagonting-s-16.mp3","https://media.pasvenska123.se/2017/03/06-Dagens-fraga-stress-s-17.mp3","https://media.pasvenska123.se/2017/03/07-Brollopsbesvar-s-18.mp3","https://media.pasvenska123.se/2017/03/08-Familjeliv-s-20.mp3","https://media.pasvenska123.se/2017/03/09-Horovning-vad-ar-en-fam-s-22.mp3","https://media.pasvenska123.se/2017/03/10-Vikingarna-s-24.mp3","https://media.pasvenska123.se/2017/03/11-Lite-om-nordisk-mytologi-s-28.mp3","https://media.pasvenska123.se/2017/03/12-Daniels-farfars-farfars-far-s-30.mp3","https://media.pasvenska123.se/2017/03/13-En-dag-i-familjen-s-33.mp3","https://media.pasvenska123.se/2017/03/14-Nagra-turistmal-s-35.mp3","https://media.pasvenska123.se/2017/03/15-Jag-tror-att-vi-kanner-s-38.mp3","https://media.pasvenska123.se/2017/03/16-En-aventyrlig-resa-s-39.mp3","https://media.pasvenska123.se/2017/03/17-Sno-is-och-kyla-s-40.mp3","https://media.pasvenska123.se/2017/03/18-Horforstaelse-den-roda-s-42.mp3","https://media.pasvenska123.se/2017/03/19-Det-ar-farligt-att-vara-s-44.mp3","https://media.pasvenska123.se/2017/03/20-Semester-med-forhinder-s-46.mp3","https://media.pasvenska123.se/2017/03/21-Tro-inte-pa-allt-du-hor-s-49.mp3"];
 const B1_DICTATION=[
 'Jag lär mig nya ord varje dag.','Hon säger att hon inte förstår frågan.','I dag kan jag inte komma till lektionen.','Vi har ingen tid på morgonen.','Jag undrar vem som kommer på festen.','De berättar att de trivs tillsammans.','Många människor reste till andra länder.','När man är trött behöver man vila.','Jag har en vän vars syster bor i Umeå.','Vi besökte den gamla staden.','Det är kallare här än i södra Sverige.','Vi letar efter en liten lägenhet.','Patientens arm är bruten.','Min väska är försvunnen.','Hon berättade att hon inte hade hört något.'
 ];
 // Guided dictation hides one word in the early lessons and two from lesson 7 onward.
 const B1_GAP_WORDS=[['nya'],['inte'],['komma'],['ingen'],['som'],['trivs'],['reste','länder'],['trött','vila'],['vars','Umeå'],['gamla','staden'],['kallare','södra'],['liten','lägenhet'],['arm','bruten'],['väska','försvunnen'],['inte','hört']];
-let b1Current=0,b1Assessment=false,b1DictMode='guided';
+let b1Current=0,b1Assessment=false,b1DictMode='guided',b1PracticeKind='Ordförråd',b1PracticeIndex=0;
+const B1_PRACTICE_KINDS=['Ordförråd','Grammatik','Prepositioner','Verb & tempus','Fyll i luckorna'];
 function b1GapWords(n){return B1_GAP_WORDS[n-1]}
 function b1GapResult(n,values){const expected=b1GapWords(n);return expected.map((word,i)=>b1Normalize(values?.[i])===b1Normalize(word));}
 const b1E=s=>escapeHTML(s);
@@ -76,10 +157,11 @@ function b1Questions(n){
   questions.push({id:n+'-v'+i,q:'Vad betyder '+sv+'?',opts:[es,d[0][1],d[1][1]],correct:es,kind:'Ordförråd'});
   questions.push({id:n+'-r'+i,q:'¿Cómo se dice «'+es+'»?',opts:[sv,d[0][0],d[1][0]],correct:sv,kind:'Ordförråd'});
  }
+ B1_EXTRA[n-1].forEach((group,k)=>group.forEach((item,i)=>{const [q,...opts]=item.split('|');questions.push({id:n+'-'+['p','t','f'][k]+i,q,opts,correct:opts[0],kind:B1_PRACTICE_KINDS[k+2],input:k!==0});}));
  return questions;
 }
 function b1Options(q){const a=[...q.opts],i=Array.from(q.id).reduce((s,c)=>s+c.charCodeAt(0),0)%a.length;return a.slice(i).concat(a.slice(0,i))}
-function b1Tasks(n){return ['words','read','grammar','workbook','audio','oral','dictation',...(B1_LESSONS[n-1][8]?['writing']:[])];}
+function b1Tasks(n){return ['words','read','grammar','workbook','audio'];}
 function b1WordsDone(s,qs){const words=qs.filter(q=>q.kind==='Ordförråd');return !!s.checked.words||(words.length>0&&words.every(q=>s.answers[q.id]===q.correct));}
 function b1Score(n){const s=b1LessonState(n),qs=b1Questions(n),tasks=b1Tasks(n);return {done:tasks.filter(k=>k==='words'?b1WordsDone(s,qs):s.checked[k]).length+qs.filter(q=>s.answers[q.id]===q.correct).length,total:tasks.length+qs.length}}
 function b1Pct(n){const s=b1Score(n);return Math.round(s.done/s.total*100)}
@@ -92,7 +174,22 @@ function b1Check(k,label,s){return '<label class="b1-check" title="'+b1E(label)+
 function b1Heading(title,check=''){return '<div class="b1-section-head"><h2>'+b1E(title)+'</h2>'+check+'</div>'}
 function b1Info(){return '<details class="b1-info"><summary aria-label="Información del material" title="Material">ⓘ</summary><div class="b1-info-panel"><p><strong>På svenska! 2 · edición 2017</strong></p><p>Lärobok: s. 8–50<br>Övningsbok: s. 8–61<br>Facit: s. 125–133<br>Grammatik: referencias en cada lección.</p><a href="https://pasvenska123.se/pa-svenska-2/ljud/" target="_blank" rel="noopener noreferrer">Ljud · editorial ↗</a></div></details>'}
 function b1VocabTile(sv,es){return '<div class="b1-vocab-item"><button class="b1-vocab-lookup" data-b1-lookup="'+b1E(sv)+'" lang="sv" title="Consultar en el diccionario"><strong>'+b1E(sv)+'</strong><small>'+b1E(es)+'</small></button><button class="btn btn-sm btn-soft b1-vocab-audio" data-b1-speak="'+b1E(sv)+'" aria-label="Escuchar '+b1E(sv)+'">♫</button></div>'}
-function b1ExerciseGroup(kind,qs,s,vocab=[]){const items=qs.filter(q=>q.kind===kind),review=kind==='Ordförråd'&&vocab.length?'<details class="b1-vocab-review"><summary>Nya ord · Visa ordlista</summary><div class="b1-vocab">'+vocab.map(([sv,es])=>b1VocabTile(sv,es)).join('')+'</div></details>':'';return '<details class="b1-exercise-group"><summary>'+b1E(kind)+' <span class="b1-group-count" data-b1-group="'+kind+'">'+items.filter(q=>s.answers[q.id]===q.correct).length+' / '+items.length+'</span></summary><div class="b1-exercise-list">'+items.map(q=>b1QuestionView(q,s.answers)).join('')+review+'</div></details>'}
+function b1ActiveQuestions(n){const all=b1Assessment?b1TestQuestions(n):b1Questions(n);return b1Assessment?all:all.filter(q=>q.kind===b1PracticeKind);}
+function b1ActiveAnswers(n){return b1Assessment?(b1State().tests[n]??={}):b1LessonState(n).answers;}
+function b1SelectPractice(n,kind=b1PracticeKind){b1PracticeKind=kind;const qs=b1ActiveQuestions(n),answers=b1ActiveAnswers(n);b1PracticeIndex=Math.max(0,qs.findIndex(q=>answers[q.id]!==q.correct));}
+function b1PracticeView(n){
+ const qs=b1ActiveQuestions(n),answers=b1ActiveAnswers(n),done=qs.filter(q=>answers[q.id]===q.correct).length;
+ b1PracticeIndex=Math.max(0,Math.min(b1PracticeIndex,qs.length-1));
+ const q=qs[b1PracticeIndex],all=b1Questions(n);
+ const tabs=b1Assessment?'': '<div class="b1-practice-tabs" aria-label="Tipo de ejercicio">'+B1_PRACTICE_KINDS.map((kind,i)=>{const g=all.filter(x=>x.kind===kind),count=g.filter(x=>answers[x.id]===x.correct).length;return '<button class="b1-practice-tab '+(kind===b1PracticeKind?'is-active':'')+'" data-b1="practice-kind-'+i+'" aria-pressed="'+(kind===b1PracticeKind)+'"><strong>'+b1E(kind)+'</strong><span>'+count+'/'+g.length+(count===g.length?' ✓':'')+'</span></button>'}).join('')+'</div>';
+ const review=!b1Assessment&&b1PracticeKind==='Ordförråd'?'<details class="b1-vocab-review"><summary>Nya ord · Visa ordlista</summary><div class="b1-vocab">'+B1_VOCAB[n-1].split(';').map(x=>b1VocabTile(...x.split('|'))).join('')+'</div></details>':'';
+ return tabs+'<div class="b1-practice-body"><div class="b1-practice-meta"><span>'+b1E(b1Assessment?q.kind:b1PracticeKind)+'</span><span>'+ (b1PracticeIndex+1)+' / '+qs.length+' · '+done+' rätt</span></div>'+progress(done,qs.length)+b1QuestionView(q,answers)+'<div class="b1-practice-nav"><button class="btn btn-sm btn-soft" data-b1="practice-prev" '+(b1PracticeIndex===0?'disabled':'')+'>‹ Föregående</button><button class="btn btn-sm btn-primary" data-b1="practice-next">'+(b1PracticeIndex===qs.length-1?(done===qs.length?'Klar ✓':'Repetera'):'Nästa ›')+'</button></div>'+review+'</div>';
+}
+function b1RefreshPractice(n){const panel=document.getElementById('b1-practice');if(panel)panel.innerHTML=b1PracticeView(n);b1UpdateSummary(n);}
+function b1ArchiveView(s){
+ if(!s.draft&&!s.dictation&&!s.dictationGap?.length&&!s.checked.oral&&!s.checked.dictation&&!s.checked.writing)return '';
+ return '<details class="b1-archive"><summary>Tidigare uppgifter</summary>'+ (s.draft?'<p class="muted small">Sparad skrivuppgift</p><textarea id="b1-draft" class="field" rows="4" maxlength="16000">'+b1E(s.draft)+'</textarea><button class="btn btn-sm btn-soft" data-b1="save-draft">Spara text</button> <button class="btn btn-sm btn-soft" data-b1="copy-draft">Kopiera</button>':'')+(s.checked.oral?'<p>✓ Tala · tidigare klar</p>':'')+(s.checked.dictation?'<p>✓ Diktamen · tidigare klar</p>':'')+(s.dictation?'<p class="muted small">'+b1E(s.dictation)+'</p>':'')+(s.dictationGap?.length?'<p class="muted small">'+b1E(s.dictationGap.join(' · '))+'</p>':'')+(s.checked.writing?'<p>✓ Skrivuppgift · tidigare klar</p>':'')+'</details>';
+}
 function b1DictationView(n,s){
  const sentence=B1_DICTATION[n-1],expected=b1GapWords(n),values=Array.isArray(s.dictationGap)?s.dictationGap:[],graded=!!s.dictationGapGraded,results=b1GapResult(n,values);
  const full=b1DictMode==='full',fullCorrect=b1Normalize(s.dictation)===b1Normalize(sentence);
@@ -112,7 +209,9 @@ function b1DictationView(n,s){
 }
 function b1QuestionView(q,answers){
  const response=answers[q.id],correct=response===q.correct;
- return '<div class="card" style="padding:14px;margin:10px 0"><small class="muted">'+q.kind+'</small><p lang="sv"><strong>'+b1E(q.q)+'</strong></p><div style="display:flex;flex-wrap:wrap;gap:7px">'+b1Options(q).map((a,i)=>'<button class="btn btn-sm '+(response===a?(correct?'btn-primary':'btn-dark'):'btn-soft')+'" data-b1-answer="'+q.id+'" data-b1-option="'+i+'" aria-pressed="'+(response===a)+'">'+b1E(a)+'</button>').join('')+'</div>'+(response===undefined?'':'<p role="status" class="small" style="margin-top:8px">'+(correct?'✓ Rätt!':'Inte riktigt. Försök igen.')+'</p>')+'</div>';
+ const feedback=response===undefined?'':'<p role="status" class="b1-practice-feedback '+(correct?'good':'bad')+'">'+(correct?'✓ Rätt!':'Inte riktigt. Försök igen.')+'</p>';
+ const controls=q.input?'<form class="b1-practice-form" data-b1-input-form="'+q.id+'"><input class="field" name="answer" aria-label="Skriv svaret" lang="sv" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Skriv svaret…" value="'+b1E(response||'')+'" required><button type="submit" class="btn btn-sm btn-primary">Rätta</button></form>':'<div class="b1-practice-options">'+b1Options(q).map((a,i)=>'<button class="btn btn-sm '+(response===a?(correct?'btn-primary b1-choice-right':'btn-dark b1-choice-wrong'):'btn-soft')+'" data-b1-answer="'+q.id+'" data-b1-option="'+i+'" aria-pressed="'+(response===a)+'">'+b1E(a)+'</button>').join('')+'</div>';
+ return '<div class="b1-practice-question"><p lang="sv"><strong>'+b1E(q.q)+'</strong></p>'+controls+feedback+(q.input&&response!==undefined&&!correct?'<details class="b1-practice-solution"><summary>Visa lösning</summary><span lang="sv">'+b1E(q.correct)+'</span></details>':'')+'</div>';
 }
 function b1TestQuestions(n){
  const first=n===15?1:n-2;
@@ -127,16 +226,14 @@ function b1CoursePage(){
 
  }
  const n=b1Current,l=B1_LESSONS[n-1],s=b1LessonState(n),isEnd=n%3===0;
- if(b1Assessment){const qs=b1TestQuestions(n),a=state.tests[n]??={};const count=qs.filter(q=>a[q.id]===q.correct).length;return header+'<div class="page-head"><div><h1>'+(n===15?'Sluttest B1.1':'Avsnittstest '+(n/3))+'</h1><p>'+count+' / '+qs.length+' rätt</p></div><button class="btn btn-soft" data-b1="return">‹ Lektion '+n+'</button></div>'+progress(count,qs.length)+qs.map(q=>b1QuestionView(q,a)).join('')+(count===qs.length?'<p role="status" class="card">✓ Alla rätt!</p>':'');}
+ if(b1Assessment){const qs=b1TestQuestions(n),a=state.tests[n]??={};const count=qs.filter(q=>a[q.id]===q.correct).length;return header+'<div class="page-head"><div><h1>'+(n===15?'Sluttest B1.1':'Avsnittstest '+(n/3))+'</h1><p>'+count+' / '+qs.length+' rätt</p></div><button class="btn btn-soft" data-b1="return">‹ Lektion '+n+'</button></div>'+progress(count,qs.length)+'<section class="card b1-practice-panel" id="b1-practice">'+b1PracticeView(n)+'</section>';}
  const qs=b1Questions(n),score=b1Score(n),voc=B1_VOCAB[n-1].split(';').map(x=>x.split('|'));
  const audio=l[5].map(i=>'<div class="b1-audio-row"><strong>Ljud '+i+'</strong><audio aria-label="Ljud '+i+'" controls preload="none" src="'+B1_AUDIO[i-1]+'"></audio><a class="b1-audio-link" href="'+B1_AUDIO[i-1]+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir audio '+i+'">↗ Abrir</a></div>').join('');
  return header+'<div class="page-head b1-lesson-head"><div class="b1-lesson-title"><p class="muted">B1.1 · '+b1E(B1_UNITS[b1Unit(n)])+'</p><h1>Lektion '+n+' · '+b1E(l[0])+'</h1></div><div class="b1-lesson-progress" id="b1-lesson-progress"><strong>'+b1Pct(n)+' % · '+score.done+' / '+score.total+' actividades</strong>'+progress(score.done,score.total)+'</div><div class="b1-head-actions">'+b1Info()+back+'</div></div>'
  +'<div class="b1-book-stack"><section class="card b1-compact b1-reading-card b1-book-blue">'+b1Heading('Läs · Lärobok',b1Check('read','Lectura terminada',s))+'<p class="b1-book-ref">Sidorna '+l[1]+'</p><div class="b1-reading-audio"><details class="b1-listen"><summary><span aria-hidden="true">♫</span> Lyssna <small>('+l[5].length+')</small></summary><div class="b1-listen-panel">'+audio+'<p class="muted small">Lyssna först utan text. Lyssna sedan igen, läs och upprepa högt.</p></div></details>'+b1Check('audio','Escucha y comprensión realizadas',s)+'</div></section>'
  +'<section class="card b1-compact b1-book-purple">'+b1Heading('Studera · Grammatik',b1Check('grammar','Gramática estudiada',s))+'<p class="b1-book-ref">'+b1E(l[3])+'</p></section><section class="card b1-compact b1-book-orange">'+b1Heading('Skriv · Övningsbok',b1Check('workbook','Ejercicios revisados con Facit',s))+'<p class="b1-book-ref">Sidorna '+b1E(l[2])+'</p></section></div>'
- +'<section class="b1-exercises"><h2>Interaktiva övningar</h2>'+b1ExerciseGroup('Ordförråd',qs,s,voc)+b1ExerciseGroup('Grammatik',qs,s)+'</section>'
- +'<section class="card b1-compact" id="b1-dict-card">'+b1DictationView(n,s)+'</section>'
- +'<section class="card b1-compact">'+b1Heading('Tala · Diskussion',b1Check('oral','Actividad oral completada',s))+'<p lang="sv">'+b1E(l[7])+'</p></section>'
- +(l[8]?'<section class="card b1-compact">'+b1Heading('Skrivuppgift',b1Check('writing','Redacción revisada',s))+'<p>'+b1E(l[8])+'</p><textarea id="b1-draft" class="field" maxlength="16000" placeholder="Skriv på svenska…">'+b1E(s.draft||'')+'</textarea><p class="muted small" id="b1-wordcount">'+b1Count(s.draft)+' ord</p><button class="btn btn-sm btn-primary" data-b1="save-draft">Spara text</button> <button class="btn btn-sm btn-soft" data-b1="copy-draft">Kopiera för återkoppling</button></section>':'')
+ +'<section class="b1-exercises"><h2>Interaktiva övningar</h2><div class="card b1-practice-panel" id="b1-practice">'+b1PracticeView(n)+'</div></section>'
+ +b1ArchiveView(s)
  +(isEnd?'<section class="card" style="margin-top:14px"><button class="btn btn-primary btn-block" data-b1="test">'+(n===15?'Sluttest B1.1':'Avsnittstest '+(n/3))+'</button><p class="muted small">Repaso de gramática y vocabulario · '+b1TestQuestions(n).length+' preguntas</p></section>':'')
  +'<div style="display:flex;justify-content:space-between;margin:16px 0">'+(n>1?'<button class="btn btn-soft" data-b1="lesson-'+(n-1)+'">‹ Föregående</button>':'<button class="btn btn-soft" data-b1="shelf">‹ B1.1</button>')+(n<15?'<button class="btn btn-primary" data-b1="lesson-'+(n+1)+'">Nästa lektion ›</button>':'<button class="btn btn-primary" data-b1="shelf">Till kursen</button>')+'</div>';
 }
@@ -151,16 +248,25 @@ function b1SaveDraftIfNeeded(){
 document.addEventListener('click',e=>{
  const button=e.target.closest('[data-b1],[data-b1-answer],[data-b1-lookup],[data-b1-speak]');
  if(!button)return;const act=button.dataset.b1;
- if(act==='open'){b1Current=0;b1Assessment=false;b1DictMode='guided';navigate('b1-course');return}
+ if(act==='open'){b1Current=0;b1Assessment=false;b1DictMode='guided';b1PracticeKind='Ordförråd';b1PracticeIndex=0;navigate('b1-course');return}
  if(page!=='b1-course')return;
  if(button.dataset.b1Lookup){const sv=button.dataset.b1Lookup;window.bkLookup?.(sv,sv);return}
  if(button.dataset.b1Speak){audioSpeak(button.dataset.b1Speak);return}
  const draftChanged=b1SaveDraftIfNeeded(),n=b1Current;
  if(draftChanged)b1Persist();
- if(act==='shelf'||act?.startsWith('lesson-')){b1Current=act==='shelf'?0:Number(act.slice(7));b1Assessment=false;b1DictMode='guided';render();window.scrollTo(0,0);return}
+ if(act==='shelf'||act?.startsWith('lesson-')){b1Current=act==='shelf'?0:Number(act.slice(7));b1Assessment=false;b1DictMode='guided';b1PracticeKind='Ordförråd';b1PracticeIndex=0;if(b1Current)b1SelectPractice(b1Current);render();window.scrollTo(0,0);return}
  if(!n)return;
  const s=b1LessonState(n);
- if(button.dataset.b1Answer){const qs=b1Assessment?b1TestQuestions(n):b1Questions(n);const q=qs.find(x=>x.id===button.dataset.b1Answer);if(!q)return;const answer=b1Options(q)[Number(button.dataset.b1Option)];if(answer===undefined)return;const a=b1Assessment?(b1State().tests[n]??={}):s.answers;if(!b1Assessment&&b1WordsDone(s,qs))s.checked.words=true;a[q.id]=answer;if(!b1Assessment&&b1WordsDone(s,qs))s.checked.words=true;b1Persist();const y=window.scrollY;const card=button.closest('.card');if(card){const tmp=document.createElement('div');tmp.innerHTML=b1QuestionView(q,a);card.replaceWith(tmp.firstElementChild)}b1UpdateSummary(n);window.scrollTo(0,y);return}
+ if(button.dataset.b1Answer){const q=b1ActiveQuestions(n)[b1PracticeIndex];if(!q||q.id!==button.dataset.b1Answer||q.input)return;const answer=b1Options(q)[Number(button.dataset.b1Option)];if(answer!==undefined)b1SubmitAnswer(n,q,answer);return}
+ if(act?.startsWith('practice-kind-')){const kind=B1_PRACTICE_KINDS[Number(act.slice(14))];if(kind){b1SelectPractice(n,kind);b1RefreshPractice(n);}return}
+ if(act==='practice-prev'||act==='practice-next'){
+  const qs=b1ActiveQuestions(n),answers=b1ActiveAnswers(n);
+  if(act==='practice-prev')b1PracticeIndex=Math.max(0,b1PracticeIndex-1);
+  else if(b1PracticeIndex<qs.length-1)b1PracticeIndex++;
+  else if(qs.every(q=>answers[q.id]===q.correct)){if(b1Assessment){b1Assessment=false;b1SelectPractice(n);render();window.scrollTo(0,0);return}const next=B1_PRACTICE_KINDS.find(kind=>b1Questions(n).some(q=>q.kind===kind&&answers[q.id]!==q.correct));if(next)b1SelectPractice(n,next);else {toast('Alla övningar klara!');return}}
+  else b1SelectPractice(n);
+  b1RefreshPractice(n);return;
+ }
  if(act==='dict-speak'||act==='dict-slow'){audioSpeak(B1_DICTATION[n-1],{slow:act==='dict-slow'});return}
  if(act==='dict-check'){
   if(b1DictMode==='full'){s.dictation=document.getElementById('b1-dictation')?.value||'';if(b1Normalize(s.dictation)===b1Normalize(B1_DICTATION[n-1]))s.checked.dictation=true;}
@@ -169,8 +275,10 @@ document.addEventListener('click',e=>{
  }
  if(act==='save-draft'){b1Persist();toast('Text sparad');return}
  if(act==='copy-draft'){const draft=s.draft||'';if(!draft){toast('Skriv din text först.');return}navigator.clipboard?.writeText('Corrige mi redacción B1.1 (sueco). Explica los errores sin reescribir todo.\n\n'+draft).then(()=>toast('Text kopierad')).catch(()=>toast('No se pudo copiar.'));return}
- if(act==='test'||act==='return'){b1Assessment=act==='test';render();window.scrollTo(0,0);}
+ if(act==='test'||act==='return'){b1Assessment=act==='test';b1SelectPractice(n);render();window.scrollTo(0,0);}
 });
+function b1SubmitAnswer(n,q,value){const answers=b1ActiveAnswers(n),s=b1LessonState(n),qs=b1Questions(n);if(!b1Assessment&&b1WordsDone(s,qs))s.checked.words=true;answers[q.id]=q.input&&b1Normalize(value)===b1Normalize(q.correct)?q.correct:String(value).slice(0,120);if(!b1Assessment&&b1WordsDone(s,qs))s.checked.words=true;b1Persist();b1RefreshPractice(n);}
+document.addEventListener('submit',e=>{const form=e.target;if(!form.matches('[data-b1-input-form]')||page!=='b1-course'||!b1Current)return;e.preventDefault();const q=b1ActiveQuestions(b1Current)[b1PracticeIndex],value=form.elements.answer.value.trim();if(q?.input&&q.id===form.dataset.b1InputForm&&value)b1SubmitAnswer(b1Current,q,value);});
 function b1UpdateSummary(n){
  // Refresh only text/progress, so answering never interrupts an audio track.
  const root=document.getElementById('content');if(!root)return;

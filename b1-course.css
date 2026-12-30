@@ -112,3 +112,35 @@
 .b1-vocab-review>summary:after{font-size:17px}
 .b1-exercise-group[open] .b1-vocab-review:not([open])>summary:after{transform:none}
 .b1-vocab-review[open]>summary:after{transform:rotate(90deg)}
+
+/* B1.1 practice: category picker, one question and small navigation controls. */
+.b1-practice-panel.card{padding:14px 18px;margin:0}
+.b1-practice-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.b1-practice-tab{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;min-width:0;min-height:54px;padding:8px 10px;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);cursor:pointer}
+.b1-practice-tab strong{font-size:13px;font-weight:750;line-height:1.3;overflow-wrap:anywhere}
+.b1-practice-tab span{font-size:11px;color:var(--muted)}
+.b1-practice-tab.is-active{background:var(--card);border-color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+.b1-practice-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.b1-practice-body{max-width:780px;margin:0 auto}
+.b1-practice-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;font-weight:650}
+.b1-practice-body>.progress-track{height:5px;margin:6px 0 0}
+.b1-practice-question{min-height:124px;padding:15px 0 8px}
+.b1-practice-question>p:first-child{margin:0 0 12px;font-size:clamp(16px,2vw,20px);line-height:1.45}
+.b1-practice-options{display:flex;flex-wrap:wrap;gap:8px}
+.b1-practice-options>.btn{min-height:40px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.b1-practice-options>.b1-choice-wrong{background:#ffebe8!important;color:#9e342b!important;border:1px solid #e8bbb5!important}
+.b1-practice-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.b1-practice-form input{flex:1 1 170px;max-width:430px;min-width:0}
+.b1-practice-feedback{font-size:13px;margin:6px 0 0}
+.b1-practice-feedback.good{color:var(--accent)}
+.b1-practice-feedback.bad{color:#a63d36}
+.b1-practice-solution{font-size:13px;margin-top:6px}
+.b1-practice-solution summary,.b1-practice-body .b1-vocab-review summary,.b1-archive summary{cursor:pointer;color:var(--accent);font-weight:650}
+.b1-practice-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.b1-practice-nav .btn:disabled{opacity:.42;cursor:default}
+.b1-practice-body .b1-vocab-review{margin:10px 0 0;font-size:13px}
+.b1-practice-body .b1-vocab-review .b1-vocab{margin-top:8px}
+.b1-archive{font-size:13px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--card)}
+.b1-archive textarea{width:100%;margin:8px 0}
+@media(max-width:720px){.b1-practice-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.b1-practice-panel.card{padding:12px}.b1-practice-tab{min-height:48px}}
+@media(max-width:400px){.b1-practice-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.b1-practice-tab:last-child{grid-column:span 2}.b1-practice-options>.btn{flex:1 1 100%}}
