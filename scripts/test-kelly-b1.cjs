@@ -1,0 +1,21 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.join(__dirname,'..'),file=p=>fs.readFileSync(path.join(root,p),'utf8'),html=file('index.html');
+const get=(s,n)=>JSON.parse(s.match(new RegExp('\\b'+n+'\\s*=\\s*(.*?);\\n','s'))[1]);
+const a1=get(html,'WORDS_A1'),a2=get(file('a2.js'),'SVEKO_A2_WORDS'),b1=get(file('b1.js'),'SVEKO_B1_WORDS'),folk=get(html,'FOLK_WORDS'),a1pos=get(html,'A1_KELLY_POS');
+assert.equal(b1.length,1404);assert.deepEqual(b1.map(w=>w.kellyId),Array.from({length:1404},(_,i)=>2809+i));assert.deepEqual(b1.map(w=>w.id),Array.from({length:1404},(_,i)=>i+1));
+assert.equal(b1.filter(w=>!w.duplicateOf).length,1340);assert.equal(b1.filter(w=>w.duplicateOf&&!w.duplicateLevel).length,63);assert.equal(b1.filter(w=>w.duplicateLevel==='A1').length,1);
+const norm=s=>s.replace(/\s*\([^)]*\)/g,'').trim().toLowerCase();const earlier=new Set([...a1.filter(w=>!w.duplicateOf).map(w=>norm(w.sv)+'|'+a1pos[w.id]),...a2.filter(w=>!w.duplicateOf).map(w=>norm(w.sv)+'|'+w.pos),...folk.filter(w=>!w.duplicateOf).map(w=>norm(w.sv)+'|'+(w.pos||w.kellyB1Pos||''))]);
+for(const w of b1){assert.ok(w.es&&w.example?.sentence&&w.example?.translation,w.kellyId);if(!w.duplicateOf)assert.ok(!earlier.has(norm(w.sv)+'|'+w.pos),'duplicate '+w.kellyId);if(w.pos==='verb')assert.equal(w.verbForms.length,4);if(w.pos==='adjective'||w.pos.startsWith('noun'))assert.equal(w.forms.length,4);if(w.duplicateOf&&!w.duplicateLevel){const f=folk.find(x=>x.id===w.duplicateOf);assert.equal(f.kellyB1Id,w.kellyId);assert.ok(f.example||f.extraExamples?.length)}}
+assert.equal(b1.find(w=>w.kellyId===3862).es,'ballena');assert.equal(b1.find(w=>w.kellyId===4047).duplicateOf,834);
+const sb={window:{SVEKO_A2_WORDS:a2,SVEKO_B1_WORDS:b1,SVEKO_VERB_BANK:get(file('verb-bank.js'),'SVEKO_VERB_BANK')},WORDS_A1:a1,FOLK_WORDS:folk,KEY:'test',localStorage:{getItem:k=>k.endsWith('_level')?'B1':null},db:{records:{1:{archived:true},'a2:1':{archived:true},'b1:1':{archived:false}},activity:{}},localDate:()=> '2026-12-30',A1_KELLY_POS:a1pos,SVEKO_INFLECTIONS:get(html,'SVEKO_INFLECTIONS'),EXAMPLES:{},console};vm.createContext(sb);
+const cut=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b));vm.runInContext(cut('const WORDS_A2=','function articleFor('),sb);
+assert.equal(vm.runInContext('activeLevel',sb),'B1');assert.equal(vm.runInContext('studyVocabCount()',sb),1340);assert.equal(vm.runInContext('recordKey(1)',sb),'b1:1');assert.equal(vm.runInContext('activityKey()',sb),'b1:2026-12-30');assert.equal(vm.runInContext('levelRecords().length',sb),1);
+vm.runInContext("activeLevel='A2';WORDS=bankForLevel(activeLevel)",sb);assert.equal(vm.runInContext('recordKey(1)',sb),'a2:1');vm.runInContext("activeLevel='A1';WORDS=bankForLevel(activeLevel)",sb);assert.equal(vm.runInContext('recordKey(1)',sb),'1');
+const legacy=folk.find(w=>w.kellyB1Id&&w.id>=20001);if(!legacy.kellyTransfer)assert.equal(vm.runInContext('recordKey('+legacy.id+')',sb),'folk:a12:'+legacy.id);
+vm.runInContext("activeLevel='B1';WORDS=bankForLevel(activeLevel)",sb);const ve=file('verb-engine.js');vm.runInContext(ve.slice(0,ve.indexOf('let selectedVerbSession')),sb);assert.ok(sb.verbRows().length>544);assert.ok(sb.verbContexts().length>1287);assert.ok(sb.verbStudyRows().length>=200);
+// B1 examples are also compatible with the existing contextual exercises.
+vm.runInContext(cut('const universalGapCache=','function universalGapPool(')+ve.slice(ve.indexOf('function verbForms('),ve.indexOf('function verbDisplay(')),sb);const gaps=vm.runInContext("universalGapIndex('B1')",sb);assert.ok(gaps.size>=1200,'gap count '+gaps.size);
+const order=file('order-engine.js'),grammar=file('grammar-engine.js');vm.runInContext(order.slice(order.indexOf('const ORDER_LEVELS'),order.indexOf('function orderFocus')),sb);vm.runInContext(grammar.slice(grammar.indexOf('const GRAMMAR_LEVELS'),grammar.indexOf('function grammarFocus')),sb);assert.ok(sb.orderRows('B1').length>100);assert.equal(sb.grammarRows('B1').length,20);console.log(JSON.stringify({visible:1340,folk:63,lowerLevel:1,examples:1404,gaps:gaps.size,order:sb.orderRows('B1').length,verbs:sb.verbStudyRows().length,grammar:sb.grammarRows('B1').length}));
+
+console.log('no gap',b1.filter(w=>!w.duplicateOf&&!gaps.has(w.id)).map(w=>[w.kellyId,w.sv,w.example.sentence]));

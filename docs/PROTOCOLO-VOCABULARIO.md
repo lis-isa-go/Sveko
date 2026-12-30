@@ -35,3 +35,11 @@ Cada vez que Lis aporte capturas del libro Folkuniversitetet y solicite traducci
 
 ### Traslado efectivo Kelly → Folkuniversitetet (v268)
 Cuando una entrada Kelly A1/A2 se integra en Folkuniversitetet, conservar la entrada original y su ID, marcar `duplicateOf` con el ID de Folk y mantener la referencia `kelly` en Folk con `kellyTransfer: true`. La ficha visible se estudia desde Folk y utiliza la clave de progreso histórica de Kelly, independientemente del nivel seleccionado. Si ya existía una ficha Folk con progreso propio, `legacyFolkProgress: true` conserva esa clave cuando exista; ambos registros históricos quedan intactos. Conservar favoritos antiguos y no confundir homógrafos. Para el borrador Kelly B1 aún no publicado, usar `kellyB1Id` para cruzar la entrada al integrar ese nivel más adelante. Los ejemplos son originales; si en las capturas no se ve el número de página, usar `sourcePage: 0` en fichas nuevas y `folkBookSources` con capítulo e imagen, sin inventar páginas.
+
+
+## Kelly B1 (v270)
+- Inventario completo: IDs Kelly 2809–4212 (1.404 entradas), en `b1.js`. IDs locales 1–1.404, prefijo de progreso `b1:`. El banco B1 es un único nivel, sin subniveles.
+- 63 coincidencias con Folkuniversitetet conservan la ficha Folk y su progreso histórico; su `kellyB1Ref` identifica la fila Kelly. Una coincidencia con A1 (`minut`, Kelly 4047, A1 834) permanece en A1. Las 1.340 restantes se estudian en B1. SFI es un banco independiente, no se reescriben sus fichas.
+- Las traducciones y ejemplos son elaboración propia o ejemplos bilingües reutilizados del banco existente. UniMorph Swedish (CC BY-SA 3.0) aporta paradigmas; la revisión manual de svenska.se está limitada a las consultas registradas. No se declaran verificadas todas las tablas. `docs/kelly-b1-audit.json` registra los recuentos, referencias de duplicados y formas parciales.
+- Para transferencias futuras de Kelly B1 a Folk, el progreso se conserva mediante `kelly: {level: "B1", id: idLocal}`, `kellyTransfer: true`, `legacyFolkProgress` cuando corresponda y `duplicateOf` en la fila B1. No confundir el ID Kelly de origen con el ID local: `idLocal = kellyId - 2808`.
+- Al recibir futuras capturas B1, enviar primero a Lis las traducciones en el chat y después continuar la actualización. Mantener el protocolo de ejemplos, contraste y no duplicación.

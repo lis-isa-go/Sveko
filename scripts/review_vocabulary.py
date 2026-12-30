@@ -9,10 +9,11 @@ def extract(text,name):
 def main():
     html=(ROOT/"index.html").read_text()
     a2=(ROOT/"a2.js").read_text()
+    b1=(ROOT/"b1.js").read_text()
     pos=extract(html,"A1_KELLY_POS")
     inf=extract(html,"SVEKO_INFLECTIONS")
     editorial=json.loads((ROOT/"vocabulary-editorial.json").read_text())
-    banks={"A1":extract(html,"WORDS_A1"),"A2":extract(a2,"SVEKO_A2_WORDS"),"Folk":extract(html,"FOLK_WORDS"),"SFI":extract(html,"SFI_WORDS")}
+    banks={"A1":extract(html,"WORDS_A1"),"A2":extract(a2,"SVEKO_A2_WORDS"),"B1":extract(b1,"SVEKO_B1_WORDS"),"Folk":extract(html,"FOLK_WORDS"),"SFI":extract(html,"SFI_WORDS")}
     terms=defaultdict(set); pending=[]; totals={}; ids={}; duplicates=[]
     for level,bank in banks.items():
         seen=set(); typed=set(); expected=complete=0
@@ -29,7 +30,7 @@ def main():
             if not isinstance(forms,list): raise ValueError(f"Forms {level} {i}")
             if p.startswith("noun") or p=="adjective":
                 expected+=1
-                if len(forms)==4 and all(forms): complete+=1
+                if len(forms)==4 and all(forms) and not (level=="B1" and w.get("morphologyPartial")): complete+=1
                 else: pending.append({"level":level,"id":i,"lemma":w["sv"],"pos":p,"dictionary":"https://svenska.se/","source_status":"pending"})
             if w.get("duplicateOf"): continue
             ids[(level,i)] = (lemma,p,forms)
@@ -39,6 +40,8 @@ def main():
         totals[level]={"entries":len(bank),"expected":expected,"complete":complete,"pending":expected-complete}
     assert [w["id"] for w in banks["A1"]]==list(range(1,1405))
     assert [w["kellyId"] for w in banks["A2"]]==list(range(1405,2809))
+    assert [w["kellyId"] for w in banks["B1"]]==list(range(2809,4213))
+    assert [w["id"] for w in banks["B1"]]==list(range(1,1405))
     approvals={}
     for request,row in editorial.items():
         target=norm(row["target"])
@@ -51,7 +54,7 @@ def main():
             if not any((not ids[k][1].startswith("noun") and ids[k][1]!="adjective") or len(ids[k][2])==4 for k in matches):
                 raise ValueError(f"Missing morphology {request}")
         approvals[norm(request)]={**row,"target":row["target"]}
-    catalog={"schema":1,"revision":hashlib.sha256((html+a2+json.dumps(editorial,sort_keys=True)).encode()).hexdigest(),"terms":{k:sorted(v) for k,v in sorted(terms.items())},"editorial":approvals,"morphology":totals}
+    catalog={"schema":1,"revision":hashlib.sha256((html+a2+b1+json.dumps(editorial,sort_keys=True)).encode()).hexdigest(),"terms":{k:sorted(v) for k,v in sorted(terms.items())},"editorial":approvals,"morphology":totals}
     (ROOT/"vocab-review-catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,separators=(",",":"))+"\n")
     (ROOT/"vocab-morphology-pending.json").write_text(json.dumps({"totals":totals,"pending":pending,"duplicate_candidates":duplicates},ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(totals,ensure_ascii=False))

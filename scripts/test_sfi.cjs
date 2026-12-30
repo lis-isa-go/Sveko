@@ -14,13 +14,13 @@ const audit=JSON.parse(fs.readFileSync(path.join(root,'vocab-sfi-editorial-audit
 for(const w of sfi){
  assert.ok(!seen.has(w.id)&&w.id>=30001,w.sv);seen.add(w.id);
  assert.ok(!old.has(norm(w.sv)),w.sv+' already exists');
- assert.ok(!(catalog.terms[norm(w.sv)]||[]).some(ref=>!ref.startsWith('SFI:')),w.sv+' matches a pre-existing form');
+ assert.ok(!(catalog.terms[norm(w.sv)]||[]).some(ref=>!ref.startsWith('SFI:')&&!ref.startsWith('B1:')),w.sv+' matches a pre-existing form');
  assert.ok(w.example.sentence.includes(w.example.answer)&&w.example.masked.includes('_____'),w.sv);
  assert.equal(audit.entries.find(x=>x.id===w.id).source,w.morphologySource);
  if(w.pos.startsWith('noun')||w.pos==='adjective')assert.equal(w.forms.length,4,w.sv);
  if(w.pos==='verb')assert.equal(w.verbForms.length,4,w.sv);
 }
-const ctx=vm.createContext({SFI_WORDS:sfi,FOLK_WORDS:folk,WORDS:a1,activeLevel:'A1',activeProfile:'lis',localStorage:{getItem:()=>null,setItem:()=>{}},mode:'mix',db:{records:{},studySessions:{},settings:{}},NOW:()=>1000,shuffle:x=>x.slice(),record:()=>undefined});
+const ctx=vm.createContext({levelPrefix:l=>l==='A1'?'':l.toLowerCase()+':',SFI_WORDS:sfi,FOLK_WORDS:folk,WORDS:a1,activeLevel:'A1',activeProfile:'lis',localStorage:{getItem:()=>null,setItem:()=>{}},mode:'mix',db:{records:{},studySessions:{},settings:{}},NOW:()=>1000,shuffle:x=>x.slice(),record:()=>undefined});
 const between=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
 vm.runInContext(between('const recordKey=','\n',)+'\n'+between('const COURSE_WORDS=','function folkPage')+between('function studySessionKey','// Adaptación sin borrar')+between('function folkMixedIds','function startMixed'),ctx);
 assert.equal(vm.runInContext('recordKey(20001)',ctx),'folk:a12:20001');assert.equal(vm.runInContext('recordKey(30001)',ctx),'folk:a12:30001');

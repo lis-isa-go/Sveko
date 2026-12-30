@@ -3,10 +3,24 @@
    Estado por nivel y perfil en grammarProgress/grammarSessions ya sincronizados.
 */
 const VERB_DATA=window.SVEKO_VERB_BANK||{verbs:[],contexts:[]};
+// Add the B1 lexical conjugations without changing any existing verb IDs.
+const B1_VERB_LEMMAS=new Set();
+const B1_VERB_ROWS=[],B1_VERB_CONTEXTS=[];
+for(const w of window.SVEKO_B1_WORDS||[]){
+ if(w.duplicateOf||w.pos!=='verb'||!w.verbForms?.length)continue;B1_VERB_LEMMAS.add(w.sv);
+ let row=(VERB_DATA.verbs||[]).find(v=>v.infinitive===w.sv);
+ if(!row){const [imperative,present,past,supine]=w.verbForms;row={id:'kb1-'+w.kellyId,infinitive:w.sv,imperative,present:[present],past:[past],supine:[supine],spanish:w.es,note:'Kelly B1',special:false,kellyB1:true};B1_VERB_ROWS.push(row)}
+ const ex=w.example;if(!ex?.sentence||!ex.translation)continue;
+ const fs=[['infinitive',[row.infinitive]],['present',row.present],['past',row.past],['supine',row.supine]];
+ for(const [form,values] of fs){for(const value of values||[]){if(!value||value==='—')continue;const low=ex.sentence.toLocaleLowerCase('sv-SE'),v=value.toLocaleLowerCase('sv-SE'),i=low.indexOf(v);if(i<0||low.lastIndexOf(v)!==i||/\p{L}/u.test(low[i-1]||'')||/\p{L}/u.test(low[i+v.length]||''))continue;
+   B1_VERB_CONTEXTS.push({id:'kb1c-'+w.kellyId+'-'+form,verbId:row.id,verb:row.infinitive,form,sentence:ex.sentence.slice(0,i)+'_____'+ex.sentence.slice(i+v.length),translation:ex.translation,hint:row.infinitive,why:'',bookBasic:true,kellyB1:true});break;
+  }if(B1_VERB_CONTEXTS.at(-1)?.id.startsWith('kb1c-'+w.kellyId+'-'))break;}
+}
 const VERB_FIELDS=['infinitive','imperative','present','past','supine'];
 const VERB_LABELS={infinitive:'Infinitiv',imperative:'Imperativ',present:'Presens',past:'Preteritum',supine:'Supinum'};
-function verbRows(){return VERB_DATA.verbs||[]}
-function verbContexts(){return VERB_DATA.contexts||[]}
+function verbRows(){return [...(VERB_DATA.verbs||[]),...B1_VERB_ROWS]}
+function verbStudyRows(){return activeLevel==='B1'?verbRows().filter(v=>B1_VERB_LEMMAS.has(v.infinitive)):verbRows().filter(v=>!v.kellyB1)}
+function verbContexts(){return [...(VERB_DATA.contexts||[]),...B1_VERB_CONTEXTS]}
 const VERB_BY_ID=new Map(verbRows().map(v=>[v.id,v]));
 const ACTIVE_VERB_CONTEXTS=verbContexts().filter(x=>!x.retired);
 function activeVerbContexts(){return ACTIVE_VERB_CONTEXTS}
@@ -14,7 +28,7 @@ function verbFind(id){return VERB_BY_ID.get(id)||null}
 let selectedVerbSession=null;
 function verbSession(level=activeLevel){return selectedVerbSession?.scope===activeProfile+'|'+level&&page==='verb-drill'?selectedVerbSession:db.grammarSessions?.['verbs-'+level]||null}
 function isBookVerb(row){return /^v\d+$/.test(row.id)}
-function verbPracticeContexts(row,expressions=false){return activeVerbContexts().filter(x=>x.verbId===row.id&&verbForms(row,x.form).length&&(isBookVerb(row)?(expressions?x.bookBasic===false:x.bookBasic===true):!expressions))}
+function verbPracticeContexts(row,expressions=false){return activeVerbContexts().filter(x=>(!x.kellyB1||activeLevel==='B1')&&x.verbId===row.id&&verbForms(row,x.form).length&&(isBookVerb(row)?(expressions?x.bookBasic===false:x.bookBasic===true):!expressions))}
 function verbExerciseKey(q){return 'verb-exercise:'+q.kind+':'+q.id+(q.kind==='table'?':'+[...(q.hidden||[])].sort().join(','):'')}
 function verbExerciseRecord(q){return verbRecords()[verbExerciseKey(q)]}
 function verbExerciseEligible(q,includeMastered=false){return includeMastered||!verbExerciseRecord(q)?.archived}
@@ -131,13 +145,13 @@ function verbRecords(){return grammarRecords()}
 function verbRecord(row){return verbRecords()['verb:'+row.id]}
 function verbDueCount(){
  const now=NOW();
- return verbRows().filter(v=>{
+ return verbStudyRows().filter(v=>{
   const questions=verbPracticeContexts(v).map(x=>({kind:'context',id:x.id,verbId:v.id})).concat(verbDrillFields(v).filter(f=>f!=='infinitive').map(f=>({kind:'table',id:v.id,verbId:v.id,hidden:[f]})));
   return questions.some(q=>verbExerciseEligible(q)&&verbPriority(q,now)<=1);
  }).length;
 }
 function verbSelectQuestions(kind){
- const rows=verbRows(),pool=[];
+ const rows=verbStudyRows(),pool=[];
  for(const v of rows){
   if(kind!=='table')for(const x of verbPracticeContexts(v))pool.push({kind:'context',id:x.id,verbId:v.id});
   if(kind!=='context')for(const field of verbDrillFields(v).filter(f=>f!=='infinitive'))pool.push({kind:'table',id:v.id,verbId:v.id,hidden:[field]});

@@ -28,7 +28,7 @@ function clozeMixedCurrent(){
  }
  if(item.kind==='vocab'){
   const word=byId(item.id),ex=word&&gapExample(word);
-  return ex?{kind:'vocab',id:item.id,sentence:ex.masked,answer:word.sv,translation:ex.translation,why:'',topic:ex.topic}:null;
+  return ex?{kind:'vocab',id:item.id,sentence:ex.masked,answer:ex.answer||word.sv,translation:ex.translation,why:'',topic:ex.topic}:null;
  }
  return null;
 }

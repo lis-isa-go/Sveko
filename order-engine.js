@@ -2,7 +2,8 @@
    Comparte los registros de gramática, pero usa identificadores y sesiones propios.
    No modifica el SRS ni los registros de vocabulario de Lis ni Carla. */
 const ORDER_LEVELS=window.SVEKO_ORDER_BANK?.levels||{A1:[],A2:[]};
-function orderRows(level=activeLevel){return ORDER_LEVELS[level]||[]}
+const B1_ORDER_ROWS=(()=>{const seen=new Set(),out=[];for(const w of window.SVEKO_B1_WORDS||[]){const e=w.example;if(w.duplicateOf||!e?.sentence||!e.translation||seen.has(e.sentence)||!/^\p{Lu}[^.!?;:]+[.!?]$/u.test(e.sentence))continue;const tokens=e.sentence.slice(0,-1).split(/\s+/);if(tokens.length<4||tokens.length>16)continue;seen.add(e.sentence);out.push({id:'b1-o'+w.kellyId,group:'Vocabulario Kelly B1',topic:'Vocabulario en contexto',sentence:e.sentence,translation:e.translation,tokens,ending:e.sentence.slice(-1),why:''})}return out})();
+function orderRows(level=activeLevel){return level==='B1'?B1_ORDER_ROWS:ORDER_LEVELS[level]||[]}
 function orderFocus(level=activeLevel){return db.settings?.['orderFocus'+level]||'all'}
 function orderFiltered(level=activeLevel){
  const group=orderFocus(level);

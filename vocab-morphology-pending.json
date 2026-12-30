@@ -12,6 +12,12 @@
       "complete": 924,
       "pending": 0
     },
+    "B1": {
+      "entries": 1404,
+      "expected": 1019,
+      "complete": 915,
+      "pending": 104
+    },
     "Folk": {
       "entries": 688,
       "expected": 328,
@@ -25,6 +31,839 @@
       "pending": 0
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "level": "B1",
+      "id": 13,
+      "lemma": "stabilitet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 14,
+      "lemma": "förnuft",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 27,
+      "lemma": "propaganda",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 63,
+      "lemma": "mån",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 65,
+      "lemma": "journalistik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 68,
+      "lemma": "BNP",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 88,
+      "lemma": "begäran",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 97,
+      "lemma": "lugn",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 140,
+      "lemma": "humor",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 163,
+      "lemma": "arbetsliv",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 169,
+      "lemma": "medeltid",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 187,
+      "lemma": "kaos",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 217,
+      "lemma": "antisemitism",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 235,
+      "lemma": "effektivitet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 255,
+      "lemma": "väntan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 259,
+      "lemma": "praxis",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 293,
+      "lemma": "sömn",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 310,
+      "lemma": "feminism",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 315,
+      "lemma": "ondska",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 319,
+      "lemma": "norr",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 320,
+      "lemma": "andning",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 325,
+      "lemma": "inverkan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 351,
+      "lemma": "misshandel",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 359,
+      "lemma": "liberalism",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 361,
+      "lemma": "stress",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 393,
+      "lemma": "rörlighet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 398,
+      "lemma": "retorik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 429,
+      "lemma": "utrikespolitik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 458,
+      "lemma": "etik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 467,
+      "lemma": "välstånd",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 476,
+      "lemma": "motsvarighet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 477,
+      "lemma": "slutändan",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 479,
+      "lemma": "utanförskap",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 481,
+      "lemma": "koldioxid",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 500,
+      "lemma": "frånvaro",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 520,
+      "lemma": "bekostnad",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 521,
+      "lemma": "info",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 590,
+      "lemma": "nationalism",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 592,
+      "lemma": "ordförandeskap",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 609,
+      "lemma": "tillsyn",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 612,
+      "lemma": "nazism",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 613,
+      "lemma": "rösträtt",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 636,
+      "lemma": "tillgänglighet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 642,
+      "lemma": "mjölk",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 653,
+      "lemma": "insyn",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 680,
+      "lemma": "böter",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 682,
+      "lemma": "kyla",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 691,
+      "lemma": "tortyr",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 701,
+      "lemma": "matematik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 733,
+      "lemma": "rom",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 746,
+      "lemma": "enighet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 754,
+      "lemma": "fritid",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 757,
+      "lemma": "konkurrenskraft",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 776,
+      "lemma": "kännedom",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 779,
+      "lemma": "jämlikhet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 791,
+      "lemma": "skam",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 807,
+      "lemma": "pasta",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 809,
+      "lemma": "fan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 820,
+      "lemma": "import",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 839,
+      "lemma": "söder",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 854,
+      "lemma": "ilska",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 875,
+      "lemma": "avsaknad",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 877,
+      "lemma": "saknad",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 904,
+      "lemma": "kreativitet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 908,
+      "lemma": "teologi",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 918,
+      "lemma": "längtan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 939,
+      "lemma": "utland",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 941,
+      "lemma": "finanser",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 964,
+      "lemma": "poesi",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 979,
+      "lemma": "vila",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 998,
+      "lemma": "poker",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1004,
+      "lemma": "skräck",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1013,
+      "lemma": "medverkan",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1075,
+      "lemma": "fysik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1076,
+      "lemma": "hockey",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1077,
+      "lemma": "produktivitet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1106,
+      "lemma": "godis",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1146,
+      "lemma": "panik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1156,
+      "lemma": "skattepengar",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1157,
+      "lemma": "stolthet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1159,
+      "lemma": "överlevnad",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1160,
+      "lemma": "problematik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1162,
+      "lemma": "dumhet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1177,
+      "lemma": "sand",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1197,
+      "lemma": "psykologi",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1201,
+      "lemma": "trä",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1219,
+      "lemma": "medvetenhet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1228,
+      "lemma": "tålamod",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1271,
+      "lemma": "kriminalitet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1274,
+      "lemma": "nord",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1286,
+      "lemma": "imperialism",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1290,
+      "lemma": "fullmäktige",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1291,
+      "lemma": "kommunfullmäktige",
+      "pos": "noun",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1295,
+      "lemma": "marxism",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1301,
+      "lemma": "ensamhet",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1303,
+      "lemma": "sprit",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1333,
+      "lemma": "narkotikum",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1337,
+      "lemma": "fascism",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1364,
+      "lemma": "judendom",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1374,
+      "lemma": "förakt",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1383,
+      "lemma": "medelklass",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1386,
+      "lemma": "säkerhetspolitik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1398,
+      "lemma": "socker",
+      "pos": "noun-ett",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    },
+    {
+      "level": "B1",
+      "id": 1401,
+      "lemma": "kollektivtrafik",
+      "pos": "noun-en",
+      "dictionary": "https://svenska.se/",
+      "source_status": "pending"
+    }
+  ],
   "duplicate_candidates": []
 }

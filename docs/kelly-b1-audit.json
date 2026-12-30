@@ -1,0 +1,947 @@
+{
+  "source": "https://raw.githubusercontent.com/codesue/kelly/main/sv.csv",
+  "sourceSha256": "92a8b97affa5b36031c0854729ccbbeda3065d994d3f0e058c4b343bf2c6611c",
+  "sourceCount": 1404,
+  "firstKellyId": 2809,
+  "lastKellyId": 4212,
+  "visibleKellyB1": 1340,
+  "folkMatches": [
+    {
+      "kellyId": 2832,
+      "folkId": 20191,
+      "lemma": "våning",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 2833,
+      "folkId": 20593,
+      "lemma": "långsamt",
+      "pos": "adverb"
+    },
+    {
+      "kellyId": 2850,
+      "folkId": 20213,
+      "lemma": "torr",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 2851,
+      "folkId": 20073,
+      "lemma": "söt",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 2856,
+      "folkId": 20060,
+      "lemma": "ledsen",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 2870,
+      "folkId": 20376,
+      "lemma": "hals",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 2875,
+      "folkId": 20067,
+      "lemma": "mjuk",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 2882,
+      "folkId": 20688,
+      "lemma": "övertyga",
+      "pos": "verb"
+    },
+    {
+      "kellyId": 2887,
+      "folkId": 20365,
+      "lemma": "stackars",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 2906,
+      "folkId": 20603,
+      "lemma": "döpa",
+      "pos": "verb"
+    },
+    {
+      "kellyId": 2918,
+      "folkId": 20521,
+      "lemma": "klippa",
+      "pos": "verb"
+    },
+    {
+      "kellyId": 2923,
+      "folkId": 20407,
+      "lemma": "undervisa",
+      "pos": "verb"
+    },
+    {
+      "kellyId": 2930,
+      "folkId": 20200,
+      "lemma": "släkting",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 2939,
+      "folkId": 20378,
+      "lemma": "axel",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 2951,
+      "folkId": 20490,
+      "lemma": "odla",
+      "pos": "verb"
+    },
+    {
+      "kellyId": 3023,
+      "folkId": 20361,
+      "lemma": "recept",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 3024,
+      "folkId": 20637,
+      "lemma": "föreläsning",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3049,
+      "folkId": 20061,
+      "lemma": "tjock",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 3100,
+      "folkId": 20007,
+      "lemma": "lagom",
+      "pos": "adverb"
+    },
+    {
+      "kellyId": 3115,
+      "folkId": 20203,
+      "lemma": "flagga",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3144,
+      "folkId": 20002,
+      "lemma": "segla",
+      "pos": "verb"
+    },
+    {
+      "kellyId": 3150,
+      "folkId": 20063,
+      "lemma": "tunn",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 3189,
+      "folkId": 20015,
+      "lemma": "tända",
+      "pos": "verb"
+    },
+    {
+      "kellyId": 3215,
+      "folkId": 20592,
+      "lemma": "långsam",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 3245,
+      "folkId": 20234,
+      "lemma": "skådespelare",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3256,
+      "folkId": 20537,
+      "lemma": "flaska",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3259,
+      "folkId": 20470,
+      "lemma": "skylt",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3322,
+      "folkId": 20480,
+      "lemma": "väska",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3365,
+      "folkId": 20245,
+      "lemma": "upptagen",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 3389,
+      "folkId": 20607,
+      "lemma": "grabb",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3410,
+      "folkId": 20493,
+      "lemma": "koloni",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3419,
+      "folkId": 20074,
+      "lemma": "sur",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 3425,
+      "folkId": 20311,
+      "lemma": "dagis",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 3426,
+      "folkId": 20147,
+      "lemma": "färsk",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 3501,
+      "folkId": 20590,
+      "lemma": "forska",
+      "pos": "verb"
+    },
+    {
+      "kellyId": 3506,
+      "folkId": 20620,
+      "lemma": "löjlig",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 3596,
+      "folkId": 20412,
+      "lemma": "ekonom",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3618,
+      "folkId": 20535,
+      "lemma": "syskon",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 3647,
+      "folkId": 20058,
+      "lemma": "söder",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 3669,
+      "folkId": 20093,
+      "lemma": "tröja",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3696,
+      "folkId": 20501,
+      "lemma": "villa",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3701,
+      "folkId": 20534,
+      "lemma": "kusin",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3702,
+      "folkId": 20338,
+      "lemma": "knapp",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3706,
+      "folkId": 20018,
+      "lemma": "bada",
+      "pos": "verb"
+    },
+    {
+      "kellyId": 3774,
+      "folkId": 20604,
+      "lemma": "förort",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3867,
+      "folkId": 20079,
+      "lemma": "mätt",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 3869,
+      "folkId": 20648,
+      "lemma": "ficka",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3882,
+      "folkId": 20026,
+      "lemma": "simma",
+      "pos": "verb"
+    },
+    {
+      "kellyId": 3888,
+      "folkId": 20374,
+      "lemma": "läpp",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3892,
+      "folkId": 20560,
+      "lemma": "tull",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3930,
+      "folkId": 20659,
+      "lemma": "uppsats",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3991,
+      "folkId": 20197,
+      "lemma": "fiske",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 3999,
+      "folkId": 20287,
+      "lemma": "påse",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4009,
+      "folkId": 20207,
+      "lemma": "trä",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 4012,
+      "folkId": 20039,
+      "lemma": "vik",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4063,
+      "folkId": 20528,
+      "lemma": "farmor",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4089,
+      "folkId": 20316,
+      "lemma": "vardaglig",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 4112,
+      "folkId": 20372,
+      "lemma": "panna",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4124,
+      "folkId": 20330,
+      "lemma": "hall",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4135,
+      "folkId": 20084,
+      "lemma": "smutsig",
+      "pos": "adjective"
+    },
+    {
+      "kellyId": 4152,
+      "folkId": 20242,
+      "lemma": "regissör",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4174,
+      "folkId": 20005,
+      "lemma": "tält",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 4190,
+      "folkId": 20566,
+      "lemma": "matta",
+      "pos": "noun-en"
+    }
+  ],
+  "lowerLevelMatches": [
+    {
+      "kellyId": 4047,
+      "level": "A1",
+      "id": 834,
+      "lemma": "minut",
+      "pos": "noun-en"
+    }
+  ],
+  "examples": 1404,
+  "uniqueExampleSentences": 680,
+  "morphologySourceCounts": {
+    "Editorial, pendiente de contraste": 192,
+    "UniMorph Swedish (CC BY-SA 3.0)": 724,
+    "Editorial propia; pendiente de contraste lexicográfico": 284,
+    "not applicable": 155,
+    "Folk existing editorial": 28,
+    "saldo_full": 11,
+    "unimorph_full": 4,
+    "SO (svenska.se): formas consultadas manualmente": 1,
+    "Banco de verbos existente (contraste previo según su fuente)": 2,
+    "SO (svenska.se): sentido, género y plural consultados; definidos pendientes": 1,
+    "SO (svenska.se): contraste manual del sentido sonoro": 1,
+    "SAOL: consulta del verbo styrka (formas pasadas); redacción propia de las demás formas": 1
+  },
+  "partialMorphology": [
+    {
+      "kellyId": 2821,
+      "lemma": "stabilitet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 2822,
+      "lemma": "förnuft",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 2835,
+      "lemma": "propaganda",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 2871,
+      "lemma": "mån",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 2873,
+      "lemma": "journalistik",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 2876,
+      "lemma": "BNP",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 2896,
+      "lemma": "begäran",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 2905,
+      "lemma": "lugn",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 2948,
+      "lemma": "humor",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 2971,
+      "lemma": "arbetsliv",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 2977,
+      "lemma": "medeltid",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 2995,
+      "lemma": "kaos",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 3025,
+      "lemma": "antisemitism",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3043,
+      "lemma": "effektivitet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3063,
+      "lemma": "väntan",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3067,
+      "lemma": "praxis",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3101,
+      "lemma": "sömn",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3118,
+      "lemma": "feminism",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3123,
+      "lemma": "ondska",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3127,
+      "lemma": "norr",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 3128,
+      "lemma": "andning",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 3133,
+      "lemma": "inverkan",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3159,
+      "lemma": "misshandel",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3167,
+      "lemma": "liberalism",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3169,
+      "lemma": "stress",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3201,
+      "lemma": "rörlighet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3206,
+      "lemma": "retorik",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3237,
+      "lemma": "utrikespolitik",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3266,
+      "lemma": "etik",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3275,
+      "lemma": "välstånd",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 3284,
+      "lemma": "motsvarighet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3285,
+      "lemma": "slutändan",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 3287,
+      "lemma": "utanförskap",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 3289,
+      "lemma": "koldioxid",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3308,
+      "lemma": "frånvaro",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3328,
+      "lemma": "bekostnad",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3329,
+      "lemma": "info",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3398,
+      "lemma": "nationalism",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3400,
+      "lemma": "ordförandeskap",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 3417,
+      "lemma": "tillsyn",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3420,
+      "lemma": "nazism",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3421,
+      "lemma": "rösträtt",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3444,
+      "lemma": "tillgänglighet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3450,
+      "lemma": "mjölk",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3461,
+      "lemma": "insyn",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3488,
+      "lemma": "böter",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 3490,
+      "lemma": "kyla",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3499,
+      "lemma": "tortyr",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3509,
+      "lemma": "matematik",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3541,
+      "lemma": "rom",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3554,
+      "lemma": "enighet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3562,
+      "lemma": "fritid",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3565,
+      "lemma": "konkurrenskraft",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3584,
+      "lemma": "kännedom",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3587,
+      "lemma": "jämlikhet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3599,
+      "lemma": "skam",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3615,
+      "lemma": "pasta",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3617,
+      "lemma": "fan",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3628,
+      "lemma": "import",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3647,
+      "lemma": "söder",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 3662,
+      "lemma": "ilska",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3683,
+      "lemma": "avsaknad",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3685,
+      "lemma": "saknad",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3712,
+      "lemma": "kreativitet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3716,
+      "lemma": "teologi",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3726,
+      "lemma": "längtan",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3747,
+      "lemma": "utland",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 3749,
+      "lemma": "finanser",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 3772,
+      "lemma": "poesi",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3787,
+      "lemma": "vila",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3806,
+      "lemma": "poker",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3812,
+      "lemma": "skräck",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3821,
+      "lemma": "medverkan",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3883,
+      "lemma": "fysik",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3884,
+      "lemma": "hockey",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3885,
+      "lemma": "produktivitet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3914,
+      "lemma": "godis",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 3954,
+      "lemma": "panik",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3964,
+      "lemma": "skattepengar",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 3965,
+      "lemma": "stolthet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3967,
+      "lemma": "överlevnad",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3968,
+      "lemma": "problematik",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3970,
+      "lemma": "dumhet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 3985,
+      "lemma": "sand",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4005,
+      "lemma": "psykologi",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4009,
+      "lemma": "trä",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 4027,
+      "lemma": "medvetenhet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4036,
+      "lemma": "tålamod",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 4079,
+      "lemma": "kriminalitet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4082,
+      "lemma": "nord",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 4094,
+      "lemma": "imperialism",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4098,
+      "lemma": "fullmäktige",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 4099,
+      "lemma": "kommunfullmäktige",
+      "pos": "noun"
+    },
+    {
+      "kellyId": 4103,
+      "lemma": "marxism",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4109,
+      "lemma": "ensamhet",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4111,
+      "lemma": "sprit",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4141,
+      "lemma": "narkotikum",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 4145,
+      "lemma": "fascism",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4172,
+      "lemma": "judendom",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4182,
+      "lemma": "förakt",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 4191,
+      "lemma": "medelklass",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4194,
+      "lemma": "säkerhetspolitik",
+      "pos": "noun-en"
+    },
+    {
+      "kellyId": 4206,
+      "lemma": "socker",
+      "pos": "noun-ett"
+    },
+    {
+      "kellyId": 4209,
+      "lemma": "kollektivtrafik",
+      "pos": "noun-en"
+    }
+  ],
+  "notes": [
+    "All Spanish glosses and new examples are original editorial drafting; verified external morphology only where recorded. UniMorph Swedish CC BY-SA 3.0.",
+    "svenska.se checked manually for a few ambiguous entries; not claimed for the whole bank. Partial forms are marked and require further review.",
+    "IDs for B1 local 1–1404; Kelly 2809–4212. B1 progress keys b1:<id>. Folk and A1 duplicates retain their existing progress keys.",
+    "SFI retains its independent existing bank and progress; no SFI data was moved."
+  ],
+  "studyModes": {
+    "gapCards": 1340,
+    "orderSentences": 569,
+    "verbConjugations": 220,
+    "grammarExercises": 20
+  }
+}
