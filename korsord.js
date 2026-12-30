@@ -25,7 +25,7 @@ function korsRandomItems(){
  const unique=new Map(),defs=new Map([...Object.entries(KORS_BANK).filter(([k])=>k!=='random').flatMap(([,b])=>b.words),...KORS_EXTRA_DEFS].map(x=>[x[0],x]));
  const synonyms=new Map(KORS_EXTRA_SYNS.map(x=>[x[0],x]));
  const norm=x=>String(x||'').trim().toLocaleLowerCase('sv-SE');
- for(const w of FOLK_WORDS){
+ for(const w of courseWords('folk','A2')){
   const word=norm(vocabularyPresent(w,w.kelly?.level||'A2')),lemma=norm(w.sv),es=String(w.es||'').trim();
   if(!/^[a-zåäö]{3,13}$/.test(word)||!es)continue;
   const entry=unique.get(word)||{word,def:[],gap:[],syn:[],trans:[]};unique.set(word,entry);
@@ -61,12 +61,12 @@ function korsGenerate(items){
  return {cells,placed,minR,minC,maxR,maxC};
 }
 function korsBest(items){let best=korsGenerate(items);for(let i=0;i<28&&best.placed.length<items.length;i++){const p=korsGenerate(items);if(p.placed.length>best.placed.length)best=p}return best}
-function korsSoupGloss(word){const key=String(word).toLocaleLowerCase('sv-SE');for(const w of FOLK_WORDS){if(String(w.sv).toLocaleLowerCase('sv-SE')===key||String(vocabularyPresent(w,w.kelly?.level||'A2')).toLocaleLowerCase('sv-SE')===key)return String(w.es||'')}for(const [lv,bank] of [['A1',WORDS_A1],['A2',WORDS_A2]])for(const w of bank){if(String(w.sv).toLocaleLowerCase('sv-SE')===key||String(vocabularyPresent(w,lv)).toLocaleLowerCase('sv-SE')===key)return String(w.es||'')}return ''}
-function korsRandomSoupItems(){const unique=new Map();for(const w of FOLK_WORDS){const word=String(vocabularyPresent(w,w.kelly?.level||'A2')).toLocaleLowerCase('sv-SE').trim();if(/^[a-zåäö]{3,13}$/.test(word)&&w.es&&!unique.has(word))unique.set(word,[word,'',String(w.es),String(w.es)])}const pool=[...unique.values()],fresh=pool.filter(x=>!korsLastRandom.includes(x[0]));const items=korsShuffle(fresh.length>=10?fresh:pool).slice(0,10);korsLastRandom=items.map(x=>x[0]);return items}
+function korsSoupGloss(word){const key=String(word).toLocaleLowerCase('sv-SE');for(const w of courseWords('folk','A2')){if(String(w.sv).toLocaleLowerCase('sv-SE')===key||String(vocabularyPresent(w,w.kelly?.level||'A2')).toLocaleLowerCase('sv-SE')===key)return String(w.es||'')}for(const [lv,bank] of [['A1',WORDS_A1],['A2',WORDS_A2]])for(const w of bank){if(String(w.sv).toLocaleLowerCase('sv-SE')===key||String(vocabularyPresent(w,lv)).toLocaleLowerCase('sv-SE')===key)return String(w.es||'')}return ''}
+function korsRandomSoupItems(){const unique=new Map();for(const w of courseWords('folk','A2')){const word=String(vocabularyPresent(w,w.kelly?.level||'A2')).toLocaleLowerCase('sv-SE').trim();if(/^[a-zåäö]{3,13}$/.test(word)&&w.es&&!unique.has(word))unique.set(word,[word,'',String(w.es),String(w.es)])}const pool=[...unique.values()],fresh=pool.filter(x=>!korsLastRandom.includes(x[0]));const items=korsShuffle(fresh.length>=10?fresh:pool).slice(0,10);korsLastRandom=items.map(x=>x[0]);return items}
 function korsSoup(items){const size=15,grid=Array.from({length:size},()=>Array(size).fill('')),words=[];for(const w of korsShuffle(items)){const letters=[...w[0]];const opts=[];for(let r=0;r<size;r++)for(let c=0;c<size;c++)for(const d of ['h','v']){const keys=letters.map((_,i)=>[r+(d==='v'?i:0),c+(d==='h'?i:0)]);if(keys.every(([y,x],i)=>y<size&&x<size&&(!grid[y][x]||grid[y][x]===letters[i])))opts.push(keys)}if(!opts.length)continue;const keys=opts[Math.floor(Math.random()*opts.length)];keys.forEach(([y,x],i)=>grid[y][x]=letters[i]);words.push({word:w[0],sv:w[1],es:w[2],gloss:w[3]||korsSoupGloss(w[0]),keys:keys.map(k=>k.join(','))})}const alphabet='abcdefghijklmnopqrstuvwxyzåäö';for(const row of grid)for(let i=0;i<size;i++)if(!row[i])row[i]=alphabet[Math.floor(Math.random()*alphabet.length)];return {grid,words}}
 function korsKnownWords(){
  const known=new Set(),add=x=>{for(const v of String(x||'').split(/\s*\/\s*|[;,]/)){const k=v.replace(/\s*\([^)]*\)/g,'').trim().toLocaleLowerCase('sv-SE');if(k)known.add(k)}};
- for(const [lv,bank] of [['A1',WORDS_A1],['A2',WORDS_A2],['A2',FOLK_WORDS]])for(const w of bank){if(w.duplicateOf)continue;add(w.sv);add(vocabularyPresent(w,lv));if(w.verbForms)w.verbForms.forEach(add);if(w.forms)w.forms.forEach(add);const inf=!w.folk&&SVEKO_INFLECTIONS[lv]?.[w.id];if(inf)inf.forms.forEach(add)}
+ for(const [lv,bank] of [['A1',WORDS_A1],['A2',WORDS_A2],['A2',courseWords('folk','A2')]])for(const w of bank){if(w.duplicateOf)continue;add(w.sv);add(vocabularyPresent(w,lv));if(w.verbForms)w.verbForms.forEach(add);if(w.forms)w.forms.forEach(add);const inf=!w.folk&&SVEKO_INFLECTIONS[lv]?.[w.id];if(inf)inf.forms.forEach(add)}
  for(const row of verbRows())for(const f of VERB_FIELDS)verbForms(row,f).forEach(add);
  return known;
 }

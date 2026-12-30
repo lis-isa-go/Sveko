@@ -21,3 +21,7 @@ El generador antiguo solo se ejecuta manualmente y entrega un artefacto candidat
 
 ## Contraste privado automático
 La segunda tarea `sveko-open-dictionary-review` consulta UniMorph cada vez que cambia la revisión del banco o el conjunto de solicitudes (y refresca como máximo a diario si no cambia nada). Descarga el archivo público; compara términos de los perfiles dentro de la base de datos, sin transmitírselos a la fuente externa. Los candidatos se conservan en `sveko_maintenance.request_source_matches`; los resultados y errores en `source_checks`. No certifica traducciones ni resuelve solicitudes por sí sola. Primera ejecución real: 44 solicitudes examinadas, 18 con al menos un candidato. Las dos tareas tienen RLS sin acceso de los perfiles y no modifican el progreso.
+
+## Libros de Folkuniversitetet (30-12-2026)
+- Las fichas existentes sin `folkBooks` son del libro A2. Para nuevas capturas de På svenska! 2, usar `folkBooks: ["B1"]` (y `sourcePage` correspondiente). Si un lema y categoría ya existen en el libro A2 y aparecen también en B1, conservar la ficha/ID y marcar `folkBooks: ["A2","B1"]`; no duplicar ni reiniciar progreso. Si la ficha proviene de Kelly, conservar su referencia y el protocolo de transferencia. La pertenencia al libro no es el nivel Kelly.
+- El filtro A2/B1/Todos es por perfil, local al dispositivo, y controla la lista y los repasos de Folkuniversitetet; la sesión mixta A2 mantiene su clave histórica. SFI y Kelly no cambian. Korsord temático sigue siendo el del libro A2.
