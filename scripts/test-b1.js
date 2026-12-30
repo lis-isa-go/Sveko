@@ -17,6 +17,7 @@ for(let n=1;n<=15;n++){
 }
 for(const n of [3,6,9,12,15]){b1Current=n;b1Assessment=true;if(!b1CoursePage().includes('rätt'))throw Error('Assessment');}
 b1Current=0;b1Assessment=false;if(!b1CoursePage().includes('Lektion 15'))throw Error('Shelf');
-if(!b1FolkEntry('<header>Test</header><main>vocab</main>').includes('B1.1'))throw Error('Entry');
+const entry=b1FolkEntry('<header>Test</header><div class="course-nav"><button>Volver</button></div><main>vocab</main>');
+if(!entry.includes('Volver</button><button type="button" class="btn btn-sm btn-soft" data-b1="open"')||!entry.includes('På svenska! 2')||entry.includes('<h2>Kurser</h2>'))throw Error('Compact entry');
 console.log('PASS: 15 lessons, 450 unique questions, 21 audio links, 8 legacy writing tasks, 60h, 5 assessments, rendering and completion');
 `,stub)

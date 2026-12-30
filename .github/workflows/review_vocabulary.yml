@@ -23,6 +23,8 @@ jobs:
       - run: node scripts/test_reading_context.cjs
       - run: node scripts/test_sfi.cjs
       - run: node scripts/test_vocab_context_v256.cjs
+      - run: node scripts/test-b1.js
+      - run: node scripts/test-b1-compact.js
       - run: TZ=Europe/Madrid node scripts/test_learning_streak.cjs
       - run: python scripts/review_open_dictionary.py
       - name: Verificar y actualizar índice público

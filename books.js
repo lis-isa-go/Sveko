@@ -448,15 +448,17 @@ function bkSave(){
 }
 function bkParse(raw){
  let ix=0;return raw.trim().split(/\n\s*\n/).map((p,n)=>{
+ const dialogue=readingDialogueParts(p);if(dialogue)p=dialogue.text;
  const tokens=readingLexemes(p),lower=tokens.map(x=>x.word);let j=0;
- return readingTokens(p,(t,i,phrase)=>{
+ const content=readingTokens(p,(t,i,phrase)=>{
  const k=lower[j],key=Object.keys(bookPhrases).find(f=>{const parts=f.split(' ');return parts.some((v,offset)=>{const start=j-offset;return v===k&&start>=0&&parts.every((word,k)=>tokens[start+k]?.word===word&&(!k||/^[ \t]+$/.test(p.slice(tokens[start+k-1].end,tokens[start+k].start))))})});
  const override={ 'en fin':'un','en liten':'una','en ö':'una','en underbar':'una','en klippa':'una','för lite':'para','på en':'sobre','vill ha':'quiero','säger de':'dicen','så hungrig':'tan','har en':'pasan','ha tio':'tomar','den så':'él (el velero)','är perfekt':'es','spelar gitarr':'toca'};
  const [es,lemma=k]=(bookGloss[k]||'nombre propio').split('|');
  const gloss=override[k+' '+lower[j+1]]||es;
  const [sense,base]=key?bookPhrases[key].split('|'):[gloss,lemma];
  const data={t,lemma,es:gloss,key,sense,base,n,phrase};j++;return '<button class="bk-token" data-bk-word="'+bkE(JSON.stringify(data))+'">'+t+'</button>'
- })
+ });
+ return dialogue?'<span class="reading-dialogue"><b>'+bkE(dialogue.speaker)+'</b><span>'+content+'</span></span>':content;
  })
 }
 function bkBtn(a,l,c='btn-soft'){return '<button class="btn btn-sm '+c+'" data-bk="'+a+'">'+l+'</button>'}
@@ -675,6 +677,16 @@ function dnWords(x){
  })
 }
 
+// Unicode names (Linnéa), capitalized hyphen compounds (Lars-Ove), multiple names and optional age.
+function readingDialogueParts(raw){
+ const m=String(raw).match(/^\s*(\p{Lu}[\p{L}\p{M}'’.-]*(?:[ \t]+\p{Lu}[\p{L}\p{M}'’.-]*){0,2}(?:\s*,\s*\d{1,3}(?:\s+år)?)?)\s*:\s*([\s\S]+)$/u);
+ return m?{speaker:m[1],text:m[2]}:null;
+}
+function readingParagraphMarkup(raw){
+ const m=readingDialogueParts(raw);
+ return m?'<p lang="sv" class="dn-line reading-dialogue"><b>'+bkE(m.speaker)+'</b><span>'+dnWords(m.text)+'</span></p>':'<p lang="sv">'+dnWords(String(raw))+'</p>';
+}
+
 function storyView(){
  const prefs=db.settings,emma=bookScreen==='emma',classic=classics[bookScreen],all=storyLoad(classic?bookScreen:emma?'emma':'text');
  const pages=classic?Array.from({length:classic[2]},(_,i)=>i+1):emma?emmaPages:storyNums;
@@ -685,12 +697,7 @@ function storyView(){
  const part=ch===1&&p>=14||ch===9&&p>=96||ch===12&&p>=129?'-del-2':[1,6,9,12].includes(ch)?'-del-1':'';
  const audio=emma?'https://www.aderalingua.com/learn-swedish/story-a2-'+ch:'https://pasvenska123.se/pa-svenska-1/ljud/larobokens-texter/avsnitt-'+ch+part+'/';
  const nav='<div class="dn-row">'+(idx?bkBtn('previous','← Anterior'):'')+'<small style="margin:auto">'+(idx+1)+' / '+pages.length+'</small>'+(idx<pages.length-1?bkBtn('forward','Siguiente →','btn-primary'):bkBtn('finish',(classic?prefs[bookScreen+'Done']:emma?prefs.emmaDone:prefs.danielDone)?'✓ Leído':'Terminar','btn-primary'))+'</div>';
- const words=dnWords;
- const para=x=>{
- const m=x.match(/^([A-ZÅÄÖ][a-zåäö-]+(?:, \d+(?: år)?)?): (.+)$/);
- if(m)return '<p class="dn-line"><b>'+bkE(m[1])+'</b><span>'+words(m[2])+'</span></p>';
- return '<p>'+words(x)+'</p>'
- };
+ const para=x=>readingParagraphMarkup(x);
  return topbar()+`<style>
  .dn.card{max-width:814px;margin:12px auto;padding:clamp(16px,5vw,60px);border-radius:24px}
  .dn .dn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -700,8 +707,8 @@ function storyView(){
  .dn article p{margin:0 0 .95em}
  .dn [data-dn]{cursor:pointer;border-radius:4px}
  .dn [data-dn]:hover{background:#e2f1e8;color:#184c40}
- .dn .dn-line{display:grid;grid-template-columns:6em 1fr;gap:8px}
- .dn-line b{font:700 .77em/2.25 system-ui;color:#30816e}
+ .dn .dn-line{display:grid;grid-template-columns:minmax(5em,7em) minmax(0,1fr);gap:8px}
+ .dn-line b{font:700 .77em/1.6 system-ui;color:#30816e;overflow-wrap:anywhere}
  .dn .dn-opt{background:white;border:1px solid #d5e6db;border-radius:11px;width:100%;text-align:left;color:#19483e;padding:12px 14px;margin:4px 0;font:inherit;cursor:pointer}.dn .dn-opt:hover{background:#deeee6}
  .dn a{text-decoration:none}
  .dn small{font-size:13px;opacity:.83}
@@ -725,7 +732,7 @@ function sfiReadingShelf(){return topbar()+'<section class="card"><div class="pa
 function sfiReadingView(){
  const r=SFI_READINGS.find(x=>x.id===sfiReadingId);if(!r)return sfiReadingShelf();
  const st=sfiReadingState(r.id),answers=st.answers||{};
- return topbar()+'<style>.sfi-reader [data-dn]{cursor:pointer}.sfi-reader [data-dn]:hover{text-decoration:underline}.sfi-reader p[lang=sv]{font-size:21px;line-height:1.75}.sfi-reader .sfi-option{display:block;margin:8px 0}</style><section class="card sfi-reader">'+bkBtn('sfi-shelf','‹ Lecturas · SFI')+'<h1 lang="sv">'+bkE(r.title)+'</h1>'+r.lines.map(([sv,es])=>'<p lang="sv">'+dnWords(sv)+'</p><details><summary>Traducción</summary><p>'+bkE(es)+'</p></details>').join('')+'<h2>Comprensión</h2>'+r.questions.map(([q,opts,right],i)=>'<h3>'+bkE(q)+'</h3>'+opts.map((a,j)=>'<button class="btn btn-soft sfi-option" data-bk="sfi-answer-'+r.id+'-'+i+'-'+j+'">'+bkE(a)+'</button>').join('')+(Number.isInteger(answers[i])?'<p role="status">'+(answers[i]===right?'✓ Correcto':'Inténtalo de nuevo')+'</p>':'')).join('')+bkBtn('sfi-done-'+r.id,st.done?'✓ Leído':'Marcar como leído','btn-primary')+'</section>';
+ return topbar()+'<style>.sfi-reader [data-dn]{cursor:pointer}.sfi-reader [data-dn]:hover{text-decoration:underline}.sfi-reader p[lang=sv]{font-size:21px;line-height:1.75}.sfi-reader .sfi-option{display:block;margin:8px 0}</style><section class="card sfi-reader">'+bkBtn('sfi-shelf','‹ Lecturas · SFI')+'<h1 lang="sv">'+bkE(r.title)+'</h1>'+r.lines.map(([sv,es])=>readingParagraphMarkup(sv)+'<details><summary>Traducción</summary><p>'+bkE(es)+'</p></details>').join('')+'<h2>Comprensión</h2>'+r.questions.map(([q,opts,right],i)=>'<h3>'+bkE(q)+'</h3>'+opts.map((a,j)=>'<button class="btn btn-soft sfi-option" data-bk="sfi-answer-'+r.id+'-'+i+'-'+j+'">'+bkE(a)+'</button>').join('')+(Number.isInteger(answers[i])?'<p role="status">'+(answers[i]===right?'✓ Correcto':'Inténtalo de nuevo')+'</p>':'')).join('')+bkBtn('sfi-done-'+r.id,st.done?'✓ Leído':'Marcar como leído','btn-primary')+'</section>';
 }
 function sfiReadingAction(action){
  if(action==='sfi-shelf'){bookScreen='sfi-shelf';render();window.scrollTo(0,0);return true}
@@ -828,10 +835,7 @@ function medParagraphs(raw){
   return [lines.join(' ')];
  });
 }
-function medPara(raw){
- const m=String(raw).match(/^([A-ZÅÄÖ][a-zåäö-]+(?:, \d+(?: år)?)?):\s+(.+)$/);
- return m?'<p class="dn-line"><b>'+bkE(m[1])+'</b><span>'+dnWords(m[2])+'</span></p>':'<p>'+dnWords(raw)+'</p>'
-}
+function medPara(raw){return readingParagraphMarkup(raw)}
 function medBlock(block){
  const text=dnWords(block.text),extra=block.extra===undefined?'':dnWords(block.extra);
  switch(block.type){
@@ -842,7 +846,7 @@ function medBlock(block){
   case 'glossary':return '<div class="med-definition"><dt>'+text+'</dt><dd>'+extra+'</dd></div>';
   case 'toc':return '<div class="med-toc"><span>'+text+'</span><span>'+bkE(block.extra||'')+'</span></div>';
   case 'table':return medTable([block]);
-  case 'line':return '<div class="med-line">'+text+'</div>';
+  case 'line':return readingDialogueParts(block.text)?readingParagraphMarkup(block.text):'<div class="med-line">'+text+'</div>';
   default:return medPara(block.text);
  }
 }
@@ -967,7 +971,7 @@ function medReader(){
  @media(max-width:570px){.med-reader .med-definition{grid-template-columns:1fr;gap:.15em}.med-reader .med-table td{min-width:5.5em}}
 
  .med-reader [data-dn]{cursor:pointer;border-radius:4px}.med-reader [data-dn]:hover{background:#e2f1e8;color:#184c40}
- .med-reader .dn-line{display:grid;grid-template-columns:6em 1fr;gap:8px}.med-reader .dn-line b{font:700 .77em/2.25 system-ui;color:#30816e}
+ .med-reader .dn-line{display:grid;grid-template-columns:minmax(5em,7em) minmax(0,1fr);gap:8px}.med-reader .dn-line b{font:700 .77em/1.6 system-ui;color:#30816e;overflow-wrap:anywhere}
  .med-reader .dn-bar{height:4px;background:#e8efeb;margin:18px 0 28px;border-radius:5px}.med-reader .dn-bar div{background:#32836f;height:100%;border-radius:5px}
  .med-reader .med-info{margin:0;font:14px system-ui}.med-reader .med-nav{justify-content:space-between;margin-top:24px}.med-reader .med-nav small{margin:auto}
  .med-reader .med-questions textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;border:1px solid #d5e5db;border-radius:12px;background:#fbfcfa;padding:12px;font:inherit;margin:8px 0 12px}.med-reader .med-mark-row{justify-content:center}.med-reader .med-questions{margin:24px 0;padding-top:16px;border-top:1px solid #dae6df}.med-reader .med-question{margin:12px 0}.med-reader .med-translation{font:14px/1.6 system-ui;margin:-8px 0 20px;color:#51665e}

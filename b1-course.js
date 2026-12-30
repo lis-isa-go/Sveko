@@ -167,8 +167,8 @@ function b1Score(n){const s=b1LessonState(n),qs=b1Questions(n),tasks=b1Tasks(n);
 function b1Pct(n){const s=b1Score(n);return Math.round(s.done/s.total*100)}
 function b1FolkEntry(original){
  const total=Array.from({length:15},(_,i)=>b1Pct(i+1)).reduce((a,b)=>a+b,0)/15;
- const html='<section class="card" style="margin-bottom:16px"><div class="section-title"><h2>Kurser</h2></div><button class="mode-tile mode-green" style="width:100%;text-align:left" data-b1="open"><span class="mode-icon">📚</span><strong>B1.1 · På svenska! 2</strong><small>15 lektioner · '+Math.round(total)+' %</small><span class="mode-arrow">↗</span></button></section>';
- return original.replace('</header>','</header>'+html);
+ const button='<button type="button" class="btn btn-sm btn-soft" data-b1="open" title="15 lecciones · '+Math.round(total)+' % completado">📚 På svenska! 2</button>';
+ return original.replace(/(<div class="course-nav">[\s\S]*?)(<\/div>)/,(_,start,end)=>start+button+end);
 }
 function b1Check(k,label,s){return '<label class="b1-check" title="'+b1E(label)+'"><input type="checkbox" aria-label="'+b1E(label)+'" data-b1-check="'+k+'" '+(s.checked[k]?'checked':'')+'><span aria-hidden="true"></span></label>'}
 function b1Heading(title,check=''){return '<div class="b1-section-head"><h2>'+b1E(title)+'</h2>'+check+'</div>'}

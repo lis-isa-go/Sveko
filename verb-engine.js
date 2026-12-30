@@ -363,8 +363,8 @@ function verbTableCard(q,answered,st){
   (hidden&&answered?'<span class="verb-result '+(correct?'right':'wrong')+'">'+(correct?'✓':'↻ '+escapeHTML(st.inputs?.[field]||''))+'</span>':'')+
   '</div>'
  }).join('');
- return '<div class="verb-headline"><div class="q-kicker">TABLA DE CONJUGACIÓN</div><h2 lang="sv">'+escapeHTML(!answered&&q.hidden.includes('present')?q.row.infinitive:verbDisplay(q.row,'present'))+'</h2><p class="muted">'+escapeHTML(known)+'</p></div>'+ 
-  '<div class="verb-table-grid">'+cols+'</div>'+helper+(answered?contextUsageMarkup(q.row.infinitive)+bookVerbContextMarkup(q.row):'');
+ return '<div class="verb-headline"><div class="q-kicker">TABLA DE CONJUGACIÓN</div><h2 lang="sv">'+escapeHTML(!answered&&q.hidden.includes('present')?q.row.infinitive:verbDisplay(q.row,'present'))+'</h2><p class="muted">'+escapeHTML(typeof studyGlossText==='function'?studyGlossText(known):known)+'</p></div>'+ 
+  '<div class="verb-table-grid">'+cols+'</div>'+helper+(answered?contextUsageMarkup(q.row.infinitive)+bookVerbContextMarkup(q.row)+(typeof studyGlossHintMarkup==='function'?studyGlossHintMarkup(known):''):'');
 }
 function verbMeaningMarkup(q){
  const base=translationValue('verb:'+q.row.id,q.row.spanish||'');

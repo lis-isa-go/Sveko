@@ -13,6 +13,30 @@ assert.match(sb.vocabularyContextMarkup(ropa),/ropar/);assert.match(sb.vocabular
 assert.match(sb.vocabularyContextMarkup(folk.find(w=>w.sv==='duka av')),/duka av/);
 assert.match(sb.adjectiveSenseMarkup(a1.find(w=>w.sv==='mål')),/fotboll/);assert.match(sb.adjectiveSenseMarkup(a2.find(w=>w.sv==='fil')),/digital fil/);
 assert.ok(html.includes('shown&&m!==\'gap\'?vocabularyContextMarkup(w)'));assert.ok(html.includes('shown?adjectiveSenseMarkup(w)'));
+
+// v269: no answer leakage, Unicode speaker formatting and one-letter contrasts.
+vm.runInContext(pick('function studyGlossParts(','function vocabularyFace('),sb);
+assert.equal(sb.studyGlossText('oír; escuchar (hör här: escucha)'),'oír; escuchar');
+assert.equal(sb.studyGlossText('bolsillo (i fickan: en el bolsillo)'),'bolsillo');
+assert.equal(sb.studyGlossText('plato (comida)'),'plato (comida)');
+assert.equal(sb.studyGlossText('opinar; parecer (en preguntas de opinión); gustar (tycka om)'),'opinar; parecer (en preguntas de opinión); gustar');
+assert.match(sb.studyGlossHintMarkup('oír; escuchar (hör här: escucha)'),/hör här/);
+assert.doesNotMatch(sb.compactContextExamplesMarkup([{sentence:'Test.',translation:'Prueba.',newExample:true}]),/Ejemplo original/);
+assert.match(sb.vocabularyConfusableMarkup({sv:'läder'}),/lä<strong class="confusable-letter">n<\/strong>der/);
+assert.match(sb.vocabularyConfusableMarkup({sv:'land'}),/cuero/);
+assert.equal(sb.vocabularyConfusableMarkup({sv:'sjukt'}),'');
+assert.ok(vm.runInContext('SVEKO_CONFUSABLE_PAIRS.every(([a,b])=>a[0]!==b[0]&&!!confusableDiff(a[1],b[1]))',sb));
+assert.equal(sb.confusableDiff('samma','samma'),null);
+assert.equal(sb.confusableDiff('läder','länder').right,1);
+assert.deepEqual(JSON.parse(JSON.stringify(sb.readingDialogueParts('Linnéa, 46 år: Hej!'))),{speaker:'Linnéa, 46 år',text:'Hej!'});
+assert.match(sb.readingParagraphMarkup('Lars-Ove, 62 år: Hej!'),/<b>Lars-Ove, 62 år<\/b>/);
+assert.match(sb.medPara('Linnéa, 46 år: Hej!'),/reading-dialogue/);
+assert.equal(sb.readingDialogueParts('Vi går hem: nu.'),null);
+assert.ok(!html.includes('Consejo del día:'));
+assert.ok(!html.includes('Consulta palabras de A1, A2, Folkuniversitetet'));
+assert.ok(html.includes('shown?studyGlossHintMarkup(w.es)+vocabularyConfusableMarkup(w)'));
+assert.ok(html.includes('sveko-sweden-flag')&&html.includes('min-height:103px'));
+
 const privateFixture=sb.vocabularyPrivateReadingIndex([{id:'ps1-text',body:JSON.stringify({'1':['Test',['Vi går till biblioteket varje dag.','Läkaren skriver ut ett recept idag.','Kort.']]})}]);assert.equal(privateFixture.get('biblioteket').length,1);assert.equal(privateFixture.has('kort'),false);assert.equal(sb.vocabularyContextMatch({sentence:'Läkaren skriver ut ett recept idag.'},new Set(['skriva ut','skriver ut']),new Set(),'skriva ut'),true);
 assert.equal(sb.vocabularyContextMatch({sentence:'Läkaren skriver ut ett recept idag.'},new Set(['skriver']),new Set(),'skriva'),false);
 console.log('OK: reused bilingual contexts, new example fallback, illustrations, stable IDs and revealed-card render hooks.');
