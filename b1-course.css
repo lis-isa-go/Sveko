@@ -67,3 +67,18 @@
 @media(max-width:850px){.b1-vocab{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.b1-unit-grid{grid-template-columns:1fr}.b1-compact.card{padding:13px}.b1-vocab{grid-template-columns:repeat(2,minmax(0,1fr))}.b1-vocab-item{padding:7px;gap:5px}.b1-vocab-lookup strong{font-size:13px}.b1-vocab-lookup small{font-size:11px}.b1-section-head h2{font-size:16px}.b1-check{width:36px;flex-basis:36px}.b1-info-panel{right:0}.b1-dict-mode{margin-left:0}}
 @media(max-width:355px){.b1-vocab{grid-template-columns:1fr}}
+
+/* Compact audio disclosure inside Lärobok; keep its own progress check. */
+.b1-reading-audio{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;margin-top:3px}
+.b1-listen{min-width:0}
+.b1-listen>summary{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;list-style:none;cursor:pointer;font-size:13px;font-weight:650;color:var(--accent);border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.b1-listen>summary::-webkit-details-marker{display:none}
+.b1-listen>summary small{font-weight:500;color:var(--muted)}
+.b1-listen>summary::after{content:'›';font-size:17px;line-height:1;margin-left:2px}
+.b1-listen[open]>summary::after{transform:rotate(90deg)}
+.b1-listen>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.b1-listen-panel{padding-top:7px}
+.b1-listen-panel .b1-audio-row{font-size:13px;gap:8px}
+.b1-listen-panel .b1-audio-row audio{max-width:640px}
+.b1-listen-panel p{margin:4px 0 0}
+@media(max-width:650px){.b1-reading-audio{gap:7px}.b1-listen-panel .b1-audio-row audio{flex-basis:100%;order:3}.b1-listen-panel .b1-audio-link{margin-left:auto}}
