@@ -104,3 +104,11 @@
 .b1-book-stack .b1-check input:not(:checked){background:rgba(255,255,255,.82);border-color:rgba(43,55,66,.22)}
 @media(max-width:850px){.page-head.b1-lesson-head{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'title actions' 'progress progress';gap:8px 12px}.b1-lesson-progress{max-width:330px;width:100%}}
 @media(max-width:460px){.page-head.b1-lesson-head{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'title title' 'progress actions';align-items:center}.b1-lesson-head .b1-head-actions{align-self:center}.b1-lesson-title h1{font-size:26px}.b1-lesson-progress strong{font-size:11px}}
+
+
+/* Vocabulary is tested after the books. The former preparation list is an optional answer review. */
+.b1-exercise-group>.b1-exercise-list>.b1-vocab-review{margin:8px 0 3px;padding:0 4px 8px;border-top:1px solid var(--line)}
+.b1-vocab-review>summary{justify-content:flex-start;gap:7px;padding:12px 0 8px;font-size:13px;font-weight:650;color:var(--accent)}
+.b1-vocab-review>summary:after{font-size:17px}
+.b1-exercise-group[open] .b1-vocab-review:not([open])>summary:after{transform:none}
+.b1-vocab-review[open]>summary:after{transform:rotate(90deg)}

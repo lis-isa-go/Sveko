@@ -16,6 +16,14 @@ for(let n=1;n<=15;n++){
  if(!header||!header.includes('id="b1-lesson-progress"')||!header.includes('actividades')||header.includes('h de estudio')||header.includes(b1E(B1_LESSONS[n-1][6])))throw Error('Compact header '+n);
  const group=page.split('<div class="b1-book-stack">')[1]?.split('<section class="b1-exercises">')[0];
  if(!group||!group.includes('b1-book-blue')||!group.includes('b1-book-purple')||!group.includes('b1-book-orange')||!group.includes('data-b1-check="grammar"')||!group.includes('data-b1-check="workbook"'))throw Error('Three grouped books '+n);
+ const exercise=page.split('<section class="b1-exercises">')[1]?.split('<section class="card b1-compact" id="b1-dict-card">')[0];
+ if(page.includes('Förberedelse · Nya ord')||page.indexOf('<div class="b1-vocab">')<page.indexOf('<section class="b1-exercises">')||!exercise?.includes('<details class="b1-vocab-review">')||exercise.includes('<details class="b1-vocab-review" open')||exercise.indexOf('data-b1-group="Ordförråd"')>exercise.indexOf('data-b1-group="Grammatik"'))throw Error('Vocabulary order '+n);
+ const qs=b1Questions(n),vocab=qs.filter(q=>q.kind==='Ordförråd'),before=b1Score(n);
+ if(vocab.length!==12||b1WordsDone(s,qs))throw Error('Vocabulary initial state '+n);
+ for(const q of vocab)s.answers[q.id]=q.correct;
+ if(!b1WordsDone(s,qs)||b1Score(n).done!==before.done+13||b1Score(n).total!==before.total)throw Error('Vocabulary completion '+n);
+ s.checked.words=true;delete s.answers[vocab[0].id];
+ if(!b1WordsDone(s,qs))throw Error('Legacy vocabulary completion '+n);
  const reading=page.split('<section class="card b1-compact b1-reading-card b1-book-blue">')[1]?.split('</section>')[0];
  if(!reading||!reading.includes('data-b1-check="read"')||!reading.includes('data-b1-check="audio"')||!reading.includes('<details class="b1-listen">')||reading.includes('<details class="b1-listen" open'))throw Error('Reading audio disclosure '+n);
  if((reading.match(/<audio /g)||[]).length!==B1_LESSONS[n-1][5].length||page.includes('<h2>Lyssna</h2>'))throw Error('Lost or duplicate audio '+n);
