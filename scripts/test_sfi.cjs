@@ -31,10 +31,27 @@ assert.ok(vm.runInContext('folkMixedIds().every(id=>id<30001)',ctx));
 // Book filtering retains the legacy A2 session key and isolates B1/SFI.
 vm.runInContext('FOLK_WORDS.push({id:29999,folkBooks:["B1"]});folkBookMemory.lis="B1"',ctx);
 assert.equal(vm.runInContext('studySessionKey("folk-mix")',ctx),'folk:B1:mix');
-assert.equal(vm.runInContext('courseWords("folk","B1").map(w=>w.id).join(",")',ctx),'29999');
-assert.equal(vm.runInContext('folkMixedIds().join(",")',ctx),'29999');
+assert.equal(vm.runInContext('courseWords("folk","B1").length',ctx),folk.filter(w=>w.folkBooks?.includes("B1")).length);
+assert.ok(vm.runInContext('courseWords("folk","B1").some(w=>w.id===29999)',ctx));
+assert.ok(vm.runInContext('folkMixedIds().every(id=>courseWords("folk","B1").some(w=>w.id===id))',ctx));
 assert.ok(vm.runInContext('folkMixedIds("sfi").every(id=>id>=30001)',ctx));
 vm.runInContext('FOLK_WORDS.pop();folkBookMemory.lis="A2"',ctx);
+// B1 transfers keep the original Kelly record key across profiles and the old Folk key if present.
+for(const w of folk.filter(w=>w.kellyTransfer)){
+ const key=w.kelly.level==="A2"?"a2:"+w.kelly.id:String(w.kelly.id);
+ assert.equal(vm.runInContext("recordKey("+w.id+")",ctx),key);
+ if(w.legacyFolkProgress){
+  ctx.db.records["folk:a12:"+w.id]={archived:true};
+  assert.equal(vm.runInContext("recordKey("+w.id+")",ctx),"folk:a12:"+w.id);
+  delete ctx.db.records["folk:a12:"+w.id];
+ }
+ const bank=w.kelly.level==="A2"?a2:a1;
+ assert.equal(bank.find(x=>x.id===w.kelly.id).duplicateOf,w.id);
+}
+assert.ok(!a2.find(w=>w.id===1251).duplicateOf,"tyst as adverb remains distinct");
+const b1folk=folk.filter(w=>w.folkBooks?.includes("B1"));
+for(const w of b1folk){assert.ok(w.example.sentence.includes(w.example.answer)&&w.example.masked.includes("_____"));assert.ok(!w.folkBooks.includes("A2"));assert.ok(w.folkBookSources.length);}
+
 
 vm.runInContext('db.studySessions["sfi:a12:mix"]={mode:"mix",session:{id:30001,active:true,options:[],mix:{queue:[],wordIds:[30001],states:{}}}}',ctx);
 assert.ok(vm.runInContext('savedStudySession("sfi-mix")',ctx));assert.equal(vm.runInContext('savedStudySession("folk-mix")',ctx),null);

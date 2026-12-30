@@ -1,0 +1,633 @@
+{
+  "date": "2026-12-30",
+  "source": "Cuatro capturas aportadas por Lis; B1, capítulo 1, páginas no visibles.",
+  "totals": {
+    "entries": 63,
+    "transferredFolkA2": 9,
+    "newFolkCards": 54,
+    "newFromKellyA1A2": 24,
+    "newWithoutPublishedKelly": 30,
+    "unpublishedKellyB1Matches": 4,
+    "kellyA1A2Hidden": 30,
+    "folkA2": 625,
+    "folkB1": 63,
+    "folkTotal": 688
+  },
+  "sourceChecks": {
+    "unimorph": {
+      "url": "https://github.com/unimorph/swe",
+      "sha": "9ca6508a17f42e673bcc0f323b95225a131667ba",
+      "license": "CC BY-SA 3.0",
+      "attribution": "UniMorph / Wiktionary contributors",
+      "fullMatch": 35,
+      "baseOnly": 6
+    },
+    "svenskaSe": {
+      "attempted": true,
+      "successful": [
+        "papper"
+      ],
+      "notes": "Las demás consultas no devolvieron fichas completas; no se atribuye verificación integral a svenska.se."
+    },
+    "priorSALDO": {
+      "full": 3,
+      "partial": 1
+    }
+  },
+  "entries": [
+    {
+      "sv": "en del",
+      "id": 20301,
+      "old": true,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "föreläsning",
+      "id": 20637,
+      "old": false,
+      "kelly": null,
+      "b1": 3024,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "däremot",
+      "id": 20638,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 540
+      },
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "särskilt",
+      "id": 20447,
+      "old": true,
+      "kelly": {
+        "level": "A1",
+        "id": 459
+      },
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "kurskamrat",
+      "id": 20639,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "editorial_unverified"
+    },
+    {
+      "sv": "imponerad över",
+      "id": 20640,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_partial"
+    },
+    {
+      "sv": "knep",
+      "id": 20641,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "vika",
+      "id": 20642,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 1030
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "papper",
+      "id": 20643,
+      "old": false,
+      "kelly": {
+        "level": "A2",
+        "id": 487
+      },
+      "b1": null,
+      "morphologySource": "saldo_full"
+    },
+    {
+      "sv": "översätta",
+      "id": 20644,
+      "old": false,
+      "kelly": {
+        "level": "A2",
+        "id": 1010
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "melodi",
+      "id": 20645,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "härma",
+      "id": 20646,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "papegoja",
+      "id": 20647,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "tyst",
+      "id": 20219,
+      "old": true,
+      "kelly": {
+        "level": "A2",
+        "id": 950
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "ficka",
+      "id": 20648,
+      "old": false,
+      "kelly": null,
+      "b1": 3869,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "på den ena sidan",
+      "id": 20649,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "stå",
+      "id": 20260,
+      "old": true,
+      "kelly": {
+        "level": "A1",
+        "id": 219
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "uttryck",
+      "id": 20650,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 1016
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "på den andra sidan",
+      "id": 20651,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "ta upp",
+      "id": 20652,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_partial"
+    },
+    {
+      "sv": "ha tråkigt",
+      "id": 20653,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "editorial_unverified"
+    },
+    {
+      "sv": "förklara",
+      "id": 20654,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 531
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "börja om",
+      "id": 20655,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_partial"
+    },
+    {
+      "sv": "framför",
+      "id": 20656,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 892
+      },
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "spegel",
+      "id": 20657,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "en av",
+      "id": 20658,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "uppsats",
+      "id": 20659,
+      "old": false,
+      "kelly": null,
+      "b1": 3930,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "vägg",
+      "id": 20660,
+      "old": false,
+      "kelly": {
+        "level": "A2",
+        "id": 273
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "vardagsrum",
+      "id": 20422,
+      "old": true,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "soffbord",
+      "id": 20567,
+      "old": true,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "saldo_full"
+    },
+    {
+      "sv": "bläddra",
+      "id": 20661,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "utbrista",
+      "id": 20662,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "höra",
+      "id": 20663,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 307
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "hälften av",
+      "id": 20664,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "nu för tiden",
+      "id": 20665,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "ens",
+      "id": 20666,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 949
+      },
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "viss",
+      "id": 20667,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 240
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "gå att",
+      "id": 20668,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_partial"
+    },
+    {
+      "sv": "i alla fall",
+      "id": 20110,
+      "old": true,
+      "kelly": {
+        "level": "A1",
+        "id": 539
+      },
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "utesluta",
+      "id": 20669,
+      "old": false,
+      "kelly": {
+        "level": "A2",
+        "id": 1111
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "en stor del av",
+      "id": 20670,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "befolkning",
+      "id": 20671,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 799
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "åtminstone",
+      "id": 20672,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 829
+      },
+      "b1": null,
+      "morphologySource": null
+    },
+    {
+      "sv": "arbetsmarknad",
+      "id": 20673,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 1346
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "arbetsgivare",
+      "id": 20674,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 1285
+      },
+      "b1": null,
+      "morphologySource": "saldo_full"
+    },
+    {
+      "sv": "anställa",
+      "id": 20675,
+      "old": false,
+      "kelly": {
+        "level": "A2",
+        "id": 947
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "tänka på",
+      "id": 20676,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_partial"
+    },
+    {
+      "sv": "reklam",
+      "id": 20677,
+      "old": false,
+      "kelly": {
+        "level": "A2",
+        "id": 325
+      },
+      "b1": null,
+      "morphologySource": "saldo_partial"
+    },
+    {
+      "sv": "befinna sig",
+      "id": 20678,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 944
+      },
+      "b1": null,
+      "morphologySource": "unimorph_partial"
+    },
+    {
+      "sv": "förpackning",
+      "id": 20679,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "editorial_unverified"
+    },
+    {
+      "sv": "textad",
+      "id": 20680,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "editorial_unverified"
+    },
+    {
+      "sv": "dubbad",
+      "id": 20681,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "tillfälle",
+      "id": 20682,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 709
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "hålla med",
+      "id": 20683,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "onödig",
+      "id": 20684,
+      "old": false,
+      "kelly": {
+        "level": "A2",
+        "id": 1018
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "sångtext",
+      "id": 20685,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "editorial_unverified"
+    },
+    {
+      "sv": "låt",
+      "id": 20686,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 974
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "tralla med",
+      "id": 20687,
+      "old": false,
+      "kelly": null,
+      "b1": null,
+      "morphologySource": "editorial_unverified"
+    },
+    {
+      "sv": "övertyga",
+      "id": 20688,
+      "old": false,
+      "kelly": null,
+      "b1": 2882,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "åsikt",
+      "id": 20689,
+      "old": false,
+      "kelly": {
+        "level": "A1",
+        "id": 546
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "förbereda",
+      "id": 20690,
+      "old": false,
+      "kelly": {
+        "level": "A2",
+        "id": 549
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "fördel",
+      "id": 20505,
+      "old": true,
+      "kelly": {
+        "level": "A1",
+        "id": 1081
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    },
+    {
+      "sv": "nackdel",
+      "id": 20506,
+      "old": true,
+      "kelly": {
+        "level": "A2",
+        "id": 1214
+      },
+      "b1": null,
+      "morphologySource": "unimorph_full"
+    }
+  ]
+}
