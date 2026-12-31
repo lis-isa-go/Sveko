@@ -43,3 +43,10 @@ Cuando una entrada Kelly A1/A2 se integra en Folkuniversitetet, conservar la ent
 - Las traducciones y ejemplos son elaboración propia o ejemplos bilingües reutilizados del banco existente. UniMorph Swedish (CC BY-SA 3.0) aporta paradigmas; la revisión manual de svenska.se está limitada a las consultas registradas. No se declaran verificadas todas las tablas. `docs/kelly-b1-audit.json` registra los recuentos, referencias de duplicados y formas parciales.
 - Para transferencias futuras de Kelly B1 a Folk, el progreso se conserva mediante `kelly: {level: "B1", id: idLocal}`, `kellyTransfer: true`, `legacyFolkProgress` cuando corresponda y `duplicateOf` en la fila B1. No confundir el ID Kelly de origen con el ID local: `idLocal = kellyId - 2808`.
 - Al recibir futuras capturas B1, enviar primero a Lis las traducciones en el chat y después continuar la actualización. Mantener el protocolo de ejemplos, contraste y no duplicación.
+
+
+## Ejemplos bilingües: orden didáctico y presentación (v272)
+- En todas las fichas y modos de repaso, presentar primero un ejemplo sencillo, natural y breve, con su traducción española. Preferir una frase familiar de Folkuniversitetet cuando esté disponible en el material autorizado y sea fácil para el nivel del alumno.
+- Si el contexto del libro es demasiado complejo, añadir primero una frase original sencilla y conservar el contexto del libro o ejemplos avanzados después. No sustituir ni inventar citas del material original.
+- Mantener la procedencia internamente, pero no mostrar etiquetas como «Lectura», «Ejemplo original», títulos ni páginas junto a los ejemplos de vocabulario. Mostrar únicamente frase sueca y traducción española.
+- Registrar las nuevas frases originales en easyExample cuando ya existan otros contextos. No modificar IDs, claves de progreso, favoritos ni las tablas morfológicas por este cambio.

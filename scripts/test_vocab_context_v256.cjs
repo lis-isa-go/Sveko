@@ -57,7 +57,13 @@ assert.equal(previous.length,1259);
 for(const {level,id} of previous){const w=byLevel[level].find(x=>x.id===id);assert.ok(w?.extraExamples?.some(x=>x.newExample&&x.sentence&&x.translation),level+':'+id)}
 const translatedFixture=sb.vocabularyPrivateReadingIndex([{id:'ps1-text',body:JSON.stringify({'1':['Test',['Vi går till biblioteket varje dag.']]})},{id:'ps1-vocab-examples-v258',body:JSON.stringify([{sentence:'Vi går till biblioteket varje dag.',source:'Test',translation:'Vamos a la biblioteca todos los días.'}])}]);
 assert.equal(translatedFixture.get('biblioteket')[0].translation,'Vamos a la biblioteca todos los días.');
-assert.match(sb.compactContextExamplesMarkup(translatedFixture.get('biblioteket')),/Lectura: Test/);
+assert.doesNotMatch(sb.compactContextExamplesMarkup(translatedFixture.get('biblioteket')),/Lectura: Test|Test/);
+assert.match(sb.compactContextExamplesMarkup(translatedFixture.get('biblioteket')),/Vamos a la biblioteca/);
+assert.equal(sb.vocabularyOrderedContexts(ropa)[0].sentence,'Hon ropar på sin hund.');
+assert.equal(sb.vocabularyOrderedContexts(folk.find(w=>w.sv==='seglingsdag'))[0].sentence,'Vi har haft en fin seglingsdag.');
+assert.match(sb.vocabularyContextMarkup(folk.find(w=>w.sv==='släkt')),/Min släkt bor i Sverige/);
+assert.match(sb.vocabularyContextMarkup(folk.find(w=>w.sv==='allra')),/allra bästa filmen/);
+assert.equal(translatedFixture.get('biblioteket')[0].folkReading,true);
 assert.match(sb.adjectiveSenseMarkup(a1.find(w=>w.sv==='skatt')),/tesoro/);
 if(privatePath){assert.equal(pending.length,0);assert.ok(Object.values(totals).every(x=>x.privateOnly===0));}
 console.log('OK: 1259 original bilingual examples, translated private source join and source attribution.');
