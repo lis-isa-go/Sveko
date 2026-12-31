@@ -7,6 +7,15 @@ const sb={document:{addEventListener(){}},window:{},escapeHTML:s=>String(s).repl
 for(const [name,file,tmp] of [['SVEKO_ORDER_BANK','order-bank.js','/tmp/sveko-order-bank.js'],['SVEKO_GRAMMAR_BANK','grammar-bank.js','/tmp/sveko-grammar-bank.js']]){const source=fs.existsSync(path.join(root,file))?path.join(root,file):tmp;if(fs.existsSync(source))sb.window[name]=read(name,fs.readFileSync(source,'utf8'));}
 const glPath=fs.existsSync(path.join(root,'grammar-library-bank.js'))?path.join(root,'grammar-library-bank.js'):'/tmp/sveko-grammar-library-bank.js';if(fs.existsSync(glPath))sb.GL=read('SVEKO_GRAMMAR_LIBRARY',fs.readFileSync(glPath,'utf8'));
 vm.createContext(sb);vm.runInContext(fs.readFileSync(path.join(root,'books.js'),'utf8'),sb);const ve=fs.readFileSync(path.join(root,'verb-engine.js'),'utf8');vm.runInContext(ve.slice(ve.indexOf('function verbForms('),ve.indexOf('function verbDisplay(')),sb);const pick=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));vm.runInContext(pick('function verbFullSentence(','\n')+'\n'+pick('function normSwedish(','\n')+'\n'+pick('let vocabularyContextCorpus=','function studyPage()'),sb);
+for(const lemma of ['framför','mittemot','bakom','över','ovanför']){
+ const diagram=sb.vocabularyPositionMarkup({sv:lemma});assert.match(diagram,/vocab-position-contrast/);assert.equal((diagram.match(/<svg /g)||[]).length,2);assert.equal((diagram.match(/is-current/g)||[]).length,1);
+}
+assert.match(sb.vocabularyPositionMarkup({sv:'framför'}),/Carla står mittemot Lis/);
+assert.match(sb.vocabularyPositionMarkup({sv:'mittemot'}),/rotate\(180\)/);
+assert.match(sb.vocabularyPositionMarkup({sv:'bakom'}),/Carla står bakom Lis/);
+assert.equal(sb.vocabularyPositionMarkup({sv:'ropa'}),'');
+assert.ok(html.includes('shown?adjectiveSenseMarkup(w)+vocabularyPositionMarkup(w)'));
+assert.ok(html.includes('vocabularyPositionMarkup({sv:e.lemma})'));
 const ropa=folk.find(w=>w.sv==='ropa'),tunn=folk.find(w=>w.sv==='tunn'),latt=folk.find(w=>w.sv==='lätt');
 assert.equal(tunn.id,20063);assert.deepEqual(tunn.forms,['tunn','tunt','tunna','tunna']);assert.match(sb.adjectiveSenseMarkup(tunn),/ett tunt papper/);assert.match(sb.adjectiveSenseMarkup(latt),/lätt fjäder/);assert.equal(sb.adjectiveSenseMarkup(ropa),'');
 assert.match(sb.vocabularyContextMarkup(ropa),/ropar/);assert.match(sb.vocabularyContextMarkup(tunn),/tunna skivor/);assert.match(sb.vocabularyContextMarkup(tunn),/lonchas finas/);assert.match(sb.vocabularyContextMarkup(folk.find(w=>w.sv==='skriva ut')),/recept/);
