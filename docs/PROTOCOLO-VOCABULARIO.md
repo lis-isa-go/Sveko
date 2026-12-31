@@ -50,3 +50,9 @@ Cuando una entrada Kelly A1/A2 se integra en Folkuniversitetet, conservar la ent
 - Si el contexto del libro es demasiado complejo, añadir primero una frase original sencilla y conservar el contexto del libro o ejemplos avanzados después. No sustituir ni inventar citas del material original.
 - Mantener la procedencia internamente, pero no mostrar etiquetas como «Lectura», «Ejemplo original», títulos ni páginas junto a los ejemplos de vocabulario. Mostrar únicamente frase sueca y traducción española.
 - Registrar las nuevas frases originales en easyExample cuando ya existan otros contextos. No modificar IDs, claves de progreso, favoritos ni las tablas morfológicas por este cambio.
+
+## Aclaraciones e ilustraciones (v274)
+- Las ilustraciones de acepciones deben ser dibujos vectoriales originales y coherentes con Sveko (paleta suave, formas sencillas), nunca emojis de sistema como sustituto. Las acepciones deben quedar en una misma fila y adaptarse al ancho; verificar que todas las claves tienen dibujo.
+- Los ejemplos de una ficha deben explicar directamente el significado concreto que se presenta. Si una locución tiene traducción propia, distinguirla del lema y explicarla como expresión aparte (p. ej. tag / få tag på / en i taget). No eliminar los ejemplos originales de los bancos ni confundir su traducción con el significado literal.
+- Las aclaraciones deben aportar diferencias de uso, errores frecuentes, construcciones o locuciones útiles; evitar repetir una traducción o tabla sin aportar nada. No mostrar referencias bibliográficas en el título de la aclaración; conservarlas internamente. Mantener el enlace a Grammatik si es pertinente.
+- El repaso mixto comparte la barra compacta de Folkuniversitetet y SFI. Mantener los modos, sesiones, claves de progreso y favoritos.
