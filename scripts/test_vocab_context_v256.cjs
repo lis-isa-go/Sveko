@@ -40,7 +40,7 @@ assert.equal(sb.contextUsageMarkup('billig'),'');
 assert.match(sb.contextUsageMarkup('tycker'),/Jag tycker att filmen är bra/);
 const ropa=folk.find(w=>w.sv==='ropa'),tunn=folk.find(w=>w.sv==='tunn'),latt=folk.find(w=>w.sv==='lätt');
 assert.equal(tunn.id,20063);assert.deepEqual(tunn.forms,['tunn','tunt','tunna','tunna']);assert.match(sb.adjectiveSenseMarkup(tunn),/ett tunt papper/);assert.match(sb.adjectiveSenseMarkup(latt),/lätt fjäder/);assert.equal(sb.adjectiveSenseMarkup(ropa),'');
-assert.match(sb.vocabularyContextMarkup(ropa),/ropar/);assert.match(sb.vocabularyContextMarkup(tunn),/tunna skivor/);assert.match(sb.vocabularyContextMarkup(tunn),/lonchas finas/);assert.match(sb.vocabularyContextMarkup(folk.find(w=>w.sv==='skriva ut')),/recept/);
+assert.match(sb.vocabularyContextMarkup(ropa),/ropar/);assert.match(sb.vocabularyContextMarkup(tunn),/<strong lang="sv">[^<]*tunna skivor[^<]*<\/strong><small>[^<]*(?:lonchas|rodajas) finas[^<]*<\/small>/);assert.match(sb.vocabularyContextMarkup(folk.find(w=>w.sv==='skriva ut')),/recept/);
 assert.match(sb.vocabularyContextMarkup(folk.find(w=>w.sv==='duka av')),/duka av/);
 assert.match(sb.adjectiveSenseMarkup(a1.find(w=>w.sv==='mål')),/fotboll/);assert.match(sb.adjectiveSenseMarkup(a2.find(w=>w.sv==='fil')),/digital fil/);
 assert.ok(html.includes('shown&&m!==\'gap\'?vocabularyContextMarkup(w)'));assert.ok(html.includes('shown?adjectiveSenseMarkup(w)'));
