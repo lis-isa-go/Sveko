@@ -46,8 +46,8 @@ Cuando una entrada Kelly A1/A2 se integra en Folkuniversitetet, conservar la ent
 
 
 ## Ejemplos bilingües: orden didáctico y presentación (v272)
-- En todas las fichas y modos de repaso, presentar primero un ejemplo sencillo, natural y breve, con su traducción española. Preferir una frase familiar de Folkuniversitetet cuando esté disponible en el material autorizado y sea fácil para el nivel del alumno.
-- Si el contexto del libro es demasiado complejo, añadir primero una frase original sencilla y conservar el contexto del libro o ejemplos avanzados después. No sustituir ni inventar citas del material original.
+- En todas las fichas y modos de repaso, dar prioridad a las frases ya estudiadas de Folkuniversitetet (material autorizado), incluso si son más largas que un ejemplo original.
+- Solo si no hay una frase de Folkuniversitetet, reutilizar un ejemplo fácil, natural y breve; si falta, redactar uno original de nivel A1/A2. Conservar los ejemplos avanzados como material adicional. No sustituir ni inventar citas del material original.
 - Mantener la procedencia internamente, pero no mostrar etiquetas como «Lectura», «Ejemplo original», títulos ni páginas junto a los ejemplos de vocabulario. Mostrar únicamente frase sueca y traducción española.
 - Registrar las nuevas frases originales en easyExample cuando ya existan otros contextos. No modificar IDs, claves de progreso, favoritos ni las tablas morfológicas por este cambio.
 
@@ -56,3 +56,9 @@ Cuando una entrada Kelly A1/A2 se integra en Folkuniversitetet, conservar la ent
 - Los ejemplos de una ficha deben explicar directamente el significado concreto que se presenta. Si una locución tiene traducción propia, distinguirla del lema y explicarla como expresión aparte (p. ej. tag / få tag på / en i taget). No eliminar los ejemplos originales de los bancos ni confundir su traducción con el significado literal.
 - Las aclaraciones deben aportar diferencias de uso, errores frecuentes, construcciones o locuciones útiles; evitar repetir una traducción o tabla sin aportar nada. No mostrar referencias bibliográficas en el título de la aclaración; conservarlas internamente. Mantener el enlace a Grammatik si es pertinente.
 - El repaso mixto comparte la barra compacta de Folkuniversitetet y SFI. Mantener los modos, sesiones, claves de progreso y favoritos.
+
+
+## Prioridad de Folkuniversitetet (v275, 01-01-2027)
+- La procedencia de Folkuniversitetet tiene prioridad sobre la longitud o el nivel de dificultad cuando la frase corresponde al lema y acepción.
+- Si no hay una frase de la Folk, mostrar primero una frase fácil existente; redactar una nueva únicamente cuando falte una adecuada, sin reescribir en bloque las fichas.
+- Los ejemplos adicionales quedan accesibles en «Más ejemplos»; no mostrar referencias de procedencia en la ficha. Conservar traducciones, ejemplos, IDs y progreso histórico.

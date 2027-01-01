@@ -38,6 +38,20 @@ assert.doesNotMatch(birthday,/På svenska!|p[.] 91/);
 assert.match(sb.contextUsageMarkup('tag'),/få tag på/);
 assert.equal(sb.contextUsageMarkup('billig'),'');
 assert.match(sb.contextUsageMarkup('tycker'),/Jag tycker att filmen är bra/);
+// v275: textbook source outranks difficulty; difficult non-book contexts are folded.
+const familiarLong={sentence:'De flesta människor som bor i Sverige tycker att det är lätt att läsa svenska.',translation:'La mayoría de las personas que viven en Suecia creen que es fácil leer sueco.',folkReading:true};
+const easyFlest={sentence:'De flesta gillar kaffe.',translation:'A la mayoría le gusta el café.'};
+const advancedFlest={sentence:'I patientdatabasen finns uppgifter om de allra flesta patienter som behandlades på sjukhuset.',translation:'En la base de datos hay información de la gran mayoría de pacientes tratados en el hospital.'};
+assert.equal(sb.vocabularyRankContexts([easyFlest,advancedFlest,familiarLong])[0].sentence,familiarLong.sentence);
+assert.equal(sb.vocabularyDisplayContexts([easyFlest,advancedFlest,familiarLong]).visible[0].sentence,familiarLong.sentence);
+assert.equal(sb.vocabularyDisplayContexts([advancedFlest,easyFlest]).visible[0].sentence,easyFlest.sentence);
+assert.equal(sb.vocabularyDisplayContexts([advancedFlest]).visible.length,0);
+const folded=sb.compactContextExamplesMarkup([advancedFlest,easyFlest]);assert.ok(folded.indexOf(easyFlest.sentence)<folded.indexOf('<details'));assert.ok(folded.indexOf(advancedFlest.sentence)>folded.indexOf('<details'));
+const flest=a1.find(w=>w.sv==='flest');sb.activeLevel='A1';
+const fallbackFlest=sb.vocabularyOrderedContexts(flest,false,'A1');assert.equal(fallbackFlest[0].sentence,'De flesta gillar kaffe.');assert.equal(fallbackFlest[1].sentence,'Hon har flest böcker.');
+assert.ok(sb.vocabularyContextDifficulty(fallbackFlest[0]).easy);assert.ok(sb.vocabularyContextDifficulty(fallbackFlest[1]).easy);sb.activeLevel='A2';
+const linked={folk:true,sourcePage:18,example:familiarLong};assert.equal(sb.vocabularyAttachedContext(linked,linked.example).folkReading,true);
+const authored={folk:true,sourcePage:18,example:{...easyFlest,newExample:true}};assert.equal(sb.vocabularyAttachedContext(authored,authored.example).folkReading,undefined);
 const ropa=folk.find(w=>w.sv==='ropa'),tunn=folk.find(w=>w.sv==='tunn'),latt=folk.find(w=>w.sv==='lätt');
 assert.equal(tunn.id,20063);assert.deepEqual(tunn.forms,['tunn','tunt','tunna','tunna']);assert.match(sb.adjectiveSenseMarkup(tunn),/ett tunt papper/);assert.match(sb.adjectiveSenseMarkup(latt),/lätt fjäder/);assert.equal(sb.adjectiveSenseMarkup(ropa),'');
 assert.match(sb.vocabularyContextMarkup(ropa),/ropar/);assert.match(sb.vocabularyContextMarkup(tunn),/<strong lang="sv">[^<]*tunna skivor[^<]*<\/strong><small>[^<]*(?:lonchas|rodajas) finas[^<]*<\/small>/);assert.match(sb.vocabularyContextMarkup(folk.find(w=>w.sv==='skriva ut')),/recept/);
@@ -98,3 +112,4 @@ assert.equal(translatedFixture.get('biblioteket')[0].folkReading,true);
 assert.match(sb.adjectiveSenseMarkup(a1.find(w=>w.sv==='skatt')),/tesoro/);
 if(privatePath){assert.equal(pending.length,0);assert.ok(Object.values(totals).every(x=>x.privateOnly===0));}
 console.log('OK: 1259 original bilingual examples, translated private source join and source attribution.');
+

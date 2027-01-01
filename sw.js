@@ -1,5 +1,5 @@
 // Sveko Studio · Navegaciones con actualización preferente y soporte offline.
-const CACHE='sveko-studio-v274-clean-reviews';
+const CACHE='sveko-studio-v275-folk-first';
 const STATIC=['./','./index.html','./manifest.webmanifest','./icon.svg','./a2.js?v=268','./b1.js?v=272','./a1-articles.js','./gap-bank.js','./grammar-bank.js?v=64','./grammar-engine.js?v=270','./order-bank.js','./order-engine.js?v=270','./cloze-engine.js?v=270','./audio-engine.js?v=245','./verb-bank.js?v=64','./verb-engine.js?v=274','./milestone-engine.js','./korsord.js?v=266','./grammar-library-bank.js?v=224','./grammar-library.js?v=232','./grammar-visual.js?v=232','./books.js?v=269','./spraktips.js?v=171','./vocabulary-requests.js?v=242','./b1-course.js?v=269','./b1-course.css?v=264'];
 self.addEventListener('install', event=>{
  event.waitUntil((async()=>{
