@@ -1,13 +1,21 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.join(__dirname,'..'),src=fs.readFileSync(path.join(root,'ps2-reader.js'),'utf8');
-const sandbox={document:{addEventListener(){}},db:{settings:{}},activeProfile:'lis',authUser:{id:'lis'},bookScreen:'levels',page:'books',window:{scrollTo(){}},render(){},bkSave(){},bkE:String,readingParagraphMarkup:s=>'<p>'+s+'</p>',topbar:()=>'',bkBtn:(a,b)=>'<button data-bk="'+a+'">'+b+'</button>',toast(){},URL};
+const local=new Map(),indexedDB={open(){const req={};queueMicrotask(()=>{req.result={close(){},transaction(){const tx={objectStore(){return {get(key){return op(()=>local.get(key))},put(file,key){return op(()=>local.set(key,file))},delete(key){return op(()=>local.delete(key))}}}};function op(fn){const r={};queueMicrotask(()=>{r.result=fn();r.onsuccess?.();tx.oncomplete?.()});return r}return tx}};req.onsuccess?.()});return req}};
+const sandbox={indexedDB,document:{addEventListener(){}},db:{settings:{}},activeProfile:'lis',authUser:{id:'lis'},bookScreen:'levels',page:'books',window:{scrollTo(){}},render(){},bkSave(){},bkE:String,readingParagraphMarkup:s=>'<p>'+s+'</p>',topbar:()=>'',bkBtn:(a,b)=>'<button data-bk="'+a+'">'+b+'</button>',toast(){},URL};
 vm.createContext(sandbox);vm.runInContext(src,sandbox);
+(async()=>{
 assert.equal(vm.runInContext('PS2_INDEX.length',sandbox),11);
 assert.equal(vm.runInContext('PS2_SECTIONS.length',sandbox),65);
+assert.equal(vm.runInContext('Object.keys(PS2_AUDIO).length',sandbox),44);
 assert.equal(sandbox.ps2Section(9).start,8);assert.equal(sandbox.ps2Section(89).i,9);assert.equal(sandbox.ps2Section(114).start,108);
-assert.equal(sandbox.ps2State().page,8);sandbox.ps2Action('ps2-open');sandbox.ps2Action('ps2-mark');sandbox.ps2Action('ps2-next');assert.deepEqual(JSON.parse(JSON.stringify(sandbox.ps2State().read)),[8]);assert.equal(sandbox.ps2State().page,9);
-assert.match(sandbox.ps2View(),/Abrir PDF privado/);assert.match(sandbox.ps2View(),/avsnitt-1/);
-const lis=sandbox.db;sandbox.db={settings:{}};sandbox.activeProfile='carla';sandbox.authUser={id:'carla'};sandbox.ps2Scope();assert.equal(sandbox.ps2State().read.length,0);sandbox.db=lis;assert.equal(sandbox.ps2State().read.length,1);
-assert.deepEqual(JSON.parse(JSON.stringify(sandbox.ps2CleanText([{str:'Hej',hasEOL:false,transform:[1,0,0,1,0,10]},{str:'du!',hasEOL:true,transform:[1,0,0,1,10,10]},{str:'8',hasEOL:true,transform:[1,0,0,1,10,0]}]))),['Hej du!','8']);
-const books=fs.readFileSync(path.join(root,'books.js'),'utf8'),index=fs.readFileSync(path.join(root,'index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');assert.match(books,/ps2Action\(action\)/);assert.match(books,/bookScreen==='ps2'\)return ps2View/);assert.match(index,/ps2-reader\.js\?v=276/);assert.match(sw,/ps2-reader\.js\?v=276/);
-console.log('OK: index, progress separation, source selection, official audio path, local PDF logic, integration');
+assert.deepEqual(Array.from(sandbox.ps2ReadingPages(8)),[8,9]);
+assert.equal(sandbox.ps2State().page,8);sandbox.ps2Action('ps2-open');sandbox.ps2Action('ps2-mark');sandbox.ps2Action('ps2-next');assert.deepEqual(Array.from(sandbox.ps2State().read),[8,9]);assert.equal(sandbox.ps2State().page,10);
+sandbox.ps2Action('ps2-quiz-0-0');assert.equal(sandbox.ps2State().quizzes[10][0],0);assert.match(sandbox.ps2Quiz(sandbox.ps2Section(10),sandbox.ps2State()),/Test de comprensión/);sandbox.ps2Action('ps2-quiz-reset');assert.equal(sandbox.ps2State().quizzes[10],undefined);assert.match(sandbox.ps2View(),/avsnitt-1/);assert.match(sandbox.ps2View(),/<audio id="dn-track" controls/);
+const lis=sandbox.db;await sandbox.ps2Storage('readwrite',s=>s.put('PDF','lis:lis'));assert.equal(await sandbox.ps2Storage('readonly',s=>s.get('lis:lis')),'PDF');assert.equal(await sandbox.ps2Storage('readonly',s=>s.get('carla:carla')),undefined);
+sandbox.db={settings:{}};sandbox.activeProfile='carla';sandbox.authUser={id:'carla'};sandbox.ps2Scope();assert.equal(sandbox.ps2State().read.length,0);sandbox.db=lis;assert.equal(sandbox.ps2State().read.length,2);
+const line=(str,x,y,w,h=10)=>({str,hasEOL:true,transform:[1,0,0,h,x,y],width:w,height:h});
+assert.deepEqual(Array.from(sandbox.ps2CleanText([line('Anna',50,400,28),line('Jag läser en bok.',50,384,100),line('Det är roligt.',50,370,75),line('Rubrik',50,600,100,26),line('En inledning.',110,560,270)])),['Rubrik','En inledning.','Anna: Jag läser en bok. Det är roligt.']);
+assert.deepEqual(Array.from(sandbox.ps2CleanText([line('Första raden',50,300,120),line('andra raden',50,286,100),line('Höger spalt',280,300,100),line('sista raden',280,286,80)])),['Första raden andra raden','Höger spalt sista raden']);
+const books=fs.readFileSync(path.join(root,'books.js'),'utf8'),index=fs.readFileSync(path.join(root,'index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');assert.match(books,/ps2Action\(action\)/);assert.match(books,/bookScreen==='ps2'\)return ps2View/);assert.match(index,/ps2-reader\.js\?v=277/);assert.match(sw,/ps2-reader\.js\?v=277/);
+console.log('OK: 65 sections, 44 official audio links, whole readings, private storage, profile progress separation, paragraph order, integration');
+})().catch(e=>{console.error(e);process.exitCode=1});
