@@ -34,7 +34,7 @@ function milestoneInit(){
  }
 }
 function milestoneCheckSaved(){
- if(!activeProfile)return;
+ if(!activeProfile||!['A1','A2'].includes(activeLevel))return;
  milestoneInit();
  const state=db.milestones[activeLevel],count=milestoneCount();
  const before=Math.max(0,Number(state.last)||0);

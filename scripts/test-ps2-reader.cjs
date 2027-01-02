@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.join(__dirname,'..'),src=fs.readFileSync(path.join(root,'ps2-reader.js'),'utf8');
+const sandbox={document:{addEventListener(){}},db:{settings:{}},activeProfile:'lis',authUser:{id:'lis'},bookScreen:'levels',page:'books',window:{scrollTo(){}},render(){},bkSave(){},bkE:String,readingParagraphMarkup:s=>'<p>'+s+'</p>',topbar:()=>'',bkBtn:(a,b)=>'<button data-bk="'+a+'">'+b+'</button>',toast(){},URL};
+vm.createContext(sandbox);vm.runInContext(src,sandbox);
+assert.equal(vm.runInContext('PS2_INDEX.length',sandbox),11);
+assert.equal(vm.runInContext('PS2_SECTIONS.length',sandbox),65);
+assert.equal(sandbox.ps2Section(9).start,8);assert.equal(sandbox.ps2Section(89).i,9);assert.equal(sandbox.ps2Section(114).start,108);
+assert.equal(sandbox.ps2State().page,8);sandbox.ps2Action('ps2-open');sandbox.ps2Action('ps2-mark');sandbox.ps2Action('ps2-next');assert.deepEqual(JSON.parse(JSON.stringify(sandbox.ps2State().read)),[8]);assert.equal(sandbox.ps2State().page,9);
+assert.match(sandbox.ps2View(),/Abrir PDF privado/);assert.match(sandbox.ps2View(),/avsnitt-1/);
+const lis=sandbox.db;sandbox.db={settings:{}};sandbox.activeProfile='carla';sandbox.authUser={id:'carla'};sandbox.ps2Scope();assert.equal(sandbox.ps2State().read.length,0);sandbox.db=lis;assert.equal(sandbox.ps2State().read.length,1);
+assert.deepEqual(JSON.parse(JSON.stringify(sandbox.ps2CleanText([{str:'Hej',hasEOL:false,transform:[1,0,0,1,0,10]},{str:'du!',hasEOL:true,transform:[1,0,0,1,10,10]},{str:'8',hasEOL:true,transform:[1,0,0,1,10,0]}]))),['Hej du!','8']);
+const books=fs.readFileSync(path.join(root,'books.js'),'utf8'),index=fs.readFileSync(path.join(root,'index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');assert.match(books,/ps2Action\(action\)/);assert.match(books,/bookScreen==='ps2'\)return ps2View/);assert.match(index,/ps2-reader\.js\?v=276/);assert.match(sw,/ps2-reader\.js\?v=276/);
+console.log('OK: index, progress separation, source selection, official audio path, local PDF logic, integration');

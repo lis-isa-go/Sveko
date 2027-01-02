@@ -7,6 +7,7 @@ function openVocabRequests(prefill=''){
  d.innerHTML='<div class="quick-dict-head"><div><small>MITT ORDFÖRRÅD</small><h2>Palabras pendientes ✦</h2></div><button type="button" class="quick-dict-close" aria-label="Cerrar">×</button></div><form class="vreq-form"><input name="term" class="field" placeholder="Palabra o expresión" maxlength="200" required><textarea name="context" class="field" rows="2" maxlength="1000" placeholder="Contexto o significado (opcional)"></textarea><button type="submit" class="btn btn-dark">＋ Añadir a la lista</button></form><div class="vreq-list" aria-live="polite"></div>';
  d.querySelector('.quick-dict-close').onclick=()=>d.close();
  const form=d.querySelector('form');form.elements.term.value=prefill;
+ if(typeof bookScreen!=='undefined'&&bookScreen==='ps2'&&typeof ps2State==='function')form.elements.context.value='Folkuniversitetet · B1 · På svenska! 2 · p. '+ps2State().page;
  form.onsubmit=async e=>{e.preventDefault();const term=form.elements.term.value.trim(),context=form.elements.context.value.trim(),btn=form.querySelector('button');if(!term)return;btn.disabled=true;const account=authUser?.id;try{const {error}=await cloud.from('sveko_vocabulary_requests').insert({term,context});if(error){if(error.code==='23505')toast('Ya está en tu lista.');else throw error}else if(account===authUser?.id){form.reset();toast('Palabra guardada.');await vocabRequestLoad(d)}}catch(e){toast('No se pudo guardar. Comprueba la conexión.')}finally{btn.disabled=false}};
  if(!d.open)d.showModal();vocabRequestLoad(d);
 }

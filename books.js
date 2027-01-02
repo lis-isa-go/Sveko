@@ -1041,10 +1041,11 @@ function bookShelf(){
  <span><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 5Q8 1 1 3V18Q8 16 13 20Q18 16 25 18V3Q18 1 13 5V20"/></svg><i>→</i></span>
  <strong>${level?'A2':'Folkuniversitetet'}</strong>
  ${level?'':'<span>Daniels historia · '+(done?'Leído ✓':pos>0?'Continuar en '+(pos+1)+'/'+storyNums.length:'Empezar')+'</span>'}
- </button>${level?'':`<button class="bstile" style="background:#fff0d9;color:#634829" data-bk="emma"><span>ADERALINGUA<i>→</i></span><strong>Nya livet i Stockholm</strong><span>Emma · ${db.settings.emmaDone?'Leído ✓':db.settings.emmaPage?'Continuar en '+(emmaPages.indexOf(db.settings.emmaPage)+1)+'/15':'Empezar'}</span></button>`}${level?'':classicTiles()}${level?'':'<button class="bstile" style="background:#e8f1eb" data-bk="sfi-shelf"><span>SFI · Ylva<i>→</i></span><strong>Lecturas de práctica</strong><span>'+SFI_READINGS.filter(r=>sfiReadingState(r.id).done).length+' / '+SFI_READINGS.length+' leídas</span></button>'}${level?medTile('B1–B2')+medTile('B2–C1'):''}</div>${level?'':'<details style="margin-top:22px"><summary class="muted small">Referencias</summary><p>På svenska! 1 · Lärobok<br>Ulla Göransson y Mai Parada · Folkuniversitetets förlag</p><p>Nya livet i Stockholm · Aderalingua · A2</p><p>Las tres lecturas A2–B1 son adaptaciones abreviadas en sueco moderno. Las preguntas y soluciones proceden de esas ediciones.</p></details>'}</main>`
+ </button>${level?'':`<button class="bstile" style="background:#fff0d9;color:#634829" data-bk="emma"><span>ADERALINGUA<i>→</i></span><strong>Nya livet i Stockholm</strong><span>Emma · ${db.settings.emmaDone?'Leído ✓':db.settings.emmaPage?'Continuar en '+(emmaPages.indexOf(db.settings.emmaPage)+1)+'/15':'Empezar'}</span></button>`}${level?'':classicTiles()}${level?'':'<button class="bstile" style="background:#e8f1eb" data-bk="sfi-shelf"><span>SFI · Ylva<i>→</i></span><strong>Lecturas de práctica</strong><span>'+SFI_READINGS.filter(r=>sfiReadingState(r.id).done).length+' / '+SFI_READINGS.length+' leídas</span></button>'}${level?ps2Tile()+medTile('B1–B2')+medTile('B2–C1'):''}</div>${level?'':'<details style="margin-top:22px"><summary class="muted small">Referencias</summary><p>På svenska! 1 · Lärobok<br>Ulla Göransson y Mai Parada · Folkuniversitetets förlag</p><p>Nya livet i Stockholm · Aderalingua · A2</p><p>Las tres lecturas A2–B1 son adaptaciones abreviadas en sueco moderno. Las preguntas y soluciones proceden de esas ediciones.</p></details>'}</main>`
 }
 function booksPage(){
  if(shelfUser!==activeProfile){shelfUser=activeProfile;openBookShelf()}
+ if(bookScreen==='ps2')return ps2View();
  if(bookScreen==='med-shelf')return medShelf();
  if(bookScreen==='med-reader')return medReader();
  if(bookScreen==='sfi-shelf')return sfiReadingShelf();
@@ -1086,6 +1087,7 @@ document.addEventListener('click',ev=>{
  if(dn){if(!window.getSelection()?.toString()){const t=dn.dataset.dn.toLowerCase();window.bkLookup(t,t,dnHints[dn.dataset.note],dn.dataset.phrase?JSON.parse(dn.dataset.phrase):null)}return}
  const b=ev.target.closest('[data-bk],[data-bk-word]');if(!b)return;
  const action=b.dataset.bk,prefs=db.settings;
+ if(typeof ps2Action==='function'&&ps2Action(action))return;
  if(medAction(action))return;
  if(sfiReadingAction(action))return;
  if(Object.prototype.hasOwnProperty.call(classics,action)){bookScreen=action;render();window.scrollTo(0,0);return}
